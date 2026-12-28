@@ -2,9 +2,9 @@
 title: "Pages_Mod.xml"
 description: "Every element and attribute of Pages_Mod.xml, for a settings page, a list of add-ons, and the lobby's factions, colours and tabs of maps, every widget of the page's scene, and the rules of the file the choices are kept in."
 tags: [OCC, contract, Pages_Mod.xml, SettingsPage, OneByOne, MenuButton, widgets, ini, AddOns, AddOn, Lobby, Factions, Colours, MapTabs, MapTab, MapGroup]
-holds_for: OCC d42c6b6a
+holds_for: OCC 01af5ad1
 status: working
-unproven: []
+unproven: [a mod's page opened from the game's Help button in a run]
 ---
 
 > [!NOTE]
@@ -23,7 +23,7 @@ The outer element is `ModPages`. Texts are text IDs or plain words. [`AddOns`](#
 
 | Element | Attribute | Type | Left out |
 |---|---|---|---|
-| `MenuButton` | `Widget` | A button in your own main menu scene, not one of the game's own | It does nothing |
+| `MenuButton` | `Widget` | A button in your own main menu scene, not one of the game's own. Only `Button_Help` [may be named too](#the-help-button) | It does nothing |
 | | `Opens` | The `Name` of a `SettingsPage` or of `AddOns` | It does nothing, and is hidden |
 | `SettingsPage` | `Name` | Its name in this file, once only | Empty |
 | | `Title` | Text | None, and the log says so |
@@ -63,6 +63,14 @@ The outer element is `ModPages`. Texts are text IDs or plain words. [`AddOns`](#
 It is met only while the setting it names can itself be used.
 
 **A mod's first page** gets the Settings button on its row in the list of mods. Any other page needs a `MenuButton`.
+
+**A button that opens nothing is grey,** with the tooltip "Not in OCC yet": one in your main menu scene that no
+`MenuButton` names, and the game's own for what OCC hasn't got.
+
+### The Help button
+OCC hides the game's Help button, `Button_Help`, as EA's page behind it is out of date, and closes the gap. Name it in a
+`MenuButton` and it stays, and opens your page. It is in the game's own main menu, so you need no scene for it. A
+[notice](#add-ons) can't name it.
 
 ## The widgets
 `<n>` counts from 0 down the list.
@@ -183,5 +191,5 @@ Factions and colours are one list too: [how they are joined](../for-mod-authors/
 - `mod settings:` names the widgets a scene lacks, and what each match took.
 
 ## How it was verified
-Read from OCC's code at d42c6b6a, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
+Read from OCC's code at 01af5ad1, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
 lobby's lists and the tabs of maps. OCC's test notes have each used or seen with small mods.

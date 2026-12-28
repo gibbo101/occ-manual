@@ -107,6 +107,7 @@ What a mod may code against.
 ### Playing
 - [Mouse, keys and scrolling](playing/controls.md)
 - [The options, page by page](playing/options.md)
+- [Accessibility mode and the word filter](playing/accessibility.md)
 - [Mods and their order](playing/mods.md)
 - [Screens and windows](playing/screens.md)
 - [Classic graphics](playing/classic-graphics.md)
@@ -134,5 +135,5 @@ What a mod may code against.
 - [Contributing](CONTRIBUTING.md)
 
 ## Licence
-The text is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): use it as you like, as long as you credit
-the OCC manual. OCC itself is under the GPL v3. Command & Conquer is a trademark of Electronic Arts.
+The text is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): use it as you like, as long as you
+credit the OCC manual. OCC itself is under the GPL v3. Command & Conquer is a trademark of Electronic Arts.

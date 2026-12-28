@@ -2,7 +2,7 @@
 title: A settings page
 description: Let players change your mod's settings on a page of its own - Pages_Mod.xml, the scene and its widget names, the .ini file your DLL reads, and the settings OCC carries out itself.
 tags: [OCC, mod authors, settings, Pages_Mod.xml, ModPages, SettingsPage, ini, SidebarScene, PowerMeter, Music, my-mod]
-holds_for: OCC d42c6b6a
+holds_for: OCC 01af5ad1
 status: working
 unproven: [a DLL outside OCC's tests reading the file, a mod other than Tiberian Factions using it]
 ---
@@ -61,8 +61,9 @@ It also has [an add-on](add-ons.md) and [the lobby's lists](lobby-lists.md).
 Set `For` right even though OCC has no multiplayer yet: it will decide what every player must share.
 
 A main menu scene of your own can open the page too: `<MenuButton Widget="My_Settings_Button" Opens="Settings"/>`,
-beside the `SettingsPage`. A setting that needs [an add-on of yours](add-ons.md#the-button-and-the-notice) can have a
-button to it.
+beside the `SettingsPage`. A button of your own that no `MenuButton` names is grey, and its tooltip says "Not in OCC
+yet". Without a scene of your own you can take [the game's Help button](../contract/pages-xml.md#the-help-button). A
+setting that needs [an add-on of yours](add-ons.md#the-button-and-the-notice) can have a button to it.
 
 ## The scene
 Lay it out as you like, with these names on what OCC fills. Numbers count from 0.
@@ -120,5 +121,5 @@ England and Turkey. [All eight](faction-data.md).
 lacks something has no Settings button.
 
 ## How it was verified
-Read from OCC's code and its example at d42c6b6a, whose tests read the example's own files. OCC's test notes have a page
+Read from OCC's code and its example at 01af5ad1, whose tests read the example's own files. OCC's test notes have a page
 of Tiberian Factions' used, and the example's main menu. The example's settings page hasn't been run for this page.

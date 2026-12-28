@@ -2,7 +2,7 @@
 title: How the map is drawn
 description: Where OCC finds the art for each thing your DLL names, how big it is drawn, the order things are drawn in, team colours, movement, beams, the ground and the radar, as a mod author needs to know them.
 tags: [OCC, drawing, tilesets, draw order, team colours, CNCRATEAMCOLORS.XML, smoothing, beams, ground, animation, radar, shroud]
-holds_for: OCC d42c6b6a
+holds_for: OCC 01af5ad1
 status: working
 unproven: [the order of bars, wrench and brackets among themselves in EA's client]
 ---
@@ -68,6 +68,11 @@ From back to front:
 Team colours come from `CNCRATEAMCOLORS.XML`: the green in the art becomes the owner's colour. A mission can give
 [units and buildings different ones](campaign-mod.md#look).
 
+**Someone else's spy is drawn as one of the player's own riflemen**, an ally's too, on the map and on the radar. That is
+any infantry your DLL names `SPY` whose owner isn't the player: OCC takes `E1`'s art and the player's colour. The shapes
+are taken by number, but for the dying ones, from 288 up, which it finds in the rifleman's from 382 up. So if you change
+one of the two's shapes, change the other's alike.
+
 ## Movement
 Objects are where the last tick put them. With **Smoothing** on in Options, each glides there over the next frames.
 Beams stay where the tick put them.
@@ -95,5 +100,5 @@ show static; when it says the whole radar is jammed, the map goes. The film and 
 [faction's](faction-data.md).
 
 ## How it was verified
-Read from OCC's code at d42c6b6a, whose tests cover the search, the sizes, the order, the colours, beams and the radar.
+Read from OCC's code at 01af5ad1, whose tests cover the search, the sizes, the order, the colours, beams and the radar.
 OCC's test notes have them compared with pictures and films of EA's client.

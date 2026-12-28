@@ -2,9 +2,9 @@
 title: Mouse, keys and scrolling
 description: "OCC's mouse and keys: selecting and ordering, scrolling, zoom, the radar, the keys from the game's own bindings and how a mod changes them, build keys, repair and sell, beacons and superweapons."
 tags: [OCC, controls, keys, mouse, bindings, INPUTTRANSLATORCONFIGURATIONS, CNCModGameCommands, superweapons, zoom, CNCZoomFactors, radar, beacon, bookmarks]
-holds_for: OCC 7aa9f927
+holds_for: OCC 01af5ad1
 status: working
-unproven: [controllers and Steam Input, the drag distance and scroll speeds against EA's client side by side]
+unproven: [controllers and Steam Input, the drag distance and scroll speeds against EA's client side by side, a queued move keeping its target, the drag scroll on a key]
 ---
 
 > [!NOTE]
@@ -44,7 +44,7 @@ These are the game's defaults. Options > Bindings changes them.
 |---|---|
 | S, G, X | Stop, guard, scatter |
 | Alt+F | Formation |
-| Q, held | Queue moves |
+| Q, held | [Queue moves](#queued-moves) |
 | `.` and `,` | Next and previous unit |
 | 1 to 0; with Ctrl; with Shift | Pick a group; make it; add it to the selection |
 | A, Shift+A | Select all on screen; on the map |
@@ -65,6 +65,13 @@ These are the game's defaults. Options > Bindings changes them.
 | Space | [Classic graphics](classic-graphics.md) |
 | Ctrl+N, Ctrl+L | [Quick save, quick load](saves.md) |
 | Escape | [The pause menu](pause-menu.md) |
+
+## Queued moves
+Hold Q and click: each move waits for the one before it. You can let go of Q right after the last click.
+
+**A queued move keeps the target.** Told to attack and then sent on with Q held, a vehicle that can fire as it drives
+goes on firing while the target is in range. Infantry finish the target first. A plain move makes a unit drop
+its target.
 
 ## Zoom
 The steps are `CNCZoomFactors` in `GameConstants.xml`. A mod's `Data/XML/GameConstants_Mod.xml` adds to the list, or
@@ -88,6 +95,9 @@ alone.
 ## For your mod
 - **Bindings:** OCC reads `INPUTTRANSLATORCONFIGURATIONS.XML`, the first mod's copy in `Data/XML` in place of the
   game's. A key you rebind there is rebound in OCC.
+- **The drag scroll** is a binding too, `COMMAND_CAMERA_ACCELERATED_SCROLL` in the context `TACTICAL_CAMERA`. Your copy
+  can put it on a key: the scroll then starts where the pointer is and ends when the key comes up. If the middle button
+  isn't among its keys, it no longer scrolls.
 - **Your own commands:** `GAME_COMMAND_CNC_MOD_COMMAND_1` to `_4` reach the DLL with the map point under the pointer,
   while `CNCEnableModHotKeyGameCommands` is true in `GameConstants_Mod.xml`. They have no key until your bindings give
   them one.
@@ -104,6 +114,6 @@ alone.
 - **Letting go outside the window** gives no order.
 
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests cover the clicks, boxes, keys and modes. OCC's test notes have them
+Read from OCC's code at 01af5ad1, whose tests cover the clicks, boxes, keys and modes. OCC's test notes have them
 played. Not compared with EA's client side by side: the drag distance, clicks on the black past the map, and scroll
 speeds other than the default. Steam Input is untested.

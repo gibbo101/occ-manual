@@ -2,7 +2,7 @@
 title: The pause menu
 description: What each button of the pause menu does, when it is greyed or hidden, what stops while it is open, which options act on the match being played, and how a mod gives it its own art.
 tags: [OCC, pause menu, Escape, Options, Restart, Quit, Save, Load, TacticalPauseMenu, GUIFileNames, UI_GameOptionsConsolidated]
-holds_for: OCC 7aa9f927
+holds_for: OCC 01af5ad1
 status: working
 unproven: [the menu with two humans or more, a Restart the DLL refuses, a mod's own pause menu or Options scene]
 ---
@@ -44,6 +44,7 @@ If your DLL refuses to start the match again on Restart, OCC closes, with exit c
 | Keys, mouse settings | Taken when the screen closes |
 | Music set | Starts the match's music again from the new set |
 | Monitor, resolution, window mode | Greyed. Change them from the main menu |
+| Credits, User Agreement, Privacy Policy | Hidden |
 | Mods | Can be changed, but act at the next start. **Restart Now leaves the match without saving it** |
 
 **Escape** closes Options from any page and drops what you changed on that page, but not keys or mods.
@@ -54,6 +55,6 @@ Name a scene under `GUIFileNames` in `Factions_Mod.xml` or `FACTIONS.XML`: `Tact
 scene holds two whole menus, `ALLIED` and `SOVIET`, and OCC shows the one for the player's side.
 
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests cover which buttons show, the questions and what each page may change.
+Read from OCC's code at 01af5ad1, whose tests cover which buttons show, the questions and what each page may change.
 OCC's test notes have the menu, every Options page, Save, Restart and Quit used over skirmishes and missions of both
 sides. Two humans and a refused Restart are covered by tests alone.

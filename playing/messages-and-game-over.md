@@ -2,7 +2,7 @@
 title: Messages and the match's end
 description: How OCC shows the messages the DLL sends, at the map's top left in the game's own words; what happens at victory, defeat and Quit; the score screens; and what is loaded afresh for the next match.
 tags: [OCC, messages, taunts, game over, victory, defeat, score screen, quit, ModText.csv, ScoreBarSet]
-holds_for: OCC 231df76b
+holds_for: OCC 01af5ad1
 status: working
 unproven: [taunts and other players' defeats seen in a match, the result's announcer line heard on speakers, a mod's own score scene]
 ---
@@ -26,10 +26,11 @@ They go in one list at the map's top left, in the chat scene of the player's fac
 | A computer's taunt | `TEXT_COMP_TAUNT_MSG1` to `13` for 0 to 12, `TEXT_COMP_TAUNT_NO_HUMANS` for 13, in that player's colour |
 | A player leaving | `TEXT_AI_TAKEOVER` with the name, in that player's colour |
 
+- In [accessibility mode](accessibility.md) every line is white, in a wider list with larger letters.
 - **One timer runs for the whole list.** Each new line brings the list back and starts the timer again with its own
   seconds, or `ChatFadeTime`'s (5) when it gives none.
-- The list grows to about four rows, and then has a scroll bar. Every line is kept, up to 5000. Only the bar takes the
-  mouse; clicks on the lines reach the map.
+- The list grows to about four rows, or two in accessibility mode, and then has a scroll bar. Every line is kept, up to
+  5000. Only the bar takes the mouse; clicks on the lines reach the map.
 - A message whose text starts with `@@` isn't shown. Tiberian Factions uses that mark to talk to the client it patches.
 - `TEXT_INSUFFICIENT_FUNDS_MESSAGE` shows only while something is being built.
 - The list starts empty after a restart or a load.
@@ -76,7 +77,7 @@ keeps itself in memory, by a pinned module or a thread that holds a reference to
 so.
 
 ## How it was verified
-Read from OCC's code at 231df76b, whose tests cover the list, its timer, each kind of message, which game over events
+Read from OCC's code at 01af5ad1, whose tests cover the list, its timer, each kind of message, which game over events
 count, and the score screens' figures. OCC's test notes have skirmishes and missions ended, five matches in a row
 in one run, and the screens compared with pictures of EA's client. Taunts, defeats and leaving are covered by tests
 alone.

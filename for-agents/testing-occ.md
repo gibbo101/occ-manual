@@ -2,7 +2,7 @@
 title: Testing OCC without a person at the screen
 description: "How an agent or a script runs OCC unattended: unit tests, a silent run on a virtual screen with real keys, the map that shows everything at once, the scripted demo, the log lines that prove a step, screenshots, and the rules that keep a run honest."
 tags: [OCC, agents, testing, Wine, Xvfb, xdotool, demo, verify_map, OCC_DOCUMENTS, side by side]
-holds_for: OCC 231df76b
+holds_for: OCC 01af5ad1
 status: working
 unproven: [the script on this page run as written]
 ---
@@ -29,6 +29,7 @@ repeatable:
 | An `occ_settings.ini` in that folder with the seven `volume.` lines at 0 | Silence. `OCC_SOUND_LOG=1` still logs each sound asked for |
 | `OCC_STOCK_PROFILE=` and `OCC_STOCK_SAVES=`, empty | The options don't come from the player's profile |
 | `OCC_MOVIES=0` | Films don't move the time of a click |
+| `OCC_BROWSER=0` | No click opens a web page in the browser of whoever is at the computer |
 | `OCC_WINDOW=1920x1080` | A known size, the virtual screen's own |
 | `OCC_MENU=0` | A match at once. **Without it OCC waits at the main menu.** Leave it out to test the menu |
 
@@ -109,5 +110,5 @@ to the player's own settings and saves: copy those first and put them back.
 - Stop only the programs your script started.
 
 ## How it was verified
-Read from OCC's code and scripts at 231df76b. OCC's test notes have runs like these throughout, at 1280x800
+Read from OCC's code and scripts at 01af5ad1. OCC's test notes have runs like these throughout, at 1280x800
 to 5120x1440. The script above hasn't been run in this form.

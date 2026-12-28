@@ -2,7 +2,7 @@
 title: Running OCC by hand
 description: Start OCC from a command line to try a mod's DLL - the command, the few settings a mod author uses, going straight into a skirmish, the log, and every other OCC_ setting in one table.
 tags: [OCC, command line, settings, log, occ_client.log, occ_settings.ini, OCC_MODS, OCC_MENU, OCC_WINDOW]
-holds_for: OCC 231df76b
+holds_for: OCC 01af5ad1
 status: working
 unproven: []
 ---
@@ -122,8 +122,10 @@ fresh.
 | `OCC_END_PICTURE=1` | Write a match's last frame as `occ_client.tga` when OCC closes with it |
 | `OCC_DRAWN_POINTER=0` or `1` | Use the system's mouse pointer, or draw one in the picture |
 | `OCC_HOLD_POINTER=0` | Never hold the pointer inside the window |
+| `OCC_BROWSER=0` | Buttons that open a web page only log its address: User Agreement, Privacy Policy, and Get on the Mods page |
+| `OCC_VOICE=0` | [Accessibility mode](../playing/accessibility.md) writes its lines to the log and speaks none |
 | `OCC_THEN_STOCK=0` | Turn off, on the Mods page, closes OCC without opening EA's game picker |
 
 ## How it was verified
-Read from OCC's code at 231df76b. The settings are the ones its programs look up. OCC's test notes have runs with most
+Read from OCC's code at 01af5ad1. The settings are the ones its programs look up. OCC's test notes have runs with most
 of them.

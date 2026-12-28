@@ -2,7 +2,7 @@
 title: The options, page by page
 description: Every setting on OCC's Options screen - Game Settings, Graphics, Audio, Bindings and Mods - with what it does and its usual value, when it takes effect, and what Escape puts back.
 tags: [OCC, players, Options, settings, graphics, resolution, VSync, audio, music, bindings, health bars, scroll speed, classic sidebar]
-holds_for: OCC ff126229
+holds_for: OCC 01af5ad1
 status: working
 unproven: [gamma seen on a screen, exclusive full screen, more than one monitor]
 ---
@@ -40,10 +40,12 @@ A setting here acts as you click it.
 | Game speed | For missions, and the match you are in. A skirmish has its own in the lobby. [More](game-speed.md) | |
 | Scroll speed | 0.5 to 15 | 4 |
 | Tooltip speed | How soon a tooltip shows: at once, up to two seconds | 0.4 s |
-| Profanity filter, accessibility mode | Kept, but **they do nothing yet** | |
+| Profanity filter | Stars in place of swear words [in map names](accessibility.md#the-profanity-filter) | On |
+| Accessibility mode | White messages in a match, and [menus read aloud](accessibility.md#accessibility-mode). There in US English only | Off |
 | Default | Puts this page back | |
 
-Credits runs the game's credits. It is hidden during a match.
+Credits runs the game's credits. User Agreement and Privacy Policy open EA's pages in your browser, in the game's
+language. All three are hidden during a match.
 
 **Language isn't on these pages.** OCC takes [the one chosen for the game in Steam](../for-mod-authors/languages.md).
 
@@ -94,5 +96,5 @@ The keys themselves are on [Mouse, keys and scrolling](controls.md).
 [Mods and their order](mods.md).
 
 ## How it was verified
-Each setting was read from OCC's code at ff126229 and its settings file. OCC's test notes have the pages used and
+Each setting was read from OCC's code at 01af5ad1 and its settings file. OCC's test notes have the pages used and
 compared with EA's client. Gamma, exclusive full screen and a second monitor haven't been seen.

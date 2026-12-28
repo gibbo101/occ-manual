@@ -2,7 +2,7 @@
 title: What isn't in OCC yet
 description: What EA's client does and OCC doesn't, what hasn't been tried, and what is planned.
 tags: [OCC, players, known gaps, multiplayer, LAN, controller, Steam overlay, achievements, Tiberian Dawn, planned]
-holds_for: OCC d42c6b6a
+holds_for: OCC 01af5ad1
 status: working
 unproven: [everything under "Not tried yet"]
 ---
@@ -20,19 +20,19 @@ You want to know whether OCC can do what you play the game for, or whether somet
 |---|---|
 | LAN, online play, co-op and chat | Skirmish and the campaigns only. For the rest, [play in EA's client](../getting-started/installing.md#play-once-in-eas-client) |
 | Tiberian Dawn | It starts in EA's client |
-| The main menu's LAN, co-op, replays, help and credits buttons | Skirmish & Online opens the skirmish lobby. The credits are in Options > Game Settings |
+| The main menu's LAN Mode and Replay / Observer buttons, and the lobby's Quickmatch, Join, Host and User Maps | They are grey, with the tooltip "Not in OCC yet" |
+| The main menu's Help button | It isn't shown, as EA's page behind it is out of date. A mod can use the button for a page of its own |
 | Controllers | OCC has no controller support |
 | Steam's achievements | Play in EA's client to earn them |
 | Saves and settings on another PC | They stay on the machine they were made on |
 | Custom single-player missions | Custom skirmish maps work: [Custom and Workshop maps](custom-maps.md) |
 | The Ant missions | Their tab in Mission Select stays locked |
 | The jukebox's bonus tracks | They stay locked |
-| A mod's own buttons on the main menu | They can open the mod's settings page or its add-ons. Any other does nothing |
-| The Workshop buttons, in the lobby and on the Mods page | Subscribe on Steam. A mod's [own add-ons](mods.md#a-mods-own-add-ons) have a Get button |
+| A mod's own buttons on the main menu | They can open the mod's settings page or its add-ons. Any other is grey, with the same tooltip |
+| The Mods page's Workshop button | Subscribe on Steam, for maps too. A mod's [own add-ons](mods.md#a-mods-own-add-ons) have a Get button |
 | Your campaign progress from EA's client | OCC starts its own, and the bonus gallery's with it. Its Load screen does open [EA's client's saves](saves.md#saves-from-eas-client) |
 | What you still need to build, in a tooltip | |
 | In the 1996 sidebar: the report on a house you spied on, and the sonar pulse's rings on the radar | The remastered sidebar |
-| The profanity filter and accessibility mode | They can be ticked and do nothing |
 
 ## Mods
 - A mod that changes EA's client while it runs loses that part. The rest of it should work.
@@ -56,4 +56,4 @@ What is being built for mods is marked in [Instead of a patch](../for-mod-author
 page describes what OCC does now.
 
 ## How it was verified
-Gathered from OCC's code and its own list of differences at d42c6b6a.
+Gathered from OCC's code and its own list of differences at 01af5ad1.

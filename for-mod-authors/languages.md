@@ -2,7 +2,7 @@
 title: Languages
 description: "Which language OCC runs in and how to try another, and how a mod brings its text, announcer lines, films and subtitles in more than one."
 tags: [OCC, mod authors, language, translation, localisation, LANGUAGE, OCC_LANGUAGE, ModText.csv, DE-DE, FR-FR, speech, subtitles, MOVIEAUDIOEVENTFILES_GERMAN.XML, typeface, font, TEXT_MOD_FROM_FONT_A_NAME]
-holds_for: OCC 231df76b
+holds_for: OCC 01af5ad1
 status: working
 unproven: [OCC seen and heard in a language other than English, a mod with text or speech in two languages played]
 ---
@@ -32,8 +32,8 @@ Polish and hears English. With Steam set to Italian both are English, whatever W
 
 - **To try your mod in one**, start OCC [by hand](running-occ.md) with `LANGUAGE=DE-DE` at the end of the line.
 - The `language:` line in `occ_client.log` says which text and voices were chosen, and what was asked for.
-- OCC's own words, such as **Turn off** on the Mods page, are English for everyone. So are the help boxes of [the 1996
-  sidebar](../playing/classic-graphics.md).
+- OCC's own words, such as **Turn off** on the Mods page and "Not in OCC yet", are English for everyone. So are the help
+  boxes of [the 1996 sidebar](../playing/classic-graphics.md).
 - **The letters, dates and times follow the text's language**: [Letters](#letters).
 
 ## Your text
@@ -151,6 +151,6 @@ of its pictures, not seconds:
   or its films lose their subtitles.
 
 ## How it was verified
-Read from OCC's code at 231df76b, whose tests cover the choice of language, the columns, the letter sizes, the swapped
+Read from OCC's code at 01af5ad1, whose tests cover the choice of language, the columns, the letter sizes, the swapped
 typefaces, the announcer's files and the subtitles' times, and find the game's own text in all nine languages. Nobody
 has yet played OCC in another language than English.
