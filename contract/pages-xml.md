@@ -1,0 +1,187 @@
+---
+title: "Pages_Mod.xml"
+description: "Every element and attribute of Pages_Mod.xml, for a settings page, a list of add-ons, and the lobby's factions, colours and tabs of maps, every widget of the page's scene, and the rules of the file the choices are kept in."
+tags: [OCC, contract, Pages_Mod.xml, SettingsPage, OneByOne, MenuButton, widgets, ini, AddOns, AddOn, Lobby, Factions, Colours, MapTabs, MapTab, MapGroup]
+holds_for: OCC d42c6b6a
+status: working
+unproven: []
+---
+
+> [!NOTE]
+> EA has not endorsed and does not support this product.
+
+# Pages_Mod.xml
+
+## When you need this
+You make a [settings page](../for-mod-authors/settings-page.md), a [list of add-ons](../for-mod-authors/add-ons.md),
+[the lobby's factions and colours](../for-mod-authors/lobby-lists.md) or [tabs of maps
+there](../for-mod-authors/skirmish-maps.md#tabs-and-headings), and need every attribute or widget.
+
+## The elements
+The outer element is `ModPages`. Texts are text IDs or plain words. [`AddOns`](#add-ons) and `Lobby`, with its
+[factions and colours](#factions-and-colours) and [tabs of maps](#tabs-of-maps), are below.
+
+| Element | Attribute | Type | Left out |
+|---|---|---|---|
+| `MenuButton` | `Widget` | A button in your own main menu scene, not one of the game's own | It does nothing |
+| | `Opens` | The `Name` of a `SettingsPage` or of `AddOns` | It does nothing, and is hidden |
+| `SettingsPage` | `Name` | Its name in this file, once only | Empty |
+| | `Title` | Text | None, and the log says so |
+| | `Scene` | Such as `Art/GUI/MyMod/Page.bui`, [written so](data-files.md#rules-for-every-xml-file) | The page isn't shown |
+| | `File` | An `.ini` name: letters, digits, spaces, `.`, `_`, `-`, not starting with `occ_`, a dot or a space | Each category needs its own |
+| | `Folder` | `Documents`, which is `Documents\CnCRemastered`, or `Profile`, the player's own Windows folder | `Documents` |
+| `Tab` | `Text` | Text | None, and the log says so |
+| | `Empty` | Text for a tab with no categories | Such a tab is left out |
+| `Category` | `Text`, `About` | Text | None |
+| | `Heading` | Title over its settings | `Text` |
+| | `For` | `Match` or `Player` | `Match` |
+| | `Show` | `All` or `OneByOne` | `All` |
+| | `File` | An `.ini` name | The page's |
+| `Note` | `Text` | A line under the category | For `Match`: "In multiplayer everyone plays on the default." |
+| `Setting` | `Section`, `Key` | Its place in the file. No `[`, `]`, `=` or line break, no leading `;` | The setting is left out |
+| | `Text` | Text | The setting is left out |
+| | `NeedsSection`, `NeedsKey`, `NeedsValue` | The choice that another setting of the same file must be on | No need |
+| | `NeedsMod` | Folder names, `;` between them; one is enough. `>= 1.2` after a name asks for `version_high` 1 and `version_low` 2 or newer. Both numbers are needed, and 1.10 is newer than 1.9 | No need |
+| | `NeedsText` | Why it can't be used now | OCC's own words |
+| | `Factions` | `Faction3` to `Faction10`, `;` between them | Its `SidebarScene` and `Music` do nothing |
+| `Choice` | `Value` | What the file holds. Different for each choice | Empty |
+| | `Text` | Text | The setting is left out |
+| | `About` | What it does | None |
+| | `Default` | `true` on one choice | The first |
+| | `SidebarScene` | A match scene, written as `Scene` is | The faction's |
+| | `PowerMeter` | `Share` or `Fixed` | `Fixed` |
+| | `Music` | A music event without `RAR_` | The game's |
+| | `NeedsMod` | As a setting's. A choice whose need isn't met isn't shown. The default can always be picked | No need |
+| | `NeedsText` | With `OneByOne`: the choice is shown with these words, and can't be picked | It isn't shown |
+| | `NeedsTrack` | Music files, `;` between them; one is enough | No need |
+
+**Limits:** 5 tabs, 200 settings a page, two choices or more in a setting.
+
+**A setting is left out** if two of its choices have the same `Value` or are both the `Default`.
+
+**A need is dropped,** with a line in the log, if the page has no such setting or value, or if needs go round in a ring.
+It is met only while the setting it names can itself be used.
+
+**A mod's first page** gets the Settings button on its row in the list of mods. Any other page needs a `MenuButton`.
+
+## The widgets
+`<n>` counts from 0 down the list.
+
+| Widget | |
+|---|---|
+| `Settings_Back`, `Settings_Defaults` | Buttons |
+| `Settings_Tab<n>`, `Settings_Category<n>` | Their buttons |
+| `Settings_Choice<row>_<n>` | A choice of the setting in that row |
+| `Settings_Setting<n>` | `OneByOne`: the button that picks a setting |
+| `Settings_Row<n>`, `Settings_RowCheck<n>` | `OneByOne`: the button of a row that is a choice, and its check box |
+| `Settings_RowText<n>`, `Settings_RowAbout<n>` | A row's name, and the line under it |
+| `Settings_RowWarning<n>` | Why the row can't be used. Without it, `Settings_RowAbout<n>` says so |
+| `Settings_CategoryAbout<n>`, `Settings_Note<n>` | A category's line; its notes, the last taking the rest |
+| `Settings_Title`, `Settings_Heading` | The page's title, the open category's |
+| `Settings_Need`, `Settings_Empty` | Why there are no rows; an empty tab's words |
+| `Settings_Plate` | Shown while a category is open. It may hold others |
+| `Settings_AddOns` | The button to your [add-ons](#add-ons), shown beside `Settings_Need` while the setting picked in a `OneByOne` category needs one of them that is installed or has a `Workshop` number |
+| `Settings_BackText`, `Settings_DefaultsText`, `Settings_AddOnsText` | Keep the scene's words |
+
+Each button may have three more, with a word before the number: `Settings_TabText<n>` for its label, `Settings_TabOn<n>`
+for the label while picked, `Settings_TabGlow<n>` for art while picked.
+
+**A page is shown only with** all of these, over all its tabs. All but the texts are buttons or icon buttons:
+- `Settings_Back`, and the text `Settings_Need`;
+- `Settings_Tab<n>` for each tab, and `Settings_Category<n>` for each category of the longest tab;
+- for a category that shows all: the text `Settings_RowText<n>` for each setting, and a `Settings_Choice<row>_<n>` for
+  each choice;
+- for one with `OneByOne`: `Settings_Setting<n>` for each setting, and `Settings_Row<n>` with the text
+  `Settings_RowText<n>` for each choice.
+
+None may be inside a hidden group or another `Settings_` widget, except
+`Settings_Plate`, which can't hold the tabs' buttons or `Settings_Back`.
+
+## Add-ons
+One `AddOns` in `ModPages`, with an `AddOn` for each:
+
+| Element | Attribute | Type | Left out |
+|---|---|---|---|
+| `AddOns` | `Name` | Its name in this file, not a `SettingsPage`'s | No button can open it |
+| | `Title` | Text over the lists | None |
+| | `Notice` | Widgets of your main menu scene, `;` between them, shown only while there is something to give notice of. None of the game's own buttons | No notice |
+| | `File`, `Folder` | As a `SettingsPage`'s, for the notices the player stopped | No Stop Reminders button |
+| | `Section` | The section in that file | The same |
+| `AddOn` | `Name` | Used once, in any case, and fit for a key in an `.ini` | The add-on is left out |
+| | `Mod` | Folder names of its mod, `;` between them. Of two installed, the loaded one counts, else the first named | The add-on is left out, unless it has `MadeBy` |
+| | `MadeBy` | `GameDLL`, in place of `Mod`: [your DLL makes it](../for-mod-authors/add-ons.md#an-add-on-your-dll-makes). `Workshop` and `Needs` don't go with it, and nothing can need it | It is a mod |
+| | `Workshop` | The number of its Workshop item | No Get button, and it is listed only once installed |
+| | `Text` | Its name for the player | The add-on is left out |
+| | `About` | What it is, in two or three short lines | None |
+| | `Logo` | A texture without its ending | None |
+| | `Needs` | `Name`s of other add-ons here, `;` between them, in any case | None |
+
+A stopped notice is kept as `<Name>=0`. No line means that the player wants it.
+
+## Factions and colours
+One `Lobby` in `ModPages`, with one `Factions` and one `Colours` in it:
+
+| Element | Attribute | Type | Left out |
+|---|---|---|---|
+| `Factions` | `Width` | 1 to 8, how many times its own width the open list is | 1 |
+| `Heading` | `Text` | Text in a row over the factions after it. Not shown without one | The heading is left out |
+| `Faction` | `Name` | `Faction3` to `Faction10`, or `Random`, each once | The row is left out |
+| | `Tooltip` | Text | The country's own, `TEXT_FACTION_BONUS_…` |
+| | `NeedsMod` | As a setting's. Without the mod there is no row | No need |
+| | `Instead` | The faction it plays as while it has no row, which another mod may list | The first country listed |
+| `Unlisted` | `Name`, `Instead` | A faction that has no row, unless a mod before yours lists it, and what it plays as | As above |
+| `Colour` | `Name` | `MULTI1` to `MULTI8`, each once | The colour is left out |
+
+- **Left out whole, or with no country left,** `Factions` gives the game's list. So does `Colours` with no colour in it.
+- **No more can play** than there are colours.
+
+## Tabs of maps
+In the same `Lobby`, one `MapTabs`:
+
+| Element | Attribute | Type | Left out |
+|---|---|---|---|
+| `MapTab` | `Name` | Its name. `Official` adds groups to the end of the game's own tab; `Custom` can't be used, nor a name twice in one file | The tab is left out |
+| | `Text` | Text on its button | The words your own `Button` has, or else the `Name` |
+| | `After` | The tab to its left: `Official`, `Custom` or another `MapTab` | `Official` |
+| | `Lobbies` | `Skirmish`, `Lan` or both, `;` between them. Where the tab isn't in the lobby, its maps are at the end of Official. Not for `Official` itself | Both |
+| | `Button` | A button of your own lobby scene, in the row of the game's tabs, such as `My_Button` | OCC adds one, and divides the row evenly |
+| `MapGroup` | `Header` | Text in a row over its maps | No heading |
+| | `Name` | The group's name, for two mods to share it | Its `Header` |
+| `Map` | `Name` | The map's entry in `INSTANCES.XML`, in any case | The map is left out |
+
+- **A `Map` straight in a `MapTab`** has no heading and comes before the groups. Straight in `Official`, it keeps its
+  usual place in the game's list.
+- **A map named twice** stays where it was first named.
+- **The sort buttons** sort each group by itself. The list opens sorted by players, and maps for as many keep your
+  order.
+- **A lobby scene of a mod's own** without an `Official_Button` gets no tabs, and all maps stay in Official.
+- **A button of your own** takes its face and words along by name: `MyButtonDisabled_Quad` and `MyButton_Text` for
+  `My_Button`. While each tab shown has its own button, all stand where your scene has them, whatever `After` says.
+- OCC has no LAN games yet, so a tab with `Lobbies="Lan"` isn't seen today.
+
+## The `.ini` file
+- OCC writes only the keys the page lists, and never one on its default. Other lines stay.
+- A value matches a choice in any case. If every choice is a whole number, a value counts as the number it starts with.
+- **Plain text only.** A file saved as UTF-16 or with a byte order mark is neither read nor written, so everything
+  stands on its default.
+
+## Several mods
+Each mod has its own pages and its own list of add-ons. Where two name one widget in their `Notice`, it shows while
+either has something. For a `SidebarScene`, `PowerMeter` or `Music` that two mods set, that of the winning mod counts,
+which is [the lowest in the player's list](../for-mod-authors/how-mods-load.md#the-order).
+
+Tabs of maps with one `Name` are one tab, and so are groups with one `Name` in it. All their maps are listed. Where two
+mods differ in the words or the button, the winning mod's count. For `After` and `Lobbies`, the first one counts that
+isn't the usual.
+
+Factions and colours are one list too: [how they are joined](../for-mod-authors/lobby-lists.md#several-mods-with-lists).
+
+## In the log
+- `mod pages:` names what the file got wrong. The smallest part that is wrong is left out, down to one setting.
+- `front end: a mod's map tab names` a map that the lobby doesn't have.
+- `lobby: the factions and colours of … aren't offered` names a mod whose own game DLL doesn't play.
+- `mod settings:` names the widgets a scene lacks, and what each match took.
+
+## How it was verified
+Read from OCC's code at d42c6b6a, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
+lobby's lists and the tabs of maps. OCC's test notes have each used or seen with small mods.

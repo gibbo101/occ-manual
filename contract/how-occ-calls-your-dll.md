@@ -1,0 +1,180 @@
+---
+title: How OCC drives your DLL
+description: The calls OCC makes to a Red Alert game DLL, in order - loading, setting up, starting a match, each tick and its round of states, loading a save on a fresh copy - with the exports it needs and the optional ones.
+tags: [OCC, game DLL, CNC_Init, CNC_Advance_Instance, CNC_Get_Game_State, InstanceServerG, state round, exports, tick, save, globals, fresh copy, memory]
+holds_for: OCC d42c6b6a
+status: working
+unproven: [a save loaded on a fresh copy in a match played by hand]
+---
+
+> [!NOTE]
+> EA has not endorsed and does not support this product.
+
+# How OCC drives your DLL
+
+## When you need this
+You change the DLL's code and need to know what is called when, or your DLL works in EA's client and not in OCC.
+
+OCC makes the calls that EA's match server, `InstanceServerG.exe`, makes, in its order, and a few of its own to DLLs
+that offer them. But everything happens in **one program**: your DLL, the drawing and the sound are all in
+`occ_client.exe`.
+
+## Loading
+**OCC loads your DLL as it starts, before the menu,** so `DllMain` and what your globals do as they are made run there.
+The first match usually plays on that copy. Close OCC before you put a new build of the DLL in its place.
+
+**Each later match, each restart and each load of a save runs on a fresh copy of your DLL.** The old copy is unloaded
+first, so every global and static starts from its first value.
+
+**No export is called before it goes,** only Windows' own detach in `DllMain`. By then your threads must have ended, and
+your timers and hooks be gone: what still runs in a DLL that is unloaded crashes the program.
+
+If something still holds the old copy, such as a thread of yours with its own reference to the DLL, OCC waits up to a
+second. Then the match runs on the old copy with its old state, and the log says `a copy of the game DLL was still in
+memory`.
+
+**At the main menu** a DLL that [makes add-ons](../for-mod-authors/add-ons.md#an-add-on-your-dll-makes) is loaded in a
+copy that never plays, in place of any other. That copy does get calls before it goes: a cancel for each add-on it was
+asked anything about, and then up to 11 seconds to stop.
+
+The working folder is the game's install, as EA's DLL needs. There is no `ClientG.exe` and no match server.
+
+**Exports it must have**, or OCC refuses it and names what is missing: `CNC_Version`, `CNC_Init`, `CNC_Config`,
+`CNC_Add_Mod_Path`, `CNC_Set_Multiplayer_Data`, `CNC_Start_Instance_Variation`, `CNC_Set_Difficulty`,
+`CNC_Get_Start_Game_Info`, `CNC_Handle_Input`, `CNC_Handle_Sidebar_Request`, `CNC_Handle_Structure_Request`,
+`CNC_Handle_SuperWeapon_Request`, `CNC_Handle_Unit_Request`, `CNC_Handle_ControlGroup_Request`,
+`CNC_Clear_Object_Selection`, `CNC_Select_Object`, `CNC_Advance_Instance` and `CNC_Get_Game_State`.
+
+**What goes without the others:**
+
+| Export | Without it |
+|---|---|
+| `CNC_Save_Load` | Saving |
+| `CNC_Start_Custom_Instance` | Custom maps |
+| `CNC_Get_Palette`, `CNC_Get_Visible_Page` | Classic graphics; without the first, beams too |
+| `CNC_Handle_Game_Request` | Word that loading is done, and that a film is over |
+| `CNC_Handle_Beacon_Request` | Beacons |
+| `CNC_Restore_Carryover_Objects`, `CNC_Start_Mission_Timer` | Units and timers handed from mission to mission |
+| OCC's own | [The calls OCC adds](occ-exports.md) |
+
+EA's DLL has all but OCC's own. Never called: `CNC_Start_Instance`, as OCC uses only `CNC_Start_Instance_Variation`,
+`CNC_Read_INI`, `CNC_Editor_…`, `CNC_Set_Home_Cell`, `CNC_Handle_Game_Settings_Request`,
+`CNC_Handle_Player_Switch_To_AI` and `CNC_Handle_Human_Team_Wins`. `CNC_Handle_Debug_Request` comes only from a
+development build.
+
+## Starting a match
+1. `CNC_Version(0x102)`. Any other answer ends the start.
+2. `CNC_Add_Mod_Path` for each mod's `CCDATA`, [the winning mod's first](../for-mod-authors/how-mods-load.md), then the
+   game's `COMMUNITY` folder.
+3. `CNC_Init`, with a command line of `-CD` and the folder of the game's data that the map belongs to, such as
+   `…\RED_ALERT\Aftermath`.
+4. `CNC_Config`, with every one of its multipliers for difficulty, the `Bias` fields, at 1.
+5. The match itself:
+   - **A skirmish:** `CNC_Set_Multiplayer_Data`, then `CNC_Start_Instance_Variation` with `GAME_GLYPHX_MULTIPLAYER`, or
+     `CNC_Start_Custom_Instance` for an `.mpr`. Then OCC's own `CNC_Set_AI_Difficulties`, if you offer it.
+   - **A mission:** `CNC_Restore_Carryover_Objects`, if units were carried over, then `CNC_Start_Instance_Variation`
+     with the mission's house, its map file and `GAME_NORMAL`. If your DLL refuses that house, the same again with a
+     side any DLL can start: Greece for a mod's campaign. Then `CNC_Start_Mission_Timer`, if a timer was carried over.
+6. `CNC_Set_Difficulty`, then `CNC_Get_Start_Game_Info` for each player.
+7. The static map, and one round of states, below.
+8. `CNC_Handle_Game_Request` with loading done (`INPUT_GAME_LOADING_DONE`).
+9. In the first frame, the held keys: `CNC_Handle_Input` with the special keys if Ctrl, Alt or Shift is down, then
+   `CNC_Handle_Unit_Request` with queued movement on or off, once whichever it is. After that each comes as it changes.
+   **Your first tick may come before them.**
+
+**After a restart** step 8 comes before step 7, and the round before the static map. Rely on neither order.
+
+## Each tick
+`CNC_Advance_Instance`, then **one round of states, once**:
+1. For the match: the dynamic map, the occupied cells, the objects.
+2. For the player: the sidebar, the placement cells, the shroud, the player info.
+
+Every frame is drawn from that round. **Drawing never asks your DLL**, so what you count by the request goes at the
+speed of the game and not of the screen. While a match is paused, or a film or a briefing holds it, there are no ticks
+and no rounds. The tick that ends the match has none.
+
+**When ticks take too long** OCC falls behind the game speed. It then plays every tick it owes, each with its own round,
+but stops after about 30 ms of them, or up to 100 ms when far behind, to draw a frame. So the picture keeps moving while
+the match slows down. In [a scripted or timed run](../for-mod-authors/running-occ.md) every tick that is due comes
+before a frame.
+
+In classic graphics `CNC_Handle_Input` tells your DLL where the pointer is as often as each frame.
+
+So an order shows after the next tick, within 30 ms at Normal speed.
+
+A few things are asked outside a round. They must leave the match as it was:
+
+| Asked | When |
+|---|---|
+| `CNC_Get_Pointer` | Every frame with the pointer over the map, and over the radar at times: [when exactly](occ-exports.md#rules-for-all-of-them) |
+| `CNC_Get_Cell_Action` | The same, but only on a large map with something selected, and at a click on the radar |
+| `CNC_Get_Palette` | After a round with a beam in it |
+| `CNC_Get_Palette`, `CNC_Get_Visible_Page` | After each round in classic graphics |
+| The static map | Again after a load or a restart |
+| The other players' info | Ten times a second while the list of players is open |
+| The other players' sidebars | While the 1996 sidebar shows its list of players |
+| Objects | Once for each selected unit at the deploy key, if your DLL doesn't take that request |
+
+## Loading a save
+A save is loaded on a fresh copy of your DLL, **on which no match was ever started**. That copy plays on. It is told, in
+this order:
+1. `CNC_Version`, `CNC_Add_Mod_Path`, `CNC_Init` and `CNC_Config`, as at a start.
+2. `CNC_Save_Load(false, …)`, with the save's file.
+3. `CNC_Set_AI_Difficulties`, in a skirmish, if you offer it and [OCC knows
+   them](occ-exports.md#cnc_set_ai_difficulties).
+4. The static map, one round of states, and `CNC_Handle_Game_Request` with loading done. In a load into the match being
+   played, loading done comes first. Then the held keys, as at a start.
+
+**Not called:** `CNC_Set_Multiplayer_Data`, `CNC_Start_Instance_Variation`, `CNC_Start_Custom_Instance`,
+`CNC_Restore_Carryover_Objects`, `CNC_Start_Mission_Timer`, `CNC_Set_Difficulty` and `CNC_Get_Start_Game_Info`. What
+those set has to come out of the save. The content folder that `CNC_Start_Instance_Variation` gives isn't in EA's own
+saves; after a load only `-CD` in `CNC_Init` names it.
+
+### What that asks of your code
+- **Keep nothing in a global or a static that a save doesn't hold.** After a load it has its first value again. Write it
+  into the save with the rest, or work it out anew once the save is read.
+- **Beware of lists of your own that point at units or buildings.** The save can't restore what it doesn't know of.
+- **Read your settings file in `CNC_Init`.** It comes before both a start and a load. Read where a match starts, the
+  settings are missing after a load. One that is a rule of the match belongs in the save too, or a saved match plays on
+  with whatever the file says today.
+- **Don't save an address inside your DLL**, such as a function's or a table's. The next copy may lie elsewhere. EA's
+  own code turns its pointers into numbers as it saves.
+- **Do once-only work where a match starts,** such as handing out units or a greeting. A load doesn't pass there, and
+  shouldn't.
+- **To test it:** save, change something your DLL keeps, load, and look. Then quit OCC and load the same save from the
+  main menu.
+
+EA's client gives every load a new copy of the DLL too, so one that loads its saves well there should do so here.
+
+**A save of another match,** or one loaded from the menus, first starts the match it was made in, for the map's own
+ground. That copy of your DLL is then unloaded and the save goes on a fresh one. So you may see a whole start that never
+gets a tick. If that start fails, so does the load. A save of the match being played skips that start.
+
+A failed load ends the match. [Saving and loading](../playing/saves.md) has the player's side.
+
+## Buffers
+OCC gives each state 4 MB. A static map may run on past EA's 16,384 cells, as a map over 128 by 128 does. OCC draws at
+most three lines an object, whatever `num_lines` says.
+
+## What it costs
+There are about 33 rounds a second at Normal speed, and more at the faster ones. Every millisecond your DLL takes to
+fill the states comes off the time to draw a frame. When a frame takes over 50 ms, OCC's log says how much of it your
+ticks were.
+
+## Memory
+OCC is a 32-bit program that may use up to 4 GB. Your DLL's code and data share that with all the art, where in EA's
+client the match server has an address space of its own. Your DLL can be loaded above 2 GB, so **don't treat a pointer
+as a signed number**. `OCC_HIGH_MEMORY=1` forces it, for a test.
+
+**OCC lets go of art to leave room.** Once a picture is on the graphics card, its copy in memory goes; the file is read
+again if it is needed. If fewer than 384 MB of addresses are left, or no free piece of 96 MB, a match also lets go of
+art that nothing has used for half a minute or more. Your own memory it can't free, so a DLL that takes hundreds of
+megabytes can still run out.
+
+- The log has a `memory` line once a minute: what is in use, the addresses left and the largest free piece.
+- `OCC_LOW_ROOM=n` counts fewer than n MB as low, to see a match let go of art early.
+- What matches take in all is on [How OCC compares with EA's client](../getting-started/beside-eas-client.md#memory).
+
+## How it was verified
+Read from OCC's code at d42c6b6a (`src/host`), whose tests check the order of a start, a load and a round, and what goes
+when room is low. The advice for your code follows from that order.

@@ -1,0 +1,54 @@
+---
+title: What OCC adds for mods
+description: Every way OCC gives a mod to add something, with its page and whether there is an example to copy; and what a mod had to patch in EA's client before.
+tags: [OCC, mod authors, index, extensions, examples, campaigns, settings page, factions, tilesets, patches]
+holds_for: OCC d42c6b6a
+status: working
+unproven: []
+---
+
+> [!NOTE]
+> EA has not endorsed and does not support this product.
+
+# What OCC adds for mods
+
+## When you need this
+You want your mod to do something that EA's client has no way for, or you patch that client today and look for a way
+without.
+
+EA's client ignores most of these, so a mod that uses them still loads there, without that part. Each page says where
+that is different.
+
+| You want | Page | Example to copy |
+|---|---|---|
+| Campaigns of your own on Mission Select | [Add a campaign](campaign-mod.md) | Whole mod, in OCC's source |
+| A page of settings for the player | [A settings page](settings-page.md) | Whole mod, in OCC's source |
+| A list of your mod's add-ons, with a notice in the menu | [A list of your mod's add-ons](add-ons.md) | In the settings page's mod; code on the page |
+| A faction's crest, name, sidebar, radar and announcer | [Your factions, text and art in data](faction-data.md) | Whole mod, on the page |
+| A look the player picks, or your DLL decides | [The same page](faction-data.md#a-look-the-player-picks) | Code on the page |
+| Your own deploy and camera keys, one-click superweapons | [Keys and superweapon clicks](keys-and-superweapons.md) | Code on the page |
+| Mouse pointers of your own | [Mouse pointers](mouse-pointers.md) | Code on the page |
+| Range rings while placing or aiming | [Aiming and placing](aiming-and-placing.md) | Code on the page |
+| Buttons beside Repair and Sell | [Sidebar buttons](sidebar-buttons.md) | Code on the page |
+| Each AI's own difficulty | [AI difficulty](ai-difficulty.md) | Code on the page |
+| Maps over 128 cells a side, skirmish maps | [Large maps](large-maps.md), [skirmish maps](skirmish-maps.md) | Code on the page |
+| Which factions and colours the lobby offers | [Factions and colours in the lobby](lobby-lists.md) | In the settings page's mod |
+| Tabs and headings for maps in the lobby | [Tabs and headings](skirmish-maps.md#tabs-and-headings) | In the settings page's mod |
+| Tileset files of your own, Tiberian Dawn's art, new theatres, packed art, see-through units | [More art](more-art.md) | Parts on the page |
+| Another fade, or none, when a sound plays | [Fades of the map](map-fades.md) | One file, on the page |
+| Keys for your own buildings and units | [Build keys](build-keys.md) | Parts, on the page |
+| Moving pictures of your own in place of the game's, and films on the score screens | [Moving pictures](moving-pictures.md) | None yet |
+| An ambience for a map | [Ambience](ambience.md) | Parts, on the page |
+| Lines at set times in a mission | [Campaigns](../playing/campaigns.md#lines-at-set-times) | Part, on the page |
+| Music on the loading screen | [Music](../playing/music.md#your-own-music) | None yet |
+| A screen made without a scene editor | [Make a scene file](scene-files.md) | In the settings page's mod |
+
+The whole mods are in [OCC's source](building-occ.md#get-the-source), which comes with OCC as a zip.
+
+Parts and single files on these pages show the format. Unless a page says otherwise, they haven't been run as written.
+
+**The formats may still change** before OCC's release. If something is missing or unclear, that is worth
+[reporting](../playing/reporting-problems.md) as much as a fault.
+
+## How it was verified
+The list was gathered from OCC's code and design notes at d42c6b6a.

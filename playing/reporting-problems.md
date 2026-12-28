@@ -1,0 +1,75 @@
+---
+title: When something goes wrong
+description: What to try first, what to send when OCC crashes or misbehaves, where its two logs are, why to copy them before the next start, and what personal details a log can hold.
+tags: [OCC, players, crash, log, occ_client.log, occ_handoff.log, report, bug, privacy, troubleshooting]
+holds_for: OCC 7aa9f927
+status: working
+unproven: [a crash report from a player]
+---
+
+> [!NOTE]
+> EA has not endorsed and does not support this product.
+
+# When something goes wrong
+
+## When you need this
+OCC crashed, didn't start, or did something it shouldn't.
+
+## What to send
+1. **What you did, what you expected and what happened.** One or two sentences.
+2. **The version and the build**, under Exit Game on the main menu. Two builds can have the
+   same version; the build tells them apart.
+3. **Your mods**, in their order.
+4. **Both logs**, below. **Copy `occ_client.log` before you start OCC again**, as each start writes over it.
+5. A picture or a short film, if it is something you see.
+6. Whether it happens again, and whether EA's client does the same.
+
+**OCC isn't public on the Workshop yet.** Once it is, its page there is the place to send it.
+
+For a mistake in this manual, or something your mod needs that OCC or the manual lacks, open an issue on [the manual's
+own page](https://github.com/gibbo101/occ-manual/issues).
+
+## The logs
+| File | Where | What it holds |
+|---|---|---|
+| `occ_client.log` | Beside `occ_client.exe`, in OCC's own folder | What OCC did, up to its end or a crash: mods, matches, errors |
+| `occ_handoff.log` | `Documents\CnCRemastered` | How EA's client handed over to OCC. It keeps growing; the newest start is at its end |
+
+To find OCC's folder, open Steam's folder for the game's library, then
+`steamapps\workshop\content\1213210`. Look in the folders there for the one with
+`occ_client.exe` in a `Data` folder; the log is beside it. If you put OCC in place yourself, its folder is in
+`Documents\CnCRemastered\Mods\Red_Alert`.
+
+On Linux and the Steam Deck the `Documents` folder is inside Steam's own:
+`steamapps/compatdata/1213210/pfx/drive_c/users/steamuser/Documents`.
+
+## What a log says about you
+OCC writes your home folder, and your Steam account's number in a path, as `~`, and your name as `<player>`. It sends
+nothing anywhere: a log goes only where you send it. **Look through it first.** A name can still show:
+- when a path runs through somebody else's home folder, or a company login's;
+- when Windows shortens a name, as in `PATSMI~1`;
+- when a mod's own game code writes one;
+- in the folder name of a Workshop map that EA's client copied, which has its maker's Steam number.
+
+**A save can hold your Steam name**, and one made from an EA save can hold your Steam number. Send a save only if you
+are asked for it.
+
+## OCC doesn't start
+| What you see | Try |
+|---|---|
+| EA's client opens, without OCC | Check that OCC is ticked on EA's Mods page, above all after an update, and that Shift isn't held. Then look at `occ_handoff.log` |
+| A message from EA's client that a mod doesn't fit this version | It names the mod's file. Untick the mod that file is in |
+| Nothing opens, or a black window | Hold Shift at the next start to reach EA's client, which leaves `occ_client.log` as it was, and send both logs |
+| OCC opens without your mods | Load them on [Options > Mods](mods.md) |
+
+## A match doesn't work
+| What you see | Try |
+|---|---|
+| "It may need a mod that is off" | Load the mod that the map or mission belongs to |
+| A save is dimmed in the Load screen | Point at it for the reason. [When a save stops loading](saves.md#when-a-save-stops-loading) |
+| A white box where a unit should be | A mod is missing that art. Its log line starts `art: no tileset has` |
+| A mod seems to do nothing | Look at its row on the Mods page. [Only one mod's game code can play](mods.md#only-one-mods-game-code-can-play) |
+
+## How it was verified
+The logs' places and what they leave out were read from OCC's code at 7aa9f927, whose tests cover the names. No crash
+report from a player has been seen.

@@ -1,0 +1,55 @@
+---
+title: Still open
+description: What this manual hasn't checked, what would settle each, and the example mods that are missing.
+tags: [OCC, manual, unchecked, examples, contributing]
+holds_for: OCC d42c6b6a
+status: working
+unproven: []
+---
+
+> [!NOTE]
+> EA has not endorsed and does not support this product.
+
+# Still open
+
+## When you need this
+You want to help with this manual, or to know how far to trust it.
+
+Each page names what on it is still unproven: read from OCC's code, but not seen to work. This page gathers what matters
+most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also when it simply worked.
+
+## Not checked
+| What | What would settle it | Pages |
+|---|---|---|
+| Steam's overlay, Steam Input, a Deck's own controls | A run through Steam | [What OCC is](getting-started/what-occ-is.md) |
+| Every step of building OCC | Someone new following it | [Building OCC](for-mod-authors/building-occ.md) |
+| An update that raises OCC's version, and unsubscribing while ticked | Two versions on the Workshop | [Installing](getting-started/installing.md), [turning off](playing/turning-occ-off.md) |
+| The example campaign won, lost and saved | One match each | [Add a campaign](for-mod-authors/campaign-mod.md) |
+| The example settings page | One run | [A settings page](for-mod-authors/settings-page.md) |
+| A match started from a mod's own faction list, or from its tab of maps | One match each | [Factions and colours](for-mod-authors/lobby-lists.md), [skirmish maps](for-mod-authors/skirmish-maps.md) |
+| An add-on's Get button, and a real DLL that makes an add-on | A click with a Workshop item; a DLL with real work | [Add-ons](for-mod-authors/add-ons.md) |
+| A save loaded on a fresh copy of the DLL, in a match played by hand | Save, load and play on, from each place | [Saving and loading](playing/saves.md), [how OCC drives your DLL](contract/how-occ-calls-your-dll.md) |
+| A mod's own lists of object and sound event files | A match with a mod that has them, seen and heard | [Data files](contract/data-files.md) |
+| The Spain example, last run on an older build | One run | [Your factions](for-mod-authors/faction-data.md) |
+| The test script as written | One run | [Testing OCC](for-agents/testing-occ.md) |
+| The short examples for fades, build keys, tilesets, theatres and ambience | A small mod for each | [What OCC adds](for-mod-authors/what-occ-adds.md) |
+| Most published mods | A match with each | [What to expect](for-mod-authors/what-to-expect.md) |
+| Sound distance and lowering under speech | Listening beside EA's client | [Sound](for-mod-authors/sound.md) |
+| Any language but English | A match with the game set to German in Steam | [Languages](for-mod-authors/languages.md) |
+| A campaign played from start to end | Playing one | [Campaigns](playing/campaigns.md) |
+
+## Examples missing
+If you make one of these, others would like to copy it.
+
+OCC's source has two example mods, for a campaign and for a settings page, which also has an add-on and the lobby's
+lists. The page on factions has a third in its text. None exists yet for:
+- a DLL with OCC's calls: pointers, buttons, a one-click superweapon, its own deploy, each AI's difficulty;
+- a match scene of a faction's own with a radar sheet;
+- a campaign with several missions, a choice on the campaign map, or a picker page;
+- a mod's own tileset with a new unit, a new theatre, or a MEG archive;
+- map fades, build keys, and an ambience of a mod's own;
+- moving pictures and films in a screen;
+- music on the loading screen, and music by faction from a settings page.
+
+## How it was verified
+Gathered from the other pages as they were written.

@@ -1,0 +1,140 @@
+---
+title: Add a campaign
+description: Give a mod campaigns of its own on Mission Select with one file, Campaigns_Mod.xml - start from OCC's example mod, then groups, tabs, looks, several missions, choices on the campaign map and a picker page.
+tags: [OCC, mod authors, campaign, Campaigns_Mod.xml, Mission Select, ModCampaigns, Group, Tab, Look, Picker, Instance, MapStageUnlock, ShowOnMissionSelect]
+holds_for: OCC 7aa9f927
+status: working
+unproven: [the example mission won and lost, a campaign with a choice on the campaign map from a mod]
+---
+
+> [!NOTE]
+> EA has not endorsed and does not support this product.
+
+# Add a campaign
+
+## When you need this
+You have made missions, and want them on Mission Select beside the game's, without replacing any of the game's files and
+without a game DLL of your own.
+
+## Start from the example
+[OCC's source](building-occ.md#get-the-source) has a whole mod with one campaign of one mission:
+`examples/campaign/Example_Campaign`.
+
+1. Copy the folder to `Documents\CnCRemastered\Mods\Red_Alert`, load it on [Options > Mods](../playing/mods.md) and
+   restart. Mission Select has one more tab, with a hut on it.
+2. Rename the folder, and the mod in `ccmod.json`.
+3. In `Data/XML/Campaigns_Mod.xml` change the `ID`, and give everything called `EXAMPLE_…` a name that starts with
+   something of yours. Names are shared with the game and with other mods.
+4. Put your map in `CCDATA`, and its file name in `OverrideMapName`: letters, digits and `_`, ending in `.INI`.
+5. Change the words and the pictures. Pictures are `.DDS` or `.TGA` in `Data/ART/TEXTURES/SRGB`.
+
+The map can come from any Red Alert map editor. It needs `Player=` in `[Basic]`, triggers that win and lose, and
+waypoint 98, where the view starts.
+
+**The house** in the mission's `Instance` must be the map's `Player=`. Without a DLL of your own only `Spain`, `Greece`
+and `USSR` can be played; for any other, OCC starts the mission as Greece instead and says so in its log.
+
+## The file
+```xml
+<ModCampaigns ID="MyMod">
+    <Group ID="Desert">
+        <Name>Desert War</Name>
+        <Title>DESERT CAMPAIGNS</Title>
+        <Tabs>
+            <Tab>
+                <Name>Desert War</Name>
+                <Icon>MY_DESERT_TAB</Icon>
+                <MissionLabel>Desert</MissionLabel>
+                <Campaigns><Entry>MY_DESERT</Entry></Campaigns>
+            </Tab>
+        </Tabs>
+    </Group>
+    <TextureSet GUIType="Icon_Button" Name="MY_DESERT_TAB">…</TextureSet>
+    <Look>…</Look>
+    <ProgressiveCampaignTypeClass Name="MY_DESERT">…</ProgressiveCampaignTypeClass>
+    <ProgressiveCampaignMissionTypeClass Name="MY_DESERT_1">…</ProgressiveCampaignMissionTypeClass>
+    <Instance Name="MY_DESERT_1_MAP" Variant="Mobius_Allied_Campaign_Base">…</Instance>
+</ModCampaigns>
+```
+
+**The `ID` files your players' progress, so never change it.** Words are plain text or a text ID. The last three
+elements are EA's own, as in its campaign files and `INSTANCES.XML`.
+
+### Group and tab
+| Group | |
+|---|---|
+| `ID` | `RedAlert` is the game's own group, which you can change; any other adds one. Give `RedAlert` a `Tabs` and yours **replace** the game's six |
+| `Title` | The page's heading while one of its tabs is picked |
+| `Name`, `Logo`, `Description`, `Credit` | For a picker, below |
+| `State`, `StateText` | `Open`, `ComingSoon` or `Hidden` |
+| `Order` | Lowest first. The game's is 0 |
+
+| Tab | |
+|---|---|
+| `Name` | Heads the list |
+| `Icon` | Its button: a `TextureSet` of yours with four pictures, or one of the game's |
+| `Campaigns` | The campaigns it lists |
+| `MissionLabel` | The word before a mission's number |
+| `RowCrest` | The texture set of its rows |
+| `Expansion` | Lists only that expansion's missions |
+| `State`, `Notice` | `ComingSoon` or `Hidden`, and the words over an empty list |
+
+To show your campaigns alone, hide the game's: `<Group ID="RedAlert"><State>Hidden</State></Group>`.
+
+### Look
+What a campaign's missions wear. Leave out what should stay the game's.
+
+| Look | |
+|---|---|
+| `Campaigns` | The campaigns it is for |
+| `BriefingBackdrop`, `ScoreBackdrop` | Pictures behind the two screens |
+| `FirstSideName`, `SecondSideName` | The two sides on the score screen |
+| `TeamColours` | Each `House`, with colours for its `Units` and `Structures` |
+| `MapBackdrop`, `MapMusic` | The campaign map: `Allied`, `Soviet` or `Plain`, and its music |
+| `CreditsAfter` | `true` rolls the credits after the last win |
+
+### The mission
+Two lines in the `Instance` put it on Mission Select. **Without the first it is never listed.**
+
+```xml
+<ShowOnMissionSelect>true</ShowOnMissionSelect>
+<IsUnlockedAtStart>true</IsUnlockedAtStart>
+```
+
+Give the second to each campaign's first mission only; a win opens the others.
+
+## More than one mission
+Add a `CampaignMapSelectMapClass` with the campaign's name. Each stage is what a win leads to, and `MapStageUnlock` in a
+mission's type is the stage its win opens, counted from 1. `-1` ends the campaign.
+
+```xml
+<CampaignMapSelectMapClass Name="MY_DESERT">
+    <SkipMapSelectScreen>true</SkipMapSelectScreen>
+    <Stages>
+        <CampaignMapSelectStageClass><Maps><Entry>MY_DESERT_1</Entry></Maps></CampaignMapSelectStageClass>
+        <CampaignMapSelectStageClass><Maps><Entry>MY_DESERT_2</Entry></Maps></CampaignMapSelectStageClass>
+    </Stages>
+</CampaignMapSelectMapClass>
+```
+
+For a choice, put several missions in a stage after the first, leave out `SkipMapSelectScreen` and name a `GuiLayer`:
+the group in the scene `CNC/CNC_MapSelect` with the stage's territories. `RA_ALLIES` uses the game's own. For others you
+need a copy of that scene.
+
+## A picker page
+A mod with several campaigns can bring a page to choose from: `<Picker Scene="Art/GUI/MY_CAMPAIGNS.BUI"/>`. Start New
+Game and Mission Select then open it, with every mod's groups on it. The scene must have the buttons `Campaigns_Open`,
+`Campaigns_Back` and `Campaigns_Row0`, then `Campaigns_Row1` and on. The other widgets it fills are on
+[Campaigns_Mod.xml](../contract/campaigns-xml.md#picker). To make the scene, see [Make a scene file](scene-files.md).
+
+## When something doesn't show
+Lines that start with `campaigns:` in `occ_client.log` name what was left out and why. **A wrong spelling inside EA's
+own elements isn't noticed:** `OverideMapName` would start one of the game's missions instead of yours.
+
+## If the mod must also work in EA's client
+EA's client doesn't read this file. Such a mod keeps its missions in copies of EA's files, which come whole from one
+mod, and can use `Campaigns_Mod.xml` for its tabs and looks in OCC.
+
+## How it was verified
+Read from OCC's code and its example at 7aa9f927, whose tests read the example's own files. It hasn't been checked for
+this page that the example mission can be won and lost.

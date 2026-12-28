@@ -1,0 +1,174 @@
+---
+title: "Data files"
+description: "Every data file that OCC reads from a mod, whose format it has, and an exact reference for the two short ones that only OCC reads, and GameConstants_Mod.xml."
+tags: [OCC, contract, XML, Tilesets_Mod.xml, MapFades_Mod.xml, GameConstants_Mod.xml, GameObjectFiles.xml, SFXEventFiles.xml, data files]
+holds_for: OCC 231df76b
+status: working
+unproven: []
+---
+
+> [!NOTE]
+> EA has not endorsed and does not support this product.
+
+# Data files
+
+## When you need this
+You write a data file for OCC and need its exact form, or want to know whether OCC reads one at all.
+
+**There is no schema or checker yet.** OCC reads a file as it starts, leaves out what it can't use, and says so in
+`occ_client.log`.
+
+## The files only OCC reads
+All go in `Data/XML`. EA's client passes over them.
+
+| File | What it is for |
+|---|---|
+| `Campaigns_Mod.xml` | [Campaigns](campaigns-xml.md) |
+| `Factions_Mod.xml` | [A faction's look and sound](factions-xml.md) |
+| `Pages_Mod.xml` | [A settings page, a list of add-ons, and the lobby's factions, colours and tabs of maps](pages-xml.md) |
+| `Tilesets_Mod.xml` | [More tileset files](#tilesets_modxml) |
+| `MapFades_Mod.xml` | [Fades of the map](#mapfades_modxml) |
+
+The formats have no version number and may still change.
+
+## Rules for every XML file
+- **UTF-8,** with or without a byte order mark, whatever `encoding` the file names. No CDATA and no DTD.
+- **Only `&amp;`, `&lt;`, `&gt;`, `&quot;` and `&apos;`** are turned into their characters. Type any other as itself.
+- **Element and attribute names must match in case.**
+- **Write a name exactly as it stands where it is defined.** Case counts for the names of mission types and instances,
+  `Faction3` to `Faction10`, a `Key` in `GUIFileNames`, a page's `Name`, mouse pointers, team colours, `RedAlert` in
+  `ExternalGameID` and the widgets of a scene. The same goes for a name your DLL returns. It doesn't for files,
+  textures, sound events, campaigns and `true`.
+- **Write a scene as `Art/GUI/MyMod/Page.bui`,** with the extension. Without `Art/GUI/` its folders are dropped, and OCC
+  looks for `Data/ART/GUI/Page.bui`. Only a `Value` in `GUIFileNames` may leave out both.
+- In the files only OCC reads, a text is a text ID or plain words, except where a page says otherwise.
+
+## The game's files that OCC reads from a mod
+Their formats are EA's. **"Laid over"** means that OCC reads the game's and then the copy of the winning mod ([the
+lowest in the player's list](../for-mod-authors/how-mods-load.md#the-order)) alone, which needs only what you add or
+change.
+
+| Under `Data/XML` | How a mod's copy is used |
+|---|---|
+| `GameConstants_Mod.xml` | [Laid over the game's](#gameconstants_modxml) |
+| `OBJECTS/UNITS/RABUILDABLES.XML`, `CNCRATEAMCOLORS.XML` | Laid over the game's |
+| `TILESETS/`: `RA_UNITS`, `RA_STRUCTURES`, `RA_VFX`, `RA_TERRAIN_TEMPERATE`, `RA_TERRAIN_SNOW`, `RA_TERRAIN_INTERIOR`, `RA_TERRAIN_SHROUD`, `RA_RADARMAP`, `COMMON_UI`, `COMMON_VFX`, `COMMON_MISC`, all `.XML` | Laid over the game's. A file of any other name needs [`Tilesets_Mod.xml`](#tilesets_modxml), except a theatre's of your own, which has its tileset's name |
+| `AUDIO/SFXEVENTSLOCALIZED.XML`, `AUDIO/SFXEVENTSNONLOCALIZED.XML`, `AUDIO/MUSICEVENTS.XML`, `AUDIO/AMBIENTSFXAUDIO.XML` | Laid over the game's |
+| `GameObjectFiles.xml`, `AUDIO/SFXEventFiles.xml` | [Lists of more files](#lists-of-more-files) for the two rows above: every mod's |
+| `MOUSEPOINTERS.XML`, `MOUSEPOINTERSX2.XML` | Every mod's, laid over the game's |
+| `CNCModGameCommands.xml` | [Build keys](../for-mod-authors/build-keys.md): the winning mod's is read; the game has none for this |
+| `OBJECTS/MISC/FACTIONS.XML`, `INSTANCES.XML`, `CNCMAPPREVIEWDATA.XML`, `INPUTTRANSLATORCONFIGURATIONS.XML`, `GAMECONSTANTS.XML`, `CNCRABONUSCONTENT.XML` | Replaces the game's whole |
+| `GUITEXTURESETS.XML`, which goes in `Data/ART/GUI` and not here | Replaces the game's whole. To add sets alone, use `TextureSet` in [`Campaigns_Mod.xml`](campaigns-xml.md#the-outer-element) |
+| `AUDIO/AUDIO_SYSTEM_CONSTANTS.XML`, `AUDIO/AUDIO_CONSTANTS.XML` | Volumes, limits and the jukebox's tracks: laid over the game's |
+| `AUDIO/AUDIO_GUI.XML` | The interface's sounds: replaces the game's whole |
+| `AUDIO/MOVIEAUDIOEVENTFILES_ENGLISH.XML`, `_GERMAN` and `_FRENCH`, and the files they name | Subtitles of films, [by the voice heard](../for-mod-authors/languages.md#your-films): each replaces the game's of that name |
+| `PROGRESSIVECAMPAIGNFILES.XML`, `PROGRESSIVECAMPAIGNMISSIONFILES.XML`, and the files they name | Each replaces the game's of that name |
+| `TILEPATCHES/MAPS/RA/…`, `TILEPATCHES/PATCHES/…` | Each replaces the game's of that name |
+
+If a file isn't in this list, don't count on it.
+
+`INSTANCES.XML` also makes the lobby's official maps: [Skirmish
+maps](../for-mod-authors/skirmish-maps.md#on-the-official-list).
+
+## Lists of more files
+A mod can keep its objects and sound events in files of its own, so that two mods can each add some. It names them in
+two lists, in the format of the game's:
+
+```xml
+<Game_Object_Files>
+    <File>Objects\Units\MyBuildables.xml</File>
+</Game_Object_Files>
+```
+
+```xml
+<SFXEvent_Files>
+    <File>MySounds.xml</File>
+</SFXEvent_Files>
+```
+
+| | `GameObjectFiles.xml` | `AUDIO/SFXEventFiles.xml` |
+|---|---|---|
+| In | `Data/XML` | `Data/XML/AUDIO` |
+| A `File` counts from | `Data/XML` | `Data/XML/AUDIO` |
+| The file is like | `RABUILDABLES.XML`: OCC takes icons, names and descriptions | `SFXEVENTSNONLOCALIZED.XML`; it may hold `SFXEvent` and `LocalizedSFXEvent` together |
+| Two mods with one entry | The winning mod's counts, and what it leaves out comes from the next | The winning mod's counts, whole |
+
+- **Every loaded mod's lists are read.** The copy of a listed file is the listing mod's own, else the winning mod's that
+  has it, else the game's.
+- **`RABUILDABLES.XML`, `SFXEVENTSNONLOCALIZED.XML` and `SFXEVENTSLOCALIZED.XML`** still come from the winning mod
+  alone, listed or not.
+- **At most 64 files** in each of the two, over all the mods, the winning mod's first.
+- **For EA's client too, start from the game's own list**, in `CONFIG.MEG`, and add to it: a mod's copy [takes its
+  place](https://gibbo101.github.io/remastered-modding-field-manual/launcher-data/overriding-launcher-data). OCC needs
+  only your lines.
+
+## Tilesets_Mod.xml
+```xml
+<TilesetFiles>
+    <File Prefix="TD">Tilesets\TD_Units.xml</File>
+</TilesetFiles>
+```
+
+| | |
+|---|---|
+| `File`, its text | A tileset file, from `Data/XML`: a mod's, else the game's. `..` and `:` aren't allowed |
+| `Prefix` | Put before each tile's name. None if left out |
+| At most | 64 `File`s, over all the mods |
+| Merging | The lists are joined, the winning mod's first. Red Alert's own tiles, with the mods' copies, win over listed ones |
+
+## MapFades_Mod.xml
+```xml
+<MapFades>
+    <MapFade Sound="CHRONO2" Out="0.5" Hold="1" Back="2" Tint="190,210,255"/>
+</MapFades>
+```
+
+| Attribute | Type | Left out |
+|---|---|---|
+| `Sound` | A sound event's whole name, in any case | Any name, if there is a `Number` |
+| `Number` | Whole number | Any number, if there is a `Sound` |
+| `Out`, `Hold`, `Back` | Seconds, 0 to 60 | 1, 0, 1 |
+| `Tint` | Red, green and blue, 0 to 255, commas between | The game's grey |
+| `Off` | `true` or `false` | `false` |
+
+An entry needs a `Sound` or a `Number`; with both, both must fit. The lists are joined, the winning mod's first, and the
+first entry that fits counts. One with a mistake is left out whole, and the log says `map fades:` with its place in the
+file. With `Off="true"` the times and the tint aren't looked at.
+
+## GameConstants_Mod.xml
+The format is EA's. Only the winning mod's file is read.
+
+```xml
+<GameConstants>
+    <GameConstantsClass>
+        <CNCZoomFactors overwrite="true"><ZoomFactor>1.0</ZoomFactor><ZoomFactor>2.0</ZoomFactor></CNCZoomFactors>
+        <CNCGameSpeedDefault>3</CNCGameSpeedDefault>
+    </GameConstantsClass>
+</GameConstants>
+```
+
+`GameConstantsClass` must be inside another element. A list adds to the game's; with `overwrite="true"`, in small
+letters, it takes its place. An item of a list is an `Entry`, except where the table names another. OCC uses these and
+no others:
+
+| Name | Limits |
+|---|---|
+| `CNCGameSpeedMods`, `CNCGameSpeedDefault`, `CNCGameSpeedTextIDs` | Factors 0.05 to 16, 16 of them |
+| `CNCZoomFactors` | Items are `ZoomFactor`: 0.05 to 16, 64 of them, in any order |
+| `CNCStartingUnits`, `CNCRATechLevels`, `CNCStartingCredits`, `CNCOreRegrowth`, with `CNCUnitCountDefault`, `CNCRATechLevelDefault`, `CNCCreditsDefault`, `CNCTiberiumRegrowth2Default` | Whole numbers; a default is a place in its list, from 0 |
+| `CNCCratesDefault`, `CNCBasesDefault`, `CNCDestroyStructuresDefault`, `CNCProductionQueueDefault` | `true` or `false` |
+| `CNCRATheaterTilesets` | Items are `Tileset`: one for each theatre, from 0; up to 64 beyond the game's |
+| `CNCDisableLegacyGraphicsOption` | `true` or `false` |
+| `CNCEnableModHotKeyGameCommands` | `true` turns on the [four commands of your DLL's own](../for-mod-authors/build-keys.md#a-key-for-a-command-of-your-own) |
+| `CNCPingHistorySize`, `CNCPingTimeoutSeconds`, `ChatFadeTime` | Numbers |
+| `TacticalScrollSpeeds`, `MinimumDragSelectDistance` | Numbers |
+| `DragSelectFillColor`, `DragSelectOutlineColor` | The selection box: `R`, `G`, `B` and `A` inside, each 0 to 1 |
+| `DragSelectOutlinePixelWidth` | Whole pixels, of the screen's own |
+| `BasicTooltipDisplaySpeedMaxSeconds`, `BasicTooltipDisplaySpeedIncrementSeconds` | Seconds, for the tooltip's slider |
+| `GraphicsSwapHelperDelaySeconds`, `GraphicsSwapHelperShowSeconds` | Seconds, for the prompt that names the classic graphics key; 10 and 60 if no file has them |
+| `LoadingScreenHintTextIDs` | Items are `entry`, small, each with a `TextID` and a `BaseFaction`: `Unspecified`, or the `Faction3` to `Faction10` it is for. Without a `BaseFaction` it never shows |
+| `BattleLoadHintCycleSeconds` | Seconds |
+| `RadarMapResolution` | Pixels each way of the radar's picture of the ground, 1024 in the game. Over 2048 it is halved until it isn't |
+
+## How it was verified
+Read from OCC's code at 231df76b, whose tests cover the limits, the merging, the lists of files and broken files.

@@ -1,0 +1,7 @@
+# Obsidian keeps per-user state here; the vault itself is the markdown.
+.obsidian/
+.trash/
+
+# The website build (site/build.sh): Quartz checkout and output.
+.quartz-build/
+public/

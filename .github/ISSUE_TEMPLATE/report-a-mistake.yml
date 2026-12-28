@@ -1,0 +1,58 @@
+name: Report a mistake
+description: Something on a page is wrong, out of date, or didn't work for you.
+title: "Mistake: <page title>"
+labels: [mistake]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking the manual against reality. Leave out anything private: no Steam names, IDs or machine paths in text or screenshots.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: A link to the page, or its title.
+      placeholder: https://gibbo101.github.io/occ-manual/...
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim
+      description: The sentence or step that's wrong. Quote it if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What you saw instead
+      description: What happened when you tried it.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How you checked
+      description: A run in OCC, its log, or its code. Look through logs and pictures for private things first.
+  - type: input
+    id: build
+    attributes:
+      label: OCC's version and build
+      description: Both stand under Exit Game on OCC's main menu.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - Linux (Proton)
+        - Steam Deck
+        - Other
+  - type: dropdown
+    id: graphics
+    attributes:
+      label: Graphics
+      options:
+        - HD
+        - Classic
+        - Not relevant

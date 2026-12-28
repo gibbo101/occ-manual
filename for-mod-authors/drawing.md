@@ -1,0 +1,99 @@
+---
+title: How the map is drawn
+description: Where OCC finds the art for each thing your DLL names, how big it is drawn, the order things are drawn in, team colours, movement, beams, the ground and the radar, as a mod author needs to know them.
+tags: [OCC, drawing, tilesets, draw order, team colours, CNCRATEAMCOLORS.XML, smoothing, beams, ground, animation, radar, shroud]
+holds_for: OCC d42c6b6a
+status: working
+unproven: [the order of bars, wrench and brackets among themselves in EA's client]
+---
+
+> [!NOTE]
+> EA has not endorsed and does not support this product.
+
+# How the map is drawn
+
+## When you need this
+Something of your mod's shows in the wrong picture, colour, place or order, or doesn't show.
+
+OCC draws from the states your DLL gives after each tick: [How OCC drives your
+DLL](../contract/how-occ-calls-your-dll.md). It aims for EA's client's picture.
+
+## Which art
+Your DLL names an asset and a shape. OCC looks for both in one list, whatever kind of thing it is:
+1. the map's theatre;
+2. `RA_Terrain_Temperate`;
+3. `RA_Units`;
+4. `RA_Structures`, where a fake such as `WEAF` also finds its real one, `WEAP`;
+5. `RA_VFX`, `Common_Misc`, `Common_VFX`;
+6. the files that mods add in `Tilesets_Mod.xml`: [More art](more-art.md).
+
+`BEACON` alone is looked for in `RA_Terrain_Shroud`, `Common_VFX` and the files of step 6.
+
+**The first tileset with that name and that shape wins**, so one name's shapes can come from two. Each tileset is the
+game's, with the winning mod's copy laid over it. Art that isn't found is described in
+[When art is missing](more-art.md#when-art-is-missing).
+
+## How big
+**The art fills the size your DLL gives**, whatever its own. The whole canvas, empty edges included, is drawn over a
+rectangle of `width` by `height`, in the game's old pixels, 24 to a cell. That holds for objects, and for ore, walls,
+fences, crates, craters and bibs.
+- **So you may draw art at any scale.** 128 pixels to a cell is the game's own.
+- **To have it spill over its cell**, give it a bigger size. An object's `scale` enlarges it further, 256 being as it
+  is.
+- **The draw flags place it:** centred on its position, standing on it, or with its top-left corner there.
+- **With a width or height of 0** nothing is drawn.
+
+Ground tiles always fill their cell.
+
+**See-through pixels are blended**, however faint, so soft edges, smoke and shadows in your art show soft. Art that your
+DLL marks as a shadow, a flying helicopter's rotor included, darkens what is under it.
+
+## In what order
+From back to front:
+1. The ground; craters and bibs; ore, walls, fences and crates; the ore mine.
+2. The grid of a building in hand.
+3. Objects, by the DLL's own sort number: buildings, units, trees, aircraft, shots, effects and shadows.
+4. [A cloak's distortion](../playing/stealth.md), of everything up to the last cloaked object. Objects
+   sorted after it stay sharp.
+5. Beams, then lightning, then the Chronosphere's vortex.
+6. [Marks](../playing/marks-on-objects.md).
+7. The shroud.
+8. Beacons.
+9. [The chrono fade](map-fades.md), of all up to there.
+10. Words on the map, the drag box, messages, the sidebar and the pointer.
+
+`OREMINE`, `LITNING` and `BEACON` have their places by name. Your own art for such things is drawn with the objects.
+
+## Colours
+Team colours come from `CNCRATEAMCOLORS.XML`: the green in the art becomes the owner's colour. A mission can give
+[units and buildings different ones](campaign-mod.md#look).
+
+## Movement
+Objects are where the last tick put them. With **Smoothing** on in Options, each glides there over the next frames.
+Beams stay where the tick put them.
+
+## Beams
+A beam, such as an Obelisk's, is a line on an object: `lines` and `num_lines` in the object state, up to three.
+- **The ends** are in map pixels, 24 to a cell.
+- **`color`** is a number in your DLL's palette. It shows lighter than the palette has it. A line in the team's green
+  takes the owner's colour.
+- **`frame`** picks the picture of the star at each end, and doesn't fade the line.
+- It shows for as long as you send it, and only while the object that carries it can be seen.
+
+## The ground
+- Moving tiles, such as water, all keep step on one clock, which stands still while the match is paused.
+- A map may have cells painted by hand over its tiles:
+  [Repainted ground](more-art.md#repainted-ground).
+- When a bridge breaks, your DLL's `update_map_cell` events change the cells.
+
+## The radar
+It shows the played cells while the sidebar state says `radar_map_active`: a picture of the ground, walls and trees, ore
+as diamonds, and units and buildings in their team's `RadarMapColor`, with the shroud over them. The ground's picture is
+made from the tiles' own as a match loads, 1024 pixels each way unless your
+[`RadarMapResolution`](../contract/data-files.md#gameconstants_modxml) says otherwise. Cells your DLL marks as jammed
+show static; when it says the whole radar is jammed, the map goes. The film and picture around it are the
+[faction's](faction-data.md).
+
+## How it was verified
+Read from OCC's code at d42c6b6a, whose tests cover the search, the sizes, the order, the colours, beams and the radar.
+OCC's test notes have them compared with pictures and films of EA's client.

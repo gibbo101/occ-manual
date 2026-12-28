@@ -1,0 +1,90 @@
+---
+title: "Factions and colours in the lobby"
+description: "Choose which factions the skirmish lobby offers, in which order, under which headings and with which tooltips, tie one to an add-on, and set the order of the players' colours, all in Pages_Mod.xml."
+tags: [OCC, mod authors, lobby, factions, colours, Pages_Mod.xml, Factions, Heading, Unlisted, NeedsMod, Instead, Random, Colours]
+holds_for: OCC d42c6b6a
+status: working
+unproven: ["a match started from such a list", "a published mod using it"]
+---
+
+> [!NOTE]
+> EA has not endorsed and does not support this product.
+
+# Factions and colours in the lobby
+
+## When you need this
+Your mod turns Red Alert's countries into factions of its own, and the lobby should offer those alone, in your order.
+
+![The lobby's faction list with headings and a tooltip](img/lobby-lists.jpg)
+
+*The lists of two small mods, shown as one.*
+
+## An example
+In your mod's `Data/XML/Pages_Mod.xml`:
+
+```xml
+<?xml version="1.0"?>
+<ModPages>
+    <Lobby>
+        <Factions Width="4">
+            <Heading Text="THE OLD WAR"/>
+            <Faction Name="Faction6"/>
+            <Faction Name="Faction5" Tooltip="TEXT_MY_SOVIET_TIP"/>
+            <Heading Text="THE NEW WAR"/>
+            <Faction Name="Faction8" NeedsMod="My-HD-Art" Instead="Faction6"/>
+            <Faction Name="Random"/>
+            <Unlisted Name="Faction7" Instead="Faction5"/>
+        </Factions>
+        <Colours>
+            <Colour Name="MULTI3"/>
+            <Colour Name="MULTI1"/>
+            <Colour Name="MULTI2"/>
+        </Colours>
+    </Lobby>
+</ModPages>
+```
+
+- **Three colours mean three players at most.** List all eight for eight.
+- **You can't add a ninth country.** You list the game's eight, [`Faction3` to
+  `Faction10`](faction-data.md#a-factions-look-dataxmlfactions_modxml), and `Random`.
+- **A row's picture** is the faction's `SmallIconName`, set in
+  [`Factions_Mod.xml`](faction-data.md#a-factions-look-dataxmlfactions_modxml). The words of a `Heading` and a `Tooltip`
+  are yours.
+- **`Width`** makes the open list wider, up to 8 times. The game's is only as wide as an icon, so headings need it.
+- **A faction from an add-on:** `NeedsMod` names the mod it comes with. While that isn't loaded, the faction has no row.
+- **`Instead`** is the faction it plays as meanwhile, for a player who had picked it before. Their pick comes back with
+  its row. Without an `Instead` it is the first country in your list.
+- **`Unlisted`** never has a row.
+
+The same `Lobby` can [sort the maps into tabs](skirmish-maps.md#tabs-and-headings). Every attribute is on
+[Pages_Mod.xml](../contract/pages-xml.md#factions-and-colours). OCC's example mod, `docs/examples/my-mod`, has such
+lists too.
+
+## What follows from your lists
+- **Random** picks only among the countries with a row.
+- **The first colour** is the player's as the lobby opens.
+- **As many can play as you list colours**, since no two share one.
+- **A computer player** starts as Russia, or as what Russia plays as in your list.
+
+## Several mods with lists
+The lists of all loaded mods are one:
+- A faction stands where [the winning mod](how-mods-load.md#the-order) has it. Another mod's go under the heading of the
+  same words, or under a new one at the end. Those without a heading go above the first one.
+- Its tooltip and `Instead` come from the first mod that gives them, from the winning one on.
+- A faction with `NeedsMod` in one mod and none in another has a row.
+- `Unlisted` in the winning mod holds for all the others. In another mod it doesn't hide a faction that a mod before it
+  lists.
+- The colours are the winning mod's, then those that others add.
+
+**A mod whose own game DLL doesn't play gives no factions and no colours**, and `NeedsMod` counts it as not loaded.
+
+## When something doesn't show
+`mod pages:` lines in `occ_client.log` say what was left out and why. `lobby: the factions and colours of … aren't
+offered` names a mod whose DLL doesn't play. A list without any country left gives the game's own.
+
+## In EA's client
+It passes over the file and offers its eight countries.
+
+## How it was verified
+Read from OCC's code at d42c6b6a, whose tests cover the lists, their merging, needs and what plays instead. OCC's test
+notes have the lists of small mods seen in the lobby, with their tooltips. The format may still change.

@@ -1,0 +1,86 @@
+# OCC manual
+
+> How OpenConquerClient (OCC), an open-source client for C&C Remastered, works: installing and playing it, making mods
+> for it, building and testing it. Anything about EA's own client (ClientG) is in the Red Alert Remastered Modding
+> Field Manual. EA has not endorsed and does not support this product.
+
+## Getting started
+- [Why use OCC?](getting-started/why-use-occ.md): What OCC does better than EA's client, for players and for mod authors, and what it doesn't do yet.
+- [What OCC is and how it starts](getting-started/what-occ-is.md): OCC is an open-source client for C&C Remastered that runs a match, the menus and the campaigns in its own window in place of EA's client; what works, what it needs, and how it starts from Steam.
+- [How OCC compares with EA's client, in figures](getting-started/beside-eas-client.md): Starting times, loading times and memory use of OCC and EA's client, side by side on the same machines, with how each was measured.
+- [Installing OCC](getting-started/installing.md): Get OCC from the Steam Workshop, tick it in EA's Mods list, check that it is running, what Steam's updates do, what to do if one breaks something, and starting EA's client once.
+- [Your first mod in OCC](getting-started/your-first-mod.md): Make a mod of two small text files, load it in OCC and see it work - then where to go for the kind of mod you want to make.
+
+## For mod authors
+- [Integrating a mod](for-mod-authors/integrating-a-mod.md): The short path to OCC for each kind of mod - data only, a game DLL made for EA's client, a DLL that uses OCC's own calls, and a mod that patches EA's client - with what to change, how to test it, and how one mod serves both clients.
+- [Instead of a patch](for-mod-authors/instead-of-a-patch.md): What modders patch in EA's client today, OCC's own way to do each, and whether it is there yet.
+- [What your mod can expect in OCC](for-mod-authors/what-to-expect.md): What a mod made for EA's client can count on unchanged in OCC, what is lost, what differs, and a short check to run on your mod.
+- [How mods load and merge](for-mod-authors/how-mods-load.md): Which of the loaded mods supplies the game DLL, the order OCC searches mods in, which files merge entry by entry and which come whole from one mod, and where art and sound are looked for.
+- [How OCC and your mod fit together](for-mod-authors/plugging-occ-in.md): OCC is a mod of its own and yours ships nothing of it; the files in OCC's folder, what happens between Steam and OCC's menu, which mods and which game DLL OCC takes, occ_settings.txt, how a player skips OCC, and the hand-over's log.
+
+## The contract
+- [What a mod can rely on](contract/rules.md): What of OCC a mod can build on today, what may change and what never to rely on, and how to write a mod that survives a change.
+- [How OCC drives your DLL](contract/how-occ-calls-your-dll.md): The calls OCC makes to a Red Alert game DLL, in order - loading, setting up, starting a match, each tick and its round of states, loading a save on a fresh copy - with the exports it needs and the optional ones.
+- [The calls OCC adds](contract/occ-exports.md): Exact reference for the eight functions a game DLL can export for OCC, and the four requests it can take - signatures, struct sizes, when each is called, who owns the memory, allowed values and what OCC does with a wrong or missing answer.
+- [A mod's folder](contract/mod-folder.md): Every place in a mod's folder that OCC looks in, what it takes from there, and in which order it searches.
+- [Data files](contract/data-files.md): Every data file that OCC reads from a mod, whose format it has, and an exact reference for the two short ones that only OCC reads, and GameConstants_Mod.xml.
+- [Factions_Mod.xml](contract/factions-xml.md): Every field of Factions_Mod.xml that OCC reads - its place, what it takes, what happens without it, how several mods merge, and what the log says of a mistake.
+- [Campaigns_Mod.xml](contract/campaigns-xml.md): Every element of Campaigns_Mod.xml and the parts of EA's campaign data that OCC reads - types, defaults, limits, how mods merge, the widgets of a picker page and what the log says.
+- [Pages_Mod.xml](contract/pages-xml.md): Every element and attribute of Pages_Mod.xml, for a settings page, a list of add-ons, and the lobby's factions, colours and tabs of maps, every widget of the page's scene, and the rules of the file the choices are kept in.
+
+## For mod authors: what OCC adds, page by page
+- [What OCC adds for mods](for-mod-authors/what-occ-adds.md): Every way OCC gives a mod to add something, with its page and whether there is an example to copy; and what a mod had to patch in EA's client before.
+- [Add a campaign](for-mod-authors/campaign-mod.md): Give a mod campaigns of its own on Mission Select with one file, Campaigns_Mod.xml - start from OCC's example mod, then groups, tabs, looks, several missions, choices on the campaign map and a picker page.
+- [A settings page](for-mod-authors/settings-page.md): Let players change your mod's settings on a page of its own - Pages_Mod.xml, the scene and its widget names, the .ini file your DLL reads, and the settings OCC carries out itself.
+- [A list of your mod's add-ons](for-mod-authors/add-ons.md): Show your mod's own add-ons on OCC's Mods page - packs that are mods of their own, each loaded with what it needs, and ones your game DLL makes on the player's PC - with a menu button and a notice while one is off.
+- [Your factions, text and art in data](for-mod-authors/faction-data.md): A small example mod for OCC in four data files, then what each can hold - a faction's crest, name, match scene, radar pictures and announcer lines in Factions_Mod.xml, a look the player picks through CNC_Get_Faction_Data, text in any .csv, and more tileset files, Tiberian Dawn's among them, in Tilesets_Mod.xml.
+- [Keys and superweapon clicks](for-mod-authors/keys-and-superweapons.md): Let your DLL decide what the deploy and camera keys do, which units select all leaves out, and which superweapons fire on one click, in place of patching EA's client.
+- [Mouse pointers](for-mod-authors/mouse-pointers.md): Add mouse pointers of your own and let your DLL choose which one shows over each cell, in place of patching EA's client.
+- [Aiming and placing](for-mod-authors/aiming-and-placing.md): Tell your DLL what the player is placing or aiming, and where, so that it can draw range rings before the click.
+- [Sidebar buttons](for-mod-authors/sidebar-buttons.md): Add a button beside Repair and Sell that turns on a mode of your own, with its own art, tooltip and pointer, in place of patching EA's client.
+- [AI difficulty](for-mod-authors/ai-difficulty.md): Receive the difficulty the player picked for each computer player, in place of reading EA's lobby from memory.
+- [Large maps](for-mod-authors/large-maps.md): What OCC does with maps over 128 by 128 cells, what your DLL has to send, and where it still falls short.
+- [Skirmish maps](for-mod-authors/skirmish-maps.md): Two ways to bring skirmish maps with a mod - as custom maps, which merge, or on the lobby's Official list, which takes a whole INSTANCES.XML - and how to sort the list into tabs with headings.
+- [Factions and colours in the lobby](for-mod-authors/lobby-lists.md): Choose which factions the skirmish lobby offers, in which order, under which headings and with which tooltips, tie one to an add-on, and set the order of the players' colours, all in Pages_Mod.xml.
+- [More art](for-mod-authors/more-art.md): Add tileset files of your own or Tiberian Dawn's in Tilesets_Mod.xml, name terrain for new theatres, pack art in your own MEG, draw an object see-through with a ~, and read what OCC says of missing art.
+- [Fades of the map](for-mod-authors/map-fades.md): Change or remove the grey fade the map makes at a chrono teleport, or give one to another sound, with MapFades_Mod.xml.
+- [Build keys](for-mod-authors/build-keys.md): Give your mod's own buildings, units and superweapons a key and a row on the Bindings page, with CNCModGameCommands.xml and your input configuration.
+- [Moving pictures](for-mod-authors/moving-pictures.md): Change the game's moving pictures, such as the loading spinner and the radar's sheets, and the small films on the score screens - TEXTURELIBRARY.GTL entries and movie widgets.
+- [Ambience](for-mod-authors/ambience.md): Choose the background sound of a map - in the map file itself in OCC, in INSTANCES.XML as in EA's client, or with an environment of your own in AMBIENTSFXAUDIO.XML.
+- [Make a scene file](for-mod-authors/scene-files.md): Write a .BUI screen for OCC from a plain JSON list with OCC's make_scene.py - the fields, a short example, and its limits.
+- [How the map is drawn](for-mod-authors/drawing.md): Where OCC finds the art for each thing your DLL names, how big it is drawn, the order things are drawn in, team colours, movement, beams, the ground and the radar, as a mod author needs to know them.
+- [Sound](for-mod-authors/sound.md): How OCC turns your DLL's sound events into sound - names and sets, where samples are found, how loud and to which side, how many at once, priorities, and why one isn't heard.
+- [Languages](for-mod-authors/languages.md): Which language OCC runs in and how to try another, and how a mod brings its text, announcer lines, films and subtitles in more than one.
+
+## For mod authors: running and building
+- [Running OCC by hand](for-mod-authors/running-occ.md): Start OCC from a command line to try a mod's DLL - the command, the few settings a mod author uses, going straight into a skirmish, the log, and every other OCC_ setting in one table.
+- [Building OCC](for-mod-authors/building-occ.md): Build OCC from its source on Linux - the tools, the Windows program players run, the tests, the optional film decoder, and putting the build in the game as a mod.
+
+## Playing
+- [Mouse, keys and scrolling](playing/controls.md): OCC's mouse and keys: selecting and ordering, scrolling, zoom, the radar, the keys from the game's own bindings and how a mod changes them, build keys, repair and sell, beacons and superweapons.
+- [The options, page by page](playing/options.md): Every setting on OCC's Options screen - Game Settings, Graphics, Audio, Bindings and Mods - with what it does and its usual value, when it takes effect, and what Escape puts back.
+- [Mods and their order](playing/mods.md): Loading, unloading and ordering mods on OCC's Mods page, which mod wins when two change the same thing, why only one mod's game code can play, a mod's Settings button, and a mod's own add-ons.
+- [Screens and windows](playing/screens.md): How OCC fills any screen or window, ultrawide included; the three window modes; how the sidebar and map share the width; and how much map a zoom step shows.
+- [Classic graphics](playing/classic-graphics.md): Space swaps the map for the game's own 1990s picture, with the 1996 sidebar beside it; when it can't, what a match opens in, the option that keeps the remastered sidebar, and what a mod can change.
+- [Game speed](playing/game-speed.md): How fast OCC runs the game: the speed steps in GameConstants.xml, a mod's overrides, the tick each step gives, and where the player changes it.
+- [The pause menu](playing/pause-menu.md): What each button of the pause menu does, when it is greyed or hidden, what stops while it is open, which options act on the match being played, and how a mod gives it its own art.
+- [Saving and loading](playing/saves.md): Quick saves and named saves, where OCC keeps them, when a save stops loading, which of EA's client's saves OCC loads, and what your DLL is asked to do.
+- [Campaigns](playing/campaigns.md): What follows a won or lost mission, when a mission's films play and what the DLL hears of them, lines shown at set times, how one mission's units and timer reach another, and where progress is kept.
+- [Custom and Workshop maps](playing/custom-maps.md): Where OCC finds .mpr maps (the player's folder, each mod's Data/Maps, the Workshop), which are left out or red and why, maps over 128 cells, and what your DLL is asked.
+- [Music](playing/music.md): Which music event OCC plays where, in the Remastered, Classic or Bonus set; where tracks are found; the volumes; the jukebox; and a mod's own loading-screen and faction music.
+- [Tooltips](playing/tooltips.md): The boxes OCC shows where the pointer rests: a cameo's name, key, cost, power, build time and description; an object's name on the map; the buttons and the power meter; and where a mod's own words come from.
+- [Messages and the match's end](playing/messages-and-game-over.md): How OCC shows the messages the DLL sends, at the map's top left in the game's own words; what happens at victory, defeat and Quit; the score screens; and what is loaded afresh for the next match.
+- [Announcer lines OCC says itself](playing/announcer-lines.md): The announcer lines that the client says rather than the DLL, when OCC says each, and how a mod gives them its own voice.
+- [Marks on objects](playing/marks-on-objects.md): What OCC draws over units and buildings from the DLL's object state: brackets, health bars, pips, group digits, the primary factory's star, the healer's cross, what a spy reads, FAKE, the repair wrench, the flash and the Iron Curtain; and which go by type name.
+- [Cloaked objects](playing/stealth.md): How OCC draws a cloaked object for its owner: a shadow and a moving distortion as in EA's client, or see-through as in Tiberian Sun, chosen by the mod's DLL draw by draw.
+- [Linux and the Steam Deck](playing/linux-and-steam-deck.md): What is different when you play OCC on Linux or a Steam Deck - where its files are, the pointer, and touch.
+- [Turning OCC off](playing/turning-occ-off.md): How to go back to EA's client from inside OCC or without it, what happens to your mods, saves and settings, and how to remove OCC.
+- [What isn't in OCC yet](playing/what-doesnt-work.md): What EA's client does and OCC doesn't, what hasn't been tried, and what is planned.
+- [When something goes wrong](playing/reporting-problems.md): What to try first, what to send when OCC crashes or misbehaves, where its two logs are, why to copy them before the next start, and what personal details a log can hold.
+
+## For agents
+- [Testing OCC without a person at the screen](for-agents/testing-occ.md): How an agent or a script runs OCC unattended: unit tests, a silent run on a virtual screen with real keys, the map that shows everything at once, the scripted demo, the log lines that prove a step, screenshots, and the rules that keep a run honest.
+
+## About this manual
+- [Still open](still-open.md): What this manual hasn't checked, what would settle each, and the example mods that are missing.
+- [Contributing](CONTRIBUTING.md): How to report a mistake in the OCC manual, tell us that something unproven works, or add a page.
