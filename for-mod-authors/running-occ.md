@@ -71,6 +71,8 @@ it was built from. After that:
 - how long starting took;
 - every five seconds of a match, the frame rate and the slowest frame. If that took over 50 ms, a line says what it went
   on: your DLL's ticks, sound, drawing, or art it had to wait for;
+- `the match didn't keep up`, when [ticks took too long](../contract/how-occ-calls-your-dll.md#what-it-costs) for the
+  game's speed;
 - memory use before a match, once a minute, at its end and back at the menu.
 
 The player's home folder shows as `~`, and their name as `<player>`. A few names can still get through:

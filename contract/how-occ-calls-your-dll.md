@@ -2,7 +2,7 @@
 title: How OCC drives your DLL
 description: The calls OCC makes to a Red Alert game DLL, in order - loading, setting up, starting a match, each tick and its round of states, loading a save on a fresh copy - with the exports it needs and the optional ones.
 tags: [OCC, game DLL, CNC_Init, CNC_Advance_Instance, CNC_Get_Game_State, InstanceServerG, state round, exports, tick, save, globals, fresh copy, memory]
-holds_for: OCC d42c6b6a
+holds_for: OCC 278e831c
 status: working
 unproven: [a save loaded on a fresh copy in a match played by hand]
 ---
@@ -93,10 +93,16 @@ Every frame is drawn from that round. **Drawing never asks your DLL**, so what y
 speed of the game and not of the screen. While a match is paused, or a film or a briefing holds it, there are no ticks
 and no rounds. The tick that ends the match has none.
 
-**When ticks take too long** OCC falls behind the game speed. It then plays every tick it owes, each with its own round,
-but stops after about 30 ms of them, or up to 100 ms when far behind, to draw a frame. So the picture keeps moving while
-the match slows down. In [a scripted or timed run](../for-mod-authors/running-occ.md) every tick that is due comes
-before a frame.
+**When ticks take too long** the match falls behind, by the rule of EA's match server:
+- **Up to five seconds late,** OCC plays every tick it owes, close together, in order and each with its own round.
+- **More than five seconds late,** it drops all it owes and goes on from there. Your DLL never gets those ticks: for it
+  no time has passed. So the match runs slower than the speed chosen, and once its ticks are short again it races
+  through five seconds at most.
+- **A pause, a film or a briefing** drops what is owed, and so do a restart and a load.
+
+The time a save keeps and the score shows is that of the ticks played. While it is late OCC still draws, a frame between
+two ticks where they are long. In [a scripted or timed run](../for-mod-authors/running-occ.md) every tick that is due
+comes before a frame. [What it costs](#what-it-costs) says how long a tick may take.
 
 In classic graphics `CNC_Handle_Input` tells your DLL where the pointer is as often as each frame.
 
@@ -157,9 +163,15 @@ OCC gives each state 4 MB. A static map may run on past EA's 16,384 cells, as a 
 most three lines an object, whatever `num_lines` says.
 
 ## What it costs
-There are about 33 rounds a second at Normal speed, and more at the faster ones. Every millisecond your DLL takes to
-fill the states comes off the time to draw a frame. When a frame takes over 50 ms, OCC's log says how much of it your
-ticks were.
+**A tick and its round have 30 ms at Normal speed and 17 at the fastest**, or what [your own speed
+steps](../playing/game-speed.md) leave. They take turns with drawing, where EA's client draws in another program, so
+stay well below that. Every millisecond more, in the tick or in filling the states, comes off the time to draw a frame.
+
+Try your heaviest battle at the fastest speed and read OCC's log:
+- `the match didn't keep up` comes with how many ticks were asked for in the last five seconds, how many were played,
+  and the most objects there were, their parts counted too. It is there when over a tenth of the ticks were missed, and
+  more than five.
+- When a frame takes over 50 ms, a line says how much of it your ticks were.
 
 ## Memory
 OCC is a 32-bit program that may use up to 4 GB. Your DLL's code and data share that with all the art, where in EA's
@@ -176,5 +188,5 @@ megabytes can still run out.
 - What matches take in all is on [How OCC compares with EA's client](../getting-started/beside-eas-client.md#memory).
 
 ## How it was verified
-Read from OCC's code at d42c6b6a (`src/host`), whose tests check the order of a start, a load and a round, and what goes
-when room is low. The advice for your code follows from that order.
+Read from OCC's code at 278e831c (`src/host`), whose tests check the order of a start, a load and a round, which late
+ticks are played and dropped, and what goes when room is low. The advice for your code follows from that order.
