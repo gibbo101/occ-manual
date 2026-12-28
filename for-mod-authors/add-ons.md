@@ -191,6 +191,7 @@ It passes over all this. Your add-ons are plain mods there, for the player to ti
 ## How it was verified
 Read from OCC's code at d42c6b6a, whose tests cover the list, needs, the notice and the DLL's calls. OCC's test notes
 have the page and the notice used with the example mod, and an add-on made, cancelled and taken up after a match by a
-small DLL made for the test. The format may still change. The C++ above has been built into
-[Vanilla Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, and hasn't
-been run.
+small DLL made for the test. The format may still change. The C++ above has been built into [Vanilla
+Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for the functions
+that are yours to write, and used from the main menu in OCC at 01af5ad1: switched on, its count shown as it worked,
+finished, switched off, and cancelled on a second go.

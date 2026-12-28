@@ -137,5 +137,6 @@ Read from OCC's code at 231df76b. OCC's test notes have matches with the stock D
 Factions](https://steamcommunity.com/sharedfiles/filedetails/?id=3729834253), a large mod by OCC's own maker, which
 patches EA's client and uses each of OCC's calls made for a match; CFE Patch Redux; and one short match each, with a
 save and a load, of seven more published mods. One of those seven can crash after a load, by a fault of its own that it
-has in EA's client too. Most published mods haven't been played in OCC. The code above has been built into
-[Vanilla Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, and hasn't been run.
+has in EA's client too. Most published mods haven't been played in OCC. The code above has been built into [Vanilla
+Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL. In OCC at d42c6b6a it said it
+wasn't in EA's client; it hasn't been run there.

@@ -4,7 +4,7 @@ description: "Every element and attribute of Pages_Mod.xml, for a settings page,
 tags: [OCC, contract, Pages_Mod.xml, SettingsPage, OneByOne, MenuButton, widgets, ini, AddOns, AddOn, Lobby, Factions, Colours, MapTabs, MapTab, MapGroup]
 holds_for: OCC 01af5ad1
 status: working
-unproven: [a mod's page opened from the game's Help button in a run]
+unproven: []
 ---
 
 > [!NOTE]
@@ -192,4 +192,5 @@ Factions and colours are one list too: [how they are joined](../for-mod-authors/
 
 ## How it was verified
 Read from OCC's code at 01af5ad1, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
-lobby's lists and the tabs of maps. OCC's test notes have each used or seen with small mods.
+lobby's lists and the tabs of maps. OCC's test notes have each used or seen with small mods. The Help button opened a
+small mod's add-ons from the game's own main menu.

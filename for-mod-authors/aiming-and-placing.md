@@ -17,7 +17,8 @@ You want something drawn around a building before it is placed, or while a weapo
 itself until the click, so a mod has to patch it to know.
 
 ## In OCC
-Return bit `0x8` from `CNC_Get_Extensions`. Each time what the player holds on the pointer changes, OCC sends
+Return bit `0x8` from `CNC_Get_Extensions`, beside [the others you
+answer](keys-and-superweapons.md#say-what-you-answer). Each time what the player holds on the pointer changes, OCC sends
 `CNC_Handle_Sidebar_Request` with request `0x101`:
 
 | The player | `buildable_type`, `buildable_id` | `cell_x`, `cell_y` |

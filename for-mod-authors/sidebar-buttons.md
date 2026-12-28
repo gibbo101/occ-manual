@@ -74,6 +74,7 @@ In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#cnc_get_map
 
 ## How it was verified
 Read from OCC's code at 7aa9f927. OCC's test notes have Tiberian Factions' power button switching buildings off and on,
-with its own art and pointers. The code above shows the shape. It has been built into [Vanilla
+with its own art and pointers. The code above has been built into [Vanilla
 Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for the `My_`
-functions. It hasn't been run.
+functions, and played in OCC at d42c6b6a: the button stood between Sell and Map, lit up under the pointer, gave its own
+pointer over the map, and its clicks on a building and on the ground came with their cells.

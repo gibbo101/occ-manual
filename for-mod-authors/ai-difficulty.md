@@ -56,6 +56,6 @@ In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#cnc_set_ai_
 
 ## How it was verified
 Read from OCC's code at 231df76b, whose tests cover the start, the restart and the load. OCC's test notes have three AIs
-of Tiberian Factions' each playing at its own difficulty, also after a load and a restart. The code above shows the
-shape. It has been built into [Vanilla Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert
-DLL, with stand-ins for the `My_` functions. It hasn't been run.
+of Tiberian Factions' each playing at its own difficulty, also after a load and a restart. The code above has been built
+into [Vanilla Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for
+the `My_` functions, and played in OCC at 01af5ad1: a Medium and a Hard AI from the lobby came as 2 and 3.

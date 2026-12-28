@@ -69,4 +69,5 @@ With `OCC_VOICE=0` nothing is spoken, and each line goes to the log after `voice
 
 ## How it was verified
 Read from OCC's code at 01af5ad1, whose tests cover the spoken lines, their order, the filter's matching and the white
-list. The voice hasn't been heard on a computer that has one.
+list. In a run with `OCC_VOICE=0` the log had the lines for the lobby, its lists, a start picked and the pause menu, and
+none for the greyed buttons. The voice hasn't been heard on a computer that has one.
