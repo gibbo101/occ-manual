@@ -24,7 +24,7 @@ There is no match server. OCC gives each state a buffer of 4 MB, and reads as ma
   instead:
 
 ```cpp
-extern "C" __declspec(dllexport) int __cdecl CNC_Get_Cell_Action(unsigned __int64 player_id, int cell_x, int cell_y)
+extern "C" __declspec(dllexport) int __cdecl CNC_Get_Cell_Action(unsigned long long player_id, int cell_x, int cell_y)
 {
     return My_Action_At(player_id, cell_x, cell_y); // the DllActionTypeEnum value EA's list would hold
 }
@@ -43,5 +43,6 @@ The engine in the Field Manual's page goes to 255 cells a side.
 
 ## How it was verified
 Read from OCC's code at 7aa9f927. OCC's test notes have a map of 208 by 101 cells scrolled over to its last rows with
-Tiberian Factions' DLL. No orders were given in that run. The code above passes a compiler's syntax check, with
-stand-ins for EA's code and yours. It hasn't been run.
+Tiberian Factions' DLL. No orders were given in that run. The code above has been built into [Vanilla
+Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for the `My_`
+functions. It hasn't been run.

@@ -326,4 +326,5 @@ Checked against OCC's code at 231df76b, whose tests cover the entries by country
 answers, the path rules and the rows of text. OCC's test notes have the example above built from this page's own blocks
 and run with the stock DLL, both ways it describes: the vehicle, crest and name showed, and the log named the quit line.
 The radar's example and a `RadarStaticSheet` were run the same way. Those runs were on earlier builds. Tiberian
-Factions' own file gave the score bars. The C++ above passes a compiler's syntax check, and hasn't been run.
+Factions' own file gave the score bars. The C++ above has been built into
+[Vanilla Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, and hasn't been run.

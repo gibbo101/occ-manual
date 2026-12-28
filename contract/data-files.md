@@ -44,9 +44,9 @@ The formats have no version number and may still change.
 - In the files only OCC reads, a text is a text ID or plain words, except where a page says otherwise.
 
 ## The game's files that OCC reads from a mod
-Their formats are EA's. **"Laid over"** means that OCC reads the game's and then the copy of the winning mod ([the
-lowest in the player's list](../for-mod-authors/how-mods-load.md#the-order)) alone, which needs only what you add or
-change.
+Their formats are EA's. **"Laid over"** means that OCC reads the game's and then one mod's copy alone: that of [the
+lowest mod in the player's list](../for-mod-authors/how-mods-load.md#the-order) that has the file. It needs only what
+you add or change.
 
 | Under `Data/XML` | How a mod's copy is used |
 |---|---|

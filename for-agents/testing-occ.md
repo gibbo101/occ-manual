@@ -81,7 +81,7 @@ goes on.
 | Line in `occ_client.log` | What it shows |
 |---|---|
 | The first line | Which commit is running |
-| `mod:` | Which mods loaded, in order. With the menus it comes once a match is chosen |
+| `mod:` | Which mods loaded, in order. With the menus it comes once the first match has started |
 | `match's first frame drawn at` | A match started, and how long that took |
 | `key:` | What OCC took for a key press |
 | `sidebar request 256 for …` | A superweapon's click was sent to a DLL that takes them |

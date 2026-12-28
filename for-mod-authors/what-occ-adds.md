@@ -43,7 +43,7 @@ that is different.
 | Music on the loading screen | [Music](../playing/music.md#your-own-music) | None yet |
 | A screen made without a scene editor | [Make a scene file](scene-files.md) | In the settings page's mod |
 
-The whole mods are in [OCC's source](building-occ.md#get-the-source), which comes with OCC as a zip.
+The whole mods are in [OCC's source](building-occ.md#get-the-source), which OCC's Workshop copy holds as a zip.
 
 Parts and single files on these pages show the format. Unless a page says otherwise, they haven't been run as written.
 

@@ -30,7 +30,8 @@ struct MapToolEntry // 204 bytes
     unsigned int flags; // 1: enabled only while Sell is
 };
 
-extern "C" __declspec(dllexport) int __cdecl CNC_Get_Map_Tools(unsigned __int64 player_id, MapToolEntry* tools, int room)
+extern "C" __declspec(dllexport) int __cdecl CNC_Get_Map_Tools(unsigned long long player_id, MapToolEntry* tools,
+                                                               int room)
 {
     if (room < 1) {
         return 0;
@@ -73,5 +74,6 @@ In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#cnc_get_map
 
 ## How it was verified
 Read from OCC's code at 7aa9f927. OCC's test notes have Tiberian Factions' power button switching buildings off and on,
-with its own art and pointers. The code above shows the shape and passes a compiler's syntax check, with stand-ins for
-EA's code and yours. It hasn't been run.
+with its own art and pointers. The code above shows the shape. It has been built into [Vanilla
+Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for the `My_`
+functions. It hasn't been run.

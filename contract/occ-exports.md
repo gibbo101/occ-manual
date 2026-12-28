@@ -273,5 +273,6 @@ None of the three is promised.
 ## How it was verified
 Read from OCC's code at d42c6b6a. Its tests check the request numbers and that they are clear of EA's, and OCC checks
 the struct sizes as it is built. OCC's test notes have the first six used by Tiberian Factions' DLL, and the two for
-add-ons by a small DLL made for the test. `CNC_Get_Cell_Action` was
-only seen with a large map scrolled over, no orders given. The declarations pass a compiler's syntax check.
+add-ons by a small DLL made for the test. `CNC_Get_Cell_Action` was only seen with a large map scrolled over, no orders
+given. The declarations match the examples on the pages above, which have been built into [Vanilla
+Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL.

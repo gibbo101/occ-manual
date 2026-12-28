@@ -22,7 +22,7 @@ memory](https://gibbo101.github.io/remastered-modding-field-manual/maps-and-lobb
 #pragma pack(push, 1)
 struct AiDifficulty // 12 bytes
 {
-    unsigned __int64 player_id; // the AI's ID in CNC_Set_Multiplayer_Data's list
+    unsigned long long player_id; // the AI's ID in CNC_Set_Multiplayer_Data's list
     int difficulty;             // 1 Easy, 2 Normal, 3 Hard
 };
 #pragma pack(pop)
@@ -57,4 +57,5 @@ In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#cnc_set_ai_
 ## How it was verified
 Read from OCC's code at 231df76b, whose tests cover the start, the restart and the load. OCC's test notes have three AIs
 of Tiberian Factions' each playing at its own difficulty, also after a load and a restart. The code above shows the
-shape and passes a compiler's syntax check, with stand-ins for EA's code and yours. It hasn't been run.
+shape. It has been built into [Vanilla Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert
+DLL, with stand-ins for the `My_` functions. It hasn't been run.

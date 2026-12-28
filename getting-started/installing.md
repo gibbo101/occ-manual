@@ -31,7 +31,8 @@ OCC plays **Red Alert** alone. Tiberian Dawn starts in EA's client as before.
 ## Install
 **OCC isn't public on the Workshop yet.** These are the steps for when it is.
 
-**Have OCC as a folder?** Put the folder in `Documents\CnCRemastered\Mods\Red_Alert` and go on from step 2.
+**Have OCC as a folder?** Put the folder that holds `ccmod.json` in `Documents\CnCRemastered\Mods\Red_Alert` ([where
+that is on Linux](../playing/reporting-problems.md#the-logs)) and go on from step 2.
 
 1. On the Steam Workshop, open OCC's page and press Subscribe. Wait for Steam to finish downloading.
 2. Start the game and pick **Red Alert**.

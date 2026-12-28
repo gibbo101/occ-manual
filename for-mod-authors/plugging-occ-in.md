@@ -1,7 +1,7 @@
 ---
 title: How OCC and your mod fit together
 description: OCC is a mod of its own and yours ships nothing of it; the files in OCC's folder, what happens between Steam and OCC's menu, which mods and which game DLL OCC takes, occ_settings.txt, how a player skips OCC, and the hand-over's log.
-tags: [OCC, mods, hand-off, RedAlertI.dll, load_order, occ_settings.txt, RedAlertReal.dll, occ_handoff.log, Workshop]
+tags: [OCC, mods, hand-off, RedAlertI.dll, load_order, occ_settings.txt, occ_handoff.log, Workshop]
 holds_for: OCC ff126229
 status: working
 unproven: [a version of EA's client other than 1.153]
@@ -88,6 +88,6 @@ way hasn't been tried.
 
 ## How it was verified
 Read from OCC's code at ff126229 (`tools/handoff_probe`). OCC's test notes, all with EA's client 1.153, have the stock
-game, Tiberian Factions and CFE Patch Redux played after the hand-over, each from its own DLL, and OCC started as a mod
-of its own. With Shift held EA's client stayed, and two matches in a row there loaded all their ore and map objects. No
-other version of EA's client has been tried.
+game, Tiberian Factions and CFE Patch Redux played after the hand-over, each from its own DLL. In those runs OCC's DLL
+lay inside a mod; OCC has since been started as a mod of its own. With Shift held EA's client stayed, and two matches in
+a row there loaded all their ore and map objects. No other version of EA's client has been tried.

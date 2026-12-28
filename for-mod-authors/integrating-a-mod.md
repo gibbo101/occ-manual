@@ -4,7 +4,7 @@ description: "The short path to OCC for each kind of mod - data only, a game DLL
 tags: [OCC, mod authors, integrate, stable, rely, data mod, RedAlert.dll, extensions, ClientG patch, both clients, test]
 holds_for: OCC 231df76b
 status: working
-unproven: [most published mods]
+unproven: [most published mods, a crash report in Event Viewer]
 ---
 
 > [!NOTE]
@@ -109,8 +109,8 @@ To send players to OCC, see [Asking your players for OCC](plugging-occ-in.md#ask
 1. Put the mod in `Documents\CnCRemastered\Mods\Red_Alert`, load it on [Options > Mods](../playing/mods.md) and
    restart. Or [start OCC by hand](running-occ.md), which is quicker while you work.
 2. Play a skirmish as each of your sides: build one of everything, and use each superweapon.
-3. After that match, read `occ_client.log`: `mod:` names each mod, in lines that come only once a match is chosen. Look
-   for `no such folder`, `no tileset has`, `nothing for` and `left out`.
+3. After that match, read `occ_client.log`: `mod:` names each mod, in lines that come only once a match has started.
+   Look for `no such folder`, `no tileset has`, `nothing for` and `left out`.
 4. Save, load and restart. Quit, and start a second match.
 5. Switch to classic graphics and back with Space.
 6. If you have missions, win one and lose one.
@@ -119,22 +119,23 @@ To send players to OCC, see [Asking your players for OCC](plugging-occ-in.md#ask
 ## If your DLL crashes
 Your DLL runs inside `occ_client.exe`, so a crash in it closes OCC.
 
-1. **Read the end of `occ_client.log`**, before you start OCC again. It is written up to the crash, so its last lines
-   say what OCC was doing.
-2. **Find the place.** Windows' Event Viewer, under Windows Logs > Application, names the module that crashed and the
-   offset in it. If that is your DLL, look the offset up in your own build of it, one that still has its debugging
-   names.
+1. **Read the end of `occ_client.log`**, before you start OCC again. Its last lines say what OCC was doing. A few kinds
+   of crash, such as damaged memory, can lose the last of them.
+2. **Find the place.** Windows' Event Viewer, under Windows Logs > Application, should name the module that crashed and
+   the offset in it. If that is your DLL, add the DLL's preferred image base to the offset, and look the sum up in the
+   same build with its debugging names. The offset alone gives a wrong line or none.
 3. **Or attach a debugger** to `occ_client.exe` while it runs, and do again what crashed it.
 4. **Try the same in EA's client.** If it crashes there too, the fault is in the mod. The Field Manual has more on
    [finding a crash](https://gibbo101.github.io/remastered-modding-field-manual/troubleshooting/crash-triage).
 
-A crash just after a load or a restart is often [something that the save doesn't
-hold](../contract/how-occ-calls-your-dll.md#loading-a-save).
+A crash just after a load is often [something that the save doesn't
+hold](../contract/how-occ-calls-your-dll.md#loading-a-save). One at a load, a restart or the next match can also be a
+thread, timer or hook of yours that was [still running in the old copy](../contract/how-occ-calls-your-dll.md#loading).
 
 ## How it was verified
 Read from OCC's code at 231df76b. OCC's test notes have matches with the stock DLL; [Tiberian
 Factions](https://steamcommunity.com/sharedfiles/filedetails/?id=3729834253), a large mod by OCC's own maker, which
 patches EA's client and uses each of OCC's calls made for a match; CFE Patch Redux; and one short match each, with a
 save and a load, of seven more published mods. One of those seven can crash after a load, by a fault of its own that it
-has in EA's client too. Most published mods haven't been played in OCC. The code above passes a compiler's syntax check.
-It hasn't been run.
+has in EA's client too. Most published mods haven't been played in OCC. The code above has been built into
+[Vanilla Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, and hasn't been run.

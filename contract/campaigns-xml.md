@@ -185,7 +185,7 @@ so on, 16 at most. An `Instance` here is for missions; official skirmish maps co
 | The same `ModCampaigns` `ID` | The losing mod's file is left out |
 | Both change the group `RedAlert` or `Custom` | Field by field, and **the losing mod's value counts**. This is the reverse of every other file, so don't rely on it |
 | Any other group with the same `ID` | Both are there |
-| Looks | The winning mod's, which is [the lowest in the player's list](../for-mod-authors/how-mods-load.md#the-order) |
+| Looks | Those of [the lowest mod in the player's list](../for-mod-authors/how-mods-load.md#the-order) that has a `Look` for the campaign |
 | Texture sets of the same `Name` and `GUIType`, and EA's elements of the same name | The game's, then the winning mod's. So none of the game's can be changed here |
 
 ## In the log

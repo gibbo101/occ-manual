@@ -54,7 +54,7 @@ Each is an environment variable, read once as OCC starts. For OCC started throug
 | Setting | Effect |
 |---|---|
 | `OCC_MENU=0` | Straight into a skirmish. Without it, or with 1, the main menu |
-| `OCC_MODS=folder;folder` | More mods beside the DLL's own, each the folder that holds its `Data` and `CCDATA`. OCC puts them all in [load order](how-mods-load.md). The DLL is still the first argument's, and a mod with another DLL isn't left out, as it is when you start from the menu's list of mods |
+| `OCC_MODS=folder;folder` | More mods beside the DLL's own, each the folder that holds its `Data` and `CCDATA`. OCC puts them all in [load order](how-mods-load.md). The DLL is still the first argument's, or the game's own if that has none, never one from here. A mod here that has another DLL isn't left out, as it would be from the menu's list of mods |
 | `OCC_DOCUMENTS=folder` | Keep settings, progress and saves here in place of `Documents\CnCRemastered`. A whole path, such as `C:\Test`; with any other nothing is kept. **Set it for every test, so your own files are left alone** |
 | `OCC_WINDOW=WxH` | A window of that size, 640x400 or larger |
 | `OCC_MOVIES=0` | No films |
@@ -64,8 +64,8 @@ Each is an environment variable, read once as OCC starts. For OCC started throug
 ## The log
 `occ_client.log` is beside `occ_client.exe`. Each start replaces it. Its first line gives OCC's version and the commit
 it was built from. After that:
-- `mod:`, each mod's folder in the order they count, and whether it is there. With the menu, these lines come once a
-  match is chosen;
+- `mod:`, each mod's folder in the order they count, and whether it is there. With the menu, these lines come once the
+  first match has started;
 - problems with a mod's files, each with the file's name;
 - orders sent to the DLL and events it sent back;
 - how long starting took;

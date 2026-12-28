@@ -70,7 +70,7 @@ Continue, Escape or Enter goes back to the screen the match was started from, or
 Quit in the pause menu asks first, then goes straight back to the lobby or Mission Select, or to the main menu if the
 match was started from neither. There is no result and no score screen. Your DLL isn't told.
 
-**Every match loads your DLL afresh**, and so do Restart and [the load of a
+**Every match after the first loads your DLL afresh**, and so do Restart and [the load of a
 save](../contract/how-occ-calls-your-dll.md#loading-a-save), so its variables start from their first values. A DLL that
 keeps itself in memory, by a pinned module or a thread that holds a reference to it, keeps its old state; OCC's log says
 so.

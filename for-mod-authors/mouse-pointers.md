@@ -39,8 +39,8 @@ Larger pointers for the player who wants them go in `MOUSEPOINTERSX2.XML`; witho
 
 ## Choose one
 ```cpp
-extern "C" __declspec(dllexport) const char* __cdecl CNC_Get_Pointer(unsigned __int64 player_id, int cell_x, int cell_y,
-                                                                     const char* client_pointer)
+extern "C" __declspec(dllexport) const char* __cdecl CNC_Get_Pointer(unsigned long long player_id, int cell_x,
+                                                                     int cell_y, const char* client_pointer)
 {
     if (My_Player_Is_Aiming(player_id) && !My_Cell_In_Range(player_id, cell_x, cell_y)) {
         return "MY_OUT_OF_RANGE";
@@ -64,5 +64,6 @@ In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#cnc_get_poi
 
 ## How it was verified
 Read from OCC's code at 7aa9f927. OCC's test notes have Tiberian Factions' DLL naming pointers of its own in and out of
-a weapon's range, and over a vehicle to be picked up. The code above shows the shape and passes a compiler's syntax
-check, with stand-ins for EA's code and yours. It hasn't been run.
+a weapon's range, and over a vehicle to be picked up. The code above shows the shape. It has been built into [Vanilla
+Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for the `My_`
+functions. It hasn't been run.

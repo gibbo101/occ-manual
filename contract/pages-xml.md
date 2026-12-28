@@ -167,8 +167,8 @@ In the same `Lobby`, one `MapTabs`:
 
 ## Several mods
 Each mod has its own pages and its own list of add-ons. Where two name one widget in their `Notice`, it shows while
-either has something. For a `SidebarScene`, `PowerMeter` or `Music` that two mods set, that of the winning mod counts,
-which is [the lowest in the player's list](../for-mod-authors/how-mods-load.md#the-order).
+either has something. For a `SidebarScene`, `PowerMeter` or `Music` that two mods set, the one [lower in the player's
+list](../for-mod-authors/how-mods-load.md#the-order) counts.
 
 Tabs of maps with one `Name` are one tab, and so are groups with one `Name` in it. All their maps are listed. Where two
 mods differ in the words or the button, the winning mod's count. For `After` and `Lobbies`, the first one counts that

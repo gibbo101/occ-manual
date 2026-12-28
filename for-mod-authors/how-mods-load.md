@@ -78,8 +78,8 @@ each replace some units.
 - Samples: `Data/AUDIO`. Music: `Data/AUDIO/MUSIC`. Films: `Data/ART/MOVIES`.
 
 ## See what happened
-`occ_client.log` says at the start which mod was left out for its DLL, and names the others in order once a match is
-chosen. On the Mods page, a mod's tooltip says with which others it shares files and whose are used. Files that merge
+`occ_client.log` says at the start which mod was left out for its DLL, and names the others in order once a match has
+started. On the Mods page, a mod's tooltip says with which others it shares files and whose are used. Files that merge
 through a list aren't counted.
 
 ## How it was verified

@@ -78,6 +78,6 @@ In OCC. Exact numbers and rules: [The calls OCC adds](../contract/occ-exports.md
 
 ## How it was verified
 Read from OCC's code at 7aa9f927, whose tests check the numbers. OCC's test notes have Tiberian Factions' DLL deploying
-units, moving the camera, and using a one-click and an aimed superweapon through these. The code above shows the shape
-and passes a compiler's syntax check, with stand-ins for EA's code and
-yours. It hasn't been run.
+units, moving the camera, and using a one-click and an aimed superweapon through these. The code above shows the shape.
+It has been built into [Vanilla Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL,
+with stand-ins for the `My_` functions. It hasn't been run.
