@@ -29,7 +29,10 @@ All go in `Data/XML`. EA's client passes over them.
 | `Tilesets_Mod.xml` | [More tileset files](#tilesets_modxml) |
 | `MapFades_Mod.xml` | [Fades of the map](#mapfades_modxml) |
 
+**Until OCC's public release their entries [may still change](rules.md).**
+
 ### Version and Game
+
 Two attributes of the outer element of each of the five, both optional:
 - **`Version="1"`:** the [contract](rules.md) the file was written for, 1 if left out. A file for a later one is still
   read, and the log says that this OCC is older.

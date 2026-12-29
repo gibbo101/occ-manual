@@ -48,8 +48,9 @@ The whole mods are in [OCC's source](building-occ.md#get-the-source), which OCC'
 
 Parts and single files on these pages show the format. Unless a page says otherwise, they haven't been run as written.
 
-To find mistakes without a start: [Check your mod](check-your-mod.md). If something is missing or unclear, that is worth
-[reporting](../playing/reporting-problems.md) as much as a fault.
+**The formats and calls may still change** until OCC's public release. To find mistakes without a start: [Check your
+mod](check-your-mod.md). If something is missing or unclear, that is worth [reporting](../playing/reporting-problems.md)
+as much as a fault.
 
 ## How it was verified
 The list was gathered from OCC's code and design notes at d42c6b6a.

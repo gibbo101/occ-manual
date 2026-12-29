@@ -100,8 +100,9 @@ Text editors on Windows often add `.txt` to a file's name. Turn on file name ext
 | Change the rules of the game, or build a game DLL | The [Field Manual](https://gibbo101.github.io/remastered-modding-field-manual/), as OCC takes the same rules and DLLs |
 | Test faster than from the menu | [Running OCC by hand](../for-mod-authors/running-occ.md) |
 
-**EA's client doesn't read this file**, so there the mod does nothing. What works in both is
-in [Integrating a mod](../for-mod-authors/integrating-a-mod.md#one-mod-for-both-clients).
+**EA's client doesn't read this file**, so there the mod does nothing. Until OCC's public release its format [may still
+change](../contract/rules.md). What works in both is in [Integrating a
+mod](../for-mod-authors/integrating-a-mod.md#one-mod-for-both-clients).
 
 ## How it was verified
 Followed step by step with OCC at 7aa9f927, started through Steam: the two files were copied from this page, the mod was

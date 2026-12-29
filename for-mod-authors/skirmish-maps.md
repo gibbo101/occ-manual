@@ -100,8 +100,8 @@ own: [Pages_Mod.xml](../contract/pages-xml.md#tabs-of-maps). EA's client passes 
 usual.
 
 ## State
-Custom maps and tabs are in OCC. There is no file yet with which several mods can
-each add official maps.
+Custom maps and tabs are in OCC. Until OCC's public release the tabs' format may still change. There is no file yet with
+which several mods can each add official maps.
 
 ## How it was verified
 Read from OCC's code at d42c6b6a, whose tests cover the list, both kinds of map, a missing file, and the tabs with their

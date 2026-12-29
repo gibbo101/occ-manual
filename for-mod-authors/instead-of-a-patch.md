@@ -18,7 +18,8 @@ Your mod changes EA's client in memory, or would have to, and you want to know h
 **In OCC:** it is there. **Part:** some of it is; the page says what isn't. **Being built:** not in OCC yet, and its
 format may change. **Not yet:** OCC has no way.
 
-**A DLL needs [`OCC_Contract`](../contract/occ-exports.md#the-header)** before OCC makes any of its own calls.
+**A DLL needs [`OCC_Contract`](../contract/occ-exports.md#the-header)** before OCC makes any of its own calls. Until
+OCC's public release they [may still change](../contract/rules.md).
 
 ## In a match
 | Patched in EA's client | In OCC | State |

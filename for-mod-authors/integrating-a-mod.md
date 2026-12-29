@@ -25,12 +25,14 @@ You have a mod for Red Alert Remastered, or are starting one, and want it to wor
 | Writes into `ClientG.exe` or `InstanceServerG.exe` | [A mod that patches EA's client](#a-mod-that-patches-eas-client) |
 
 ## What to build on today
+Until OCC's public release, what it adds of its own may still change.
+
 | | Build on it? |
 |---|---|
 | Art, sound, music, text, rules, maps and screens, where EA's client reads them | **Yes.** OCC follows EA's client here |
 | A `RedAlert.dll` with EA's own functions | **Yes.** They stay as EA made them |
-| The data files only OCC reads, such as `Factions_Mod.xml` | **Yes.** They are under [the contract](../contract/rules.md) |
-| [The calls OCC adds](../contract/occ-exports.md) for a DLL | **Yes**, from contract 1 on. Calls under the names from before it, which start with `CNC_`, [have to be renamed](../contract/occ-exports.md#the-old-names) |
+| The data files only OCC reads, such as `Factions_Mod.xml` | **Yes, if you can update your mod.** Their entries may still change |
+| [The calls OCC adds](../contract/occ-exports.md) for a DLL | **Yes, if you can build your DLL again.** Calls and fields may still change. Those under names that start with `CNC_` [have to be renamed](../contract/occ-exports.md#the-old-names) |
 
 In every case keep your mod working without OCC's own parts, and a change costs you a feature and not the mod. More on
 this: [What a mod can rely on](../contract/rules.md).

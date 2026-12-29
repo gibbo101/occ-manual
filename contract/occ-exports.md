@@ -16,6 +16,8 @@ unproven: ["marks in a match", "a mod's own key commands in a match", "OCC_Get_C
 You write one of these functions in your DLL and need its exact form. For what each is good for, with an example, start
 at [Instead of a patch](../for-mod-authors/instead-of-a-patch.md).
 
+**Until OCC's public release the calls and their fields [may still change](rules.md).**
+
 **You used one of these before under a name that starts with `CNC_`?** Go to [The old names](#the-old-names).
 
 ## The header

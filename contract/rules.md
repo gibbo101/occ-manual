@@ -19,8 +19,8 @@ You are about to build on something in OCC and want to know whether it will stil
 and your DLL returns the one it was built for: [`OCC_Contract`](occ-exports.md#occ_contract). A data file can name the
 number it was written for as well: [`Version`](data-files.md#version-and-game).
 
-**A higher number only adds.** OCC's rule is that a call, a field or a file's entry never changes its meaning. If one
-ever has to go, two releases of OCC say so in the log first.
+**Until OCC's public release, calls, fields and the entries of OCC's own files may still change,** so OCC makes no
+promise yet. This page says what holds today and how to be ready for a change.
 
 ## The contract, page by page
 | | |
@@ -35,13 +35,10 @@ ever has to go, two releases of OCC say so in the log first.
 EA's functions, structs, data files and folders. EA no longer changes them, and OCC has to follow them for the mods
 there are.
 
-## Under the contract: what is OCC's
+## May still change: what is OCC's
+
 - [the calls in the header `occ_mod.h`](occ-exports.md), their structs, bits and numbers;
-- [the five files that only OCC reads](data-files.md#the-files-only-occ-reads).
-
-They changed until now, and the calls' names did too: [The old names](occ-exports.md#the-old-names).
-
-## May still change
+- [the five files that only OCC reads](data-files.md#the-files-only-occ-reads);
 - the names of the widgets that OCC looks for in your scenes;
 - [`~` before an asset name](../for-mod-authors/more-art.md#see-through-objects), `AmbientSFXEnvironmentName` in a map,
   and `MissionLabel` in a mission type.
@@ -55,6 +52,8 @@ They changed until now, and the calls' names did too: [The old names](occ-export
 
 ## Write for a change
 - **Return 0 for anything you don't know:** an unknown field in `OCC_Get_Faction_Data`, an unknown command.
+- **Build with the newest header.** The calls' names have changed once already: [The old
+  names](occ-exports.md#the-old-names).
 - **Leave every `spare` field and unknown bit 0,** and go by a struct's `size`.
 - **[Check your mod](../for-mod-authors/check-your-mod.md)** with each new version of OCC.
 - **Keep the game working without OCC's calls.** Players in EA's client have none of them, and a changed one then costs
