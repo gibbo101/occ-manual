@@ -1,10 +1,10 @@
 ---
 title: Campaigns
-description: What follows a won or lost mission, when a mission's films play and what the DLL hears of them, lines shown at set times, how one mission's units and timer reach another, and where progress is kept.
-tags: [OCC, campaign, mission, movies, briefing, Mission Select, campaign map, retry, RestoreAllUnits, RestoreMissionTimer, MapStageUnlock, ScheduledText, progress, occ_campaigns.ini]
-holds_for: OCC 7aa9f927
+description: What follows a won or lost mission, when a mission's films play and what the DLL hears of them, lines shown at set times, how to find the Ant missions, how one mission's units and timer reach another, and where progress is kept.
+tags: [OCC, campaign, mission, movies, briefing, Mission Select, campaign map, retry, RestoreAllUnits, RestoreMissionTimer, MapStageUnlock, ScheduledText, Ant missions, Jurassic_Button_1, progress, occ_campaigns.ini]
+holds_for: OCC 4fe14bd5
 status: working
-unproven: [a campaign played through mission by mission, a scheduled line's sound heard on speakers, an after-score film, Tiberian Dawn's films]
+unproven: [the Ant missions played through, a campaign played through mission by mission, a scheduled line's sound heard on speakers, an after-score film, Tiberian Dawn's films]
 ---
 
 > [!NOTE]
@@ -18,11 +18,13 @@ EA's data: a mission's **instance** is its entry in `INSTANCES.XML`, with its ma
 `ProgressiveCampaignMissionTypeClass`, places it in a campaign; a **stage** is what one win opens. To add a campaign of
 your own, start at [Add a campaign](../for-mod-authors/campaign-mod.md).
 
+Or you want to play [the Ant missions](#the-ant-missions).
+
 ## What a mission's end leads to
 | After | OCC |
 |---|---|
 | A win | The campaign map, with the next stage's territories. The next mission starts at once for a stage with `SkipMapSelect`, a campaign with `SkipMapSelectScreen`, or an instance with `JumpToMissionOnComplete` |
-| The campaign's last win | The main menu, after the credits if the campaign's look has `CreditsAfter` |
+| The campaign's last win | The main menu, after the credits if the campaign's look has `CreditsAfter`. Mission Select for a campaign with both `SkipScoreScreen` and `SkipMapSelectScreen` |
 | A loss | "Try again?": Yes starts it again at the same difficulty. With a save there is Load too |
 | Quit | Nothing is kept |
 
@@ -33,6 +35,18 @@ mission of that stage is then in Mission Select.
 
 Winning an earlier mission again leaves a campaign that stands further on where it is, unless the campaign has
 `SkipMapSelectScreen`. EA's client sets it back.
+
+## The Ant missions
+The four are hidden, as in EA's client. To find them, hold **Shift** and click the loudspeaker at the top right of the
+main menu. You hear an ant bite, and Mission Select's Ant tab opens with the first mission. Without Shift nothing
+happens.
+
+- **Winning one starts the next** at once, with no score screen or map between them. After the last, Mission Select
+  opens.
+- **They stay found**, with every mod, but those you found in EA's client have to be found again here.
+- **In a main menu scene of your own** the place is a button named `Jurassic_Button_1`. With more, numbered on from 1,
+  the player has to find them all. OCC hides each as it is found, and all of them once the first Ant mission is open.
+  With no such button in your menu, the missions can't be found while your mod is on.
 
 ## Films and briefings
 | When | What plays |
@@ -92,7 +106,8 @@ reason is in OCC's log.
 so taking the mod out and putting it back loses nothing. Progress made in EA's client isn't read, and never changed.
 
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests cover the stages, what each win opens, the kept file, films' order and the
-carried units and timers. OCC's test notes have, with the stock DLL: a loss replayed and won, the campaign map
-opening the next mission, Allied 10A leading to 10B with its timer, films before, during and after missions, and
-scheduled lines through a pause and three loads. No campaign has been played through from start to end on record.
+Read from OCC's code at 4fe14bd5, whose tests cover the stages, what each win opens, the kept file, films' order, the
+carried units and timers, and the hidden button and what it opens. OCC's test notes have, with the stock DLL: a loss
+replayed and won, the campaign map opening the next mission, Allied 10A leading to 10B with its timer, films before,
+during and after missions, and scheduled lines through a pause and three loads. No campaign has been played through from
+start to end on record.

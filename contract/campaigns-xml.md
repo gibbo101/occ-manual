@@ -2,7 +2,7 @@
 title: "Campaigns_Mod.xml"
 description: "Every element of Campaigns_Mod.xml and the parts of EA's campaign data that OCC reads - types, defaults, limits, how mods merge, the widgets of a picker page and what the log says."
 tags: [OCC, contract, Campaigns_Mod.xml, Group, Tab, Look, Picker, Instance, CampaignMapSelectMapClass]
-holds_for: OCC 7aa9f927
+holds_for: OCC 4fe14bd5
 status: working
 unproven: [two mods that both change the game's own group]
 ---
@@ -145,7 +145,9 @@ name an instance instead, which then has none of a mission type's fields.
 - **Without this element a win opens nothing** and the menu comes back, unless `JumpToMissionOnComplete` names the next
   mission. `CreditsAfter` then takes the mission with the highest `Mission` as the last.
 - **Stage 1 never shows the map:** its first `Entry` starts. Put a choice in a later stage.
-- **`SkipScoreScreen` and `SkipMapSelectScreen` both `true`:** each win goes back to the menu, with the next stage open.
+- **`SkipScoreScreen` and `SkipMapSelectScreen` both `true`:** each win starts the next mission at once, at the
+  difficulty a mission was last started at from Mission Select, and the last one opens Mission Select. The Ant missions
+  do this.
 - **The territories** are the widgets `Button_…` in `Stage_<n>`, in the `GuiLayer`'s group of the scene
   `CNC/CNC_MapSelect`. For a stage without any, its first mission starts.
 - **The two backgrounds** show only when the look's `MapBackdrop` is `Plain`. `Group` and `Image` are widgets of that
@@ -195,4 +197,4 @@ spelling inside `TextureSet` or EA's elements.** Two more: `team colours:` for a
 for a territory without a mission or a map picture that isn't in the scene.
 
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests cover the groups, tabs, looks, the picker's widgets and two mods' files.
+Read from OCC's code at 4fe14bd5, whose tests cover the groups, tabs, looks, the picker's widgets and two mods' files.

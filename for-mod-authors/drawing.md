@@ -2,7 +2,7 @@
 title: How the map is drawn
 description: Where OCC finds the art for each thing your DLL names, how big it is drawn, the order things are drawn in, team colours, movement, beams, the ground and the radar, as a mod author needs to know them.
 tags: [OCC, drawing, tilesets, draw order, team colours, CNCRATEAMCOLORS.XML, smoothing, beams, ground, animation, radar, shroud]
-holds_for: OCC 01af5ad1
+holds_for: OCC 4fe14bd5
 status: working
 unproven: [the order of bars, wrench and brackets among themselves in EA's client]
 ---
@@ -41,6 +41,9 @@ fences, crates, craters and bibs.
 - **To have it spill over its cell**, give it a bigger size. An object's `scale` enlarges it further, 256 being as it
   is.
 - **The draw flags place it:** centred on its position, standing on it, or with its top-left corner there.
+- **A width or height of 256 or more starts again from 0**, as in EA's client: 288 is drawn at 32, and 256 not at all.
+  For a bigger object give a smaller size and a `scale`, which is applied after this: 240 at ten times its size is drawn
+  whole.
 - **With a width or height of 0** nothing is drawn.
 
 Ground tiles always fill their cell.
@@ -65,8 +68,10 @@ From back to front:
 `OREMINE`, `LITNING` and `BEACON` have their places by name. Your own art for such things is drawn with the objects.
 
 ## Colours
-Team colours come from `CNCRATEAMCOLORS.XML`: the green in the art becomes the owner's colour. A mission can give
-[units and buildings different ones](campaign-mod.md#look).
+Team colours come from `CNCRATEAMCOLORS.XML`: the green in the art becomes the owner's colour. In a skirmish that is the
+player's colour for whatever their house owns, whichever colour number your DLL sends with it. So an effect needs only
+its owner set: EA's code sends no colour number for an animation. A mission can give [units and buildings different
+ones](campaign-mod.md#look).
 
 **Someone else's spy is drawn as one of the player's own riflemen**, an ally's too, on the map and on the radar. That is
 any infantry your DLL names `SPY` whose owner isn't the player: OCC takes `E1`'s art and the player's colour. The shapes
@@ -100,5 +105,6 @@ show static; when it says the whole radar is jammed, the map goes. The film and 
 [faction's](faction-data.md).
 
 ## How it was verified
-Read from OCC's code at 01af5ad1, whose tests cover the search, the sizes, the order, the colours, beams and the radar.
-OCC's test notes have them compared with pictures and films of EA's client.
+Read from OCC's code at 4fe14bd5, whose tests cover the search, the sizes, the order, the colours, beams and the radar.
+OCC's test notes have them compared with pictures and films of EA's client, a mod's ring of pieces sent at 288 among
+them.

@@ -2,7 +2,7 @@
 title: More art
 description: Add tileset files of your own or Tiberian Dawn's in Tilesets_Mod.xml, name terrain for new theatres, pack art in your own MEG, draw an object see-through with a ~, and read what OCC says of missing art.
 tags: [OCC, mod authors, art, Tilesets_Mod.xml, Prefix, CNCRATheaterTilesets, theatre, MEG, archive, see-through, missing art, TILEPATCHES]
-holds_for: OCC 7aa9f927
+holds_for: OCC 4fe14bd5
 status: working
 unproven: [the parts on this page run as written, a mod's own MEG in a published mod]
 ---
@@ -64,10 +64,11 @@ that, or a list of your own.
 | On screen | In the log | Cause |
 |---|---|---|
 | A see-through white box | `art: no tileset has WALL shape 3` | No tileset names that tile |
-| Nothing | Nothing | A tileset names a picture that isn't there |
+| Nothing | Nothing | A tileset names a picture that isn't there, or your DLL gives a width or height of 256 |
+| Far too small or thin | Nothing | Your DLL gives [a width or height over 256](drawing.md#how-big) |
 | Magenta ground | Nothing | The same, for a ground cell |
 | Either of the two | `art: trouble with …` | The picture is there but can't be read |
 
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests cover the search order, the prefix, both kinds of archive and the
+Read from OCC's code at 4fe14bd5, whose tests cover the search order, the prefix, both kinds of archive and the
 theatres. OCC's test notes have Tiberian Dawn's units and a theatre of its terrain drawn.

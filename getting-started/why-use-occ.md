@@ -62,7 +62,7 @@ DLL's calls [will still change](../contract/rules.md) before OCC's release.
 - **LAN and online play, co-op and chat.** OCC is for skirmishes against the computer and the campaigns.
 - **Tiberian Dawn.** It starts in EA's client as before.
 - **Controllers, Steam's achievements,** and saves shared between PCs through Steam.
-- **Custom single-player missions** and the Ant missions. Custom skirmish maps do work.
+- **Custom single-player missions.** Custom skirmish maps do work.
 
 For any of these you can [play in EA's client](installing.md#play-once-in-eas-client) and come back. Every gap we know
 of is in [What isn't in OCC yet](../playing/what-doesnt-work.md).

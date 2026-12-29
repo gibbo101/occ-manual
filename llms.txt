@@ -66,7 +66,7 @@
 - [Game speed](playing/game-speed.md): How fast OCC runs the game: the speed steps in GameConstants.xml, a mod's overrides, the tick each step gives, and where the player changes it.
 - [The pause menu](playing/pause-menu.md): What each button of the pause menu does, when it is greyed or hidden, what stops while it is open, which options act on the match being played, and how a mod gives it its own art.
 - [Saving and loading](playing/saves.md): Quick saves and named saves, where OCC keeps them, when a save stops loading, which of EA's client's saves OCC loads, and what your DLL is asked to do.
-- [Campaigns](playing/campaigns.md): What follows a won or lost mission, when a mission's films play and what the DLL hears of them, lines shown at set times, how one mission's units and timer reach another, and where progress is kept.
+- [Campaigns](playing/campaigns.md): What follows a won or lost mission, when a mission's films play and what the DLL hears of them, lines shown at set times, how to find the Ant missions, how one mission's units and timer reach another, and where progress is kept.
 - [Custom and Workshop maps](playing/custom-maps.md): Where OCC finds .mpr maps (the player's folder, each mod's Data/Maps, the Workshop), which are left out or red and why, maps over 128 cells, and what your DLL is asked.
 - [Music](playing/music.md): Which music event OCC plays where, in the Remastered, Classic or Bonus set; where tracks are found; the volumes; the jukebox; and a mod's own loading-screen and faction music.
 - [Tooltips](playing/tooltips.md): The boxes OCC shows where the pointer rests: a cameo's name, key, cost, power, build time and description; an object's name on the map; the buttons and the power meter; and where a mod's own words come from.
