@@ -48,9 +48,10 @@ own elements of `Campaigns_Mod.xml` only [`--check`](../for-mod-authors/check-yo
 - **Only `&amp;`, `&lt;`, `&gt;`, `&quot;` and `&apos;`** are turned into their characters. Type any other as itself.
 - **Element and attribute names** count in any case in the six files that only OCC reads. In EA's, write them as the
   game's own file does.
-- **Write a name exactly as it stands where it is defined.** Case counts for mouse pointers, team colours, `RedAlert` in
-  `ExternalGameID` and the widgets of a scene, and for a name your DLL returns. It doesn't for files, textures, sound
-  events, factions, campaigns, missions, instances, pages and `true`.
+- **Write a name exactly as it stands where it is defined.** Case counts for mouse pointers (but not in
+  `WeaponPointers_Mod.xml`), team colours, `RedAlert` in `ExternalGameID` and the widgets of a scene, and for a name
+  your DLL returns. It doesn't for files, textures, sound events, factions, campaigns, missions, instances, pages and
+  `true`.
 - **Write a scene as `Art/GUI/MyMod/Page.bui`,** with the extension. Without `Art/GUI/` its folders are dropped, and OCC
   looks for `Data/ART/GUI/Page.bui`. Only a `Value` in `GUIFileNames` may leave out both.
 - In the files only OCC reads, a text is a text ID or plain words, except where a page says otherwise.

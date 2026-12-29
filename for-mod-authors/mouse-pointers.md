@@ -17,6 +17,19 @@ You want a pointer that EA's client doesn't have, or another one at some places.
 chooses from it by itself, so a mod there [repaints an unused pointer and patches the
 choice](https://gibbo101.github.io/remastered-modding-field-manual/clientg-ram/cursors-of-your-own).
 
+## Which to use
+| You want | Use | Needs a DLL of your own |
+|---|---|---|
+| A pointer for a superweapon of the game's, the same everywhere on the map | [`WeaponPointers_Mod.xml`](#a-pointer-for-each-superweapon) | No |
+| The same for a weapon your DLL adds | The same file | Yes, and it has to be the one that plays |
+| A pointer that changes with the cell, such as for out of range | [`OCC_Get_Pointer`](#choose-one-by-cell) | Yes |
+| A pointer that goes by what is selected or by the match | `OCC_Get_Pointer` | Yes |
+| A pointer for your sidebar button | [The button's own `pointer`](sidebar-buttons.md), and `OCC_Get_Pointer` if it changes | Yes |
+| One of the game's pointers redrawn wherever it shows | [An entry with its name](#add-pointers) in `MOUSEPOINTERS.XML` | No |
+
+**With both the file and the call,** the DLL has the last word: it is told the file's pointer, and can keep it or name
+another.
+
 ## Add pointers
 Give each an entry, with any name, in your `Data/XML/MOUSEPOINTERS.XML`. In OCC it needs only yours, as every mod's is
 laid over the game's. **EA's client reads your copy in place of the whole game's**, so a mod played in both adds its
@@ -44,12 +57,12 @@ is aimed with:
 ```xml
 <WeaponPointers>
     <Aim Weapon="9" Pointer="POINTER_PLAYER_SUPERWEAPON_AIRSTRIKE"/>
-    <Aim Weapon="40" Pointer="MY_NET_POINTER"/>
+    <Aim Weapon="50" Pointer="MY_WEAPON_POINTER"/>
 </WeaponPointers>
 ```
 
-`Pointer` is one of the game's or of a mod's. `Weapon` is the number the DLL sends as the `SuperWeaponType`. The 40 here
-is a weapon of your own DLL's, so leave that line out in a mod without one.
+`Pointer` is one of the game's or of a mod's. `Weapon` is the number the DLL sends as the `SuperWeaponType`. The 50 here
+is made up, for a weapon of your own DLL's. Leave that line out in a mod without one.
 
 | | | | |
 |---|---|---|---|
@@ -63,6 +76,11 @@ is a weapon of your own DLL's, so leave that line out in a mod without one.
 - **2 to 12 are the game's,** and any mod can name a pointer for them. **From 13 on** only the mod whose DLL plays can.
 - **Give a weapon of your own its own number.** One sent as the spy plane's 9 shares the spy plane's pointer. 0 and 1
   mean no weapon and an unknown one, and can't have a pointer.
+- **Where two entries name one weapon** the first counts, that of the [lower mod on the Mods
+  page](how-mods-load.md#the-order) before the others'.
+- **An entry OCC can't use** is left out, and the next one for that weapon counts. The log and [the
+  check](check-your-mod.md) give its line and what is wrong: a misspelt name, a pointer no file has, or a weapon that
+  isn't yours to name.
 - **Weapons you leave out** keep the game's: a pointer of their own for 2, 3, 4, 6 and 12, and for all others the plain
   crosshair.
 
@@ -104,7 +122,8 @@ In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_get_poi
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the file. At the same commit a mod's file was read in OCC started
-through Steam, and in another run gave the atom bomb its pointer. [The check](check-your-mod.md) read the file above.
+through Steam, and in another run gave the atom bomb its pointer, over
+open map and over a building. [The check](check-your-mod.md) read the file above.
 Before the call had this name and form, OCC's test notes have Tiberian Factions' DLL naming pointers of its own in and
 out of a weapon's range, and over a vehicle to be picked up. The code above has been built with OCC's header, but not
 run in this form.
