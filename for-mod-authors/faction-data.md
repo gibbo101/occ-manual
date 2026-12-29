@@ -2,7 +2,7 @@
 title: Your factions, text and art in data
 description: A small example mod for OCC in four data files, then what each can hold - a faction's crest, name, match scene, radar pictures and announcer lines in Factions_Mod.xml, a look the player picks through OCC_Get_Faction_Data, text in any .csv, and more tileset files, Tiberian Dawn's among them, in Tilesets_Mod.xml.
 tags: [OCC, mod authors, example mod, Factions_Mod.xml, FACTIONS.XML, crest, EVA, SFXMap, ScoreBarSet, score screen, RadarOnSheet, RadarStaticSheet, radar, ANIM_RADARON, mission timer, OCC_Get_Faction_Data, ModText.csv, Tilesets_Mod.xml]
-holds_for: OCC e3eba797
+holds_for: OCC a0da2e33
 status: working
 unproven: [a DLL's own answer for ScoreBarSet or the radar's sheets, a mod's own TEXTURELIBRARY.GTL entry, a faction's radar film as the radar comes up, the example in EA's client, the example's quit line by ear (the log only), listed effects and overlays on screen, a mod's own timer art in a match]
 ---
@@ -139,7 +139,7 @@ choose Restart Now and pick Spain in the lobby. If the match opens in the 1996 g
 
 ## A faction's look: `Data/XML/Factions_Mod.xml`
 The file has the format of the game's own `FACTIONS.XML` and holds only what you change. Its entries go by
-lobby country:
+lobby country, or by the name of [a faction your DLL adds](own-factions.md):
 
 | `Faction3` | `Faction4` | `Faction5` | `Faction6` | `Faction7` | `Faction8` | `Faction9` | `Faction10` |
 |---|---|---|---|---|---|---|---|
@@ -148,8 +148,9 @@ lobby country:
 | Field | What it sets | Left out |
 |---|---|---|
 | `LargeIconName` | The crest over the radar: a loose texture in `Data/ART/TEXTURES/SRGB`, or a region of the UI atlas as in the example | The scene's own logo |
-| `ObjectNameTextID` | The name under the crest, in the scenes that show one | The country's name |
+| `ObjectNameTextID` | The name under the crest, in the scenes that show one, and on the sidebar of [classic graphics](../playing/classic-graphics.md) as far as the old font has its letters | The country's name |
 | `SmallIconName` | The icon in the lobby, the player list and the score screen | The country's flag |
+| `Tooltip` | The tooltip of its row in the lobby, unless [the lobby's list](lobby-lists.md) has one | The country's |
 | `TopLevelGUIListAlt` | The match scene, its entry marked `PrimaryScene`, and the scene the match's messages are drawn in, as `FACTIONS.XML` names them | The country's scenes |
 | `SFXMap` | The faction's recordings of the lines OCC says itself, below | The stock lines |
 | `ScoreBarSet` | The art of the faction's bars on a skirmish's score screen, below | Red for the Soviet countries, yellow for the rest |
@@ -270,19 +271,23 @@ OCC_API int32_t OCC_CALL OCC_Get_Faction_Data(int32_t house, const char* field, 
 
 It needs [`OCC_Contract`](../contract/occ-exports.md#the-header) beside it, and the header `occ_mod.h` from there.
 
-OCC asks for one field at a time, as each match loads:
+OCC asks for one field at a time, most of them as each match loads:
 
 | Field | Asked for | Your answer |
 |---|---|---|
-| `Faction` | A mission, with the house the player has in it, 0 for Spain to 9 for Bad Guy | Whose look it has, such as `Faction4` |
-| `SceneName` | The country whose look the match has, 0 for Spain to 7 for Turkey | The match scene, such as `Art/GUI/MY_Tactical.bui` |
+| `Faction` | A mission, with the house the player has in it, 0 for Spain to 9 for Bad Guy | Whose look it has, such as `Faction4`, or a faction of your own by its name |
+| `SceneName` | The faction whose look the match has, 0 for Spain to 7 for Turkey, or [your own](own-factions.md) by its number | The match scene, such as `Art/GUI/MY_Tactical.bui` |
 | `LargeIconName`, `ObjectNameTextID`, `RadarOnSheet`, `RadarStaticSheet` | The same | As in the file |
+| `DialogBox` | The same | The scene of the match's message boxes, such as `MyMod/MyBox` |
+| `SFXMap.` with a code after it, such as `SFXMap.BCT1` | The same, for each of [the nine lines](#the-announcers-own-lines) | A sound event |
+| `SmallIconName`, `ObjectNameTextID`, `Tooltip` | Every faction, once, as OCC starts, for the lobby | As in the file |
 | `UnitTeamColor`, `StructureTeamColor` | Every house from 0 to 11 | A name from `CNCRATEAMCOLORS.XML` |
-| `ScoreBarSet` | All eight countries, as a skirmish ends | As in the file |
+| `ScoreBarSet` | Every faction, as a skirmish ends | As in the file |
 
 A setting on a [settings page](settings-page.md) can name the match scene without any code, and comes before the DLL.
 Your answer comes before every file's, but for the colours a campaign's own [`TeamColours`](campaign-mod.md#look) give.
-Return 0 for a field you leave to the files, and for any you don't know, as OCC may ask for more later.
+Return 0 for a field you leave to the files, and for any you don't know, as OCC may ask for more later. A 0 can't make a
+line silent; an empty value in the file can.
 
 ## Text: any `.csv` under `Data`
 OCC reads the same files as EA's client, merged by text ID across every mod, in the [player's
@@ -333,7 +338,7 @@ OCC skips what it can't use and falls back to the next source. `occ_client.log`,
 A tileset file that isn't there, or won't read, has a line with its name.
 
 ## How it was verified
-Checked against OCC's code at e3eba797, whose tests cover the entries by country, which mod's value wins, the DLL's
+Checked against OCC's code at a0da2e33, whose tests cover the entries by country, which mod's value wins, the DLL's
 answers, the path rules and the rows of text. OCC's test notes have the example above built from this page's own blocks
 and run with the stock DLL, both ways it describes: the vehicle, crest and name showed, and the log named the quit line.
 The radar's example and a `RadarStaticSheet` were run the same way. Those runs were on earlier builds. Tiberian

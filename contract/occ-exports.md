@@ -1,10 +1,10 @@
 ---
 title: "The calls OCC adds"
-description: "Exact reference for the twelve functions a game DLL can export for OCC and the three requests it can take - the header to copy, signatures, struct layouts, when each is called, allowed values, and what OCC does with a wrong or missing answer."
-tags: [OCC, contract, occ_mod.h, OCC_Contract, OCC_Get_Requests, OCC_Get_Pointer, OCC_Get_Marks, OCC_Get_Cell_Action, OCC_Get_Map_Tools, OCC_Get_Faction_Data, OCC_Set_AI_Levels, OCC_Get_Key_Commands, OCC_Handle_Command, OCC_Get_Add_On, OCC_Handle_Add_On_Request, CNC_Get_Extensions, exports]
-holds_for: OCC d40584d7
+description: "Exact reference for the thirteen functions a game DLL can export for OCC and the three requests it can take - the header to copy, signatures, struct layouts, when each is called, allowed values, and what OCC does with a wrong or missing answer."
+tags: [OCC, contract, occ_mod.h, OCC_Contract, OCC_Get_Requests, OCC_Get_Pointer, OCC_Get_Marks, OCC_Get_Cell_Action, OCC_Get_Map_Tools, OCC_Get_Factions, OCC_Get_Faction_Data, OCC_Set_AI_Levels, OCC_Get_Key_Commands, OCC_Handle_Command, OCC_Get_Add_On, OCC_Handle_Add_On_Request, CNC_Get_Extensions, exports]
+holds_for: OCC a0da2e33
 status: built, only partly played
-unproven: ["a mark that moves with an object or has a team colour", "OCC_Get_Cell_Action answering an order on a large map", "a DLL that lists more than one map tool"]
+unproven: ["OCC_Get_Factions with another house than 8 in a match", "a mark that moves with an object or has a team colour", "OCC_Get_Cell_Action answering an order on a large map", "a DLL that lists more than one map tool"]
 ---
 
 > [!NOTE]
@@ -40,6 +40,7 @@ OCC_API uint32_t OCC_CALL OCC_Contract(uint32_t client_version)
 OCC_API uint32_t OCC_CALL OCC_Get_Requests(void);
 OCC_API void     OCC_CALL OCC_Set_AI_Levels(const OccAiLevels* levels);
 OCC_API void     OCC_CALL OCC_Get_Map_Tools(uint64_t player_id, OccMapTools* tools);
+OCC_API void     OCC_CALL OCC_Get_Factions(OccFactions* factions);
 OCC_API int32_t  OCC_CALL OCC_Get_Faction_Data(int32_t house, const char* field, char* answer, int32_t room);
 OCC_API int32_t  OCC_CALL OCC_Get_Pointer(const OccHeld* held, int32_t cell_x, int32_t cell_y,
                                           const char* client_pointer, char* answer, int32_t room);
@@ -74,7 +75,8 @@ You can also write the declarations by hand: [Without the header](#without-the-h
 | `OCC_Contract` | Once for each loaded copy of your DLL, before everything of EA's | No |
 | `OCC_Get_Requests`, `OCC_Get_Map_Tools` | After each start, restart and load | No |
 | `OCC_Set_AI_Levels` | As a skirmish starts or restarts, and right after a save of one is loaded | It sets the match up |
-| `OCC_Get_Faction_Data` | As a match loads, and as a skirmish ends. A field can be asked for more than once | No |
+| `OCC_Get_Factions` | Once as OCC starts, and again at each start, restart and load of a match with one of your own factions in it | No |
+| `OCC_Get_Faction_Data` | As a match loads, and as a skirmish ends. As OCC starts, the three fields the lobby shows. A field can be asked for more than once | No |
 | `OCC_Get_Pointer` | Each frame with the pointer over the playable map, or over the radar with something selected, aimed or in a mode. Not while a building is being placed, the view scrolls at the edge or by dragging, the pointer is on a list or the message bar, or the match is held or over | No |
 | `OCC_Get_Cell_Action` | The same, where the playable area has more than 16,384 cells and something is selected, over ground or an object the shroud hides | No |
 | `OCC_Get_Marks` | After each tick, and in between when what the player holds changes | No |
@@ -88,6 +90,9 @@ at moments, and in numbers, that differ from one PC to the next. Always give the
 
 **At the main menu the calls come in a copy of your DLL that never plays.** It has had `CNC_Add_Mod_Path` for each mod,
 and neither `CNC_Init` nor anything else.
+
+**As OCC starts,** `OCC_Get_Factions` and the lobby's fields come right after `OCC_Contract`, before even
+`CNC_Add_Mod_Path`. So answer them from your code, and not from a file of your mod's.
 
 ## Three frames
 | Where | Counts from | To a cell in your DLL |
@@ -213,16 +218,35 @@ round](../for-mod-authors/ai-difficulty.md).
 - **After a load** OCC gives what it noted with the save, or for a save of EA's client what it reads there. A save with
   neither gives 0 for each AI, so keep the difficulty in your save too.
 
+## OCC_Get_Factions
+Fill `factions->entries` and `factions->count`, with room for 32 today. An example, and what each number costs, are on
+[Factions of your own](../for-mod-authors/own-factions.md).
+
+| Field | |
+|---|---|
+| `name` | A name of your own: letters, digits and `_`, at most 63, starting with your mod's. Not `Random`, nor `Faction` alone or with a digit or `_` after it. Never change it |
+| `looks_like` | `Faction3` to `Faction10`, the country it is like wherever nothing else says. Without one, what [`LooksLike`](factions-xml.md#the-fields) in a file names, then the country with its number, then England |
+| `house` | 0 to 9, 11, or 20 to 31. `CNC_Set_Multiplayer_Data` gets it as `House`. With 0 to 7 it stands in that country's place |
+
+The first of two with one name or one number counts. One that can't be used is left out, and the log says why.
+
+**Give the same list every time.** If the copy that is to play lacks a faction that was picked, or has it under another
+number, the match doesn't start.
+
 ## OCC_Get_Faction_Data
-`house` is EA's number for a house, 0 for Spain to 7 for Turkey, and up to 11 for some fields. `field` is one of:
+`house` is EA's number for a house, 0 for Spain to 7 for Turkey, and up to 11 for some fields, or the number of [a
+faction of your own](#occ_get_factions). `field` is one of:
 
 | `field` | `house` | Answer |
 |---|---|---|
-| `Faction` | The player's house in a mission, 0 to 9 | `Faction3` to `Faction10`, whose look the mission has |
-| `SceneName` | The country whose look the match has, 0 to 7. In a mission that is the one you gave for `Faction`, else 3 (England) or 2 (Russia), or in the player's own missions [the map's](../for-mod-authors/faction-data.md#in-a-campaign-mission) | The match scene, such as `Art/GUI/MY_Tactical.bui` |
-| `LargeIconName`, `ObjectNameTextID`, `RadarOnSheet`, `RadarStaticSheet` | The same | As in [`Factions_Mod.xml`](../for-mod-authors/faction-data.md) |
+| `Faction` | The player's house in a mission, 0 to 9 or your own | `Faction3` to `Faction10`, or a faction of your own by its name: whose look the mission has |
+| `SceneName` | The faction whose look the match has, 0 to 7 or your own. In a mission that is the one you gave for `Faction`, else 3 (England) or 2 (Russia), or in the player's own missions [the map's](../for-mod-authors/faction-data.md#in-a-campaign-mission) | The match scene, such as `Art/GUI/MY_Tactical.bui` |
+| `LargeIconName`, `ObjectNameTextID`, `RadarOnSheet`, `RadarStaticSheet` | The same | As in [`Factions_Mod.xml`](factions-xml.md) |
+| `DialogBox` | The same | The scene of the match's message boxes, such as `MyMod/MyBox` |
+| `SFXMap.` and a line's code, such as `SFXMap.MISNLST1` | The same, once for each of [the nine codes](factions-xml.md#the-fields) | A sound event |
+| `SmallIconName`, `ObjectNameTextID`, `Tooltip` | Each of 0 to 7 and your own, as OCC starts | What the lobby shows. A name or tooltip is a text ID, or plain words that don't start with `TEXT_` |
 | `UnitTeamColor`, `StructureTeamColor` | Each house, 0 to 11. In a skirmish the players' colours stay the lobby's | A colour's name in `CNCRATEAMCOLORS.XML` |
-| `ScoreBarSet` | Each of 0 to 7 | An art set in `GUITEXTURESETS.XML` |
+| `ScoreBarSet` | Each of 0 to 7 and your own | An art set in `GUITEXTURESETS.XML` |
 
 The header has a name for each, such as `OCC_FACTION_SCENE`. Write the value to `answer`, of `room` bytes, and return 1.
 Return 0 for any other field, as more may come. Your answer comes before every `Factions_Mod.xml`. Two things come
@@ -309,6 +333,8 @@ What a compiler has to be told:
 | `OccAiLevels` | 144 | `size` 0, `count` 4, `when` 8, spare 12, `entries` 16 (8 of them) |
 | `OccMapTool` | 224 | `buildable_type` 0, `buildable_id` 4, `text_id` 8 (64), `icon` 72 (64), `pointer` 136 (64), `flags` 200, spare 204 |
 | `OccMapTools` | 1800 | `size` 0, `count` 4, `entries` 8 (8 of them) |
+| `OccFaction` | 128 | `name` 0 (64), `looks_like` 64 (32), `house` 96, spare 100 |
+| `OccFactions` | 4104 | `size` 0, `count` 4, `entries` 8 (32 of them) |
 | `OccHeld` | 32 | `size` 0, `kind` 4, `player_id` 8, `buildable_type` 16, `buildable_id` 20, `cell_x` 24, `cell_y` 28 |
 | `OccMark` | 80 | `tile` 0 (32), `frame` 32, `x` 36, `y` 40, `width` 44, `height` 48, `layer` 52, `object_type` 56, `object_id` 60, `flags` 64, `house` 68, spare 72 |
 | `OccMarks` | 40968 | `size` 0, `count` 4, `entries` 8 (512 of them) |
@@ -353,6 +379,8 @@ their names.
 | `contract: … doesn't know the command …` | You returned 0 from `OCC_Handle_Command` for a command you listed |
 | `keys:` | What was wrong with a key command, and which key each lost |
 | `key: DropSmoke at cell 40,52` | Your own command of that name was sent to you |
+| `factions: the mod's own … is house … and looks like …` | A faction you listed that counts |
+| `factions: the game DLL's faction … is left out:` | One that can't be used, and [why](../for-mod-authors/own-factions.md#when-something-doesnt-show) |
 | `factions: the game DLL gives` | An answer of `OCC_Get_Faction_Data` |
 | `mods: asked the game DLL to … its add-on` | A request was sent, and whether you could start on it. A look again isn't logged |
 
@@ -366,9 +394,10 @@ OCC is a 32-bit Red Alert client without multiplayer today. If that changes:
 None of the three is promised.
 
 ## How it was verified
-Read from OCC's code and header at d40584d7. The header checks each struct's size as it is compiled, and OCC's tests
+Read from OCC's code and header at a0da2e33. The header checks each struct's size as it is compiled, and OCC's tests
 cover the calls, their limits, the marks, the key commands and the lines in the log. Before the calls had these names
 and forms, deploy, camera, the map tools, the pointer, the AIs' difficulties and the add-ons were each used in OCC. For
 this manual the declarations and the sizes and places in the table were compiled against the header. In the new form
-marks, the pointer, key commands and the AIs' difficulties have been played so far, also after a restart and a load. No
-mark that moves with an object or has a team colour has been seen in a match.
+marks, the pointer, key commands and the AIs' difficulties have been played so far, also after a restart and a load, and
+so has a faction of a DLL's own as house 8. No mark that moves with an object or has a team colour has been seen in a
+match.

@@ -2,7 +2,7 @@
 title: How mods load and merge
 description: Which of the loaded mods supplies the game DLL, the order OCC searches mods in, which files merge entry by entry and which come whole from one mod, and where art and sound are looked for.
 tags: [OCC, mod authors, load order, load_order, merge, override, CCDATA, Factions_Mod.xml, ModText.csv, MEG, winning mod]
-holds_for: OCC e3eba797
+holds_for: OCC a0da2e33
 status: working
 unproven: [every kind of file with two mods in a run]
 ---
@@ -35,7 +35,7 @@ Your DLL gets each remaining mod's `CCDATA` through `CNC_Add_Mod_Path`, the winn
 | File | How |
 |---|---|
 | Any `.csv` under `Data` | Row by row. For one text ID the winning mod's row counts |
-| `Data/XML/Factions_Mod.xml` | Field by field, by country; sounds and scenes entry by entry |
+| `Data/XML/Factions_Mod.xml` | Field by field, by faction; sounds and scenes entry by entry |
 | `Data/XML/Campaigns_Mod.xml` | All are read, and each mod's groups are added. [More on two mods](#two-mods-with-campaigns) |
 | `Data/XML/Tilesets_Mod.xml` | The lists are joined, the winning mod's first |
 | `Data/XML/MapFades_Mod.xml`, `WeaponPointers_Mod.xml` | The lists are joined, the winning mod's first |
@@ -83,5 +83,5 @@ started. On the Mods page, a mod's tooltip says with which others it shares file
 through a list aren't counted.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the order, the rule for the DLL, and each merged file with two mods
+Read from OCC's code at a0da2e33, whose tests cover the order, the rule for the DLL, and each merged file with two mods
 or more. OCC's test notes have Tiberian Factions run with an art mod over it.

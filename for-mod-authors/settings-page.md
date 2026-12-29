@@ -2,7 +2,7 @@
 title: A settings page
 description: Let players change your mod's settings on a page of its own - Pages_Mod.xml, the scene and its widget names, the .ini file your DLL reads, and the settings OCC carries out itself.
 tags: [OCC, mod authors, settings, Pages_Mod.xml, ModPages, SettingsPage, ini, SidebarScene, PowerMeter, Music, my-mod]
-holds_for: OCC e3eba797
+holds_for: OCC a0da2e33
 status: working
 unproven: [a DLL outside OCC's tests reading the file, a mod other than Tiberian Factions using it]
 ---
@@ -114,7 +114,7 @@ A choice can name one of these, and your DLL has nothing to do:
 | `Music="MY_MARCHES"` | Plays the event `RAR_MY_MARCHES` in skirmishes. The whole name works too. `NeedsTrack` names files it needs |
 
 For the first and the last, the setting says for whom: `Factions="Faction6; Faction10"`, which is
-England and Turkey. [All eight](faction-data.md).
+England and Turkey. [All eight](faction-data.md), and [your DLL's own](own-factions.md) by their names.
 
 ## When something doesn't show
 `mod pages:` lines in the log say what the file got wrong, by its line, and what the scene lacks. [Check your
@@ -122,5 +122,5 @@ mod](check-your-mod.md) says it without a start. A page that
 lacks something has no Settings button.
 
 ## How it was verified
-Read from OCC's code and its example at e3eba797, whose tests read the example's own files. OCC's test notes have a page
+Read from OCC's code and its example at a0da2e33, whose tests read the example's own files. OCC's test notes have a page
 of Tiberian Factions' used, and the example's main menu. The example's settings page hasn't been run for this page.

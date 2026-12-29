@@ -2,7 +2,7 @@
 title: How OCC drives your DLL
 description: The calls OCC makes to a Red Alert game DLL, in order - loading, setting up, starting a match, each tick and its round of states, loading a save on a fresh copy - with the exports it needs and the optional ones.
 tags: [OCC, game DLL, CNC_Init, CNC_Advance_Instance, CNC_Get_Game_State, InstanceServerG, state round, exports, tick, save, globals, fresh copy, memory]
-holds_for: OCC e3eba797
+holds_for: OCC a0da2e33
 status: working
 unproven: [a save loaded on a fresh copy in a match played by hand]
 ---
@@ -21,6 +21,7 @@ that offer them. But everything happens in **one program**: your DLL, the drawin
 
 ## Loading
 **OCC loads your DLL as it starts, before the menu,** so `DllMain` and what your globals do as they are made run there.
+It then asks for [factions of your own](occ-exports.md#occ_get_factions), if you offer the call.
 The first match usually plays on that copy. Close OCC before you put a new build of the DLL in its place.
 
 **Each later match, each restart and each load of a save runs on a fresh copy of your DLL.** The old copy is unloaded
@@ -74,8 +75,9 @@ development build.
 4. `CNC_Config`. For a skirmish every one of its multipliers for difficulty, the `Bias` fields, is at 1. For a mission
    they are EA's, [for the player's own house](../for-mod-authors/ai-difficulty.md#what-ai-difficulty-does-by-itself).
 5. The match itself:
-   - **A skirmish:** `CNC_Set_Multiplayer_Data`, then `CNC_Start_Instance_Variation` with `GAME_GLYPHX_MULTIPLAYER`, or
-     `CNC_Start_Custom_Instance` for an `.mpr`. Then OCC's own `OCC_Set_AI_Levels`, if you offer it.
+   - **A skirmish:** OCC's own `OCC_Get_Factions`, if one of your factions plays. `CNC_Set_Multiplayer_Data`, then
+     `CNC_Start_Instance_Variation` with `GAME_GLYPHX_MULTIPLAYER`, or `CNC_Start_Custom_Instance` for an `.mpr`. Then
+     OCC's own `OCC_Set_AI_Levels`, if you offer it.
    - **A campaign's mission:** `CNC_Restore_Carryover_Objects`, if units were carried over, then
      `CNC_Start_Instance_Variation` with the mission's house, its map file and `GAME_NORMAL`. If your DLL refuses that
      house, the same again with a side any DLL can start: Greece for a mod's campaign. Then `CNC_Start_Mission_Timer`,
@@ -203,5 +205,5 @@ megabytes can still run out.
 - What matches take in all is on [How OCC compares with EA's client](../getting-started/beside-eas-client.md#memory).
 
 ## How it was verified
-Read from OCC's code at e3eba797 (`src/host`), whose tests check the order of a start, a load and a round, which late
+Read from OCC's code at a0da2e33 (`src/host`), whose tests check the order of a start, a load and a round, which late
 ticks are played and dropped, and what goes when room is low. The advice for your code follows from that order.

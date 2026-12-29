@@ -2,7 +2,7 @@
 title: Saving and loading
 description: Quick saves and named saves, where OCC keeps them, when a save stops loading, which of EA's client's saves OCC loads, and what your DLL is asked to do.
 tags: [OCC, save, load, quick save, CNC_Save_Load, occ_saves, UI_LoadGame, UI_SaveGamePopup, EA's saves, save_game, .sav, OverrideMapName]
-holds_for: OCC d40584d7
+holds_for: OCC a0da2e33
 status: working
 unproven: [a save loaded on a fresh copy in a match played by hand, a skirmish saved in EA's client, a mod's own Load or Save scene, a save taken to another PC]
 ---
@@ -23,9 +23,10 @@ stops working.
 - **The pause menu's Save** asks for a name. It asks again before it replaces a save.
 - **Load** is in the pause menu, on the main menu and in the question after a lost mission.
 
-**On the Load screen** a mission's save is called Allied or Soviet Campaign by the country you played, and GDI or Nod
-Campaign where the mission names one of those. **Introduction** plays its opening films, and shows only for a mission
-that has any. A long mission name is in smaller letters, so that it fits.
+**On the Load screen** a save's row has the colour of the side you played. A mission's save is called Allied or Soviet
+Campaign by the country you played, or by the look of [a mod's own faction](../for-mod-authors/own-factions.md), and GDI
+or Nod Campaign where the mission names one of those. **Introduction** plays its opening films, and shows only for a
+mission that has any. A long mission name is in smaller letters, so that it fits.
 
 Saving needs a DLL with `CNC_Save_Load` and exactly one human in the match. With too little space left on the drive OCC
 saves nothing and says so.
@@ -82,7 +83,7 @@ Name a scene under `GUIFileNames` in **`Faction5`'s entry** of `Factions_Mod.xml
 is played: `RA/RA_UI_LoadGame` for Load and `RA/RA_UI_SaveGamePopup` for Save.
 
 ## How it was verified
-Read from OCC's code at d40584d7, whose tests cover the notes, the fresh copy, damaged and cut-off saves, a full drive,
+Read from OCC's code at a0da2e33, whose tests cover the notes, the fresh copy, damaged and cut-off saves, a full drive,
 and which map, mods and DLL a save needs. From before saves were loaded on a fresh copy, OCC's test notes have
 skirmishes and missions saved and loaded from each place, one loaded from inside another, and a mission saved by EA's
 client loaded, with EA's files unchanged afterwards. A skirmish saved in EA's client has only been tried with one made

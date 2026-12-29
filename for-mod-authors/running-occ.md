@@ -2,7 +2,7 @@
 title: Running OCC by hand
 description: Start OCC from a command line to try a mod's DLL - the command, the few settings a mod author uses, going straight into a skirmish, the log, and every other OCC_ setting in one table.
 tags: [OCC, command line, settings, log, occ_client.log, occ_settings.ini, OCC_MODS, OCC_MENU, OCC_WINDOW]
-holds_for: OCC e3eba797
+holds_for: OCC a0da2e33
 status: working
 unproven: []
 ---
@@ -62,7 +62,7 @@ Each is an environment variable, read once as OCC starts. For OCC started throug
 | `OCC_DOCUMENTS=folder` | Keep settings, progress and saves here in place of `Documents\CnCRemastered`. A whole path, such as `C:\Test`; with any other nothing is kept. **Set it for every test, so your own files are left alone** |
 | `OCC_WINDOW=WxH` | A window of that size, 640x400 or larger |
 | `OCC_MOVIES=0` | No films |
-| `OCC_HOUSE=n` | Without the menu, your country: 0 Spain, 1 Greece, 2 USSR, 3 England, 4 Ukraine, 5 Germany, 6 France, 7 Turkey. With it, the faction the lobby opens with |
+| `OCC_HOUSE=n` | Without the menu, your country: 0 Spain, 1 Greece, 2 USSR, 3 England, 4 Ukraine, 5 Germany, 6 France, 7 Turkey. With it, the faction the lobby opens with. [One of the DLL's own](own-factions.md) goes by its number too |
 | `OCC_SHROUD=0` | No shroud, and every object drawn |
 
 ## The log
@@ -133,5 +133,5 @@ fresh.
 | `OCC_THEN_STOCK=0` | Turn off, on the Mods page, closes OCC without opening EA's game picker |
 
 ## How it was verified
-Read from OCC's code at e3eba797. The settings are the ones its programs look up. OCC's test notes have runs with most
+Read from OCC's code at a0da2e33. The settings are the ones its programs look up. OCC's test notes have runs with most
 of them.

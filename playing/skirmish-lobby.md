@@ -2,7 +2,7 @@
 title: The skirmish lobby
 description: "How to set up a skirmish in OCC: adding computer players, factions, colours, teams and starts, the four game modes, what the rules do, and what is kept for the next time."
 tags: [OCC, players, skirmish, lobby, AI, difficulty, team, start, game mode, bases off, capture the flag, credits, starting units]
-holds_for: OCC d40584d7
+holds_for: OCC a0da2e33
 status: working
 unproven: []
 ---
@@ -23,7 +23,7 @@ The lobby opens with you and one Medium computer player.
 |---|---|
 | Add a computer player | Add AI, or pick a difficulty in the name list of an open row |
 | Change its difficulty, or remove it | Its name list: Easy, Medium, Hard, or kick |
-| Pick a faction | The faction's list. Random picks one of the countries as the match starts |
+| Pick a faction | The faction's list. Random picks one of those listed as the match starts |
 | Pick a colour | One that nobody else has |
 | Make a team | Give the players the same number, 1 to 8. Random gives a number that nobody else has |
 | Pick a start | Click it on the map's picture. A free one goes to the next player without a start, in turn. A taken one becomes free again |
@@ -34,7 +34,9 @@ The lobby opens with you and one Medium computer player.
   puts all starts back to random.
 - **What a difficulty does** is up to the mod: [with the game alone,
   nothing](../for-mod-authors/ai-difficulty.md#what-ai-difficulty-does-by-itself).
-- **A mod can change** [which factions and colours are there](../for-mod-authors/lobby-lists.md).
+- **A mod can change** [which factions and colours are there](../for-mod-authors/lobby-lists.md), and [add factions of
+  its own](../for-mod-authors/own-factions.md). Yours is remembered by its name: without the mod you have the country
+  you had before, and with it again the mod's faction.
 
 ## The maps
 Official has the game's maps and those that mods add to them, sorted by name, climate, size or players with a click on
@@ -62,4 +64,4 @@ The first time, OCC takes the kept ones from EA's client. Quickmatch, Join, Host
 OCC yet](what-doesnt-work.md).
 
 ## How it was verified
-Read from OCC's code at d40584d7, whose tests cover the rows, the lists, the starts, the modes and what is kept.
+Read from OCC's code at a0da2e33, whose tests cover the rows, the lists, the starts, the modes and what is kept.

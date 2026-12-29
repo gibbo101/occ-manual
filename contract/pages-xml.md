@@ -2,7 +2,7 @@
 title: "Pages_Mod.xml"
 description: "Every element and attribute of Pages_Mod.xml, for a settings page, a list of add-ons, and the lobby's factions, colours and tabs of maps, every widget of the page's scene, and the rules of the file the choices are kept in."
 tags: [OCC, contract, Pages_Mod.xml, SettingsPage, OneByOne, MenuButton, widgets, ini, AddOns, AddOn, Lobby, Factions, Colours, MapTabs, MapTab, MapGroup]
-holds_for: OCC e3eba797
+holds_for: OCC a0da2e33
 status: working
 unproven: []
 ---
@@ -43,7 +43,7 @@ The outer element is `ModPages`. Texts are text IDs or plain words. [`AddOns`](#
 | | `NeedsSection`, `NeedsKey`, `NeedsValue` | The choice that another setting of the same file must be on | No need |
 | | `NeedsMod` | Mods, `;` between them; one is enough. Each by its folder or by the `name` in its `ccmod.json`. `>= 1.2` after a name asks for `version_high` 1 and `version_low` 2 or newer. Both numbers are needed, and 1.10 is newer than 1.9 | No need |
 | | `NeedsText` | Why it can't be used now | OCC's own words |
-| | `Factions` | `Faction3` to `Faction10`, `;` between them | Its `SidebarScene` and `Music` do nothing |
+| | `Factions` | `Faction3` to `Faction10`, or names of [your DLL's own](../for-mod-authors/own-factions.md), `;` between them | Its `SidebarScene` and `Music` do nothing |
 | `Choice` | `Value` | What the file holds. Different for each choice | Empty |
 | | `Text` | Text | The setting is left out |
 | | `About` | What it does | None |
@@ -132,15 +132,17 @@ One `Lobby` in `ModPages`, with one `Factions` and one `Colours` in it:
 | Element | Attribute | Type | Left out |
 |---|---|---|---|
 | `Factions` | `Width` | 1 to 8, how many times its own width the open list is | 1 |
+| | `Rows` | 1 to 40, how many rows the open list shows before it scrolls | As many as the scene has room for, nine in the game's |
 | `Heading` | `Text` | Text in a row over the factions after it. Not shown without one | The heading is left out |
-| `Faction` | `Name` | `Faction3` to `Faction10`, or `Random`, each once | The row is left out |
-| | `Tooltip` | Text | The country's own, `TEXT_FACTION_BONUS_…` |
+| `Faction` | `Name` | `Faction3` to `Faction10`, one of [your DLL's own](../for-mod-authors/own-factions.md), or `Random`, each once | The row is left out |
+| | `Tooltip` | Text | The one that the DLL or [`Factions_Mod.xml`](factions-xml.md) gives, or else the country's own, `TEXT_FACTION_BONUS_…` |
 | | `NeedsMod` | As a setting's. Without the mod there is no row | No need |
-| | `Instead` | The faction it plays as while it has no row, which another mod may list | The first country listed |
+| | `Instead` | The faction it plays as while it has no row, which another mod may list | The first faction listed |
 | `Unlisted` | `Name`, `Instead` | A faction that has no row, unless a mod before yours lists it, and what it plays as | As above |
 | `Colour` | `Name` | `MULTI1` to `MULTI8`, each once | The colour is left out |
 
-- **Left out whole, or with no country left,** `Factions` gives the game's list. So does `Colours` with no colour in it.
+- **Left out whole, or with no faction left,** `Factions` gives the game's list. So does `Colours` with no colour in it.
+- **A faction your DLL adds** has a row without being named here, after the last faction. `Unlisted` keeps it off.
 - **No more can play** than there are colours.
 
 ## Tabs of maps
@@ -195,6 +197,6 @@ Factions and colours are one list too: [how they are joined](../for-mod-authors/
 - `mod settings:` names what each match took.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
+Read from OCC's code at a0da2e33, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
 lobby's lists and the tabs of maps. OCC's test notes have each used or seen with small mods. The Help button opened a
 small mod's add-ons from the game's own main menu.

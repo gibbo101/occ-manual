@@ -2,7 +2,7 @@
 title: "Why use OCC?"
 description: "What OCC does better than EA's client, for players and for mod authors, and what it doesn't do yet."
 tags: [OCC, EA's client, players, mod authors, comparison, features]
-holds_for: OCC e3eba797
+holds_for: OCC a0da2e33
 status: working
 unproven: [final figures for loading times and memory]
 ---
@@ -50,6 +50,7 @@ Much of what used to need such a patch is built in, set in a data file or by you
 | [A settings page](../for-mod-authors/settings-page.md) for your mod | Data files |
 | [A list of its add-ons](../for-mod-authors/add-ons.md), with a notice in the menu | Data files, and the DLL for one it makes |
 | [A faction's crest, name, sidebar and announcer](../for-mod-authors/faction-data.md) | Data files, or the DLL |
+| [Factions of your own](../for-mod-authors/own-factions.md) beside the eight countries | The DLL |
 | [Factions and colours](../for-mod-authors/lobby-lists.md) the lobby offers, and [tabs](../for-mod-authors/skirmish-maps.md#tabs-and-headings) for its maps | A data file |
 | [Mouse pointers of your own](../for-mod-authors/mouse-pointers.md) | The DLL, or a data file for superweapons |
 | [Keys and commands of your own](../for-mod-authors/key-commands.md) on the Bindings page | The DLL |
@@ -71,5 +72,5 @@ For any of these you can [play in EA's client](installing.md#play-once-in-eas-cl
 of is in [What isn't in OCC yet](../playing/what-doesnt-work.md).
 
 ## How it was verified
-Gathered from the pages linked here, OCC's code at e3eba797 and its own list of differences from EA's client. Each
+Gathered from the pages linked here, OCC's code at a0da2e33 and its own list of differences from EA's client. Each
 linked page says how it was checked.
