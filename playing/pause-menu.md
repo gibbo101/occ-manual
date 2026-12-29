@@ -2,7 +2,7 @@
 title: The pause menu
 description: What each button of the pause menu does, when it is greyed or hidden, what stops while it is open, which options act on the match being played, and how a mod gives it its own art.
 tags: [OCC, pause menu, Escape, Options, Restart, Quit, Save, Load, TacticalPauseMenu, GUIFileNames, UI_GameOptionsConsolidated]
-holds_for: OCC e3eba797
+holds_for: OCC d40584d7
 status: working
 unproven: [the menu with two humans or more, a Restart the DLL refuses, a mod's own pause menu or Options scene]
 ---
@@ -56,6 +56,6 @@ Name a scene under `GUIFileNames` in `Factions_Mod.xml` or `FACTIONS.XML`: `Tact
 scene holds two whole menus, `ALLIED` and `SOVIET`, and OCC shows the one for the player's side.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover which buttons show, the questions and what each page may change.
+Read from OCC's code at d40584d7, whose tests cover which buttons show, the questions and what each page may change.
 OCC's test notes have the menu, every Options page, Save, Restart and Quit used over skirmishes and missions of both
 sides. Two humans and a refused Restart are covered by tests alone.

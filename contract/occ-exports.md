@@ -2,7 +2,7 @@
 title: "The calls OCC adds"
 description: "Exact reference for the twelve functions a game DLL can export for OCC and the three requests it can take - the header to copy, signatures, struct layouts, when each is called, allowed values, and what OCC does with a wrong or missing answer."
 tags: [OCC, contract, occ_mod.h, OCC_Contract, OCC_Get_Requests, OCC_Get_Pointer, OCC_Get_Marks, OCC_Get_Cell_Action, OCC_Get_Map_Tools, OCC_Get_Faction_Data, OCC_Set_AI_Levels, OCC_Get_Key_Commands, OCC_Handle_Command, OCC_Get_Add_On, OCC_Handle_Add_On_Request, CNC_Get_Extensions, exports]
-holds_for: OCC e3eba797
+holds_for: OCC d40584d7
 status: built, only partly played
 unproven: ["a mark that moves with an object or has a team colour", "OCC_Get_Cell_Action answering an order on a large map", "a DLL that lists more than one map tool"]
 ---
@@ -161,10 +161,13 @@ A mark is a picture on the map that only this player sees, always under the shro
 | `tile` | A tile's name in a tileset, such as one of [your own](../for-mod-authors/faction-data.md#art-dataxmltilesets_modxml), at most 31 characters. A name no tileset has shows as a labelled box |
 | `frame` | Its frame |
 | `x`, `y` | The mark's middle, 24 to a cell |
-| `width`, `height` | The size of the art's whole canvas, 24 to a cell. Both 0: the art's own size, 128 pixels to a cell |
+| `width`, `height` | The size of the art's whole canvas, 24 to a cell. Both 0: the art's own size, 128 pixels to a cell. Give the size of art over 16 cells across, or it may show late or not at all |
 | `layer` | 0 on the ground: over the placement grid, under every object but the ore mine. 1 over what stands on the ground, under aircraft. 2 over every object and beam, under the health bars |
 | `object_type`, `object_id` | An object the mark moves along with, by its type and ID in EA's object list. Type 0 for none. Give `x` and `y` for where the object is as of the last tick |
 | `flags`, `house` | Flag 1 draws it in the team colour of `house`, which is EA's number: 12 to 19 for a skirmish's players |
+
+OCC asks for a mark's art 8 cells before the mark comes into view, and draws the mark while any of its art is in it. One
+without a size counts as 16 cells across for this.
 
 A mark with an unknown layer or an impossible frame is left out, and the log says so.
 
@@ -363,7 +366,7 @@ OCC is a 32-bit Red Alert client without multiplayer today. If that changes:
 None of the three is promised.
 
 ## How it was verified
-Read from OCC's code and header at e3eba797. The header checks each struct's size as it is compiled, and OCC's tests
+Read from OCC's code and header at d40584d7. The header checks each struct's size as it is compiled, and OCC's tests
 cover the calls, their limits, the marks, the key commands and the lines in the log. Before the calls had these names
 and forms, deploy, camera, the map tools, the pointer, the AIs' difficulties and the add-ons were each used in OCC. For
 this manual the declarations and the sizes and places in the table were compiled against the header. In the new form

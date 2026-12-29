@@ -2,7 +2,7 @@
 title: "Missions of your own"
 description: "Where a single-player mission you made or subscribed to goes, what makes a map a mission, and what happens at Restart, a win, a loss and a load."
 tags: [OCC, custom mission, SoloMission, .mpr, Mission Select, Custom Maps tab, Local_Custom_Maps, Workshop, briefing, SkipScore, map maker]
-holds_for: OCC e3eba797
+holds_for: OCC d40584d7
 status: working
 unproven: []
 ---
@@ -54,8 +54,8 @@ That is all it needs to be listed. It needs no starting places, unlike a map for
 
 ## Play it
 Mission Select, the **Custom Maps** tab, a folder if there is one, the mission, Start. A mod's missions are in every
-folder's list, after your own. The slider sets the difficulty, one for all the tabs. [What it
-changes](campaigns.md#starting-a-mission) is the same as in a campaign.
+folder's list, after your own. The slider sets the difficulty. It is one for all the tabs, and is kept as soon as you
+move it. [What it changes](campaigns.md#starting-a-mission) is the same as in a campaign.
 
 | When | |
 |---|---|
@@ -82,6 +82,6 @@ changes](campaigns.md#starting-a-mission) is the same as in a campaign.
 - A save that EA's client made of such a mission doesn't load in OCC.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the list, its folders and reasons, the briefing and the tab. At
-the same commit one was played to its win, with its ending film and the score screen, and one was saved, then loaded
+Read from OCC's code at d40584d7, whose tests cover the list, its folders and reasons, the briefing and the tab. At
+e3eba797 one was played to its win, with its ending film and the score screen, and one was saved, then loaded
 from the main menu.

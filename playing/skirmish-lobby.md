@@ -2,7 +2,7 @@
 title: The skirmish lobby
 description: "How to set up a skirmish in OCC: adding computer players, factions, colours, teams and starts, the four game modes, what the rules do, and what is kept for the next time."
 tags: [OCC, players, skirmish, lobby, AI, difficulty, team, start, game mode, bases off, capture the flag, credits, starting units]
-holds_for: OCC e3eba797
+holds_for: OCC d40584d7
 status: working
 unproven: []
 ---
@@ -28,6 +28,8 @@ The lobby opens with you and one Medium computer player.
 | Make a team | Give the players the same number, 1 to 8. Random gives a number that nobody else has |
 | Pick a start | Click it on the map's picture. A free one goes to the next player without a start, in turn. A taken one becomes free again |
 
+- **A player's colour** is the same in the lobby, on the loading screen, in the match's list of players and messages,
+  and on the score screen: the one on the radar.
 - **The map sets how many can play.** Picking a smaller one drops the computer players that don't fit. Every new map
   puts all starts back to random.
 - **What a difficulty does** is up to the mod: [with the game alone,
@@ -60,4 +62,4 @@ The first time, OCC takes the kept ones from EA's client. Quickmatch, Join, Host
 OCC yet](what-doesnt-work.md).
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the rows, the lists, the starts, the modes and what is kept.
+Read from OCC's code at d40584d7, whose tests cover the rows, the lists, the starts, the modes and what is kept.

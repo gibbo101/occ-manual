@@ -2,7 +2,7 @@
 title: "Aiming and placing"
 description: "Draw range rings and other marks on the map for one player alone, by what that player is placing or aiming, with OCC_Get_Marks."
 tags: [OCC, mod authors, OCC_Get_Marks, OccHeld, marks, cursor report, range ring, placement, superweapon aim]
-holds_for: OCC e3eba797
+holds_for: OCC d40584d7
 status: working
 unproven: [the Pillbox's ring as on this page in a match, a mark that moves with an object, a mark in a team colour]
 ---
@@ -74,14 +74,16 @@ For the pointer's own picture by cell, use [`OCC_Get_Pointer`](mouse-pointers.md
 list](https://gibbo101.github.io/remastered-modding-field-manual/art/how-the-launcher-draws-sprites#worked-example-a-range-ring).
 In OCC leave those out, or both show. That `OCC_Contract` was called tells your DLL which client it is in.
 
-**A mark is drawn as long as any of its art is in the view.** So a big ring can be one large picture too.
+**A mark is drawn as long as any of its art is in the view.** So a big ring can be one large picture too. **For art over
+16 cells across give `width` and `height`:** a mark without them counts as 16 cells across, so larger art may show late,
+or not at all while its middle is far outside the view.
 
 ## State
 In OCC. A whole mod to copy that draws such a ring is on [An example mod with a DLL](example-dll-mod.md). Exact rules:
 [The calls OCC adds](../contract/occ-exports.md#occ_get_marks).
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the marks, and what is held. The code above follows the example mod
+Read from OCC's code at d40584d7, whose tests cover the marks, and what is held. The code above follows the example mod
 in OCC's source, whose DLL OCC's tests load and ask for its ring. The code has been built with OCC's header, but not run
-in this form. At the same commit a DLL made from the example drew a ring of dots round the building about to be placed:
+in this form. At e3eba797 a DLL made from the example drew a ring of dots round the building about to be placed:
 hidden under the shroud, gone with nothing held, and there again after a restart and a quick load.

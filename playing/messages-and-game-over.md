@@ -2,7 +2,7 @@
 title: Messages and the match's end
 description: How OCC shows the messages the DLL sends, at the map's top left in the game's own words; what happens at victory, defeat and Quit; the score screens; and what is loaded afresh for the next match.
 tags: [OCC, messages, taunts, game over, victory, defeat, score screen, quit, ModText.csv, ScoreBarSet]
-holds_for: OCC e3eba797
+holds_for: OCC d40584d7
 status: working
 unproven: [taunts and other players' defeats seen in a match, the result's announcer line heard on speakers, a mod's own score scene]
 ---
@@ -27,6 +27,7 @@ They go in one list at the map's top left, in the chat scene of the player's fac
 | A player leaving | `TEXT_AI_TAKEOVER` with the name, in that player's colour |
 
 - In [accessibility mode](accessibility.md) every line is white, in a wider list with larger letters.
+- A player's colour here is [the one on the radar](../for-mod-authors/drawing.md#colours).
 - **One timer runs for the whole list.** Each new line brings the list back and starts the timer again with its own
   seconds, or `ChatFadeTime`'s (5) when it gives none.
 - The list grows to four rows on a 16:9 or wider screen, and to five or six on a taller one, then has a scroll bar. In
@@ -79,7 +80,7 @@ keeps itself in memory, by a pinned module or a thread that holds a reference to
 so.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the list, its timer, each kind of message, which game over events
+Read from OCC's code at d40584d7, whose tests cover the list, its timer, each kind of message, which game over events
 count, and the score screens' figures. OCC's test notes have skirmishes and missions ended, five matches in a row
 in one run, and the screens compared with pictures of EA's client. Taunts, defeats and leaving are covered by tests
 alone.

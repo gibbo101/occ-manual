@@ -2,7 +2,7 @@
 title: Languages
 description: "Which language OCC runs in and how to try another, and how a mod brings its text, announcer lines, films and subtitles in more than one."
 tags: [OCC, mod authors, language, translation, localisation, LANGUAGE, OCC_LANGUAGE, ModText.csv, DE-DE, FR-FR, speech, subtitles, MOVIEAUDIOEVENTFILES_GERMAN.XML, typeface, font, TEXT_MOD_FROM_FONT_A_NAME]
-holds_for: OCC e3eba797
+holds_for: OCC d40584d7
 status: working
 unproven: [OCC seen and heard in a language other than English, a mod with text or speech in two languages played]
 ---
@@ -51,6 +51,10 @@ Give each language a column in your [`.csv`](faction-data.md#text-any-csv-under-
   there the other columns do nothing. In OCC it shows for every language you leave empty. `CHINESE_TAIWAN` falls back to
   `CHINESE` first.
 - **In your XML files and scenes use text IDs**, not plain words, which are the same for everyone.
+
+**The game's own misspelt lines.** OCC puts some of them right, such as "Toggle Sidebar Visbility" on the Bindings page
+and the map names "Leipzip" and "Dougout Isle". It does so only where the whole line is the one the game shipped, so
+your own text for the same ID stays as you wrote it, and so do translated lines.
 
 ## Letters
 As in EA's client, some languages have smaller letters, so that longer words fit. The points come off every font style,
@@ -151,6 +155,6 @@ of its pictures, not seconds:
   or its films lose their subtitles.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the choice of language, the columns, the letter sizes, the swapped
+Read from OCC's code at d40584d7, whose tests cover the choice of language, the columns, the letter sizes, the swapped
 typefaces, the announcer's files and the subtitles' times, and find the game's own text in all nine languages. Nobody
 has yet played OCC in another language than English.

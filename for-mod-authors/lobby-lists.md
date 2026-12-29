@@ -2,7 +2,7 @@
 title: "Factions and colours in the lobby"
 description: "Choose which factions the skirmish lobby offers, in which order, under which headings and with which tooltips, tie one to an add-on, and set the order of the players' colours, all in Pages_Mod.xml."
 tags: [OCC, mod authors, lobby, factions, colours, Pages_Mod.xml, Factions, Heading, Unlisted, NeedsMod, Instead, Random, Colours]
-holds_for: OCC e3eba797
+holds_for: OCC d40584d7
 status: working
 unproven: ["a match started from such a list", "a published mod using it"]
 ---
@@ -64,6 +64,7 @@ lists too.
 ## What follows from your lists
 - **Random** picks only among the countries with a row.
 - **The first colour** is the player's as the lobby opens.
+- **How a colour looks** in the lobby comes from its [`RadarMapColor`](drawing.md#colours).
 - **As many can play as you list colours**, since no two share one.
 - **A computer player** starts as Russia, or as what Russia plays as in your list.
 
@@ -87,6 +88,6 @@ offered` names a mod whose DLL doesn't play. A list without any country left giv
 It passes over the file and offers its eight countries.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the lists, their merging, needs and what plays instead. OCC's test
+Read from OCC's code at d40584d7, whose tests cover the lists, their merging, needs and what plays instead. OCC's test
 notes have the lists of small mods seen in the lobby, with their tooltips. Until OCC's public release the format may
 still change.

@@ -2,7 +2,7 @@
 title: Building OCC
 description: Build OCC from its source on Linux - the tools, the Windows program players run, the tests, the optional film decoder, and putting the build in the game as a mod.
 tags: [OCC, build, source, CMake, Ninja, mingw-w64, Wine, ctest, Librempeg, stage_mod.sh, GPL]
-holds_for: OCC e3eba797
+holds_for: OCC d40584d7
 status: not followed from start to end by anyone who hasn't built OCC before
 unproven: [every step on this page as a newcomer would do it, building on Windows]
 ---
@@ -104,6 +104,10 @@ open windows and write settings, so give them a screen and a Wine folder of thei
 WINEPREFIX="$HOME/occ-test-prefix" xvfb-run -a ctest --test-dir build/win32
 ```
 
+To test the drawing on DXVK too, which is what players on Linux have, name a folder with its 32-bit `d3d11.dll`,
+`dxgi.dll` and `d3d10core.dll` in the first step, with `-DOCC_DXVK_DIR=/path/to/them`. Without it CMake warns, and only
+Wine's own Direct3D is tested.
+
 The usual build is optimised and keeps its debugging names. `-DOCC_DEV_BUILD=ON` adds the
 [test cheats](../for-agents/testing-occ.md#test-cheats) and [a watch on your DLL's
 calls](../for-agents/testing-occ.md#calls-that-change-the-match); never give such a build to players.
@@ -165,5 +169,5 @@ i686-w64-mingw32-addr2line -f -C -e build/win32/occ_client.exe 0x4A1B2C
 ```
 
 ## How it was verified
-Read from OCC's `CMakeLists.txt`, scripts and notes at e3eba797. OCC itself is built this way. The zip of d42c6b6a was
+Read from OCC's `CMakeLists.txt`, scripts and notes at d40584d7. OCC itself is built this way. The zip of d42c6b6a was
 compared with that commit: all is there but the design notes. The steps weren't run from it.

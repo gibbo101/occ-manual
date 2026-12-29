@@ -2,7 +2,7 @@
 title: Campaigns
 description: How a mission is started and what its difficulty changes, what follows a won or lost mission, when a mission's films play and what the DLL hears of them, lines shown at set times, how to find the Ant missions, how one mission's units and timer reach another, and where progress is kept.
 tags: [OCC, campaign, mission, movies, briefing, Mission Select, campaign map, retry, RestoreAllUnits, RestoreMissionTimer, MapStageUnlock, ScheduledText, Ant missions, Jurassic_Button_1, progress, occ_campaigns.ini]
-holds_for: OCC e3eba797
+holds_for: OCC d40584d7
 status: working
 unproven: [the Ant missions played through, a campaign played through mission by mission, a scheduled line's sound heard on speakers, an after-score film, Tiberian Dawn's films]
 ---
@@ -28,7 +28,7 @@ Workshop's and your mods' are on Mission Select's Custom Maps tab, and can be sa
   **Introduction** plays its opening films. **Completion** plays its winning ones, once you have won it.
 - **Casual, Normal or Hard** is a slider on both. It changes only your own side: its strength, speed, costs and the
   like, by [the game's rules](../for-mod-authors/ai-difficulty.md#what-ai-difficulty-does-by-itself). The enemy always
-  plays by Normal's.
+  plays by Normal's. Mission Select's is one for all its tabs, and is kept as soon as you move it.
 
 ## What a mission's end leads to
 | After | OCC |
@@ -37,6 +37,9 @@ Workshop's and your mods' are on Mission Select's Custom Maps tab, and can be sa
 | The campaign's last win | The main menu, after the credits if the campaign's look has `CreditsAfter`. Mission Select for a campaign with both `SkipScoreScreen` and `SkipMapSelectScreen` |
 | A loss | "Try again?": Yes starts it again at the same difficulty. With a save there is Load too |
 | Quit | Nothing is kept |
+
+**A next mission that starts at once** plays at the difficulty of the one just won, also when you won it from a loaded
+save. After an earlier mission won again it is the campaign's own.
 
 A mission started from Mission Select goes back there wherever the table says the main menu, and after Quit.
 
@@ -51,8 +54,8 @@ The four are hidden, as in EA's client. To find them, hold **Shift** and click t
 main menu. You hear an ant bite, and from then on Mission Select has the Ant tab, with the first mission. Without Shift
 nothing happens.
 
-- **Winning one starts the next** at once, with no score screen or map between them. After the last, Mission Select
-  opens.
+- **Winning one starts the next** at once and at the same difficulty, with no score screen or map between them. After
+  the last, Mission Select opens.
 - **They stay found**, with every mod, but those you found in EA's client have to be found again here.
 - **In a main menu scene of your own** the place is a button named `Jurassic_Button_1`. With more, numbered on from 1,
   the player has to find them all. OCC hides each as it is found, and all of them once the first Ant mission is open.
@@ -117,7 +120,7 @@ reason is in OCC's log.
 so taking the mod out and putting it back loses nothing. Progress made in EA's client isn't read, and never changed.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the stages, what each win opens, the kept file, films' order, the
+Read from OCC's code at d40584d7, whose tests cover the stages, what each win opens, the kept file, films' order, the
 carried units and timers, and the hidden button and what it opens. OCC's test notes have, with the stock DLL: a loss
 replayed and won, the campaign map opening the next mission, Allied 10A leading to 10B with its timer, films before,
 during and after missions, and scheduled lines through a pause and three loads. At e3eba797 a mission was played with

@@ -2,7 +2,7 @@
 title: How the map is drawn
 description: Where OCC finds the art for each thing your DLL names, how big it is drawn, the order things are drawn in, team colours, movement, beams, the ground and the radar, as a mod author needs to know them.
 tags: [OCC, drawing, tilesets, FullSize, big art, draw order, team colours, TeamColours, GOOD, BAD, CNCRATEAMCOLORS.XML, smoothing, beams, ground, animation, radar, shroud]
-holds_for: OCC e3eba797
+holds_for: OCC d40584d7
 status: working
 unproven: [art drawn whole with `FullSize`, the order of bars, wrench and brackets among themselves in EA's client]
 ---
@@ -59,6 +59,10 @@ Ground tiles always fill their cell.
 **See-through pixels are blended**, however faint, so soft edges, smoke and shadows in your art show soft. Art that your
 DLL marks as a shadow, a flying helicopter's rotor included, darkens what is under it.
 
+**Art in an owner's colour is drawn as smooth as the rest** where its size on the screen isn't its own: its pixels are
+recoloured first and then blended, so the green never mixes with what is beside it. EA's client takes the nearest pixel
+there, so edges show steps. Art with [no team colour](#colours) is smooth in both.
+
 ## In what order
 From back to front:
 1. The ground; craters and bibs; ore, walls, fences and crates; the ore mine.
@@ -89,6 +93,11 @@ its owner set: EA's code sends no colour number for an animation.
    Those on the player's own side are left out of this. A player of any other house, such as Spain or `GoodGuy`, has
    none of the five on their side, so sees all of them that way.
 3. The colour named after the house.
+
+**A player's own colour, apart from the art,** is the `RadarMapColor` of that file's entry: on the radar, in the lobby,
+on the loading screen, in the list of players and the messages, and on the score screen. Its numbers are shares of
+light, so 0.4 shows as 170 of 255. EA's client reads them that way on the radar alone, so in the other places its
+colours differ, and orange looks nearly red.
 
 **Barrels, and what `NEUTRAL` owns, have no team colour,** so any green in their art stays green. For `NEUTRAL` your DLL
 or `TeamColours` can name one.
@@ -128,7 +137,7 @@ show static; when it says the whole radar is jammed, the map goes. The film and 
 [faction's](faction-data.md).
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the search, the sizes, the order, the colours, beams and the radar.
+Read from OCC's code at d40584d7, whose tests cover the search, the sizes, the order, the colours, beams and the radar.
 OCC's test notes have them compared with pictures and films of EA's client, a mod's ring of pieces sent at 288 among
 them. The colours in a mission were read with their tests; the notes have them seen the same in EA's client
 for a Greek and a Soviet player.
