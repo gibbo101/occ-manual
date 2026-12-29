@@ -72,7 +72,7 @@ For missions of the campaigns it names. The first look to name a campaign counts
 | `Campaigns` | `Entry` elements. Without any the look does nothing |
 | `BriefingBackdrop`, `ScoreBackdrop` | Textures |
 | `FirstSideName`, `SecondSideName` | Text, on the score screen |
-| `TeamColours` | `<House Name="USSR"><Units>…</Units><Structures>…</Structures></House>`, with names from `CNCRATEAMCOLORS.XML`. The houses are `Spain`, `Greece`, `USSR`, `England`, `Ukraine`, `Germany`, `France`, `Turkey`, `Good`, `Bad`, `Neutral` and `JP`. EA's DLL calls `Good`, `Bad` and `JP` `GoodGuy`, `BadGuy` and `Special`; those names don't work here |
+| `TeamColours` | [First of a mission's colours](../for-mod-authors/drawing.md#colours). `<House Name="USSR"><Units>…</Units><Structures>…</Structures></House>`, with names from `CNCRATEAMCOLORS.XML`. The houses are `Spain`, `Greece`, `USSR`, `England`, `Ukraine`, `Germany`, `France`, `Turkey`, `Good`, `Bad`, `Neutral` and `JP`. EA's DLL calls `Good`, `Bad` and `JP` `GoodGuy`, `BadGuy` and `Special`; those names don't work here |
 | `MapBackdrop` | `Allied`, `Soviet` or `Plain`. Left out, `Allied` for a campaign of yours |
 | `MapMusic` | A music event without `RAR_` |
 | `CreditsAfter` | `true` or `false` |
@@ -194,9 +194,11 @@ so on, 16 at most. An `Instance` here is for missions; official skirmish maps co
 ## In the log
 Lines start with `campaigns:`. They name an element that a `Group`, `Tab`, `Look` or the outer element can't have, a
 state that isn't one, a campaign or a button's art that no file has, and what was left out. **They don't name a wrong
-spelling inside `TextureSet` or EA's elements.** Two more: `team colours:` for a house that isn't one, and `front end:`
-for a territory without a mission or a map picture that isn't in the scene.
+spelling inside `TextureSet` or EA's elements.** **A mod that leaves no way to the player's own missions** gets "takes
+the game's Custom Maps tab away, so nothing lists the player's own missions", with the tab that would. Two more: `team
+colours:` for a house that isn't one, and `front end:` for a territory without a mission or a map picture that isn't in
+the scene.
 
 ## How it was verified
 Read from OCC's code at 4fe14bd5, whose tests cover the groups, tabs, looks, the picker's widgets and two mods' files.
-`PlayerMissions` and the group's `ID` were read at 11692c9f, with their tests.
+`PlayerMissions` and the group's `ID` were read at d06cde32, with their tests.

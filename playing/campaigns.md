@@ -18,7 +18,8 @@ EA's data: a mission's **instance** is its entry in `INSTANCES.XML`, with its ma
 `ProgressiveCampaignMissionTypeClass`, places it in a campaign; a **stage** is what one win opens. To add a campaign of
 your own, start at [Add a campaign](../for-mod-authors/campaign-mod.md).
 
-Or you want to play [the Ant missions](#the-ant-missions).
+Or you want to play [the Ant missions](#the-ant-missions), or [a mission of your own](own-missions.md): yours, the
+Workshop's and your mods' are on Mission Select's Custom Maps tab, and can be saved and loaded.
 
 ## What a mission's end leads to
 | After | OCC |

@@ -164,5 +164,5 @@ mod, and can use `Campaigns_Mod.xml` for its tabs and looks in OCC.
 
 ## How it was verified
 Read from OCC's code and its example at 7aa9f927, whose tests read the example's own files. It hasn't been checked for
-this page that the example mission can be won and lost. The tab for the player's own missions was read at 11692c9f, with
+this page that the example mission can be won and lost. The tab for the player's own missions was read at d06cde32, with
 its tests, and hasn't been tried in a mod.
