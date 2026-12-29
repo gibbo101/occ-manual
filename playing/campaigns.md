@@ -81,7 +81,8 @@ A mission can show lines without your DLL sending them. Put this in its instance
 </ScheduledText>
 ```
 
-- `Text` is a text ID. `SoundEffectName` can be left out, and `DisplayTimeSeconds` for the usual 5 seconds.
+- `Text` is a text ID. `SoundEffectName` is a sound's name as your DLL would send it, without `RAR_SFX_`. It can be left
+  out, and `DisplayTimeSeconds` for the usual 5 seconds.
 - `StartTimeSeconds` counts play: a film, a briefing or a pause doesn't use it up. After a load, only the lines still to
   come are shown.
 - `TIMER_STARTED` as the `Text` shows nothing; the announcer says that the timer has started. The instance's

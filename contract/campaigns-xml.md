@@ -152,7 +152,7 @@ name an instance instead, which then has none of a mission type's fields.
   `CNC/CNC_MapSelect`. For a stage without any, its first mission starts.
 - **The two backgrounds** show only when the look's `MapBackdrop` is `Plain`. `Group` and `Image` are widgets of that
   scene, inside the `GuiLayer`'s group, and not textures.
-- `Frame` counts a film's pictures from 0.
+- `Frame` counts a film's pictures from 0. `SFXEvent` is a sound event's whole name, with its `RAR_`.
 - `IntroMovie` is an element inside another of the same name here.
 
 The names of films, sounds and pictures above are made up.

@@ -57,7 +57,7 @@ A `Faction` element in the `FactionComponent` comes before it.
 | `LargeIconName`, `SmallIconName` | A texture or a UI atlas region | The scene's logo; the country's flag |
 | `TopLevelGUIListAlt` | The `entry` with `PrimaryScene` `True` is the match scene. The others are searched for the scene that draws the match's messages | The country's |
 | `GUIFileNames` | `Key` is one of [these](#scenes-by-key). `Value` is a scene under `Data/ART/GUI`: bare, as `MyMod/MyBox`, or whole, as `Art/GUI/MyMod/MyBox.bui`. The extension can be left out | [Below](#scenes-by-key) |
-| `SFXMap` | `key` is one of the nine codes below, in any case. `value` is a sound event; empty is silence | The game's line |
+| `SFXMap` | `key` is one of the nine codes below, in any case. `value` is a sound event, whole or without `RAR_SFX_`; empty is silence | The game's line |
 | `ScoreBarSet` | A `Progress_Bar` set in `GUITEXTURESETS.XML` with a `Filled_Middle` | Red for Russia and Ukraine, yellow for the rest |
 | `RadarOnSheet`, `RadarStaticSheet` | A texture with its pictures in a grid | The scene's own |
 
