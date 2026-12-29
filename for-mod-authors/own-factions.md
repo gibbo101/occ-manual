@@ -2,7 +2,7 @@
 title: "Factions of your own"
 description: "How a mod's game DLL adds factions beside Red Alert's eight countries in OCC - the call OCC_Get_Factions with a small example that builds, which house number to give each and what it costs, how a faction gets its name, icon and look, where its row stands in the lobby, and what the log says of one left out."
 tags: [OCC, mod authors, factions, ninth faction, OCC_Get_Factions, OccFaction, houses, HousesType, HOUSE_COUNT, HOUSE_GOOD, HOUSE_BAD, HOUSE_JP, LooksLike, lobby, DLL]
-holds_for: OCC a0da2e33
+holds_for: OCC 4fc83142
 status: working
 unproven: ["a faction with another house number than 8 in a match", "a faction's own scene, crest, icon, voice or bars from the DLL or under its own name in Factions_Mod.xml", "an AI playing such a faction", "the example's DLL in a match"]
 ---
@@ -241,7 +241,7 @@ there.
 - **Marks and team colours** by house go by a player's seat, 12 to 19, in a skirmish, and not by the faction's number.
 
 ## How it was verified
-Read from OCC's code and header at a0da2e33, whose tests cover the names, numbers, look, rows, the kept pick and the
+Read from OCC's code and header at 4fc83142, whose tests cover the names, numbers, look, rows, the kept pick and the
 lines above, and from EA's source for the houses. A DLL with two such factions, 8 and 9, was run in builds that led up
 to that commit. Both stood in the lobby's list, one under a heading of its own and one, which the list didn't name,
 after it, and the tooltip was the DLL's. The one with 8 was played: the match had the look of the country it named and

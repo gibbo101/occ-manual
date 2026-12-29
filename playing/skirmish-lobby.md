@@ -2,7 +2,7 @@
 title: The skirmish lobby
 description: "How to set up a skirmish in OCC: adding computer players, factions, colours, teams and starts, the four game modes, what the rules do, and what is kept for the next time."
 tags: [OCC, players, skirmish, lobby, AI, difficulty, team, start, game mode, bases off, capture the flag, credits, starting units]
-holds_for: OCC a0da2e33
+holds_for: OCC 4fc83142
 status: working
 unproven: []
 ---
@@ -64,4 +64,4 @@ The first time, OCC takes the kept ones from EA's client. Quickmatch, Join, Host
 OCC yet](what-doesnt-work.md).
 
 ## How it was verified
-Read from OCC's code at a0da2e33, whose tests cover the rows, the lists, the starts, the modes and what is kept.
+Read from OCC's code at 4fc83142, whose tests cover the rows, the lists, the starts, the modes and what is kept.

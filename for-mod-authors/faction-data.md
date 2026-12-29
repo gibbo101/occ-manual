@@ -2,7 +2,7 @@
 title: Your factions, text and art in data
 description: A small example mod for OCC in four data files, then what each can hold - a faction's crest, name, match scene, radar pictures and announcer lines in Factions_Mod.xml, a look the player picks through OCC_Get_Faction_Data, text in any .csv, and more tileset files, Tiberian Dawn's among them, in Tilesets_Mod.xml.
 tags: [OCC, mod authors, example mod, Factions_Mod.xml, FACTIONS.XML, crest, EVA, SFXMap, ScoreBarSet, score screen, RadarOnSheet, RadarStaticSheet, radar, ANIM_RADARON, mission timer, OCC_Get_Faction_Data, ModText.csv, Tilesets_Mod.xml]
-holds_for: OCC a0da2e33
+holds_for: OCC 4fc83142
 status: working
 unproven: [a DLL's own answer for ScoreBarSet or the radar's sheets, a mod's own TEXTURELIBRARY.GTL entry, a faction's radar film as the radar comes up, the example in EA's client, the example's quit line by ear (the log only), listed effects and overlays on screen, a mod's own timer art in a match]
 ---
@@ -338,7 +338,7 @@ OCC skips what it can't use and falls back to the next source. `occ_client.log`,
 A tileset file that isn't there, or won't read, has a line with its name.
 
 ## How it was verified
-Checked against OCC's code at a0da2e33, whose tests cover the entries by country, which mod's value wins, the DLL's
+Checked against OCC's code at 4fc83142, whose tests cover the entries by country, which mod's value wins, the DLL's
 answers, the path rules and the rows of text. OCC's test notes have the example above built from this page's own blocks
 and run with the stock DLL, both ways it describes: the vehicle, crest and name showed, and the log named the quit line.
 The radar's example and a `RadarStaticSheet` were run the same way. Those runs were on earlier builds. Tiberian

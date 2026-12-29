@@ -2,7 +2,7 @@
 title: "Why use OCC?"
 description: "What OCC does better than EA's client, for players and for mod authors, and what it doesn't do yet."
 tags: [OCC, EA's client, players, mod authors, comparison, features]
-holds_for: OCC 19c916e7
+holds_for: OCC 4fc83142
 status: working
 unproven: [final figures for loading times and memory]
 ---
@@ -73,5 +73,5 @@ For any of these you can [play in EA's client](installing.md#play-once-in-eas-cl
 of is in [What isn't in OCC yet](../playing/what-doesnt-work.md).
 
 ## How it was verified
-Gathered from the pages linked here, OCC's code at 19c916e7 and its own list of differences from EA's client. Each
+Gathered from the pages linked here, OCC's code at 4fc83142 and its own list of differences from EA's client. Each
 linked page says how it was checked.

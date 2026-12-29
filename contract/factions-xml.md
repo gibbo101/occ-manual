@@ -2,7 +2,7 @@
 title: "Factions_Mod.xml"
 description: "Every field of Factions_Mod.xml that OCC reads - its place, what it takes, what happens without it, how several mods merge, and what the log says of a mistake."
 tags: [OCC, contract, Factions_Mod.xml, LooksLike, Tooltip, SFXMap, ScoreBarSet, RadarOnSheet, GUIFileNames, FACTIONS.XML]
-holds_for: OCC a0da2e33
+holds_for: OCC 4fc83142
 status: working
 unproven: []
 ---
@@ -55,7 +55,7 @@ or the name of [a faction your DLL adds](../for-mod-authors/own-factions.md). A 
 
 | Field | Type | Left out |
 |---|---|---|
-| `ObjectNameTextID` | A text ID or plain words. One with `TEXT_` in it, no space and no text falls back to the country's name. Prefer an ID: [`--check`](../for-mod-authors/check-your-mod.md) calls plain words here a missing text | The country's name |
+| `ObjectNameTextID` | A text ID or plain words. One with `TEXT_` in it, no space and no text falls back to the country's name. | The country's name |
 | `LargeIconName`, `SmallIconName` | A texture or a UI atlas region | The scene's logo; the country's flag |
 | `TopLevelGUIListAlt` | The `entry` with `PrimaryScene` `True` is the match scene. The others are searched for the scene that draws the match's messages | The country's |
 | `GUIFileNames` | `Key` is one of [these](#scenes-by-key). `Value` is a scene under `Data/ART/GUI`: bare, as `MyMod/MyBox`, or whole, as `Art/GUI/MyMod/MyBox.bui`. The extension can be left out | [Below](#scenes-by-key) |
@@ -107,4 +107,4 @@ scenes are tried in turn until one can be used. An empty field counts as left ou
 A name that the game's own `FACTIONS.XML` has is never called wrong, even where OCC doesn't use it.
 
 ## How it was verified
-Read from OCC's code at a0da2e33, whose tests cover the fields, the order and the codes.
+Read from OCC's code at 4fc83142, whose tests cover the fields, the order and the codes.

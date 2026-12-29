@@ -2,7 +2,7 @@
 title: Saving and loading
 description: Quick saves and named saves, where OCC keeps them, when a save stops loading, which of EA's client's saves OCC loads, and what your DLL is asked to do.
 tags: [OCC, save, load, quick save, CNC_Save_Load, occ_saves, UI_LoadGame, UI_SaveGamePopup, EA's saves, save_game, .sav, OverrideMapName]
-holds_for: OCC a0da2e33
+holds_for: OCC 4fc83142
 status: working
 unproven: [a save loaded on a fresh copy in a match played by hand, a skirmish saved in EA's client, a mod's own Load or Save scene, a save taken to another PC]
 ---
@@ -83,7 +83,7 @@ Name a scene under `GUIFileNames` in **`Faction5`'s entry** of `Factions_Mod.xml
 is played: `RA/RA_UI_LoadGame` for Load and `RA/RA_UI_SaveGamePopup` for Save.
 
 ## How it was verified
-Read from OCC's code at a0da2e33, whose tests cover the notes, the fresh copy, damaged and cut-off saves, a full drive,
+Read from OCC's code at 4fc83142, whose tests cover the notes, the fresh copy, damaged and cut-off saves, a full drive,
 and which map, mods and DLL a save needs. From before saves were loaded on a fresh copy, OCC's test notes have
 skirmishes and missions saved and loaded from each place, one loaded from inside another, and a mission saved by EA's
 client loaded, with EA's files unchanged afterwards. A skirmish saved in EA's client has only been tried with one made

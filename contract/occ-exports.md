@@ -2,7 +2,7 @@
 title: "The calls OCC adds"
 description: "Exact reference for the fifteen functions a game DLL can export for OCC and the three requests it can take - the header to copy, signatures, struct layouts, when each is called, allowed values, and what OCC does with a wrong or missing answer."
 tags: [OCC, contract, occ_mod.h, OCC_Contract, OCC_Get_Requests, OCC_Get_Pointer, OCC_Get_Marks, OCC_Get_Cell_Action, OCC_Get_Map_Tools, OCC_Get_Factions, OCC_Get_Faction_Data, OCC_Get_Data, OCC_Set_Setting, OCC_Set_AI_Levels, OCC_Get_Key_Commands, OCC_Handle_Command, OCC_Get_Add_On, OCC_Handle_Add_On_Request, CNC_Get_Extensions, exports]
-holds_for: OCC 19c916e7
+holds_for: OCC 4fc83142
 status: built, only partly played
 unproven: ["OCC_Get_Factions with another house than 8 in a match", "a mark that moves with an object or has a team colour", "OCC_Get_Cell_Action answering an order on a large map", "a DLL that lists more than one map tool"]
 ---
@@ -430,7 +430,7 @@ OCC is a 32-bit Red Alert client without multiplayer today. If that changes:
 None of the three is promised.
 
 ## How it was verified
-Read from OCC's code and header at 19c916e7. The header checks each struct's size as it is compiled, and OCC's tests
+Read from OCC's code and header at 4fc83142. The header checks each struct's size as it is compiled, and OCC's tests
 cover the calls, their limits, the marks, the key commands and the lines in the log. Before the calls had these names
 and forms, deploy, camera, the map tools, the pointer, the AIs' difficulties and the add-ons were each used in OCC. For
 this manual the declarations and the sizes and places in the table were compiled against the header. In the new form

@@ -2,7 +2,7 @@
 title: "Integrating a mod"
 description: "The short path to OCC for each kind of mod - data only, a game DLL made for EA's client, a DLL that uses OCC's own calls, and a mod that patches EA's client - with what to change, how to test it, and how one mod serves both clients."
 tags: [OCC, mod authors, integrate, stable, rely, data mod, RedAlert.dll, extensions, ClientG patch, both clients, test]
-holds_for: OCC 19c916e7
+holds_for: OCC 4fc83142
 status: working
 unproven: [most published mods, a crash report in Event Viewer]
 ---

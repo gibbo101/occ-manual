@@ -2,7 +2,7 @@
 title: How OCC drives your DLL
 description: The calls OCC makes to a Red Alert game DLL, in order - loading, setting up, starting a match, each tick and its round of states, loading a save on a fresh copy - with the exports it needs and the optional ones.
 tags: [OCC, game DLL, CNC_Init, CNC_Advance_Instance, CNC_Get_Game_State, InstanceServerG, state round, exports, tick, save, globals, fresh copy, memory]
-holds_for: OCC 19c916e7
+holds_for: OCC 4fc83142
 status: working
 unproven: [a save loaded on a fresh copy in a match played by hand]
 ---
@@ -208,5 +208,5 @@ megabytes can still run out.
 - What matches take in all is on [How OCC compares with EA's client](../getting-started/beside-eas-client.md#memory).
 
 ## How it was verified
-Read from OCC's code at 19c916e7 (`src/host`), whose tests check the order of a start, a load and a round, which late
+Read from OCC's code at 4fc83142 (`src/host`), whose tests check the order of a start, a load and a round, which late
 ticks are played and dropped, and what goes when room is low. The advice for your code follows from that order.

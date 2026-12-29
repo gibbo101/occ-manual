@@ -2,7 +2,7 @@
 title: "Data and settings from your DLL"
 description: "Two calls that spare a mod with a game DLL its data files - OCC_Get_Data gives OCC the text of Pages_Mod.xml or another of its data files, and OCC_Set_Setting tells the DLL what the player chose on the mod's settings page - with a small example that builds, when each call comes, and what the log says."
 tags: [OCC, mod authors, OCC_Get_Data, occ_put_data, OCC_Set_Setting, data files, Pages_Mod.xml, settings, ini, DLL]
-holds_for: OCC 19c916e7
+holds_for: OCC 4fc83142
 status: working
 unproven: ["a settings page from a DLL's text on the screen", "any file but Pages_Mod.xml from a DLL in a run", "the example's DLL in a match"]
 ---
@@ -167,7 +167,7 @@ What is wrong inside the text is in the log as for a file: [`mod pages:`](settin
 and the like, with its line.
 
 ## How it was verified
-Read from OCC's code and header at 19c916e7, whose tests cover the parts of a text, what isn't taken, which mod it
+Read from OCC's code and header at 4fc83142, whose tests cover the parts of a text, what isn't taken, which mod it
 counts for, which settings are told, and when. A DLL with both calls was run in a build that led up to that commit. The
 lobby's list was the one in its text, and at a start, a restart and a load it was told the choice in the `.ini` file and
 the other setting's default. Its settings page had no scene, so it wasn't on the screen.

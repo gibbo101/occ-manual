@@ -2,7 +2,7 @@
 title: Running OCC by hand
 description: Start OCC from a command line to try a mod's DLL - the command, the few settings a mod author uses, going straight into a skirmish, the log, and every other OCC_ setting in one table.
 tags: [OCC, command line, settings, log, occ_client.log, occ_settings.ini, OCC_MODS, OCC_MENU, OCC_WINDOW]
-holds_for: OCC a0da2e33
+holds_for: OCC 4fc83142
 status: working
 unproven: []
 ---
@@ -133,5 +133,5 @@ fresh.
 | `OCC_THEN_STOCK=0` | Turn off, on the Mods page, closes OCC without opening EA's game picker |
 
 ## How it was verified
-Read from OCC's code at a0da2e33. The settings are the ones its programs look up. OCC's test notes have runs with most
+Read from OCC's code at 4fc83142. The settings are the ones its programs look up. OCC's test notes have runs with most
 of them.

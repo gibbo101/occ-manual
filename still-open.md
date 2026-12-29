@@ -2,7 +2,7 @@
 title: Still open
 description: What this manual hasn't checked, what would settle each, and the example mods that are missing.
 tags: [OCC, manual, unchecked, examples, contributing]
-holds_for: OCC 19c916e7
+holds_for: OCC 4fc83142
 status: working
 unproven: []
 ---

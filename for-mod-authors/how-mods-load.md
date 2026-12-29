@@ -2,7 +2,7 @@
 title: How mods load and merge
 description: Which of the loaded mods supplies the game DLL, the order OCC searches mods in, which files merge entry by entry and which come whole from one mod, and where art and sound are looked for.
 tags: [OCC, mod authors, load order, load_order, merge, override, CCDATA, Factions_Mod.xml, ModText.csv, MEG, winning mod]
-holds_for: OCC 19c916e7
+holds_for: OCC 4fc83142
 status: working
 unproven: [every kind of file with two mods in a run]
 ---
@@ -83,5 +83,5 @@ started. On the Mods page, a mod's tooltip says with which others it shares file
 through a list aren't counted.
 
 ## How it was verified
-Read from OCC's code at 19c916e7, whose tests cover the order, the rule for the DLL, and each merged file with two mods
+Read from OCC's code at 4fc83142, whose tests cover the order, the rule for the DLL, and each merged file with two mods
 or more. OCC's test notes have Tiberian Factions run with an art mod over it.
