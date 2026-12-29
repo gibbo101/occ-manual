@@ -1,10 +1,10 @@
 ---
 title: "Keys and superweapon clicks"
 description: "Let your DLL decide what the deploy and camera keys do, which units select all leaves out, and which superweapons fire on one click, in place of patching EA's client."
-tags: [OCC, mod authors, CNC_Get_Extensions, deploy key, camera key, select all, superweapon, one click]
-holds_for: OCC 7aa9f927
+tags: [OCC, mod authors, OCC_Get_Requests, deploy key, camera key, select all, superweapon, one click]
+holds_for: OCC 261b1e31
 status: working
-unproven: []
+unproven: [the superweapon click in a match]
 ---
 
 > [!NOTE]
@@ -19,10 +19,15 @@ client](https://gibbo101.github.io/remastered-modding-field-manual/clientg-ram/l
 your DLL decides.
 
 ## Say what you answer
+**Your DLL needs [`OCC_Contract`](../contract/occ-exports.md#the-header) first,** or OCC makes none of its calls. Copy
+the header `occ_mod.h` from there.
+
 ```cpp
-extern "C" __declspec(dllexport) unsigned int __cdecl CNC_Get_Extensions(void)
+#include "occ_mod.h"
+
+OCC_API uint32_t OCC_CALL OCC_Get_Requests(void)
 {
-    return 0x1 | 0x2 | 0x4; // deploy, camera, superweapon clicks
+    return OCC_REQUEST_DEPLOY_SELECTED | OCC_REQUEST_CAMERA_TO_CONSTRUCTION_YARD | OCC_REQUEST_SPECIAL_CLICKS;
 }
 ```
 
@@ -35,11 +40,11 @@ They come through EA's `CNC_Handle_Unit_Request`. Answer them after EA's line th
     if (!DLLExportClass::Set_Player_Context(player_id)) {
         return;
     }
-    if ((int)request_type == 0x100) {
+    if ((int)request_type == OCC_UNIT_DEPLOY_SELECTED) {
         My_Deploy_Selected(PlayerPtr); // your own: MCVs, transports, whatever your rules let deploy
         return;
     }
-    if ((int)request_type == 0x101) {
+    if ((int)request_type == OCC_UNIT_CAMERA_TO_CONSTRUCTION_YARD) {
         My_Camera_To_Yard(PlayerPtr); // your own: sends EA's CALLBACK_EVENT_CENTER_CAMERA
         return;
     }
@@ -56,11 +61,11 @@ the names HARV and MCV. EA's DLL never sets `IsDeployable`, so with an unchanged
 on yours.
 
 ## Superweapons on one click
-With bit `0x4`, a left click on any superweapon's cameo comes to `CNC_Handle_Sidebar_Request` as request `0x100`, ready
-or not. OCC starts no aim.
+With `OCC_REQUEST_SPECIAL_CLICKS`, a left click on any superweapon's cameo comes to `CNC_Handle_Sidebar_Request` as
+request `OCC_SIDEBAR_CLICK_SPECIAL`, ready or not. OCC starts no aim.
 
 ```cpp
-    if ((int)request_type == 0x100) {
+    if ((int)request_type == OCC_SIDEBAR_CLICK_SPECIAL) {
         My_Special_Clicked(PlayerPtr, buildable_id);
         return;
     }
@@ -73,12 +78,14 @@ or not. OCC starts no aim.
 - **Check that the player has the weapon and that it is ready.** The click comes in any state,
   and OCC no longer says that power is short.
 
+## Keys for commands of your own
+Your DLL can also bring commands with names and keys that the player can change, or give the game's commands other keys:
+[Key commands](key-commands.md).
+
 ## State
 In OCC. Exact numbers and rules: [The calls OCC adds](../contract/occ-exports.md).
 
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests check the numbers. OCC's test notes have Tiberian Factions' DLL deploying
-units, moving the camera, and using a one-click and an aimed superweapon through these. The code above has been built
-into [Vanilla Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for
-the `My_` functions, and played in OCC at d42c6b6a: the deploy key deployed a construction vehicle, and the camera key
-went back to its yard. The superweapon's click hasn't been run.
+Read from OCC's code at 261b1e31, whose tests check the numbers. At d42c6b6a, before the calls had these names, the same
+code for the two keys was played in OCC: the deploy key deployed a construction vehicle, and the camera key went back to
+its yard. The code above, with the new names, hasn't been built or run, and the superweapon's click has never been run.

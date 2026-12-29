@@ -58,6 +58,9 @@ Only the winning mod's copy of each is read.
 commands](https://gibbo101.github.io/remastered-modding-field-manual/launcher-data/mod-hotkey-commands).
 
 ## A key for a command of your own
+**In OCC the simpler way is [Key commands](key-commands.md):** your DLL names its commands, with words, a key and a
+place on the Bindings page. What follows works in EA's client too.
+
 EA left four commands for a mod's DLL: [Mod hotkey
 commands](https://gibbo101.github.io/remastered-modding-field-manual/launcher-data/mod-hotkey-commands) has the DLL's
 side, which is the same in OCC. In OCC a mod can also give them their first key:

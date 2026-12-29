@@ -2,7 +2,7 @@
 title: "Instead of a patch"
 description: "What modders patch in EA's client today, OCC's own way to do each, and whether it is there yet."
 tags: [OCC, mod authors, ClientG patch, InstanceServerG, instead, gaps, extensions, table]
-holds_for: OCC d42c6b6a
+holds_for: OCC 261b1e31
 status: working
 unproven: []
 ---
@@ -18,8 +18,7 @@ Your mod changes EA's client in memory, or would have to, and you want to know h
 **In OCC:** it is there. **Part:** some of it is; the page says what isn't. **Being built:** not in OCC yet, and its
 format may change. **Not yet:** OCC has no way.
 
-**The calls that OCC adds for a DLL will change before its release,** their names included. What you write now will need
-small changes.
+**A DLL needs [`OCC_Contract`](../contract/occ-exports.md#the-header)** before OCC makes any of its own calls.
 
 ## In a match
 | Patched in EA's client | In OCC | State |
@@ -27,7 +26,7 @@ small changes.
 | What the deploy and camera keys act on, select all | [Keys and superweapon clicks](keys-and-superweapons.md) | In OCC |
 | A superweapon that fires on one click | [The same page](keys-and-superweapons.md#superweapons-on-one-click) | In OCC |
 | The pointer for a superweapon, an action or a place out of range | [Mouse pointers](mouse-pointers.md) | In OCC |
-| Range rings while a building is placed or a weapon aimed | [Aiming and placing](aiming-and-placing.md) | In OCC |
+| Range rings while a building is placed or a weapon aimed, and other pictures only one player sees | [Aiming and placing](aiming-and-placing.md) | In OCC |
 | A button beside Repair and Sell, and its aim | [Sidebar buttons](sidebar-buttons.md) | In OCC |
 | The power meter's fixed scale | [A settings page](settings-page.md#settings-occ-carries-out-itself) | In OCC |
 | See-through cloaked units for their owner | [Cloaked objects](../playing/stealth.md#see-through-as-in-tiberian-sun) | In OCC |
@@ -43,7 +42,7 @@ small changes.
 | The radar's power-up film and static | [The radar's pictures](faction-data.md#the-radars-pictures) | In OCC |
 | The announcer lines the client plays | [The announcer's own lines](faction-data.md#the-announcers-own-lines) | In OCC |
 | Skirmish music by faction | [A settings page](settings-page.md#settings-occ-carries-out-itself) | In OCC: the choice marked `Default` plays without the player choosing |
-| Team colours by house in a mission | [`CNC_Get_Faction_Data`](faction-data.md#a-look-the-player-picks), or a [campaign's look](campaign-mod.md#look) | In OCC |
+| Team colours by house in a mission | [`OCC_Get_Faction_Data`](faction-data.md#a-look-the-player-picks), or a [campaign's look](campaign-mod.md#look) | In OCC |
 
 ## Menus and the lobby
 | Patched in EA's client | In OCC | State |
@@ -80,7 +79,7 @@ small changes.
 | Art split over several ZIPs, kept loaded from the splash on | OCC opens each frame's ZIP when it is wanted |
 | Sprite frames compressed to save video memory | OCC loads art as it is first used, and [lets it go](../contract/how-occ-calls-your-dll.md#memory) when memory runs low |
 | Another map's entry borrowed to start yours | OCC starts the file that the map's own entry names: [Skirmish maps](skirmish-maps.md) |
-| Default keys for a mod's own commands | OCC reads a mod's key bindings: [A key for a command of your own](build-keys.md#a-key-for-a-command-of-your-own) |
+| Keys for a mod's own commands, by name | Your DLL lists them: [Key commands](key-commands.md) |
 
 A patch that isn't here? [Tell us](../playing/reporting-problems.md) what it does.
 

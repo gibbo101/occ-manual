@@ -41,7 +41,7 @@ The outer element is `ModPages`. Texts are text IDs or plain words. [`AddOns`](#
 | `Setting` | `Section`, `Key` | Its place in the file. No `[`, `]`, `=` or line break, no leading `;` | The setting is left out |
 | | `Text` | Text | The setting is left out |
 | | `NeedsSection`, `NeedsKey`, `NeedsValue` | The choice that another setting of the same file must be on | No need |
-| | `NeedsMod` | Folder names, `;` between them; one is enough. `>= 1.2` after a name asks for `version_high` 1 and `version_low` 2 or newer. Both numbers are needed, and 1.10 is newer than 1.9 | No need |
+| | `NeedsMod` | Mods, `;` between them; one is enough. Each by its folder or by the `name` in its `ccmod.json`. `>= 1.2` after a name asks for `version_high` 1 and `version_low` 2 or newer. Both numbers are needed, and 1.10 is newer than 1.9 | No need |
 | | `NeedsText` | Why it can't be used now | OCC's own words |
 | | `Factions` | `Faction3` to `Faction10`, `;` between them | Its `SidebarScene` and `Music` do nothing |
 | `Choice` | `Value` | What the file holds. Different for each choice | Empty |
@@ -50,7 +50,7 @@ The outer element is `ModPages`. Texts are text IDs or plain words. [`AddOns`](#
 | | `Default` | `true` on one choice | The first |
 | | `SidebarScene` | A match scene, written as `Scene` is | The faction's |
 | | `PowerMeter` | `Share` or `Fixed` | `Fixed` |
-| | `Music` | A music event without `RAR_` | The game's |
+| | `Music` | A music event, whole or without `RAR_` | The game's |
 | | `NeedsMod` | As a setting's. A choice whose need isn't met isn't shown. The default can always be picked | No need |
 | | `NeedsText` | With `OneByOne`: the choice is shown with these words, and can't be picked | It isn't shown |
 | | `NeedsTrack` | Music files, `;` between them; one is enough | No need |
@@ -174,7 +174,8 @@ In the same `Lobby`, one `MapTabs`:
   stands on its default.
 
 ## Several mods
-Each mod has its own pages and its own list of add-ons. Where two name one widget in their `Notice`, it shows while
+Each mod has its own pages and its own list of add-ons. A `Widget` that several name in a `MenuButton` is the winning
+mod's, and the log names the pages that don't open for it. Where two name one widget in their `Notice`, it shows while
 either has something. For a `SidebarScene`, `PowerMeter` or `Music` that two mods set, the one [lower in the player's
 list](../for-mod-authors/how-mods-load.md#the-order) counts.
 
@@ -185,10 +186,11 @@ isn't the usual.
 Factions and colours are one list too: [how they are joined](../for-mod-authors/lobby-lists.md#several-mods-with-lists).
 
 ## In the log
-- `mod pages:` names what the file got wrong. The smallest part that is wrong is left out, down to one setting.
+- `mod pages:` names what the file got wrong, with its line, and the widgets a page's scene lacks. The smallest part
+  that is wrong is left out, down to one setting.
 - `front end: a mod's map tab names` a map that the lobby doesn't have.
 - `lobby: the factions and colours of … aren't offered` names a mod whose own game DLL doesn't play.
-- `mod settings:` names the widgets a scene lacks, and what each match took.
+- `mod settings:` names what each match took.
 
 ## How it was verified
 Read from OCC's code at 01af5ad1, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the

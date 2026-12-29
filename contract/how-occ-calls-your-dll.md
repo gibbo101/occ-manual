@@ -63,15 +63,17 @@ EA's DLL has all but OCC's own. Never called: `CNC_Start_Instance`, as OCC uses 
 development build.
 
 ## Starting a match
-1. `CNC_Version(0x102)`. Any other answer ends the start.
+1. OCC's own [`OCC_Contract`](occ-exports.md#occ_contract), if you have it, then `CNC_Version(0x102)`. Any other answer
+   ends the start.
 2. `CNC_Add_Mod_Path` for each mod's `CCDATA`, [the winning mod's first](../for-mod-authors/how-mods-load.md), then the
    game's `COMMUNITY` folder.
 3. `CNC_Init`, with a command line of `-CD` and the folder of the game's data that the map belongs to, such as
    `…\RED_ALERT\Aftermath`.
-4. `CNC_Config`, with every one of its multipliers for difficulty, the `Bias` fields, at 1.
+4. `CNC_Config`. For a skirmish every one of its multipliers for difficulty, the `Bias` fields, is at 1. For a mission
+   they are EA's, [for the player's own house](../for-mod-authors/ai-difficulty.md#what-ai-difficulty-does-by-itself).
 5. The match itself:
    - **A skirmish:** `CNC_Set_Multiplayer_Data`, then `CNC_Start_Instance_Variation` with `GAME_GLYPHX_MULTIPLAYER`, or
-     `CNC_Start_Custom_Instance` for an `.mpr`. Then OCC's own `CNC_Set_AI_Difficulties`, if you offer it.
+     `CNC_Start_Custom_Instance` for an `.mpr`. Then OCC's own `OCC_Set_AI_Levels`, if you offer it.
    - **A mission:** `CNC_Restore_Carryover_Objects`, if units were carried over, then `CNC_Start_Instance_Variation`
      with the mission's house, its map file and `GAME_NORMAL`. If your DLL refuses that house, the same again with a
      side any DLL can start: Greece for a mod's campaign. Then `CNC_Start_Mission_Timer`, if a timer was carried over.
@@ -112,22 +114,24 @@ A few things are asked outside a round. They must leave the match as it was:
 
 | Asked | When |
 |---|---|
-| `CNC_Get_Pointer` | Every frame with the pointer over the map, and over the radar at times: [when exactly](occ-exports.md#rules-for-all-of-them) |
-| `CNC_Get_Cell_Action` | The same, but only on a large map with something selected, and at a click on the radar |
+| `OCC_Get_Pointer` | Every frame with the pointer over the map, and over the radar at times: [when exactly](occ-exports.md#rules-for-all-of-them) |
+| `OCC_Get_Cell_Action` | The same, but only on a large map with something selected, and at a click on the radar |
+| `OCC_Get_Marks` | After each round, and when what the player holds changes |
+| `OCC_Get_Requests`, `OCC_Get_Map_Tools` | After each start, restart and load |
 | `CNC_Get_Palette` | After a round with a beam in it |
 | `CNC_Get_Palette`, `CNC_Get_Visible_Page` | After each round in classic graphics |
 | The static map | Again after a load or a restart |
-| The other players' info | Ten times a second while the list of players is open |
+| The other players' info | Ten times a second while the list of players is open. With a DLL that has marks, also once as a match starts, restarts or is loaded |
 | The other players' sidebars | While the 1996 sidebar shows its list of players |
 | Objects | Once for each selected unit at the deploy key, if your DLL doesn't take that request |
 
 ## Loading a save
 A save is loaded on a fresh copy of your DLL, **on which no match was ever started**. That copy plays on. It is told, in
 this order:
-1. `CNC_Version`, `CNC_Add_Mod_Path`, `CNC_Init` and `CNC_Config`, as at a start.
+1. `OCC_Contract`, `CNC_Version`, `CNC_Add_Mod_Path`, `CNC_Init` and `CNC_Config`, as at a start.
 2. `CNC_Save_Load(false, …)`, with the save's file.
-3. `CNC_Set_AI_Difficulties`, in a skirmish, if you offer it and [OCC knows
-   them](occ-exports.md#cnc_set_ai_difficulties).
+3. `OCC_Set_AI_Levels`, in a skirmish, if you offer it, with 0 for each AI [whose difficulty OCC doesn't
+   know](occ-exports.md#occ_set_ai_levels).
 4. The static map, one round of states, and `CNC_Handle_Game_Request` with loading done. In a load into the match being
    played, loading done comes first. Then the held keys, as at a start.
 

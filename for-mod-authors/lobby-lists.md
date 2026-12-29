@@ -51,7 +51,8 @@ In your mod's `Data/XML/Pages_Mod.xml`:
   [`Factions_Mod.xml`](faction-data.md#a-factions-look-dataxmlfactions_modxml). The words of a `Heading` and a `Tooltip`
   are yours.
 - **`Width`** makes the open list wider, up to 8 times. The game's is only as wide as an icon, so headings need it.
-- **A faction from an add-on:** `NeedsMod` names the mod it comes with. While that isn't loaded, the faction has no row.
+- **A faction from an add-on:** `NeedsMod` names the mod it comes with, by its folder or its name in `ccmod.json`. While
+  that isn't loaded, the faction has no row.
 - **`Instead`** is the faction it plays as meanwhile, for a player who had picked it before. Their pick comes back with
   its row. Without an `Instead` it is the first country in your list.
 - **`Unlisted`** never has a row.
@@ -87,4 +88,4 @@ It passes over the file and offers its eight countries.
 
 ## How it was verified
 Read from OCC's code at d42c6b6a, whose tests cover the lists, their merging, needs and what plays instead. OCC's test
-notes have the lists of small mods seen in the lobby, with their tooltips. The format may still change.
+notes have the lists of small mods seen in the lobby, with their tooltips.

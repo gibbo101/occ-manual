@@ -2,7 +2,7 @@
 title: How mods load and merge
 description: Which of the loaded mods supplies the game DLL, the order OCC searches mods in, which files merge entry by entry and which come whole from one mod, and where art and sound are looked for.
 tags: [OCC, mod authors, load order, load_order, merge, override, CCDATA, Factions_Mod.xml, ModText.csv, MEG, winning mod]
-holds_for: OCC d42c6b6a
+holds_for: OCC 261b1e31
 status: working
 unproven: [every kind of file with two mods in a run]
 ---
@@ -35,8 +35,8 @@ Your DLL gets each remaining mod's `CCDATA` through `CNC_Add_Mod_Path`, the winn
 | File | How |
 |---|---|
 | Any `.csv` under `Data` | Row by row. For one text ID the winning mod's row counts |
-| `Data/XML/Factions_Mod.xml` | Field by field, by country |
-| `Data/XML/Campaigns_Mod.xml` | All are read, and each mod's groups are added. [Three cases differ](#two-mods-with-campaigns) |
+| `Data/XML/Factions_Mod.xml` | Field by field, by country; sounds and scenes entry by entry |
+| `Data/XML/Campaigns_Mod.xml` | All are read, and each mod's groups are added. [More on two mods](#two-mods-with-campaigns) |
 | `Data/XML/Tilesets_Mod.xml` | The lists are joined, the winning mod's first |
 | `Data/XML/MapFades_Mod.xml` | The lists are joined, the winning mod's first |
 | `Data/XML/Pages_Mod.xml` | Each mod has its own settings page and [add-ons](add-ons.md). The lobby's [factions, colours](lobby-lists.md#several-mods-with-lists) and [tabs of maps](skirmish-maps.md#tabs-and-headings) are joined by name |
@@ -46,7 +46,7 @@ Your DLL gets each remaining mod's `CCDATA` through `CNC_Add_Mod_Path`, the winn
 | Maps in `Data/Maps` | All are listed |
 
 ### Two mods with campaigns
-- **Two mods that change the game's own group**, `RedAlert`: here the **losing** mod's value counts where both set one.
+- **Two mods that change the game's own group**, `RedAlert`: field by field, the winning mod's counting.
 - **Two groups with one `ID` in two mods**: both stay, as each belongs to its mod.
 - **Two files with one `ModCampaigns` ID**: the losing mod's is left out whole.
 
@@ -83,5 +83,5 @@ started. On the Mods page, a mod's tooltip says with which others it shares file
 through a list aren't counted.
 
 ## How it was verified
-Read from OCC's code at d42c6b6a, whose tests cover the order, the rule for the DLL, and each merged file with two mods
+Read from OCC's code at 261b1e31, whose tests cover the order, the rule for the DLL, and each merged file with two mods
 or more. OCC's test notes have Tiberian Factions run with an art mod over it.

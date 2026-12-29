@@ -101,6 +101,8 @@ alone.
 - **Your own commands:** `GAME_COMMAND_CNC_MOD_COMMAND_1` to `_4` reach the DLL with the map point under the pointer,
   while `CNCEnableModHotKeyGameCommands` is true in `GameConstants_Mod.xml`. They have no key until your bindings give
   them one.
+- **Commands with names of their own, and other keys for the game's:** [Key
+  commands](../for-mod-authors/key-commands.md).
 - **A key for a new cameo:** [Build keys](../for-mod-authors/build-keys.md).
 - **Select all** goes by what your DLL exports, not by names: it leaves out units with `can_harvest` or `is_deployable`.
 - **Deploy** uses your DLL's own request where it [offers one](../for-mod-authors/keys-and-superweapons.md), and OCC's

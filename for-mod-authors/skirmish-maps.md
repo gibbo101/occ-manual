@@ -54,8 +54,8 @@ OCC lists what `INSTANCES.XML` lists, and **starts each map from its own file**:
 **Both files replace the game's whole**, and only one mod's copy of each is read. So start from the game's, and expect
 to clash with any other mod that has one.
 
-**A map over 128 cells wide gets its markers in the wrong places here**, as this list reads starts at 128 cells to a
-row. Bring it as a custom map.
+**For a map with `NewINIFormat=4` or more,** give the starts at 256 cells to a row, as its waypoints are. OCC goes by
+the map's own file.
 
 An entry whose file is in no loaded mod's `CCDATA` is left out of the list, unless a mod has an archive there that OCC
 can't read. The log then says `kept`.
@@ -100,7 +100,7 @@ own: [Pages_Mod.xml](../contract/pages-xml.md#tabs-of-maps). EA's client passes 
 usual.
 
 ## State
-Custom maps and tabs are in OCC. The tabs' format may still change. There is no file yet with which several mods can
+Custom maps and tabs are in OCC. There is no file yet with which several mods can
 each add official maps.
 
 ## How it was verified

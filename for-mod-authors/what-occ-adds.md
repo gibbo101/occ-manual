@@ -2,7 +2,7 @@
 title: What OCC adds for mods
 description: Every way OCC gives a mod to add something, with its page and whether there is an example to copy; and what a mod had to patch in EA's client before.
 tags: [OCC, mod authors, index, extensions, examples, campaigns, settings page, factions, tilesets, patches]
-holds_for: OCC d42c6b6a
+holds_for: OCC 261b1e31
 status: working
 unproven: []
 ---
@@ -27,8 +27,8 @@ that is different.
 | A faction's crest, name, sidebar, radar and announcer | [Your factions, text and art in data](faction-data.md) | Whole mod, on the page |
 | A look the player picks, or your DLL decides | [The same page](faction-data.md#a-look-the-player-picks) | Code on the page |
 | Your own deploy and camera keys, one-click superweapons | [Keys and superweapon clicks](keys-and-superweapons.md) | Code on the page |
-| Mouse pointers of your own | [Mouse pointers](mouse-pointers.md) | Code on the page |
-| Range rings while placing or aiming | [Aiming and placing](aiming-and-placing.md) | Code on the page |
+| Mouse pointers of your own | [Mouse pointers](mouse-pointers.md) | The same mod; code on the page |
+| Range rings while placing or aiming, and other marks for one player | [Aiming and placing](aiming-and-placing.md) | [Whole mod](example-dll-mod.md), in OCC's source |
 | Buttons beside Repair and Sell | [Sidebar buttons](sidebar-buttons.md) | Code on the page |
 | Each AI's own difficulty | [AI difficulty](ai-difficulty.md) | Code on the page |
 | Maps over 128 cells a side, skirmish maps | [Large maps](large-maps.md), [skirmish maps](skirmish-maps.md) | Code on the page |
@@ -36,6 +36,7 @@ that is different.
 | Tabs and headings for maps in the lobby | [Tabs and headings](skirmish-maps.md#tabs-and-headings) | In the settings page's mod |
 | Tileset files of your own, Tiberian Dawn's art, new theatres, packed art, see-through units | [More art](more-art.md) | Parts on the page |
 | Another fade, or none, when a sound plays | [Fades of the map](map-fades.md) | One file, on the page |
+| Commands of your own with a key, and other keys for the game's | [Key commands](key-commands.md) | Code on the page |
 | Keys for your own buildings and units | [Build keys](build-keys.md) | Parts, on the page |
 | Moving pictures of your own in place of the game's, and films on the score screens | [Moving pictures](moving-pictures.md) | None yet |
 | An ambience for a map | [Ambience](ambience.md) | Parts, on the page |
@@ -47,7 +48,7 @@ The whole mods are in [OCC's source](building-occ.md#get-the-source), which OCC'
 
 Parts and single files on these pages show the format. Unless a page says otherwise, they haven't been run as written.
 
-**The formats may still change** before OCC's release. If something is missing or unclear, that is worth
+To find mistakes without a start: [Check your mod](check-your-mod.md). If something is missing or unclear, that is worth
 [reporting](../playing/reporting-problems.md) as much as a fault.
 
 ## How it was verified

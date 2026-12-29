@@ -1,8 +1,8 @@
 ---
 title: "A list of your mod's add-ons"
 description: "Show your mod's own add-ons on OCC's Mods page - packs that are mods of their own, each loaded with what it needs, and ones your game DLL makes on the player's PC - with a menu button and a notice while one is off."
-tags: [OCC, mod authors, add-ons, Pages_Mod.xml, AddOns, AddOn, MenuButton, Notice, Workshop, MadeBy, CNC_Get_Add_On, CNC_Handle_Add_On_Request, my-mod]
-holds_for: OCC d42c6b6a
+tags: [OCC, mod authors, add-ons, Pages_Mod.xml, AddOns, AddOn, MenuButton, Notice, Workshop, MadeBy, OCC_Get_Add_On, OCC_Handle_Add_On_Request, my-mod]
+holds_for: OCC 261b1e31
 status: working
 unproven: ["a published mod using it", "a finished DLL that makes an add-on: seen with a test one", "the Get button"]
 ---
@@ -82,7 +82,8 @@ Give it `MadeBy` in place of `Mod`:
 <AddOn Name="Music" MadeBy="GameDLL" Logo="MY_LOGO_MUSIC" Text="OLD MUSIC" About="Music from a game you own"/>
 ```
 
-Your DLL then says how the add-on stands, and is asked to switch it on or off:
+Your DLL then says how the add-on stands, and is asked to switch it on or off. It needs
+[`OCC_Contract`](../contract/occ-exports.md#the-header) too, and the header `occ_mod.h` from there:
 
 ```cpp
 #include <windows.h>
@@ -90,15 +91,7 @@ Your DLL then says how the add-on stands, and is asked to switch it on or off:
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
-
-enum { ADD_ON_MISSING, ADD_ON_OFF, ADD_ON_WORKING, ADD_ON_ON };
-enum { TURN_ON, TURN_OFF, FIND, CANCEL, LOOK_AGAIN };
-
-struct AddOnReport {
-    int32_t state;
-    char    status[256];
-    char    find[64];
-};
+#include "occ_mod.h"
 
 // Yours to write
 bool Copy_The_Tracks(const std::atomic<bool>& stop); // true once all are there; looks at stop often
@@ -111,7 +104,7 @@ static std::atomic<bool> stop_music(false);
 
 static DWORD WINAPI Bring_In_Music(void* self)
 {
-    music_state = Copy_The_Tracks(stop_music) ? ADD_ON_ON : Music_State_On_Disk();
+    music_state = Copy_The_Tracks(stop_music) ? OCC_ADD_ON_ON : Music_State_On_Disk();
     FreeLibraryAndExitThread((HMODULE)self, 0);
 }
 
@@ -120,10 +113,10 @@ static int Start_Music()
     HMODULE self = NULL;
     if (!GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, (LPCSTR)&Bring_In_Music, &self)) return 0;
     stop_music = false;
-    music_state = ADD_ON_WORKING;
+    music_state = OCC_ADD_ON_WORKING;
     HANDLE thread = CreateThread(NULL, 0, Bring_In_Music, self, 0, NULL);
     if (thread == NULL) {
-        music_state = ADD_ON_OFF;
+        music_state = OCC_ADD_ON_OFF;
         FreeLibrary(self);
         return 0;
     }
@@ -131,29 +124,31 @@ static int Start_Music()
     return 1;
 }
 
-extern "C" __declspec(dllexport) int __cdecl CNC_Get_Add_On(const char* name, AddOnReport* report)
+OCC_API int32_t OCC_CALL OCC_Get_Add_On(const char* name, OccAddOn* add_on)
 {
     if (strcmp(name, "Music") != 0) return 0;
     if (music_state == -1) music_state = Music_State_On_Disk();
-    report->state = music_state;
-    if (report->state == ADD_ON_MISSING) strcpy(report->status, "The other game wasn't found");
-    if (report->state == ADD_ON_WORKING) {
-        snprintf(report->status, sizeof(report->status), "%d tracks so far", Tracks_Done());
+    add_on->state = music_state;
+    if (add_on->state == OCC_ADD_ON_MISSING) {
+        occ_put_text(add_on->status, sizeof(add_on->status), "The other game wasn't found");
+    }
+    if (add_on->state == OCC_ADD_ON_WORKING) {
+        snprintf(add_on->status, sizeof(add_on->status), "%d tracks so far", Tracks_Done());
     }
     return 1;
 }
 
-extern "C" __declspec(dllexport) int __cdecl CNC_Handle_Add_On_Request(const char* name, int32_t request)
+OCC_API int32_t OCC_CALL OCC_Handle_Add_On_Request(const char* name, int32_t request)
 {
     if (strcmp(name, "Music") != 0) return 0;
     switch (request) {
-    case TURN_ON:    return music_state == ADD_ON_WORKING ? 1 : Start_Music();
-    case TURN_OFF:
+    case OCC_ADD_ON_TURN_ON:    return music_state == OCC_ADD_ON_WORKING ? 1 : Start_Music();
+    case OCC_ADD_ON_TURN_OFF:
         Take_The_Tracks_Out();
         music_state = Music_State_On_Disk();
         return 1;
-    case CANCEL:     stop_music = true; return 1;
-    case LOOK_AGAIN: music_state = Music_State_On_Disk(); return 1;
+    case OCC_ADD_ON_CANCEL:     stop_music = true; return 1;
+    case OCC_ADD_ON_LOOK_AGAIN: music_state = Music_State_On_Disk(); return 1;
     default:         return 0;
     }
 }
@@ -162,20 +157,21 @@ extern "C" __declspec(dllexport) int __cdecl CNC_Handle_Add_On_Request(const cha
 - **Work can stop halfway**, and the next copy of your DLL knows only what is on the disk. So `Music_State_On_Disk` must
   tell a half-made set from a whole one: write a small marker file last, and delete it first.
 - **Both calls must return at once**, as they come from the thread that draws the menu. Put longer work on a thread of
-  your own, as above, and say `ADD_ON_WORKING` from the moment it is asked for.
+  your own, as above, and say `OCC_ADD_ON_WORKING` from the moment it is asked for.
 - **They come in a copy of your DLL that never plays**, at the main menu. It has been given each mod's `CCDATA` folder
   with `CNC_Add_Mod_Path`, and nothing else: no `CNC_Init`. So work out how things stand from the files.
 - **Your thread must hold a reference to the DLL** and let it go as it ends, as the two calls above do. OCC unloads the
   copy before a match, and a thread left in it would crash the program.
-- **A match stops the work.** OCC sends `CANCEL` first and waits up to 11 seconds. Back at the menu it asks again for a
-  turn on or off that was stopped. When OCC closes it waits 2 seconds, and doesn't ask again at the next start.
+- **A match stops the work.** OCC sends `OCC_ADD_ON_CANCEL` first and waits up to 11 seconds. Back at the menu it asks
+  again for a turn on or off that was stopped. When OCC closes it waits 2 seconds, and doesn't ask again at the next
+  start.
 - **What you make goes in your mod's own folder**, such as `Data/AUDIO/MUSIC`. Your DLL lies in that `Data`, so find it
   with `GetModuleFileName`. OCC reads it as it starts, so it counts from the next start, and OCC offers a restart once
   the work is done.
-- **A button to find what is missing:** put its words in `find` while the state is `ADD_ON_MISSING`. A click sends
-  `FIND`, for example to let the player pick a folder.
+- **A button to find what is missing:** put its words in `find` while the state is `OCC_ADD_ON_MISSING`. A click sends
+  `OCC_ADD_ON_FIND`, for example to let the player pick a folder.
 
-The exact form is on [The calls OCC adds](../contract/occ-exports.md#cnc_get_add_on).
+The exact form is on [The calls OCC adds](../contract/occ-exports.md#occ_get_add_on).
 
 ## When something doesn't show
 - `mod pages:` lines in `occ_client.log` say what the file got wrong.
@@ -189,9 +185,8 @@ The exact form is on [The calls OCC adds](../contract/occ-exports.md#cnc_get_add
 It passes over all this. Your add-ons are plain mods there, for the player to tick by hand.
 
 ## How it was verified
-Read from OCC's code at d42c6b6a, whose tests cover the list, needs, the notice and the DLL's calls. OCC's test notes
-have the page and the notice used with the example mod, and an add-on made, cancelled and taken up after a match by a
-small DLL made for the test. The format may still change. The C++ above has been built into [Vanilla
+Read from OCC's code at 261b1e31, whose tests cover the list, needs, the notice and the DLL's calls. At 01af5ad1, before
+the two calls had these names, the C++ above was built into [Vanilla
 Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for the functions
-that are yours to write, and used from the main menu in OCC at 01af5ad1: switched on, its count shown as it worked,
-finished, switched off, and cancelled on a second go.
+that are yours to write, and used from OCC's main menu: switched on, its count shown as it worked, finished, switched
+off, and cancelled on a second go. It hasn't been built or run with the new names.

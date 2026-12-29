@@ -1,10 +1,10 @@
 ---
 title: "The calls OCC adds"
-description: "Exact reference for the eight functions a game DLL can export for OCC, and the four requests it can take - signatures, struct sizes, when each is called, who owns the memory, allowed values and what OCC does with a wrong or missing answer."
-tags: [OCC, contract, CNC_Get_Extensions, CNC_Get_Pointer, CNC_Get_Cell_Action, CNC_Get_Map_Tools, CNC_Get_Faction_Data, CNC_Set_AI_Difficulties, CNC_Get_Add_On, CNC_Handle_Add_On_Request, exports]
-holds_for: OCC d42c6b6a
-status: will change before release
-unproven: ["CNC_Get_Cell_Action answering an order on a large map", "a DLL that lists more than one map tool", "a finished DLL that makes an add-on"]
+description: "Exact reference for the twelve functions a game DLL can export for OCC and the three requests it can take - the header to copy, signatures, struct layouts, when each is called, allowed values, and what OCC does with a wrong or missing answer."
+tags: [OCC, contract, occ_mod.h, OCC_Contract, OCC_Get_Requests, OCC_Get_Pointer, OCC_Get_Marks, OCC_Get_Cell_Action, OCC_Get_Map_Tools, OCC_Get_Faction_Data, OCC_Set_AI_Levels, OCC_Get_Key_Commands, OCC_Handle_Command, OCC_Get_Add_On, OCC_Handle_Add_On_Request, CNC_Get_Extensions, exports]
+holds_for: OCC 261b1e31
+status: built, only partly played
+unproven: ["marks in a match", "a mod's own key commands in a match", "OCC_Get_Cell_Action answering an order on a large map", "a DLL that lists more than one map tool"]
 ---
 
 > [!NOTE]
@@ -16,190 +16,201 @@ unproven: ["CNC_Get_Cell_Action answering an order on a large map", "a DLL that 
 You write one of these functions in your DLL and need its exact form. For what each is good for, with an example, start
 at [Instead of a patch](../for-mod-authors/instead-of-a-patch.md).
 
-**This will change before OCC's release, the calls' names included.** What is below is what OCC does today. There is no
-header to include and no version number to ask for; copy the declarations, and expect to change them once.
+**You used one of these before under a name that starts with `CNC_`?** Go to [The old names](#the-old-names).
 
-## Declarations
+## The header
+Everything is declared in one file, `include/occ_mod.h` in [OCC's
+source](../for-mod-authors/building-occ.md#get-the-source). Copy it into your project. It alone is under the MIT
+licence, so any mod may take it; leave the licence's text in it. It compiles as C and C++ and needs only `<stdint.h>`.
+
 ```cpp
-#include <stdint.h>
+#include "occ_mod.h"
 
-#define OCC_CALL extern "C" __declspec(dllexport)
-
-// Bits for CNC_Get_Extensions
-enum {
-    OCC_DEPLOY_SELECTED = 0x1,
-    OCC_CAMERA_TO_YARD  = 0x2,
-    OCC_SPECIAL_CLICKS  = 0x4,
-    OCC_CURSOR_REPORTS  = 0x8
-};
-
-// Requests that come through EA's own functions
-enum {
-    OCC_UNIT_DEPLOY_SELECTED   = 0x100, // CNC_Handle_Unit_Request
-    OCC_UNIT_CAMERA_TO_YARD    = 0x101, // CNC_Handle_Unit_Request
-    OCC_SIDEBAR_SPECIAL_CLICK  = 0x100, // CNC_Handle_Sidebar_Request
-    OCC_SIDEBAR_CURSOR_REPORT  = 0x101  // CNC_Handle_Sidebar_Request
-};
-
-#pragma pack(push, 1)
-struct MapToolEntry {
-    int32_t  buildable_type;
-    int32_t  buildable_id;
-    char     text_id[64];
-    char     icon[64];
-    char     pointer[64];
-    uint32_t flags;
-};
-struct AiDifficulty {
-    uint64_t player_id;
-    int32_t  difficulty;
-};
-struct AddOnReport {
-    int32_t  state;
-    char     status[256];
-    char     find[64];
-};
-#pragma pack(pop)
-
-static_assert(sizeof(MapToolEntry) == 204, "OCC reads this layout");
-static_assert(sizeof(AiDifficulty) == 12, "OCC fills this layout");
-static_assert(sizeof(AddOnReport) == 324, "OCC reads this layout");
-
-OCC_CALL uint32_t    __cdecl CNC_Get_Extensions(void);
-OCC_CALL const char* __cdecl CNC_Get_Pointer(uint64_t player_id, int cell_x, int cell_y, const char* client_pointer);
-OCC_CALL int         __cdecl CNC_Get_Cell_Action(uint64_t player_id, int cell_x, int cell_y);
-OCC_CALL int         __cdecl CNC_Get_Map_Tools(uint64_t player_id, MapToolEntry* tools, int room);
-OCC_CALL void        __cdecl CNC_Set_AI_Difficulties(const AiDifficulty* ais, int count);
-OCC_CALL const char* __cdecl CNC_Get_Faction_Data(int country, const char* field);
-OCC_CALL int         __cdecl CNC_Get_Add_On(const char* name, AddOnReport* report);
-OCC_CALL int         __cdecl CNC_Handle_Add_On_Request(const char* name, int32_t request);
+OCC_API uint32_t OCC_CALL OCC_Contract(uint32_t client_version)
+{
+    return OCC_CONTRACT;
+}
 ```
 
-The names of the constants are this manual's. The numbers, the functions' names and the layouts are OCC's.
+**`OCC_Contract` comes first. Without it OCC makes none of the other calls.** Then export the ones you want:
+
+```cpp
+OCC_API uint32_t OCC_CALL OCC_Get_Requests(void);
+OCC_API void     OCC_CALL OCC_Set_AI_Levels(const OccAiLevels* levels);
+OCC_API void     OCC_CALL OCC_Get_Map_Tools(uint64_t player_id, OccMapTools* tools);
+OCC_API int32_t  OCC_CALL OCC_Get_Faction_Data(int32_t house, const char* field, char* answer, int32_t room);
+OCC_API int32_t  OCC_CALL OCC_Get_Pointer(const OccHeld* held, int32_t cell_x, int32_t cell_y,
+                                          const char* client_pointer, char* answer, int32_t room);
+OCC_API int32_t  OCC_CALL OCC_Get_Cell_Action(uint64_t player_id, int32_t cell_x, int32_t cell_y);
+OCC_API void     OCC_CALL OCC_Get_Marks(const OccHeld* held, OccMarks* marks);
+OCC_API void     OCC_CALL OCC_Get_Key_Commands(OccKeyCommands* commands);
+OCC_API int32_t  OCC_CALL OCC_Handle_Command(const OccCommand* command);
+OCC_API int32_t  OCC_CALL OCC_Get_Add_On(const char* name, OccAddOn* add_on);
+OCC_API int32_t  OCC_CALL OCC_Handle_Add_On_Request(const char* name, int32_t request);
+```
+
+You can also write the declarations by hand: [Without the header](#without-the-header).
 
 ## Rules for all of them
-- **Each is optional.** OCC looks for it by its plain name, `CNC_Get_Pointer`, as the DLL loads. EA's client never
-  looks.
-- **`player_id`** is the one in EA's own calls. In a skirmish it is from `CNC_Set_Multiplayer_Data`'s list; a mission
-  has no such list. `DLLExportClass::Set_Player_Context(player_id)` followed by `PlayerPtr` works in both.
-- **Cells and points** come in three frames: [below](#three-frames).
-- **Text your DLL returns** stays yours. OCC copies it at once, so it needs to last only until the next call. Null and
-  an empty string both mean "nothing from me".
-- **Text and arrays OCC passes in** last only for the call. Copy what you keep.
-- **Calls never overlap, but they don't all come on one thread.** Loading, starting or restarting a match, and loading a
-  save from the main menu, usually happen on a loading thread, with the first `CNC_Get_Faction_Data` calls. Ticks and
-  all that comes during play, a load into the match being played included, are on the main one. So keep nothing that
-  belongs to one thread.
-- **Set nothing up in these calls.** A restart, or a save loaded into the match being played, puts a [fresh copy of your
-  DLL](how-occ-calls-your-dll.md#loading-a-save) in place, but of the calls for a match only
-  `CNC_Set_AI_Difficulties` and those made during play come again.
+- **Each but `OCC_Contract` is optional.** OCC looks for it by its plain name as the DLL loads. EA's client never looks.
+- **0 or an empty text means "nothing from me".** OCC then does what it does for a DLL without the call.
+- **You write your answers into room that OCC gives you,** and never return a pointer. `occ_put_text(to, room, text)`
+  in the header copies a text safely.
+- **Texts are UTF-8 and end with a 0** inside their field. One without is cut there, and the log says which.
+- **A struct starts with `size`,** the bytes OCC gave it. OCC has set the rest of one you fill to 0. Fill no more
+  entries of a list than `OCC_ROOM(list)`, and leave the `spare` fields 0.
+- **What OCC passes in lasts only for the call.** Copy what you keep.
+- **Cells count from the whole map's corner,** in all of OCC's own calls: `XY_Cell(cell_x, cell_y)` is the cell. EA's
+  own requests keep [EA's frames](#three-frames).
+- **`player_id`** is the one in EA's own calls. `DLLExportClass::Set_Player_Context(player_id)` followed by `PlayerPtr`
+  works in a skirmish and in a mission.
+- **Calls never overlap, but they don't all come on one thread.** A match can start or load on another thread than it is
+  played on. So keep nothing that belongs to one thread.
 
 | | Called | May it change the match? |
 |---|---|---|
-| `CNC_Get_Extensions` | As a match starts, and at the deploy and camera keys. Not after a restart or a load into the match being played | No |
-| `CNC_Get_Pointer` | Each frame with the pointer over the playable map, or over the radar with something selected, aimed or in a mode. Not while a building is being placed, the view scrolls at the edge or by dragging, the pointer is on a list or the message bar, or the match is held or over | No |
-| `CNC_Get_Cell_Action` | The same, where the playable area has more than 16,384 cells and something is selected, over ground or an object the shroud hides | No |
-| `CNC_Get_Map_Tools` | Once, as a match starts. Not after a restart or a load into the match being played | No |
-| `CNC_Set_AI_Difficulties` | As a skirmish starts or restarts, and after a save of one is loaded | It sets the match up |
-| `CNC_Get_Faction_Data` | As a match loads, and as a skirmish ends. A field can be asked for more than once, so always answer the same | No |
-| The deploy and camera requests, special clicks | When the player acts | Yes, they are orders |
-| Cursor reports | Each frame in which one changes | No |
-| `CNC_Get_Add_On`, `CNC_Handle_Add_On_Request` | At the main menu and its screens, never during a match | There is none: they come in a copy of your DLL that never plays |
+| `OCC_Contract` | Once for each loaded copy of your DLL, before everything of EA's | No |
+| `OCC_Get_Requests`, `OCC_Get_Map_Tools` | After each start, restart and load | No |
+| `OCC_Set_AI_Levels` | As a skirmish starts or restarts, and right after a save of one is loaded | It sets the match up |
+| `OCC_Get_Faction_Data` | As a match loads, and as a skirmish ends. A field can be asked for more than once | No |
+| `OCC_Get_Pointer` | Each frame with the pointer over the playable map, or over the radar with something selected, aimed or in a mode. Not while a building is being placed, the view scrolls at the edge or by dragging, the pointer is on a list or the message bar, or the match is held or over | No |
+| `OCC_Get_Cell_Action` | The same, where the playable area has more than 16,384 cells and something is selected, over ground or an object the shroud hides | No |
+| `OCC_Get_Marks` | After each tick, and in between when what the player holds changes | No |
+| `OCC_Get_Key_Commands` | As a match begins, from a start or a save, but not at a restart or a load into the match being played. Also as the Bindings page opens on the main menu | No |
+| `OCC_Handle_Command` | At a press of one of your keys, between two ticks | Yes, it is an order |
+| The three requests | When the player acts | Yes, they are orders |
+| `OCC_Get_Add_On`, `OCC_Handle_Add_On_Request` | At the main menu and its screens, never during a match | There is none |
 
-"No" means no change to anything a save or the match's rules depend on, and no random number drawn. These calls come at
-moments that differ from one PC to the next.
+**"No" means:** change nothing that a save or the match's rules depend on, and draw no random number. These calls come
+at moments, and in numbers, that differ from one PC to the next. Always give the same answer to the same question.
+
+**At the main menu the calls come in a copy of your DLL that never plays.** It has had `CNC_Add_Mod_Path` for each mod,
+and neither `CNC_Init` nor anything else.
 
 ## Three frames
 | Where | Counts from | To a cell in your DLL |
 |---|---|---|
-| `CNC_Get_Pointer`, `CNC_Get_Cell_Action` | The whole map's corner | It is the cell: `XY_Cell(cell_x, cell_y)` |
-| A cursor report, and EA's place request for a building | The playable area's corner, less one cell where there is one | As EA's `Place` does: add `Map.MapCellX`, less 1 if that is above 0; the same for Y |
+| Every call and struct of OCC's | The whole map's corner | It is the cell: `XY_Cell(cell_x, cell_y)` |
+| EA's place request for a building | The playable area's corner, less one cell where there is one | As EA's `Place` does: add `Map.MapCellX`, less 1 if that is above 0; the same for Y |
 | `CNC_Handle_SuperWeapon_Request`, for aims and map tools | The playable area's corner, in pixels, 24 to a cell | `Coord_Cell(Map.Pixel_To_Coord(x1, y1))` |
 
-## CNC_Get_Extensions
-Returns the sum of the bits for the requests you answer. Always return the same. Bits that OCC doesn't know are ignored.
-Without the export, OCC sends none of the four requests.
+## OCC_Contract
+Return `OCC_CONTRACT`, the number of the header you built with, which is 1 today. `client_version` is OCC's number.
+- **The number goes up by one with each addition,** and the header names the number beside what was added.
+- **A DLL built for a later number still runs.** The log says that this OCC is older than the mod expects.
+- **The call also tells your DLL that OCC runs it,** and not EA's client.
 
-### Bit 0x1: deploy what is selected
-`CNC_Handle_Unit_Request(0x100, player_id)`, at the deploy key. Without the bit, OCC asks for each selected unit's
-action on itself and clicks those that answer `self`.
+## OCC_Get_Requests
+Returns the sum of the bits for the requests you answer. Without the call, OCC sends none of them.
 
-### Bit 0x2: camera to the construction yard
-`CNC_Handle_Unit_Request(0x101, player_id)`, at the camera key. Answer with EA's `CALLBACK_EVENT_CENTER_CAMERA`. Without
-the bit the key does nothing.
+| Bit | In the header | Comes as |
+|---|---|---|
+| `0x1` | `OCC_REQUEST_DEPLOY_SELECTED` | `CNC_Handle_Unit_Request(0x100, player_id)`, at the deploy key |
+| `0x2` | `OCC_REQUEST_CAMERA_TO_CONSTRUCTION_YARD` | `CNC_Handle_Unit_Request(0x101, player_id)`, at the camera key |
+| `0x4` | `OCC_REQUEST_SPECIAL_CLICKS` | `CNC_Handle_Sidebar_Request(0x200, player_id, buildable_type, buildable_id, cell_x, cell_y)`, at a left click on a superweapon's cameo |
 
-### Bit 0x4: special clicks
-`CNC_Handle_Sidebar_Request(0x100, player_id, buildable_type, buildable_id, cell_x, cell_y)`, at a left click on a
-superweapon's cameo, ready or not. The type and ID are the sidebar entry's; ignore the cell.
+The numbers are `OCC_UNIT_DEPLOY_SELECTED`, `OCC_UNIT_CAMERA_TO_CONSTRUCTION_YARD` and `OCC_SIDEBAR_CLICK_SPECIAL` in
+the header.
+
+**Deploy:** without the bit, OCC asks for each selected unit's action on itself and clicks those that answer `self`.
+
+**Camera:** answer with EA's `CALLBACK_EVENT_CENTER_CAMERA`. Without the bit the key does nothing.
+
+**Special clicks** come whether the weapon is ready or not. The type and ID are the sidebar entry's; ignore the cell.
 - OCC starts no aim. To start one, send EA's `CALLBACK_EVENT_SPECIAL_WEAPON_TARGETTING` once the weapon is ready.
-- A right click on the cameo sends nothing.
+- A right click on the cameo sends nothing. A build key on it counts as a click.
 - **Whenever an aim ends, OCC sends EA's cancel-place request** with the weapon's type and ID: when the player gives it
   up, and also right after the place request when they fire. So it doesn't mean that they backed out.
 - **One aim you start during another replaces it, and nothing is sent for the first.** Clear what you kept for it
   yourself.
-- A build key on the cameo counts as a click.
 - OCC then no longer says "insufficient power" at a click on a weapon that waits for power.
 - Without the bit, OCC aims every ready superweapon itself.
 
-### Bit 0x8: cursor reports
-`CNC_Handle_Sidebar_Request(0x101, player_id, buildable_type, buildable_id, cell_x, cell_y)`:
+## OccHeld
+What the player holds on the pointer. `OCC_Get_Pointer` and `OCC_Get_Marks` are given it, so your DLL needs to remember
+nothing, and shouldn't.
 
-| The player holds | Type and ID | Cell |
+| `kind` | `buildable_type`, `buildable_id` | `cell_x`, `cell_y` |
 |---|---|---|
-| A building to place | The building's | The cell EA's place request would send, in [its frame](#three-frames) |
-| A superweapon's aim, or a map tool | The weapon's or the tool's | -1, -1 |
-| Nothing, or a building while off the map | -1, -1 | -1, -1 |
+| 0, nothing | -1, -1 | -1, -1 |
+| 1, a building to place | The sidebar entry's | The top left cell of its placement grid, or -1, -1 off the map. The building may leave that cell free |
+| 2, a superweapon being aimed | The sidebar entry's | -1, -1 |
+| 3, [a map tool](#occ_get_map_tools) | The tool's | -1, -1 |
 
-## CNC_Get_Pointer
+`player_id` is whose pointer it is. `OCC_Get_Pointer` never gets kind 1, as it isn't asked while a building is placed.
+
+## OCC_Get_Pointer
 | | |
 |---|---|
 | `client_pointer` | The pointer OCC would show: an aim's or a mode's, else the action's. Never null |
-| Returns | A name in `MOUSEPOINTERS.XML`, the game's or any mod's, in the same case, or null to keep OCC's |
-| Longest | 128 characters; the rest is cut off |
+| Answer | A name in `MOUSEPOINTERS.XML`, the game's or any mod's, in the same case |
+| Returns | 1 with a name, 0 to keep OCC's |
+| Longest | 127 characters |
 | An unknown name | OCC's own pointer shows |
-| In the log | `pointer from the DLL:`, each time the answer changes; `none` for null |
+| In the log | `pointer from the DLL:`, each time the answer changes; `none` for a 0 |
 
-## CNC_Get_Cell_Action
+## OCC_Get_Marks
+A mark is a picture on the map that only this player sees, always under the shroud. Fill `marks->entries` and
+`marks->count`; there is room for 512 today. What you list is drawn until the next call.
+
+| Field | |
+|---|---|
+| `tile` | A tile's name in a tileset, such as one of [your own](../for-mod-authors/faction-data.md#art-dataxmltilesets_modxml), at most 31 characters. A name no tileset has shows as a labelled box |
+| `frame` | Its frame |
+| `x`, `y` | The mark's middle, 24 to a cell |
+| `width`, `height` | The size of the art's whole canvas, 24 to a cell. Both 0: the art's own size, 128 pixels to a cell |
+| `layer` | 0 on the ground: over the placement grid, under every object but the ore mine. 1 over what stands on the ground, under aircraft. 2 over every object and beam, under the health bars |
+| `object_type`, `object_id` | An object the mark moves along with, by its type and ID in EA's object list. Type 0 for none. Give `x` and `y` for where the object is as of the last tick |
+| `flags`, `house` | Flag 1 draws it in the team colour of `house`, which is EA's number: 12 to 19 for a skirmish's players |
+
+A mark with an unknown layer or an impossible frame is left out, and the log says so.
+
+## OCC_Get_Cell_Action
 Returns EA's `DllActionTypeEnum` value for the ground of that cell, 0 to 16, as your player info would hold it. Any
-other number counts as 0, none. On an object, OCC uses the object's own action and doesn't ask. Without the export the
+other number counts as 0, none. On an object, OCC uses the object's own action and doesn't ask. Without the call the
 plain pointer shows, and orders still work.
 
-## CNC_Get_Map_Tools
-Fill up to `room` entries, which is 8 and arrive zeroed, and return how many you filled. Less than 0 counts as 0, more
-than 8 as 8.
+## OCC_Get_Map_Tools
+Fill `tools->entries` and `tools->count`. There is room for 8.
 
 | Field | |
 |---|---|
 | `buildable_type`, `buildable_id` | A pair that is no building and no superweapon. EA's code fires a real one for the type `RTTI_SPECIAL`. They come back in EA's `CNC_Handle_SuperWeapon_Request`, with the point clicked on the map, or on the radar unless the player has orders on the right button |
 | `text_id` | The tooltip's text ID |
 | `icon` | A texture name without its state. OCC adds `_ON`, `_HOVER`, `_PRESSED` or `_OFF`. Not used for a button that your match scene places |
-| `pointer` | The pointer in the mode; `CNC_Get_Pointer` gets it as `client_pointer` |
-| `flags` | `1`: enabled only while Sell is. Leave the other bits 0 |
+| `pointer` | The pointer in the mode; `OCC_Get_Pointer` gets it as `client_pointer` |
+| `flags` | 1, `OCC_MAP_TOOL_NEEDS_BUILDING`: enabled only while Sell is |
 
-Each text is at most 63 characters and a 0. Your DLL isn't told when a mode starts or ends, except through cursor
-reports. A mode stays on after a click. It ends:
+Each text is at most 63 characters. Your DLL isn't told when a mode starts or ends, but [`OccHeld`](#occheld) says when
+one is on. A mode stays on after a click. It ends:
 - at a second click on its button, or a click on another button's;
 - at a right click on the map;
 - when the player starts to place, aim, repair, sell or set a beacon;
 - at a restart or a load;
-- with the flag `1`, at the next click once Sell is off. You don't get that click.
+- with the flag, at the next click once Sell is off. You don't get that click.
 
-## CNC_Set_AI_Difficulties
-`count` entries, one per AI: `difficulty` is 1 Easy, 2 Normal or 3 Hard. **These aren't EA's `DiffType` numbers**, where
-`DIFF_EASY` makes a house stronger: [turn them round](../for-mod-authors/ai-difficulty.md). The call comes after the
-match's start and before `CNC_Set_Difficulty`, or right after `CNC_Save_Load` has loaded a save.
-- **0 entries** for a skirmish without AIs. Don't read `ais` then.
-- **No call** for a mission, or for a match started by hand without the lobby.
-- **A restart** makes the call again.
-- **After a load** it comes with the difficulties that OCC noted with the save. For EA's client's saves it
-  reads them from the save. A save without them gets no call: one of a skirmish started without the lobby, or one made
-  before OCC kept them. So keep each AI's difficulty in your save too.
-- **`CNC_Set_Difficulty` isn't called after a load.** What it set has to be in your save.
+**Give the same tools all through a match,** as OCC picks their art and the sidebar at its start.
 
-## CNC_Get_Faction_Data
-`country` is a house number, 0 for Spain to 7 for Turkey, and up to 11 for some fields. `field` is one of:
+## OCC_Set_AI_Levels
+`levels->count` entries, one per AI, each with a `player_id` and a `level`: 1 Easy, 2 Normal, 3 Hard, or 0 where OCC
+doesn't know. **These aren't EA's `DiffType` numbers**, where `DIFF_EASY` makes a house stronger: [turn them
+round](../for-mod-authors/ai-difficulty.md).
 
-| `field` | `country` | Return |
+| `levels->when` | The call comes |
+|---|---|
+| 0, `OCC_LEVELS_AT_START` | After a match's start or restart, and before `CNC_Set_Difficulty` |
+| 1, `OCC_LEVELS_AFTER_LOAD` | Right after `CNC_Save_Load` has loaded a save. **No `CNC_Set_Difficulty` follows,** so apply the difficulties at once |
+
+- **0 for an AI** means as much as no call for it: at a start find its difficulty your own way, after a load keep what
+  the save holds. A skirmish started without the lobby has only such ones.
+- **0 entries** for a skirmish without AIs. **No call** for a mission.
+- **After a load** OCC gives what it noted with the save, or for a save of EA's client what it reads there. A save with
+  neither gives 0 for each AI, so keep the difficulty in your save too.
+
+## OCC_Get_Faction_Data
+`house` is EA's number for a house, 0 for Spain to 7 for Turkey, and up to 11 for some fields. `field` is one of:
+
+| `field` | `house` | Answer |
 |---|---|---|
 | `Faction` | The player's house in a mission, 0 to 9 | `Faction3` to `Faction10`, whose look the mission has |
 | `SceneName` | The country whose look the match has, 0 to 7. In a mission that is the one you gave for `Faction`, else 3 (England) or 2 (Russia) | The match scene, such as `Art/GUI/MY_Tactical.bui` |
@@ -207,14 +218,45 @@ match's start and before `CNC_Set_Difficulty`, or right after `CNC_Save_Load` ha
 | `UnitTeamColor`, `StructureTeamColor` | Each house, 0 to 11. In a skirmish the players' colours stay the lobby's | A colour's name in `CNCRATEAMCOLORS.XML` |
 | `ScoreBarSet` | Each of 0 to 7 | An art set in `GUITEXTURESETS.XML` |
 
-Return null for any other field, as more may come. At most 260 characters are read. Your answer comes before every
-`Factions_Mod.xml`. Two things come before yours: a scene picked on a [settings
-page](../for-mod-authors/settings-page.md), and the team colours of a [campaign's
-look](../for-mod-authors/campaign-mod.md#look).
+The header has a name for each, such as `OCC_FACTION_SCENE`. Write the value to `answer`, of `room` bytes, and return 1.
+Return 0 for any other field, as more may come. Your answer comes before every `Factions_Mod.xml`. Two things come
+before yours: a scene picked on a [settings page](../for-mod-authors/settings-page.md), and the team colours of a
+[campaign's look](../for-mod-authors/campaign-mod.md#look).
 
-## CNC_Get_Add_On
+## OCC_Get_Key_Commands
+Fill `commands->entries` and `commands->count`, with room for 256 today. What each command does for the player is on
+[Key commands](../for-mod-authors/key-commands.md).
+
+| Field | |
+|---|---|
+| `id` | What the player's keys for your mod are kept under: letters, digits and `_`, at most 63. Never change it. Without one it is the mod's folder |
+| `title` | Your mod's name for the Bindings page, plain or a text ID. Without one, the `name` in `ccmod.json` |
+| `entries[].name` | A name of your own: letters, digits and `_`, at most 63. Never change it. Or a command of the game's, which start with `COMMAND_` or `GAME_COMMAND_` |
+| `entries[].text` | Its words on the page, plain or a text ID. Without any, its name |
+| `entries[].group` | [The page's group](../for-mod-authors/key-commands.md#where-a-command-stands) it stands in; empty for your own |
+| `entries[].key` | The key it starts with, by Windows' virtual-key code; 0 for none |
+| `entries[].flags` | 1 Shift, 2 Ctrl, 4 Alt held with it. 8, `OCC_KEY_TAKE`: take the key even if a command of the game's has it |
+
+For a command of the game's only `key` and the first three flags count, and it always takes the key.
+
+**Your own commands need `OCC_Handle_Command` too.** Without it they are left out, and only the keys for the game's
+commands count.
+
+## OCC_Handle_Command
+Return 1 for a command you know, else 0. Each press gives one call, however long the key is held. None comes while a
+menu is open or once the match is decided.
+
+| Field | |
+|---|---|
+| `name` | As you gave it |
+| `player_id` | Who pressed the key. Act for this player |
+| `cell_x`, `cell_y` | The cell under the pointer, or -1, -1 off the map |
+
+It is an order, so it may change the match. Read no keyboard, mouse or file in it.
+
+## OCC_Get_Add_On
 Asked of an add-on that your `Pages_Mod.xml` lists with [`MadeBy="GameDLL"`](pages-xml.md#add-ons). `name` is its
-`Name`. Fill the report, which arrives zeroed, and return 1. Return 0 for a name you don't know, and it isn't listed.
+`Name`. Fill `add_on` and return 1. Return 0 for a name you don't know, and it isn't listed.
 
 | `state` | Meaning |
 |---|---|
@@ -225,11 +267,11 @@ Asked of an add-on that your `Pages_Mod.xml` lists with [`MadeBy="GameDLL"`](pag
 
 - **Any other number** counts as 0.
 - **`status`** is the line about it in its row, and **`find`** the words on a button shown while it is missing, or empty
-  for no button. Both are UTF-8, a text ID or plain words, and end with a 0 inside their field.
+  for no button. Each is a text ID or plain words, of at most 255 and 63 characters.
 - **It comes several times a second** while the add-ons are shown, and also for [the
   notice](../for-mod-authors/add-ons.md#the-button-and-the-notice).
 
-## CNC_Handle_Add_On_Request
+## OCC_Handle_Add_On_Request
 Return 0 if you couldn't start on it, else anything else.
 
 | `request` | Asks you to |
@@ -242,7 +284,6 @@ Return 0 if you couldn't start on it, else anything else.
 
 - **Return at once from both calls.** The work goes on a thread of your own that [holds a reference to your
   DLL](../for-mod-authors/add-ons.md#an-add-on-your-dll-makes), with the state at working from the first moment.
-- **The copy they come in** has had `CNC_Add_Mod_Path` for each mod, and neither `CNC_Init` nor anything else.
 - **Before a match** each add-on you were asked anything about gets a cancel, on the thread that loads the match. OCC
   waits up to 11 seconds for the copy to go, else the match starts on it. A turn on or off that was stopped is asked for
   again back at the menu.
@@ -250,29 +291,76 @@ Return 0 if you couldn't start on it, else anything else.
 - **An add-on that is on stays on without its source** unless you say otherwise. If yours needs the source to work,
   answer missing.
 
+## Without the header
+What a compiler has to be told:
+- **Export the plain name,** `OCC_Contract` and not `_OCC_Contract` or a C++ name: `extern "C"` with
+  `__declspec(dllexport)`, or a `.def` file. The calling convention is `__cdecl`.
+- **Numbers are 4 bytes,** and `player_id` 8. The number in brackets is a text's room.
+
+| Struct | Size | Where each field starts |
+|---|---|---|
+| `OccAiLevel` | 16 | `player_id` 0, `level` 8, spare 12 |
+| `OccAiLevels` | 144 | `size` 0, `count` 4, `when` 8, spare 12, `entries` 16 (8 of them) |
+| `OccMapTool` | 224 | `buildable_type` 0, `buildable_id` 4, `text_id` 8 (64), `icon` 72 (64), `pointer` 136 (64), `flags` 200, spare 204 |
+| `OccMapTools` | 1800 | `size` 0, `count` 4, `entries` 8 (8 of them) |
+| `OccHeld` | 32 | `size` 0, `kind` 4, `player_id` 8, `buildable_type` 16, `buildable_id` 20, `cell_x` 24, `cell_y` 28 |
+| `OccMark` | 80 | `tile` 0 (32), `frame` 32, `x` 36, `y` 40, `width` 44, `height` 48, `layer` 52, `object_type` 56, `object_id` 60, `flags` 64, `house` 68, spare 72 |
+| `OccMarks` | 40968 | `size` 0, `count` 4, `entries` 8 (512 of them) |
+| `OccAddOn` | 328 | `size` 0, `state` 4, `status` 8 (256), `find` 264 (64) |
+| `OccKeyCommand` | 256 | `name` 0 (64), `text` 64 (128), `group` 192 (32), `key` 224, `flags` 228, spare 232 |
+| `OccKeyCommands` | 65736 | `size` 0, `count` 4, `id` 8 (64), `title` 72 (128), `entries` 200 (256 of them) |
+| `OccCommand` | 88 | `size` 0, `cell_x` 4, `cell_y` 8, spare 12, `player_id` 16, `name` 24 (64) |
+
+## The old names
+Older versions of OCC had eight of these calls under names that start with `CNC_`. **OCC no longer calls them.** A mod
+that has only those plays as in EA's client, without an error for the player.
+
+| Was | Is now | What else changed |
+|---|---|---|
+| `CNC_Get_Extensions` | `OCC_Get_Requests` | Bit `0x8` is gone. The superweapon click comes as `0x200`, not `0x100` |
+| `CNC_Get_Pointer` | `OCC_Get_Pointer` | Gets `OccHeld` in place of the player, and writes its answer |
+| `CNC_Get_Cell_Action` | `OCC_Get_Cell_Action` | Nothing |
+| `CNC_Get_Map_Tools` | `OCC_Get_Map_Tools` | Fills one struct with a count; an entry has 224 bytes, not 204. Asked again after a restart or a load |
+| `CNC_Get_Faction_Data` | `OCC_Get_Faction_Data` | Writes its answer |
+| `CNC_Set_AI_Difficulties` | `OCC_Set_AI_Levels` | One struct; an entry has 16 bytes, not 12. Says whether it is a start or a load, and comes with 0 where the difficulty isn't known |
+| `CNC_Get_Add_On` | `OCC_Get_Add_On` | The struct starts with its size |
+| `CNC_Handle_Add_On_Request` | `OCC_Handle_Add_On_Request` | Nothing |
+| Cursor reports, request `0x101` through `CNC_Handle_Sidebar_Request` | `OccHeld`, in `OCC_Get_Pointer` and `OCC_Get_Marks` | Draw what you drew for them as marks |
+
+To change over: copy the header, export `OCC_Contract`, rename the calls and give them the header's forms. The log and
+[`--check`](../for-mod-authors/check-your-mod.md) name each old call your DLL still has. EA's own `CNC_` calls keep
+their names.
+
 ## In the log
 | `occ_client.log` says | It means |
 |---|---|
-| `special clicks: the DLL's`, `cursor reports: sent to the DLL` | Bits `0x4` and `0x8` were seen |
+| `contract: OCC has contract 1, the game DLL 1` | Your calls are used |
+| `contract: … the game DLL none: … won't be called` | Calls were found, but no `OCC_Contract` |
+| `contract: … CNC_… is now OCC_…` | An old name was found |
+| `contract: before a match, …` | The same, for the copy at the main menu |
+| `contract:` and anything else | Something wrong in an answer, such as a text without its 0 or a list that is too long. Each is said once |
+| `special clicks: the DLL's` | Bit `0x4` was seen |
+| `marks: the DLL's are drawn` | `OCC_Get_Marks` was found |
 | `map tool:` | A tool you listed, one line each. `map buttons:` says whether your scene's buttons or OCC's row are used |
-| `key: extension request 256` or `257` | The deploy or camera key was sent to you |
-| `sidebar request 256` | A click on a superweapon was sent to you. Cursor reports aren't logged |
-| `factions: the game DLL gives` | An answer of `CNC_Get_Faction_Data` |
+| `key: request 256 of the mod's`, or `257` | The deploy or camera key was sent to you |
+| `sidebar request 512` | A click on a superweapon was sent to you |
+| `keys:` | What was wrong with a key command, and which key each lost |
+| `key: DropSmoke at cell 40,52` | Your own command of that name was sent to you |
+| `factions: the game DLL gives` | An answer of `OCC_Get_Faction_Data` |
 | `mods: asked the game DLL to … its add-on` | A request was sent, and whether you could start on it. A look again isn't logged |
 
 ## What could affect these later
 OCC is a 32-bit Red Alert client without multiplayer today. If that changes:
-- **64-bit:** the structs hold no pointers and would keep their size. The two calls that return text would return a
-  64-bit pointer.
+- **64-bit:** no struct holds a pointer, and each keeps its layout.
 - **Multiplayer in step:** every "No" in the table above becomes strict, as a match would go out of step on one player's
   PC. The orders would have to be sent to all.
-- **Tiberian Dawn:** the countries, fields and actions here are Red Alert's.
+- **Tiberian Dawn:** the houses, fields and actions here are Red Alert's.
 
 None of the three is promised.
 
 ## How it was verified
-Read from OCC's code at d42c6b6a. Its tests check the request numbers and that they are clear of EA's, and OCC checks
-the struct sizes as it is built. OCC's test notes have the first six used by Tiberian Factions' DLL, and the two for
-add-ons by a small DLL made for the test. `CNC_Get_Cell_Action` was only seen with a large map scrolled over, no orders
-given. The declarations match the examples on the pages above, which have been built into [Vanilla
-Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL.
+Read from OCC's code and header at 261b1e31. The header checks each struct's size as it is compiled, and OCC's tests
+cover the calls, their limits, the marks, the key commands and the lines in the log. Before the calls had these names
+and forms, deploy, camera, the map tools, the pointer, the AIs' difficulties and the add-ons were each used in OCC. In
+the new form none has been played for this manual yet. No mark and no key command of a mod's own has been seen in a
+match.

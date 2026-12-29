@@ -129,7 +129,8 @@ Game and Mission Select then open it, with every mod's groups on it. The scene m
 
 ## When something doesn't show
 Lines that start with `campaigns:` in `occ_client.log` name what was left out and why. **A wrong spelling inside EA's
-own elements isn't noticed:** `OverideMapName` would start one of the game's missions instead of yours.
+own elements isn't noticed there:** `OverideMapName` would start one of the game's missions instead of yours. [Check
+your mod](check-your-mod.md) names it.
 
 ## If the mod must also work in EA's client
 EA's client doesn't read this file. Such a mod keeps its missions in copies of EA's files, which come whole from one

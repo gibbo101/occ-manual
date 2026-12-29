@@ -1,10 +1,10 @@
 ---
 title: "Aiming and placing"
-description: "Tell your DLL what the player is placing or aiming, and where, so that it can draw range rings before the click."
-tags: [OCC, mod authors, cursor report, range ring, placement, superweapon aim]
-holds_for: OCC 7aa9f927
+description: "Draw range rings and other marks on the map for one player alone, by what that player is placing or aiming, with OCC_Get_Marks."
+tags: [OCC, mod authors, OCC_Get_Marks, OccHeld, marks, cursor report, range ring, placement, superweapon aim]
+holds_for: OCC 261b1e31
 status: working
-unproven: []
+unproven: [marks in a match]
 ---
 
 > [!NOTE]
@@ -17,39 +17,68 @@ You want something drawn around a building before it is placed, or while a weapo
 itself until the click, so a mod has to patch it to know.
 
 ## In OCC
-Return bit `0x8` from `CNC_Get_Extensions`, beside [the others you
-answer](keys-and-superweapons.md#say-what-you-answer). Each time what the player holds on the pointer changes, OCC sends
-`CNC_Handle_Sidebar_Request` with request `0x101`:
+**Your DLL needs [`OCC_Contract`](../contract/occ-exports.md#the-header) first,** or OCC makes none of its calls. Copy
+the header `occ_mod.h` from there.
 
-| The player | `buildable_type`, `buildable_id` | `cell_x`, `cell_y` |
-|---|---|---|
-| Is placing a building | The building's | The cell a place request would send |
-| Is aiming a superweapon, or using [your sidebar button](sidebar-buttons.md) | The weapon's | -1, -1 |
-| Holds nothing, or is over the sidebar with a building | -1, -1 | -1, -1 |
+Then export `OCC_Get_Marks`. OCC tells it what the player holds on the pointer, and your DLL lists the pictures to draw.
+Only that player sees them. This rings a Pillbox with dots before it is placed:
 
 ```cpp
-    if ((int)request_type == 0x101) {
-        My_Set_Held(PlayerPtr, buildable_type, buildable_id, cell_x, cell_y); // your own: kept until the next report
+#include "occ_mod.h"
+#include <math.h>
+
+OCC_API void OCC_CALL OCC_Get_Marks(const OccHeld* held, OccMarks* marks)
+{
+    if (held->kind != OCC_HOLDS_BUILDING || held->buildable_type != RTTI_BUILDINGTYPE
+        || held->buildable_id != STRUCT_PILLBOX || held->cell_x < 0) {
         return;
     }
+    const int dots = 48, range = 5; // in cells
+    for (int dot = 0; dot < dots && marks->count < OCC_ROOM(marks); ++dot) {
+        const double angle = 6.283185307 * dot / dots;
+        OccMark* mark = &marks->entries[marks->count++];
+        occ_put_text(mark->tile, sizeof(mark->tile), "MYDOT");
+        mark->x = (int32_t)floor((held->cell_x + 0.5 + range * cos(angle)) * 24 + 0.5);
+        mark->y = (int32_t)floor((held->cell_y + 0.5 + range * sin(angle)) * 24 + 0.5);
+        mark->layer = OCC_MARK_OVER_GROUND;
+    }
+}
 ```
 
-**The cell isn't the map's own.** Turn it into one as EA's `Place` does for a building: add `Map.MapCellX`, less 1 if
-that is above 0, and the same for Y.
+`MYDOT` is a tile in [a tileset file of your own](faction-data.md#art-dataxmltilesets_modxml).
 
-**To draw a ring,** add pieces of it to the object list. Lines won't do, as an object has three at most. The Field
-Manual has [a worked
-example](https://gibbo101.github.io/remastered-modding-field-manual/art/how-the-launcher-draws-sprites#worked-example-a-range-ring).
+| `held->kind` | `buildable_type`, `buildable_id` | `cell_x`, `cell_y` |
+|---|---|---|
+| `OCC_HOLDS_BUILDING` | The building's | The top left cell of its placement grid; -1, -1 off the map |
+| `OCC_HOLDS_SUPERWEAPON` | The weapon's | -1, -1 |
+| `OCC_HOLDS_MAP_TOOL` | [Your sidebar button's](sidebar-buttons.md) | -1, -1 |
+| `OCC_HOLDS_NOTHING` | -1, -1 | -1, -1 |
 
-Keep the report for each player and use it only for what you draw. **It must not change the match:** it says where a
-mouse is, and isn't an order.
+- **The cell is the map's own,** counted from the whole map's corner. Unlike EA's place request, it needs no change.
+- **The grid's top left cell isn't always the building's.** Some buildings leave a row or column of it free.
+- **A mark's place** is its middle, 24 to a cell. Its size is the art's own at 128 pixels to a cell, or what you give in
+  `width` and `height`.
+- **`layer`** puts it on the ground, over what stands there, or over everything. All marks are under the shroud.
+- **To follow a unit,** give `object_type` and `object_id` from EA's object list, and the unit's place as of the last
+  tick. OCC then moves the mark as smoothly as the unit.
+- **In the player's colour:** set `flags` to `OCC_MARK_TEAM_COLOUR` and `house` to the unit's owner as EA's list has it.
+- **It isn't only for what is held.** With nothing held you can still list marks, such as rings round the player's
+  selected units.
+
+**It is asked after each tick,** and in between when what is held changes, so be quick. It must not change the match,
+draw a random number, or keep what it was told: it says where one player's mouse is.
+
+For the pointer's own picture by cell, use [`OCC_Get_Pointer`](mouse-pointers.md), which is told what is held too.
+
+**EA's client never asks for marks.** There a ring is [pieces added to the object
+list](https://gibbo101.github.io/remastered-modding-field-manual/art/how-the-launcher-draws-sprites#worked-example-a-range-ring).
+In OCC leave those out, or both show. That `OCC_Contract` was called tells your DLL which client it is in.
 
 ## State
-In OCC. For a weapon, the report doesn't say where the pointer is; [`CNC_Get_Pointer`](mouse-pointers.md) is asked with
-the cell.
+In OCC. A whole mod to copy that draws such a ring is on [An example mod with a DLL](example-dll-mod.md). Exact rules:
+[The calls OCC adds](../contract/occ-exports.md#occ_get_marks).
 
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests cover the reports. OCC's test notes have a range ring of Tiberian
-Factions' following a building in hand. The code above shows the shape. It has been built into [Vanilla
-Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for the `My_`
-functions. It hasn't been run.
+Read from OCC's code at 261b1e31, whose tests cover the marks, and what is held. The code above follows the example mod
+in OCC's source, whose DLL OCC's tests load and ask for its ring. No mark has been seen in a match, and the code hasn't
+been built in this form.

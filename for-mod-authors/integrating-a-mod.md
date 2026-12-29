@@ -2,7 +2,7 @@
 title: "Integrating a mod"
 description: "The short path to OCC for each kind of mod - data only, a game DLL made for EA's client, a DLL that uses OCC's own calls, and a mod that patches EA's client - with what to change, how to test it, and how one mod serves both clients."
 tags: [OCC, mod authors, integrate, stable, rely, data mod, RedAlert.dll, extensions, ClientG patch, both clients, test]
-holds_for: OCC 231df76b
+holds_for: OCC 261b1e31
 status: working
 unproven: [most published mods, a crash report in Event Viewer]
 ---
@@ -25,14 +25,12 @@ You have a mod for Red Alert Remastered, or are starting one, and want it to wor
 | Writes into `ClientG.exe` or `InstanceServerG.exe` | [A mod that patches EA's client](#a-mod-that-patches-eas-client) |
 
 ## What to build on today
-OCC isn't released yet, and what it adds of its own can still change.
-
 | | Build on it? |
 |---|---|
 | Art, sound, music, text, rules, maps and screens, where EA's client reads them | **Yes.** OCC follows EA's client here |
 | A `RedAlert.dll` with EA's own functions | **Yes.** They stay as EA made them |
-| The data files only OCC reads, such as `Factions_Mod.xml` | **Yes, if you can update your mod.** The formats may change a little |
-| [The calls OCC adds](../contract/occ-exports.md) for a DLL | **Try them, but wait before you ship a mod that needs them.** Names, structs and numbers will change before the release, so you will have to edit and build again |
+| The data files only OCC reads, such as `Factions_Mod.xml` | **Yes.** They are under [the contract](../contract/rules.md) |
+| [The calls OCC adds](../contract/occ-exports.md) for a DLL | **Yes**, from contract 1 on. Calls under the names from before it, which start with `CNC_`, [have to be renamed](../contract/occ-exports.md#the-old-names) |
 
 In every case keep your mod working without OCC's own parts, and a change costs you a feature and not the mod. More on
 this: [What a mod can rely on](../contract/rules.md).
@@ -59,18 +57,19 @@ too](../contract/data-files.md#lists-of-more-files).
 - **A pointer may be above 2 GB.** Don't treat one as a signed number.
 - **Drawing doesn't ask for EA's states.** Each comes once after a tick. A DLL that counts requests to tell the
   time should count ticks.
-- **Keys it reads itself**, with `GetAsyncKeyState`, work. A [build key](build-keys.md) or [key of your
-  own](https://gibbo101.github.io/remastered-modding-field-manual/launcher-data/mod-hotkey-commands) is better.
+- **Keys it reads itself**, with `GetAsyncKeyState`, work. A [build key](build-keys.md) or a [key
+  command](key-commands.md) is better.
 
 ## A DLL with OCC's calls
 Your DLL can export a few more functions, and OCC calls them. Start with the thing you want in
 [Instead of a patch](instead-of-a-patch.md). In short:
-1. Export `CNC_Get_Extensions` and return the bits of the requests you answer.
-2. Answer each in EA's own function, before its `switch`.
-3. Add the other exports you need, such as `CNC_Get_Pointer`.
+1. Copy [the header `occ_mod.h`](../contract/occ-exports.md#the-header) and export `OCC_Contract`.
+2. Export the calls you want, such as `OCC_Get_Pointer`.
+3. For the deploy and camera keys and superweapon clicks, list them in `OCC_Get_Requests` and answer each in EA's own
+   function, before its `switch`.
 
-Every signature, size and rule is in [The calls OCC adds](../contract/occ-exports.md). There is no header to include
-yet; copy the declarations from that page. **The calls will change before OCC's release,** their names included.
+Every signature, size and rule is in [The calls OCC adds](../contract/occ-exports.md). A whole mod that builds with one
+line: [An example mod with a DLL](example-dll-mod.md).
 
 ## A mod that patches EA's client
 **In OCC the patch does nothing, and one that doesn't check for its target can crash the game**, as neither
@@ -106,6 +105,7 @@ You need one mod, not two:
 To send players to OCC, see [Asking your players for OCC](plugging-occ-in.md#asking-your-players-for-occ).
 
 ## Test it
+First let OCC [check your mod](check-your-mod.md): it finds misspelt names and missing files without a start. Then:
 1. Put the mod in `Documents\CnCRemastered\Mods\Red_Alert`, load it on [Options > Mods](../playing/mods.md) and
    restart. Or [start OCC by hand](running-occ.md), which is quicker while you work.
 2. Play a skirmish as each of your sides: build one of everything, and use each superweapon.

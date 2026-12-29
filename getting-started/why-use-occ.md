@@ -55,8 +55,8 @@ Much of what used to need such a patch is built in, set in a data file or by you
 | [Superweapons that fire on one click](../for-mod-authors/keys-and-superweapons.md), and your own deploy key | The DLL |
 | [Each AI's own difficulty](../for-mod-authors/ai-difficulty.md) from the lobby | The DLL |
 
-The whole list, with what is still missing, is in [Instead of a patch](../for-mod-authors/instead-of-a-patch.md). The
-DLL's calls [will still change](../contract/rules.md) before OCC's release.
+The whole list, with what is still missing, is in [Instead of a patch](../for-mod-authors/instead-of-a-patch.md). What
+you can build on is in [What a mod can rely on](../contract/rules.md).
 
 ## What it doesn't do yet
 - **LAN and online play, co-op and chat.** OCC is for skirmishes against the computer and the campaigns.

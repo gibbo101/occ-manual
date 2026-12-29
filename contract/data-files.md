@@ -2,7 +2,7 @@
 title: "Data files"
 description: "Every data file that OCC reads from a mod, whose format it has, and an exact reference for the two short ones that only OCC reads, and GameConstants_Mod.xml."
 tags: [OCC, contract, XML, Tilesets_Mod.xml, MapFades_Mod.xml, GameConstants_Mod.xml, GameObjectFiles.xml, SFXEventFiles.xml, data files]
-holds_for: OCC 231df76b
+holds_for: OCC 261b1e31
 status: working
 unproven: []
 ---
@@ -15,8 +15,8 @@ unproven: []
 ## When you need this
 You write a data file for OCC and need its exact form, or want to know whether OCC reads one at all.
 
-**There is no schema or checker yet.** OCC reads a file as it starts, leaves out what it can't use, and says so in
-`occ_client.log`.
+OCC reads a file as it starts, leaves out what it can't use, and says so in `occ_client.log`. [Check your
+mod](../for-mod-authors/check-your-mod.md) lists the same without a start.
 
 ## The files only OCC reads
 All go in `Data/XML`. EA's client passes over them.
@@ -29,16 +29,25 @@ All go in `Data/XML`. EA's client passes over them.
 | `Tilesets_Mod.xml` | [More tileset files](#tilesets_modxml) |
 | `MapFades_Mod.xml` | [Fades of the map](#mapfades_modxml) |
 
-The formats have no version number and may still change.
+### Version and Game
+Two attributes of the outer element of each of the five, both optional:
+- **`Version="1"`:** the [contract](rules.md) the file was written for, 1 if left out. A file for a later one is still
+  read, and the log says that this OCC is older.
+- **`Game="RA"` or `"TD"`:** the game it is for. OCC passes over one for Tiberian Dawn, and the log says so.
+
+### What the log says of a mistake
+**Each name that OCC doesn't know is left out, with its line:** `Factions_Mod.xml, line 12: a DefaultIcons has no
+LargeIconNmae: did you mean LargeIconName?` At most 20 lines come for a file, then how many more there are. Inside EA's
+own elements of `Campaigns_Mod.xml` only [`--check`](../for-mod-authors/check-your-mod.md) names them.
 
 ## Rules for every XML file
 - **UTF-8,** with or without a byte order mark, whatever `encoding` the file names. No CDATA and no DTD.
 - **Only `&amp;`, `&lt;`, `&gt;`, `&quot;` and `&apos;`** are turned into their characters. Type any other as itself.
-- **Element and attribute names must match in case.**
-- **Write a name exactly as it stands where it is defined.** Case counts for the names of mission types and instances,
-  `Faction3` to `Faction10`, a `Key` in `GUIFileNames`, a page's `Name`, mouse pointers, team colours, `RedAlert` in
-  `ExternalGameID` and the widgets of a scene. The same goes for a name your DLL returns. It doesn't for files,
-  textures, sound events, campaigns and `true`.
+- **Element and attribute names** count in any case in the five files that only OCC reads. In EA's, write them as the
+  game's own file does.
+- **Write a name exactly as it stands where it is defined.** Case counts for mouse pointers, team colours, `RedAlert` in
+  `ExternalGameID` and the widgets of a scene, and for a name your DLL returns. It doesn't for files, textures, sound
+  events, factions, campaigns, missions, instances, pages and `true`.
 - **Write a scene as `Art/GUI/MyMod/Page.bui`,** with the extension. Without `Art/GUI/` its folders are dropped, and OCC
   looks for `Data/ART/GUI/Page.bui`. Only a `Value` in `GUIFileNames` may leave out both.
 - In the files only OCC reads, a text is a text ID or plain words, except where a page says otherwise.
@@ -114,7 +123,7 @@ two lists, in the format of the game's:
 | `File`, its text | A tileset file, from `Data/XML`: a mod's, else the game's. `..` and `:` aren't allowed |
 | `Prefix` | Put before each tile's name. None if left out |
 | At most | 64 `File`s, over all the mods |
-| Merging | The lists are joined, the winning mod's first. Red Alert's own tiles, with the mods' copies, win over listed ones |
+| Merging | The lists are joined, the winning mod's first. Red Alert's own tiles, with the mods' copies, win over listed ones. Of two listed tiles with one name the first counts, and the log says whose |
 
 ## MapFades_Mod.xml
 ```xml
@@ -132,7 +141,7 @@ two lists, in the format of the game's:
 | `Off` | `true` or `false` | `false` |
 
 An entry needs a `Sound` or a `Number`; with both, both must fit. The lists are joined, the winning mod's first, and the
-first entry that fits counts. One with a mistake is left out whole, and the log says `map fades:` with its place in the
+first entry that fits counts. One with a mistake is left out whole, and the log says `map fades:` with its line in the
 file. With `Off="true"` the times and the tint aren't looked at.
 
 ## GameConstants_Mod.xml
@@ -147,8 +156,8 @@ The format is EA's. Only the winning mod's file is read.
 </GameConstants>
 ```
 
-`GameConstantsClass` must be inside another element. A list adds to the game's; with `overwrite="true"`, in small
-letters, it takes its place. An item of a list is an `Entry`, except where the table names another. OCC uses these and
+`GameConstantsClass` must be inside another element. A list adds to the game's; with an `overwrite` attribute, whatever
+its value, it takes its place. An item of a list is an `Entry`, except where the table names another. OCC uses these and
 no others:
 
 | Name | Limits |
@@ -171,4 +180,4 @@ no others:
 | `RadarMapResolution` | Pixels each way of the radar's picture of the ground, 1024 in the game. Over 2048 it is halved until it isn't |
 
 ## How it was verified
-Read from OCC's code at 231df76b, whose tests cover the limits, the merging, the lists of files and broken files.
+Read from OCC's code at 261b1e31, whose tests cover the limits, the merging, the lists of files and broken files.

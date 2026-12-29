@@ -1,7 +1,7 @@
 ---
 title: Your factions, text and art in data
-description: A small example mod for OCC in four data files, then what each can hold - a faction's crest, name, match scene, radar pictures and announcer lines in Factions_Mod.xml, a look the player picks through CNC_Get_Faction_Data, text in any .csv, and more tileset files, Tiberian Dawn's among them, in Tilesets_Mod.xml.
-tags: [OCC, mod authors, example mod, Factions_Mod.xml, FACTIONS.XML, crest, EVA, SFXMap, ScoreBarSet, score screen, RadarOnSheet, RadarStaticSheet, radar, ANIM_RADARON, mission timer, CNC_Get_Faction_Data, ModText.csv, Tilesets_Mod.xml]
+description: A small example mod for OCC in four data files, then what each can hold - a faction's crest, name, match scene, radar pictures and announcer lines in Factions_Mod.xml, a look the player picks through OCC_Get_Faction_Data, text in any .csv, and more tileset files, Tiberian Dawn's among them, in Tilesets_Mod.xml.
+tags: [OCC, mod authors, example mod, Factions_Mod.xml, FACTIONS.XML, crest, EVA, SFXMap, ScoreBarSet, score screen, RadarOnSheet, RadarStaticSheet, radar, ANIM_RADARON, mission timer, OCC_Get_Faction_Data, ModText.csv, Tilesets_Mod.xml]
 holds_for: OCC 231df76b
 status: working
 unproven: [a DLL's own answer for ScoreBarSet or the radar's sheets, a mod's own TEXTURELIBRARY.GTL entry, a faction's radar film as the radar comes up, the example in EA's client, the example's quit line by ear (the log only), listed effects and overlays on screen, a mod's own timer art in a match]
@@ -251,14 +251,18 @@ sheet.save("MY_RADAR_ON.tga")
 If your mod has a setting for it, such as a choice of sidebar, your DLL answers instead of the file:
 
 ```cpp
-extern "C" __declspec(dllexport) const char* __cdecl CNC_Get_Faction_Data(int country, const char* field)
+#include "occ_mod.h"
+
+OCC_API int32_t OCC_CALL OCC_Get_Faction_Data(int32_t house, const char* field, char* answer, int32_t room)
 {
-    if (country == 0 && strcmp(field, "SceneName") == 0 && My_Dark_Sidebar_Picked()) {
-        return "Art/GUI/MY_Tactical.bui"; // Spain's
+    if (house == 0 && strcmp(field, OCC_FACTION_SCENE) == 0 && My_Dark_Sidebar_Picked()) {
+        return occ_put_text(answer, room, "Art/GUI/MY_Tactical.bui"); // Spain's
     }
-    return nullptr; // the files decide
+    return 0; // the files decide
 }
 ```
+
+It needs [`OCC_Contract`](../contract/occ-exports.md#the-header) beside it, and the header `occ_mod.h` from there.
 
 OCC asks for one field at a time, as each match loads:
 
@@ -271,8 +275,8 @@ OCC asks for one field at a time, as each match loads:
 | `ScoreBarSet` | All eight countries, as a skirmish ends | As in the file |
 
 A setting on a [settings page](settings-page.md) can name the match scene without any code, and comes before the DLL.
-Your answer comes before every file's. Return null for a field you leave to the files, and for any you don't know, as
-OCC may ask for more later. The string stays yours and needs to last only until the next call.
+Your answer comes before every file's. Return 0 for a field you leave to the files, and for any you don't know, as
+OCC may ask for more later.
 
 ## Text: any `.csv` under `Data`
 OCC reads the same files as EA's client, merged by text ID across every mod, in the [player's

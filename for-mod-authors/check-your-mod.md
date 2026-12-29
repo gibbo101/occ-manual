@@ -1,0 +1,74 @@
+---
+title: "Check your mod"
+description: "Have OCC read your mod without starting the game and list what is wrong - misspelt names with their line, pictures, scenes, sounds and texts that aren't there, and what your DLL lacks."
+tags: [OCC, mod authors, agents, --check, occ_check.log, validate, misspelt, missing texture, exit code]
+holds_for: OCC 261b1e31
+status: working
+unproven: [a run of it on Windows]
+---
+
+> [!NOTE]
+> EA has not endorsed and does not support this product.
+
+# Check your mod
+
+## When you need this
+You changed something in your mod and want to know whether OCC can read it all, before you play or publish. A script or
+an agent can ask the same.
+
+## Run it
+From a command prompt in the folder of `occ_client.exe`, with your mod's folder, the one that holds `ccmod.json`:
+
+```bat
+occ_client.exe --check "C:\MyMods\My-Mod"
+```
+
+It opens no window, changes no setting and never runs the mod's DLL. So it is safe for a mod you have just downloaded.
+
+```
+My-Mod 1.2, for RA, load_order 1
+Factions_Mod.xml: 2 factions
+  line 12: a DefaultIcons has no LargeIconNmae: did you mean LargeIconName?
+Pages_Mod.xml: 1 settings page, 9 settings
+  line 20: there is no scene MY_SIDEBAR.BUI
+RedAlert.dll: 32-bit, contract calls OCC_Contract, OCC_Get_Marks; all of EA's calls
+2 problems
+```
+
+**The answer is also in `occ_check.log`,** beside `occ_client.exe`, as the command prompt doesn't always show it.
+
+| It ends with | |
+|---|---|
+| 0 | No problems |
+| 1 | Some |
+| 2 | It couldn't check: no such mod folder, or no game in the folder given |
+
+## The game's folder, and other mods
+- **The game's install** is found from OCC's own place or your mod's, in Steam's library. If it isn't, give it as the
+  second folder. Without it the pictures, sounds and scenes your files name aren't looked for, and the first line says
+  so.
+- **If your mod needs others,** name their folders after `--with`, or what comes from them counts as missing. What is
+  wrong in them isn't counted.
+
+```bat
+occ_client.exe --check "C:\MyMods\My-Mod" "D:\Games\CnCRemastered" --with "C:\MyMods\Big-Mod"
+```
+
+## What it looks at
+- **`ccmod.json`,** OCC's own five data files, and all else in the mod that OCC loads: texts, tilesets, sounds, music,
+  pointers, and copies of the game's files.
+- **Names in the five files** that OCC doesn't know, with their line and the name you may have meant.
+- **What the five files name:** pictures, scenes, sounds, music, films, maps, texture sets, houses, team colours and
+  text IDs. In a match a missing one shows only when it is wanted.
+- **A settings page's scene,** against [the widgets the page needs](../contract/pages-xml.md#the-widgets).
+- **The DLL,** read as a file: whether it is 32-bit, which of [OCC's calls](../contract/occ-exports.md) it has, any
+  under an old name, and which of EA's it lacks.
+
+A field of EA's own in `Campaigns_Mod.xml` that OCC doesn't use is a note and no problem, as EA's client may use it.
+
+**No problems doesn't mean that it plays well.** The check can't see what your DLL does, or whether a picture looks
+right.
+
+## How it was verified
+Read from OCC's code at 261b1e31, whose tests run it on whole and broken mods. The lines above are the example in OCC's
+notes. It hasn't been run for this page.

@@ -54,11 +54,12 @@ DLL marks as a shadow, a flying helicopter's rotor included, darkens what is und
 ## In what order
 From back to front:
 1. The ground; craters and bibs; ore, walls, fences and crates; the ore mine.
-2. The grid of a building in hand.
-3. Objects, by the DLL's own sort number: buildings, units, trees, aircraft, shots, effects and shadows.
+2. The grid of a building in hand, then [a DLL's marks](aiming-and-placing.md) on the ground.
+3. Objects, by the DLL's own sort number: buildings, units, trees, aircraft, shots, effects and shadows. A
+   DLL's marks over the ground come between what stands there and what is above it.
 4. [A cloak's distortion](../playing/stealth.md), of everything up to the last cloaked object. Objects
    sorted after it stay sharp.
-5. Beams, then lightning, then the Chronosphere's vortex.
+5. Beams, then lightning, then the Chronosphere's vortex, then a DLL's marks over everything.
 6. [Marks](../playing/marks-on-objects.md).
 7. The shroud.
 8. Beacons.

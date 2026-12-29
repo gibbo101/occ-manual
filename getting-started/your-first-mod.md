@@ -2,7 +2,7 @@
 title: "Your first mod in OCC"
 description: "Make a mod of two small text files, load it in OCC and see it work - then where to go for the kind of mod you want to make."
 tags: [OCC, first mod, tutorial, ccmod.json, Factions_Mod.xml, mod authors]
-holds_for: OCC 7aa9f927
+holds_for: OCC 261b1e31
 status: working
 unproven: [the log of a match with the mod not loaded, the log of a match as another country]
 ---
@@ -57,7 +57,7 @@ This mod gives Spain the crest of Tiberian Dawn's GDI. The picture is already in
    </ObjectTypeList>
    ```
 
-   **Copy the capitals exactly.** OCC doesn't tell you which element inside the entry is misspelt.
+   **Copy the names exactly.** Capitals don't matter in this file, but spelling does.
 
 ## See it
 1. Back in **Options > Mods**, click the round arrow beside **Mods Folder**. **My First Mod** appears under NOT LOADED.
@@ -81,9 +81,10 @@ and the `factions:` line is the one that names the mistake.
 | In the log | It means |
 |---|---|
 | None of the lines that start `mod:` ends in `/MyFirstMod` | The mod isn't loaded |
-| `factions: … is left out:` | A mistake in the XML. The line names a wrong outer element, or an element that isn't closed and how many bytes into the file OCC stopped |
-| `factions: … the game has no faction …` | `Faction3` is misspelt, or its capital is missing |
-| `crest: the scene's own, as the faction names none` | OCC found no crest for your country: you didn't play Spain, the XML file has the wrong name or place, or an element is misspelt |
+| `factions: … is left out:` | A mistake in the XML. The line names a wrong outer element, or an element that isn't closed and its line in the file |
+| `factions: … line … has no …` | An element inside the entry is misspelt. Often `did you mean` gives the right name |
+| `factions: … the game has no faction …` | `Faction3` is misspelt |
+| `crest: the scene's own, as the faction names none` | OCC found no crest for your country: you didn't play Spain, the XML file has the wrong name or place |
 | `crest: the scene's own, as … is not found` | The picture's name is misspelt, or has no `.tga` |
 | `crest: UI_SIDEBAR_FACTIONLOGO_GDI.TGA` | It worked. If you don't see it, you are in classic graphics: press Space |
 
@@ -99,8 +100,7 @@ Text editors on Windows often add `.txt` to a file's name. Turn on file name ext
 | Change the rules of the game, or build a game DLL | The [Field Manual](https://gibbo101.github.io/remastered-modding-field-manual/), as OCC takes the same rules and DLLs |
 | Test faster than from the menu | [Running OCC by hand](../for-mod-authors/running-occ.md) |
 
-**EA's client doesn't read this file**, so there the mod does nothing. Its format may still change a little before OCC's
-release: [what to build on today](../for-mod-authors/integrating-a-mod.md#what-to-build-on-today). What works in both is
+**EA's client doesn't read this file**, so there the mod does nothing. What works in both is
 in [Integrating a mod](../for-mod-authors/integrating-a-mod.md#one-mod-for-both-clients).
 
 ## How it was verified

@@ -1,8 +1,8 @@
 ---
 title: "Large maps"
 description: "What OCC does with maps over 128 by 128 cells, what your DLL has to send, and where it still falls short."
-tags: [OCC, mod authors, large maps, 256, CNC_Get_Cell_Action, static map, NewINIFormat]
-holds_for: OCC 7aa9f927
+tags: [OCC, mod authors, large maps, 256, OCC_Get_Cell_Action, static map, NewINIFormat]
+holds_for: OCC 261b1e31
 status: working
 unproven: [orders given on a large map, a map near 256 by 256]
 ---
@@ -24,14 +24,16 @@ There is no match server. OCC gives each state a buffer of 4 MB, and reads as ma
   instead:
 
 ```cpp
-extern "C" __declspec(dllexport) int __cdecl CNC_Get_Cell_Action(unsigned long long player_id, int cell_x, int cell_y)
+#include "occ_mod.h"
+
+OCC_API int32_t OCC_CALL OCC_Get_Cell_Action(uint64_t player_id, int32_t cell_x, int32_t cell_y)
 {
     return My_Action_At(player_id, cell_x, cell_y); // the DllActionTypeEnum value EA's list would hold
 }
 ```
 
-  Asked each frame, so be quick, change nothing and draw no random number. Without it the plain pointer shows over the
-  ground, and orders still work.
+  It needs [`OCC_Contract`](../contract/occ-exports.md#the-header) beside it. Asked each frame, so be quick, change
+  nothing and draw no random number. Without it the plain pointer shows over the ground, and orders still work.
 - **A custom map** needs `NewINIFormat=4` or more, for its waypoints: [Skirmish maps](skirmish-maps.md).
 
 ## State
@@ -42,7 +44,6 @@ MB. Count the entries you write instead.
 The engine in the Field Manual's page goes to 255 cells a side.
 
 ## How it was verified
-Read from OCC's code at 7aa9f927. OCC's test notes have a map of 208 by 101 cells scrolled over to its last rows with
-Tiberian Factions' DLL. No orders were given in that run. The code above has been built into [Vanilla
-Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for the `My_`
-functions. It hasn't been run.
+Read from OCC's code at 261b1e31. OCC's test notes have a map of 208 by 101 cells scrolled over to its last rows with
+Tiberian Factions' DLL. No orders were given in that run. The code above hasn't been built or run with the call's new
+name.

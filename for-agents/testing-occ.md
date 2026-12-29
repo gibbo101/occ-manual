@@ -19,6 +19,9 @@ You are an agent, or a script, checking that OCC or a mod works after a change, 
 `ctest` in OCC's native build takes no game and no screen: [Building OCC](../for-mod-authors/building-occ.md). Most
 rules in this manual have a test. A run in the game is for what they can't cover.
 
+**For a mod, start with** `occ_client.exe --check <mod folder>`: no window, and it ends with 0, 1 or 2. [Check your
+mod](../for-mod-authors/check-your-mod.md).
+
 ## A silent run of its own
 The first three rows leave the player's files and speakers alone, so every run needs them. The rest make a run
 repeatable:
@@ -85,7 +88,8 @@ goes on.
 | `mod:` | Which mods loaded, in order. With the menus it comes once the first match has started |
 | `match's first frame drawn at` | A match started, and how long that took |
 | `key:` | What OCC took for a key press |
-| `sidebar request 256 for …` | A superweapon's click was sent to a DLL that takes them |
+| `contract: OCC has contract 1, the game DLL 1` | The mod's DLL and OCC know each other, and its calls are used |
+| `sidebar request 512 for …` | A superweapon's click was sent to a DLL that takes them |
 | `slow frame … the longest of …` | What the worst frame of the last five seconds went on, if one took over 50 ms |
 | `load: … done` | A save was loaded from the menus, or was one of another match |
 | `menu: load done in …`, `key: quick load done in …` | A save of the match being played was loaded |

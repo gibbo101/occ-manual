@@ -27,6 +27,7 @@ most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also whe
 | The example campaign won, lost and saved | One match each | [Add a campaign](for-mod-authors/campaign-mod.md) |
 | The example settings page | One run | [A settings page](for-mod-authors/settings-page.md) |
 | A match started from a mod's own faction list, or from its tab of maps | One match each | [Factions and colours](for-mod-authors/lobby-lists.md), [skirmish maps](for-mod-authors/skirmish-maps.md) |
+| A DLL's marks and key commands, and the code on these pages with the calls' new names | A match with a DLL that has them | [Aiming and placing](for-mod-authors/aiming-and-placing.md), [key commands](for-mod-authors/key-commands.md), [the calls OCC adds](contract/occ-exports.md) |
 | An add-on's Get button, and a real DLL that makes an add-on | A click with a Workshop item; a DLL with real work | [Add-ons](for-mod-authors/add-ons.md) |
 | A save loaded on a fresh copy of the DLL, in a match played by hand | Save, load and play on, from each place | [Saving and loading](playing/saves.md), [how OCC drives your DLL](contract/how-occ-calls-your-dll.md) |
 | A mod's own lists of object and sound event files | A match with a mod that has them, seen and heard | [Data files](contract/data-files.md) |
@@ -41,9 +42,10 @@ most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also whe
 ## Examples missing
 If you make one of these, others would like to copy it.
 
-OCC's source has two example mods, for a campaign and for a settings page, which also has an add-on and the lobby's
-lists. The page on factions has a third in its text. None exists yet for:
-- a DLL with OCC's calls: pointers, buttons, a one-click superweapon, its own deploy, each AI's difficulty;
+OCC's source has three example mods: a campaign, a settings page, which also has an add-on and the lobby's lists, and [a
+DLL](for-mod-authors/example-dll-mod.md) with a pointer and a ring. The page on factions has a fourth in its text. None
+exists yet for:
+- a DLL with OCC's other calls: buttons, key commands, a one-click superweapon, its own deploy, each AI's difficulty;
 - a match scene of a faction's own with a radar sheet;
 - a campaign with several missions, a choice on the campaign map, or a picker page;
 - a mod's own tileset with a new unit, a new theatre, or a MEG archive;

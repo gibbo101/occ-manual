@@ -2,7 +2,7 @@
 title: "What a mod can rely on"
 description: "What of OCC a mod can build on today, what may change and what never to rely on, and how to write a mod that survives a change."
 tags: [OCC, contract, stable, version, compatibility, rely]
-holds_for: OCC d42c6b6a
+holds_for: OCC 261b1e31
 status: working
 unproven: []
 ---
@@ -15,8 +15,12 @@ unproven: []
 ## When you need this
 You are about to build on something in OCC and want to know whether it will still be there.
 
-**OCC has made no promise yet about what stays the same between versions.** There is no version number to ask for, no
-header and no schema. This page says what holds today and how to be ready for a change.
+**The calls between OCC and your DLL have a number, the contract,** which is 1 today. OCC tells your DLL its own number,
+and your DLL returns the one it was built for: [`OCC_Contract`](occ-exports.md#occ_contract). A data file can name the
+number it was written for as well: [`Version`](data-files.md#version-and-game).
+
+**A higher number only adds.** OCC's rule is that a call, a field or a file's entry never changes its meaning. If one
+ever has to go, two releases of OCC say so in the log first.
 
 ## The contract, page by page
 | | |
@@ -31,9 +35,14 @@ header and no schema. This page says what holds today and how to be ready for a 
 EA's functions, structs, data files and folders. EA no longer changes them, and OCC has to follow them for the mods
 there are.
 
-## May change: what is OCC's
-- the eight exports, the extension bits and the requests from `0x100` up, which **will change before OCC's release**;
-- the five files that only OCC reads, and the names of their widgets;
+## Under the contract: what is OCC's
+- [the calls in the header `occ_mod.h`](occ-exports.md), their structs, bits and numbers;
+- [the five files that only OCC reads](data-files.md#the-files-only-occ-reads).
+
+They changed until now, and the calls' names did too: [The old names](occ-exports.md#the-old-names).
+
+## May still change
+- the names of the widgets that OCC looks for in your scenes;
 - [`~` before an asset name](../for-mod-authors/more-art.md#see-through-objects), `AmbientSFXEnvironmentName` in a map,
   and `MissionLabel` in a mission type.
 
@@ -45,14 +54,13 @@ there are.
 - **`OCC_…` environment variables.** They are for testing.
 
 ## Write for a change
-- **Return null, 0 or "not handled" for anything you don't know:** an unknown field in `CNC_Get_Faction_Data`, an
-  unknown request.
-- **Set every reserved bit and field to 0.**
+- **Return 0 for anything you don't know:** an unknown field in `OCC_Get_Faction_Data`, an unknown command.
+- **Leave every `spare` field and unknown bit 0,** and go by a struct's `size`.
+- **[Check your mod](../for-mod-authors/check-your-mod.md)** with each new version of OCC.
 - **Keep the game working without OCC's calls.** Players in EA's client have none of them, and a changed one then costs
   a feature and not the mod.
 - **Say in your mod's description which OCC version you tested with.** The first line of its log has the
   version and the build; give both.
 
 ## How it was verified
-The lists are those of the pages above, read from OCC's code at d42c6b6a. Its source and design notes have no version
-number for these calls and formats.
+The lists are those of the pages above, read from OCC's code, its header and its design notes at 261b1e31.

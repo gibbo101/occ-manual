@@ -111,13 +111,14 @@ A choice can name one of these, and your DLL has nothing to do:
 |---|---|
 | `SidebarScene="Art/GUI/My_Dark_Tactical.bui"` | Draws the sidebar from that scene |
 | `PowerMeter="Share"` or `"Fixed"` | A full meter is the power you make, or use if that is more; or 1500 as in EA's client |
-| `Music="MY_MARCHES"` | Plays the event `RAR_MY_MARCHES` in skirmishes. `NeedsTrack` names files it needs |
+| `Music="MY_MARCHES"` | Plays the event `RAR_MY_MARCHES` in skirmishes. The whole name works too. `NeedsTrack` names files it needs |
 
 For the first and the last, the setting says for whom: `Factions="Faction6; Faction10"`, which is
 England and Turkey. [All eight](faction-data.md).
 
 ## When something doesn't show
-`mod pages:` lines in the log say what the file got wrong; `mod settings:` lines name what the scene lacks. A page that
+`mod pages:` lines in the log say what the file got wrong, by its line, and what the scene lacks. [Check your
+mod](check-your-mod.md) says it without a start. A page that
 lacks something has no Settings button.
 
 ## How it was verified

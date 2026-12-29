@@ -60,6 +60,8 @@ Found a mistake, or tried something unproven? [How to tell us](CONTRIBUTING.md).
 
 ### For mod authors
 - [Integrating a mod](for-mod-authors/integrating-a-mod.md)
+- [An example mod with a DLL](for-mod-authors/example-dll-mod.md)
+- [Check your mod](for-mod-authors/check-your-mod.md)
 - [Instead of a patch](for-mod-authors/instead-of-a-patch.md)
 - [What your mod can expect in OCC](for-mod-authors/what-to-expect.md)
 - [How mods load and merge](for-mod-authors/how-mods-load.md)
@@ -83,6 +85,7 @@ What a mod may code against.
 - [A list of your mod's add-ons](for-mod-authors/add-ons.md)
 - [Your factions, text and art in data](for-mod-authors/faction-data.md)
 - [Keys and superweapon clicks](for-mod-authors/keys-and-superweapons.md)
+- [Key commands](for-mod-authors/key-commands.md)
 - [Mouse pointers](for-mod-authors/mouse-pointers.md)
 - [Aiming and placing](for-mod-authors/aiming-and-placing.md)
 - [Sidebar buttons](for-mod-authors/sidebar-buttons.md)

@@ -2,7 +2,7 @@
 title: "Factions_Mod.xml"
 description: "Every field of Factions_Mod.xml that OCC reads - its place, what it takes, what happens without it, how several mods merge, and what the log says of a mistake."
 tags: [OCC, contract, Factions_Mod.xml, SFXMap, ScoreBarSet, RadarOnSheet, GUIFileNames, FACTIONS.XML]
-holds_for: OCC 7aa9f927
+holds_for: OCC 261b1e31
 status: working
 unproven: []
 ---
@@ -45,8 +45,7 @@ factions, text and art in data](../for-mod-authors/faction-data.md).
 </ObjectTypeList>
 ```
 
-**Mind the case:** `entry`, `key` and `value` are small in `SFXMap` and `TopLevelGUIListAlt`, and `Entry`, `Key` and
-`Value` have a capital in `GUIFileNames`, as in the game's own file. A wrong one is passed over without a word.
+Names of elements count in any case, and so do `Faction3` and each `Key`.
 
 ## The fields
 `Name` is `Faction3` (Spain), `4` Greece, `5` Russia, `6` England, `7` Ukraine, `8` Germany, `9` France or `10` Turkey.
@@ -57,7 +56,7 @@ A `Faction` element in the `FactionComponent` comes before it.
 | `ObjectNameTextID` | A text ID, not plain words. One with no text falls back to the country's name | The country's name |
 | `LargeIconName`, `SmallIconName` | A texture or a UI atlas region | The scene's logo; the country's flag |
 | `TopLevelGUIListAlt` | The `entry` with `PrimaryScene` `True` is the match scene. The others are searched for the scene that draws the match's messages | The country's |
-| `GUIFileNames` | `Key` is one of [these](#scenes-by-key). `Value` is a scene under `Data/ART/GUI`: bare, as `MyMod/MyBox`, or whole, as `Art/GUI/MyMod/MyBox.bui`. `Art/GUI/` without the extension isn't found | [Below](#scenes-by-key) |
+| `GUIFileNames` | `Key` is one of [these](#scenes-by-key). `Value` is a scene under `Data/ART/GUI`: bare, as `MyMod/MyBox`, or whole, as `Art/GUI/MyMod/MyBox.bui`. The extension can be left out | [Below](#scenes-by-key) |
 | `SFXMap` | `key` is one of the nine codes below, in any case. `value` is a sound event; empty is silence | The game's line |
 | `ScoreBarSet` | A `Progress_Bar` set in `GUITEXTURESETS.XML` with a `Filled_Middle` | Red for Russia and Ukraine, yellow for the rest |
 | `RadarOnSheet`, `RadarStaticSheet` | A texture with its pictures in a grid | The scene's own |
@@ -79,22 +78,24 @@ every match, give it for all eight.
 ## Merging
 For each field and country, the first of these that gives one counts:
 1. for the match scene alone, a [settings page's](pages-xml.md) `SidebarScene`;
-2. your DLL's [`CNC_Get_Faction_Data`](occ-exports.md#cnc_get_faction_data), for the match scene, `LargeIconName`,
+2. your DLL's [`OCC_Get_Faction_Data`](occ-exports.md#occ_get_faction_data), for the match scene, `LargeIconName`,
    `ObjectNameTextID`, `ScoreBarSet`, `RadarOnSheet` and `RadarStaticSheet`;
 3. the file of the winning mod, [the lowest in the player's list](../for-mod-authors/how-mods-load.md#the-order), then
    the next mods';
 4. the game's `FACTIONS.XML`.
 
-An empty field counts as left out, except a `value` in `SFXMap`.
+`SFXMap` and `GUIFileNames` go entry by entry, so a mod that names one sound leaves the others as they were. The match
+scenes are tried in turn until one can be used. An empty field counts as left out, except a `value` in `SFXMap`.
 
 ## In the log
 | Line | Means |
 |---|---|
 | `factions: … is left out:` | The file can't be read, or its outer element isn't `ObjectTypeList` |
 | `factions: … the game has no faction …` | A `Name` that is no faction |
+| `factions: … line 12: a DefaultIcons has no LargeIconNmae` | A name spelt wrong, often with `did you mean` after it |
 | `launcher lines:` | How many of the faction's own lines are used, and codes that are none |
 
-A field spelt wrong isn't noticed.
+A name that the game's own `FACTIONS.XML` has is never called wrong, even where OCC doesn't use it.
 
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests cover the fields, the order and the codes.
+Read from OCC's code at 261b1e31, whose tests cover the fields, the order and the codes.

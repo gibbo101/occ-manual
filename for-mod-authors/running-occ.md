@@ -37,6 +37,10 @@ occ_client.exe "C:\MyMods\MyMod\Data" "C:\Program Files (x86)\Steam\steamapps\co
 On Linux, start it with Wine, giving both folders as Windows sees them, such as `Z:\home\you\MyMod\Data`. [Testing
 OCC](../for-agents/testing-occ.md#a-run-with-real-keys) has a whole script.
 
+## Check a mod without playing
+`occ_client.exe --check "C:\MyMods\MyMod"` reads the mod, lists what is wrong and ends: [Check your
+mod](check-your-mod.md).
+
 ## Straight into a skirmish
 For quick tests, `OCC_MENU=0` skips the film and the menu and plays the map you name, with bases: you as England, or the
 country in `OCC_HOUSE`, against one Soviet computer player. OCC closes when the match ends.
@@ -67,6 +71,8 @@ it was built from. After that:
 - `mod:`, each mod's folder in the order they count, and whether it is there. With the menu, these lines come once the
   first match has started;
 - problems with a mod's files, each with the file's name;
+- `contract:`, which contract your DLL was built for, and [what was wrong in its
+  answers](../contract/occ-exports.md#in-the-log);
 - orders sent to the DLL and events it sent back;
 - how long starting took;
 - every five seconds of a match, the frame rate and the slowest frame. If that took over 50 ms, a line says what it went
@@ -112,6 +118,7 @@ fresh.
 | `OCC_STOCK_PROFILE=file` | The EA profile that OCC takes its first settings from; empty for none |
 | **For tests and measuring** | |
 | `OCC_DEMO_INPUT=1` | OCC plays a scripted opening, with `OCC_MENU=0`: [Testing OCC](../for-agents/testing-occ.md) |
+| `OCC_PROBE_NO_REQUESTS=1` | OCC ignores the requests your DLL lists in `OCC_Get_Requests`, to compare with its own way |
 | `OCC_PAN=1` | The view scrolls over the whole map on its own |
 | `OCC_TICK_MS=n` | A game tick every n milliseconds, until the speed is changed in the pause menu. Ticks that come too late are dropped |
 | `OCC_SOUND_LOG=1` | Log every sound asked for, those at volume 0 included |
