@@ -116,6 +116,7 @@ What a mod may code against.
 - [Saving and loading](playing/saves.md)
 - [Campaigns](playing/campaigns.md)
 - [Custom and Workshop maps](playing/custom-maps.md)
+- [Missions of your own](playing/own-missions.md)
 - [Music](playing/music.md)
 - [Tooltips](playing/tooltips.md)
 - [Messages and the match's end](playing/messages-and-game-over.md)

@@ -63,8 +63,8 @@ happens.
 - **The match is held until the last one is over.** Your DLL then gets one movie-done request, however many it sent. If
   it waits for a film, it should wait for one answer.
 - **A click or Escape** goes on to the next.
-- **A skirmish shows none.** Your DLL is told at once that they are done. The same goes for the opening films after a
-  Restart or a retry.
+- **A skirmish shows none.** Your DLL is told at once that they are done. The same goes for a campaign mission's opening
+  films and briefing after a Restart or a retry. [A mission of the player's own](own-missions.md) shows them again.
 - A build of OCC without its movie decoder passes over the films and still shows the text briefing.
 
 ## Lines at set times

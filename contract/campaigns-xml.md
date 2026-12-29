@@ -1,7 +1,7 @@
 ---
 title: "Campaigns_Mod.xml"
 description: "Every element of Campaigns_Mod.xml and the parts of EA's campaign data that OCC reads - types, defaults, limits, how mods merge, the widgets of a picker page and what the log says."
-tags: [OCC, contract, Campaigns_Mod.xml, Group, Tab, Look, Picker, Instance, CampaignMapSelectMapClass]
+tags: [OCC, contract, Campaigns_Mod.xml, Group, Tab, PlayerMissions, Look, Picker, Instance, CampaignMapSelectMapClass]
 holds_for: OCC 4fe14bd5
 status: working
 unproven: [two mods that both change the game's own group]
@@ -31,7 +31,7 @@ progress is kept under it. It may hold:
 ## Group
 | | Type | Left out |
 |---|---|---|
-| `ID` (attribute) | Required. `RedAlert` is the game's campaigns, `Custom` the player's own missions; any other adds a group | The group is left out |
+| `ID` (attribute) | Required. `RedAlert` is the game's campaigns; any other adds a group | The group is left out |
 | `Name` | Text, on its row in the picker | A row without words |
 | `Title` | Text, the heading of Mission Select | The game's heading |
 | `Logo` | Texture | None |
@@ -39,7 +39,7 @@ progress is kept under it. It may hold:
 | `Credit`, `StateText` | Text | None |
 | `State` | `Open`, `ComingSoon`, `Hidden` | `Open` |
 | `Order` | Whole number, lowest first | 0 |
-| `Tabs` | `Tab` elements. Given to `RedAlert`, they replace the game's six | None; the game's six for `RedAlert` |
+| `Tabs` | `Tab` elements. Given to `RedAlert`, they replace the game's six, and with them [the player's own missions](../for-mod-authors/campaign-mod.md#keep-the-players-own-missions) | None; the game's six for `RedAlert` |
 
 ## Tab
 | | Type | Left out |
@@ -49,6 +49,7 @@ progress is kept under it. It may hold:
 | `Icon` | An `Icon_Button` set: `Background`, `Toggled_On`, `Mouse_Over`, `Mouse_Down` | None |
 | `Campaigns` | `Entry` elements: names of `ProgressiveCampaignTypeClass`es | None |
 | `Expansion` | `CounterStrike`, `Aftermath` or any other `ExpansionType`: only those missions | All |
+| `PlayerMissions` | `true`: the tab lists [the player's own missions](../playing/own-missions.md). `Campaigns` and the other keys for campaigns then do nothing, and `Name` and `Icon` are the game's if left out | `false` |
 | `MissionLabel` | Text before a mission's [number](#a-missions-label) | [The game's label](#a-missions-label) |
 | `RowCrest` | An `Icon_Button` set | The mission's side's |
 | `State` | As a group's. `ComingSoon` lists nothing | `Open` |
@@ -93,7 +94,7 @@ from 0.
 | `Campaigns_Up`, `Campaigns_Down` | Buttons that move the rows by one |
 | `Campaigns_OpenText`, `Campaigns_BackText` | Keep the scene's words |
 
-OCC shows and hides everything that starts with `Campaigns_`. The group `Custom` isn't on the page. **Without a usable
+OCC shows and hides everything that starts with `Campaigns_`. **Without a usable
 picker,** Mission Select shows the tabs of every group in one row.
 
 ## EA's elements
@@ -185,7 +186,7 @@ so on, 16 at most. An `Instance` here is for missions; official skirmish maps co
 | | Two mods |
 |---|---|
 | The same `ModCampaigns` `ID` | The losing mod's file is left out |
-| Both change the group `RedAlert` or `Custom` | Field by field, and **the losing mod's value counts**. This is the reverse of every other file, so don't rely on it |
+| Both change the group `RedAlert` | Field by field, and **the losing mod's value counts**. This is the reverse of every other file, so don't rely on it |
 | Any other group with the same `ID` | Both are there |
 | Looks | Those of [the lowest mod in the player's list](../for-mod-authors/how-mods-load.md#the-order) that has a `Look` for the campaign |
 | Texture sets of the same `Name` and `GUIType`, and EA's elements of the same name | The game's, then the winning mod's. So none of the game's can be changed here |
@@ -198,3 +199,4 @@ for a territory without a mission or a map picture that isn't in the scene.
 
 ## How it was verified
 Read from OCC's code at 4fe14bd5, whose tests cover the groups, tabs, looks, the picker's widgets and two mods' files.
+`PlayerMissions` and the group's `ID` were read at 11692c9f, with their tests.

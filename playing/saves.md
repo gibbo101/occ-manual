@@ -51,7 +51,8 @@ They are in the list too, marked "(stock client)". OCC only reads them: it never
 Tiberian Dawn's aren't listed.
 
 One is dimmed when the DLL that made it isn't the one playing or is another build, when a mod it needs isn't loaded,
-when its map or mission isn't there, or when it is a single-player custom mission.
+when its map or mission isn't there, or when it is of [a mission of your own](own-missions.md). OCC's own saves of those
+load.
 
 For your mod:
 - **Give each map you add its own `OverrideMapName`** in `INSTANCES.XML`. A skirmish's save is matched to its map by
