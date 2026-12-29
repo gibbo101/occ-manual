@@ -28,8 +28,8 @@ Escape, or the Menu button in the top bar, opens it.
 | Restart | Asks, then starts the match again on a freshly loaded DLL | Hidden with two humans or more |
 | Quit | Asks, then goes back to the lobby, Mission Select or the main menu | |
 
-In a campaign mission a panel beside the buttons shows its name, number and briefing. In [a mission of your
-own](own-missions.md) it has "Custom Maps" in the number's place.
+In a campaign mission a panel beside the buttons shows its name, in smaller letters if it is long, its number and its
+briefing. In [a mission of your own](own-missions.md) it has "Custom Maps" in the number's place.
 
 If your DLL refuses to start the match again on Restart, OCC closes, with exit code 3.
 

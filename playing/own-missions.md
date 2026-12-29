@@ -54,8 +54,8 @@ That is all it needs to be listed. It needs no starting places, unlike a map for
 
 ## Play it
 Mission Select, the **Custom Maps** tab, a folder if there is one, the mission, Start. A mod's missions are in every
-folder's list, after your own. The page has no difficulty for them: it is the one you last left the slider on in another
-tab. [What it changes](campaigns.md#starting-a-mission) is the same as in a campaign.
+folder's list, after your own. The slider sets the difficulty, one for all the tabs. [What it
+changes](campaigns.md#starting-a-mission) is the same as in a campaign.
 
 | When | |
 |---|---|
@@ -76,6 +76,8 @@ tab. [What it changes](campaigns.md#starting-a-mission) is the same as in a camp
 - `SkipScore` means no score screen. EA's client opens it, with a total of -1.
 - A mission that can't be played is red and says why.
 - Missions stand in order of their names, yours first, then the Workshop's, then the mods'.
+- The tab shows the difficulty slider. EA's client has none there, yet plays the mission at what another tab's was left
+  on.
 - The page's Workshop button is grey. Subscribe on Steam.
 - A save that EA's client made of such a mission doesn't load in OCC.
 

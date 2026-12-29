@@ -24,7 +24,8 @@ stops working.
 - **Load** is in the pause menu, on the main menu and in the question after a lost mission.
 
 **On the Load screen** a mission's save is called Allied or Soviet Campaign by the country you played, and GDI or Nod
-Campaign where the mission names one of those.
+Campaign where the mission names one of those. **Introduction** plays its opening films, and shows only for a mission
+that has any. A long mission name is in smaller letters, so that it fits.
 
 Saving needs a DLL with `CNC_Save_Load` and exactly one human in the match. With too little space left on the drive OCC
 saves nothing and says so.
@@ -55,8 +56,8 @@ They are in the list too, marked "(stock client)". OCC only reads them: it never
 Tiberian Dawn's aren't listed.
 
 One is dimmed when the DLL that made it isn't the one playing or is another build, when a mod it needs isn't loaded,
-when its map or mission isn't there, or when it is of [a mission of your own](own-missions.md). OCC's own saves of those
-load.
+when its map or mission isn't there, or when it is of [a mission of your own](own-missions.md): start that one from
+Mission Select. OCC's own saves of those load.
 
 For your mod:
 - **Give each map you add its own `OverrideMapName`** in `INSTANCES.XML`. A skirmish's save is matched to its map by

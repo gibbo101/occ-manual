@@ -74,8 +74,7 @@ For the pointer's own picture by cell, use [`OCC_Get_Pointer`](mouse-pointers.md
 list](https://gibbo101.github.io/remastered-modding-field-manual/art/how-the-launcher-draws-sprites#worked-example-a-range-ring).
 In OCC leave those out, or both show. That `OCC_Contract` was called tells your DLL which client it is in.
 
-**A mark is drawn while its middle is within 8 cells of the view.** So make a big ring of many small marks, as above.
-One large picture would vanish while part of it should still show.
+**A mark is drawn as long as any of its art is in the view.** So a big ring can be one large picture too.
 
 ## State
 In OCC. A whole mod to copy that draws such a ring is on [An example mod with a DLL](example-dll-mod.md). Exact rules:
