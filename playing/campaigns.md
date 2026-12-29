@@ -18,7 +18,8 @@ EA's data: a mission's **instance** is its entry in `INSTANCES.XML`, with its ma
 `ProgressiveCampaignMissionTypeClass`, places it in a campaign; a **stage** is what one win opens. To add a campaign of
 your own, start at [Add a campaign](../for-mod-authors/campaign-mod.md).
 
-Or you want to play [the Ant missions](#the-ant-missions).
+Or you want to play [the Ant missions](#the-ant-missions), or [a mission of your own](own-missions.md): yours, the
+Workshop's and your mods' are on Mission Select's Custom Maps tab, and can be saved and loaded.
 
 ## What a mission's end leads to
 | After | OCC |
@@ -63,8 +64,8 @@ happens.
 - **The match is held until the last one is over.** Your DLL then gets one movie-done request, however many it sent. If
   it waits for a film, it should wait for one answer.
 - **A click or Escape** goes on to the next.
-- **A skirmish shows none.** Your DLL is told at once that they are done. The same goes for the opening films after a
-  Restart or a retry.
+- **A skirmish shows none.** Your DLL is told at once that they are done. The same goes for a campaign mission's opening
+  films and briefing after a Restart or a retry. [A mission of the player's own](own-missions.md) shows them again.
 - A build of OCC without its movie decoder passes over the films and still shows the text briefing.
 
 ## Lines at set times

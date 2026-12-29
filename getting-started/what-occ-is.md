@@ -30,7 +30,8 @@ OCC holds none of EA's art, sound, music or films. It reads them from your own c
 
 ## What works
 - **Red Alert's skirmishes against the computer**, with the game's maps, custom maps and Workshop maps.
-- **Red Alert's campaigns**, with their films, campaign map and progress.
+- **Red Alert's campaigns**, with their films, campaign map and progress, and [missions of your
+  own](../playing/own-missions.md).
 - **The menus**: the lobby, Mission Select, Load and Save, Options, the jukebox and the bonus gallery.
 - **HD and classic graphics**, switched during a match as in EA's client.
 - **Mods** made for EA's client: [what a mod can expect](../for-mod-authors/what-to-expect.md).

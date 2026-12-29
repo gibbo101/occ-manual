@@ -50,7 +50,7 @@ The working folder is the game's install, as EA's DLL needs. There is no `Client
 | Export | Without it |
 |---|---|
 | `CNC_Save_Load` | Saving |
-| `CNC_Start_Custom_Instance` | Custom maps |
+| `CNC_Start_Custom_Instance` | Custom maps, and [the player's own missions](../playing/own-missions.md) |
 | `CNC_Get_Palette`, `CNC_Get_Visible_Page` | Classic graphics; without the first, beams too |
 | `CNC_Handle_Game_Request` | Word that loading is done, and that a film is over |
 | `CNC_Handle_Beacon_Request` | Beacons |

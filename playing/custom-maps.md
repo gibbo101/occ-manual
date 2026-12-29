@@ -26,7 +26,8 @@ They are read each time the menus open. OCC writes to none of these places. To s
 client: the lobby's User Maps button is grey.
 
 ## What the list shows
-- **Left out:** a map with `SoloMission` set. It is a single-player mission, which OCC can't start yet.
+- **Left out:** a map with `SoloMission` set. It is a single-player mission, and is on Mission Select: [Missions of your
+  own](own-missions.md).
 - **In red, with the reason as its tooltip:** a file that is empty, unreadable or over 8 MB; a path that is too long or
   has letters the game can't open; no playable area; fewer than two starts; or too much in it. The most is 100 aircraft,
   100 ships, 500 each of buildings, infantry, vehicles and terrain objects, 60 teams and 200 triggers.

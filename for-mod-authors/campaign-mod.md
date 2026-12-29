@@ -1,7 +1,7 @@
 ---
 title: Add a campaign
 description: Give a mod campaigns of its own on Mission Select with one file, Campaigns_Mod.xml - start from OCC's example mod, then groups, tabs, looks, several missions, choices on the campaign map and a picker page.
-tags: [OCC, mod authors, campaign, Campaigns_Mod.xml, Mission Select, ModCampaigns, Group, Tab, Look, Picker, Instance, MapStageUnlock, ShowOnMissionSelect]
+tags: [OCC, mod authors, campaign, Campaigns_Mod.xml, Mission Select, ModCampaigns, Group, Tab, PlayerMissions, Look, Picker, Instance, MapStageUnlock, ShowOnMissionSelect]
 holds_for: OCC 7aa9f927
 status: working
 unproven: [the example mission won and lost, a campaign with a choice on the campaign map from a mod]
@@ -81,6 +81,33 @@ elements are EA's own, as in its campaign files and `INSTANCES.XML`.
 
 To show your campaigns alone, hide the game's: `<Group ID="RedAlert"><State>Hidden</State></Group>`.
 
+### Keep the player's own missions
+The last of the game's six tabs, Custom Maps, lists [the missions the player made or subscribed
+to](../playing/own-missions.md). **If you give `RedAlert` tabs of your own, or hide it, that tab goes too,** and OCC's
+log warns of it. Give them a way with a tab in any group:
+
+```xml
+<Tab>
+    <PlayerMissions>true</PlayerMissions>
+</Tab>
+```
+
+It has the game's name and button, unless you give it a `Name` and an `Icon`. The player sees the same list and folders,
+and comes back to this tab after a mission started there.
+
+**For a row of its own in a picker,** make it the only tab of a group. The row takes the group's `Name` and `Logo`:
+
+```xml
+<Group ID="MyOwnMissions">
+    <Name>MY MISSIONS</Name>
+    <Tabs>
+        <Tab><PlayerMissions>true</PlayerMissions></Tab>
+    </Tabs>
+</Group>
+```
+
+To check it, put a mission in the player's folder, open Mission Select with your mod on and pick the tab.
+
 ### Look
 What a campaign's missions wear. Leave out what should stay the game's.
 
@@ -138,4 +165,5 @@ mod, and can use `Campaigns_Mod.xml` for its tabs and looks in OCC.
 
 ## How it was verified
 Read from OCC's code and its example at 7aa9f927, whose tests read the example's own files. It hasn't been checked for
-this page that the example mission can be won and lost.
+this page that the example mission can be won and lost. The tab for the player's own missions was read at d06cde32, with
+its tests, and hasn't been tried in a mod.

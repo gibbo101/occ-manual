@@ -1,7 +1,7 @@
 ---
 title: How the map is drawn
 description: Where OCC finds the art for each thing your DLL names, how big it is drawn, the order things are drawn in, team colours, movement, beams, the ground and the radar, as a mod author needs to know them.
-tags: [OCC, drawing, tilesets, draw order, team colours, CNCRATEAMCOLORS.XML, smoothing, beams, ground, animation, radar, shroud]
+tags: [OCC, drawing, tilesets, draw order, team colours, TeamColours, GOOD, BAD, CNCRATEAMCOLORS.XML, smoothing, beams, ground, animation, radar, shroud]
 holds_for: OCC 4fe14bd5
 status: working
 unproven: [the order of bars, wrench and brackets among themselves in EA's client]
@@ -71,8 +71,19 @@ From back to front:
 ## Colours
 Team colours come from `CNCRATEAMCOLORS.XML`: the green in the art becomes the owner's colour. In a skirmish that is the
 player's colour for whatever their house owns, whichever colour number your DLL sends with it. So an effect needs only
-its owner set: EA's code sends no colour number for an animation. A mission can give [units and buildings different
-ones](campaign-mod.md#look).
+its owner set: EA's code sends no colour number for an animation.
+
+**In a mission** the first of these that gives a colour counts:
+1. The one your DLL or the campaign's [`TeamColours`](campaign-mod.md#look) names for the house. Units and buildings can
+   have different ones.
+2. In a campaign's mission without an `ExpansionType`, yours included, and in [the player's own
+   missions](../playing/own-missions.md): `GOOD`'s for Greece, England and France, and `BAD`'s for USSR and Ukraine.
+   Those on the player's own side are left out of this. A player of any other house, such as Spain or `GoodGuy`, has
+   none of the five on their side, so sees all of them that way.
+3. The colour named after the house.
+
+**Barrels, and what `NEUTRAL` owns, have no team colour,** so any green in their art stays green. For `NEUTRAL` your DLL
+or `TeamColours` can name one.
 
 **Someone else's spy is drawn as one of the player's own riflemen**, an ally's too, on the map and on the radar. That is
 any infantry your DLL names `SPY` whose owner isn't the player: OCC takes `E1`'s art and the player's colour. The shapes
@@ -108,4 +119,5 @@ show static; when it says the whole radar is jammed, the map goes. The film and 
 ## How it was verified
 Read from OCC's code at 4fe14bd5, whose tests cover the search, the sizes, the order, the colours, beams and the radar.
 OCC's test notes have them compared with pictures and films of EA's client, a mod's ring of pieces sent at 288 among
-them.
+them. The colours in a mission were read at d06cde32, with their tests; the notes have them seen the same in EA's client
+for a Greek and a Soviet player.
