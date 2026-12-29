@@ -89,8 +89,8 @@ There is no Default button. Monitor, resolution and window mode are grey during 
 - **Force fire** (Ctrl) and **force move** (Alt) can't be changed.
 - The chat keys are listed, but do nothing until OCC has multiplayer.
 - **Default** puts every key back.
-- **A mod can bring commands and keys of its own.** The page then starts with a line such as "Hotkeys: My Mod". What you
-  change there counts only while that mod plays, and Default puts the mod's own keys back.
+- **A mod can bring commands and keys of its own.** The page then names the mod at the top, with the mod's own commands
+  before the game's. What you change there counts only while that mod plays, and Default puts the mod's own keys back.
 
 The keys themselves are on [Mouse, keys and scrolling](controls.md).
 

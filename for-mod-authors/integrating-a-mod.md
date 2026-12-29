@@ -97,7 +97,7 @@ What has no way in OCC yet is marked there. Please [tell us](../playing/reportin
 You need one mod, not two:
 - **EA's client never calls OCC's exports**, and never sends a request numbered `0x100` or higher.
 - **EA's client doesn't read OCC's files:** `Factions_Mod.xml`, `Campaigns_Mod.xml`, `Pages_Mod.xml`,
-  `Tilesets_Mod.xml` and `MapFades_Mod.xml`.
+  `Tilesets_Mod.xml`, `MapFades_Mod.xml` and `WeaponPointers_Mod.xml`.
 - **What EA's client needs, keep.** Art that only `Tilesets_Mod.xml` names isn't there in EA's client, so a unit that
   must show in both has its tiles in your copies of the game's tilesets as well.
 - **Files that OCC lays over the game's, EA's client takes whole**, such as `MOUSEPOINTERS.XML`. For both, ship full

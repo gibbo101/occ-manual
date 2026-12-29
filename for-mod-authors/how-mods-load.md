@@ -38,7 +38,7 @@ Your DLL gets each remaining mod's `CCDATA` through `CNC_Add_Mod_Path`, the winn
 | `Data/XML/Factions_Mod.xml` | Field by field, by country; sounds and scenes entry by entry |
 | `Data/XML/Campaigns_Mod.xml` | All are read, and each mod's groups are added. [More on two mods](#two-mods-with-campaigns) |
 | `Data/XML/Tilesets_Mod.xml` | The lists are joined, the winning mod's first |
-| `Data/XML/MapFades_Mod.xml` | The lists are joined, the winning mod's first |
+| `Data/XML/MapFades_Mod.xml`, `WeaponPointers_Mod.xml` | The lists are joined, the winning mod's first |
 | `Data/XML/Pages_Mod.xml` | Each mod has its own settings page and [add-ons](add-ons.md). The lobby's [factions, colours](lobby-lists.md#several-mods-with-lists) and [tabs of maps](skirmish-maps.md#tabs-and-headings) are joined by name |
 | Files of objects and sound events named in a mod's own [lists](../contract/data-files.md#lists-of-more-files) | Every mod's are read, entry by entry. Where two have one entry, the winning mod's counts |
 | `MOUSEPOINTERS.XML`, `MOUSEPOINTERSX2.XML` | Pointer by pointer |

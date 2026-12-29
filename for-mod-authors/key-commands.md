@@ -2,7 +2,7 @@
 title: "Key commands"
 description: "Give your mod key commands of its own that the player finds on the Bindings page, and give the game's commands other keys, such as W, A, S and D to move the map, with two functions in your DLL."
 tags: [OCC, mod authors, OCC_Get_Key_Commands, OCC_Handle_Command, hotkeys, bindings, WASD, OCC_KEY_TAKE, key set]
-holds_for: OCC 261b1e31
+holds_for: OCC 093e3b72
 status: built, not yet played
 unproven: [a mod's own command and a mod's keys in a match, the Bindings page with a mod's commands on it]
 ---
@@ -48,7 +48,7 @@ OCC_API void OCC_CALL OCC_Get_Key_Commands(OccKeyCommands* commands)
 }
 ```
 
-**Drop smoke** is on Ctrl+K, and stands at the end of the page under "My Mod hotkeys". **Unload transports** stands with
+**Drop smoke** is on Ctrl+K, and stands at the top of the page under "My Mod hotkeys". **Unload transports** stands with
 the game's commands and takes the backslash, which Deploy had.
 
 - **Never change `id` or a command's `name`,** as the player's keys are kept under them. Give the `id` from your first
@@ -88,7 +88,8 @@ OCC_API int32_t OCC_CALL OCC_Handle_Command(const OccCommand* command)
 | `AlliedStructures`, `AlliedInfantry`, `AlliedVehicles`, `AlliedSuperweapons` | What the Allies build and fire |
 | `SovietStructures`, `SovietInfantry`, `SovietVehicles`, `SovietSuperweapons` | The same for the Soviets |
 
-Without a group, or with one the page doesn't have, the command stands with your mod's own, last on the page.
+Without a group, or with one the page doesn't have, the command stands with your mod's own, first on the page under "My
+Mod hotkeys". The game's groups follow under "Red Alert hotkeys".
 
 ## Other keys for the game's commands
 An entry named after a command of the game's gives that command a key. OCC still carries it out, and you need no
@@ -116,8 +117,9 @@ it, or an earlier one of yours, and the log says which. With it, the game's comm
 mod plays. **A key the player set for your mod wins over everything,** also over a later version of your list.
 
 ## The player's keys for your mod
-A mod that brings a command or changes any key has a set of keys of its own. The Bindings page then says whose keys it
-shows, such as "Hotkeys: My Mod".
+A mod that brings a command or changes any key has a set of keys of its own. The Bindings page then names
+your mod at the top: "My Mod hotkeys" over its own commands, or "Hotkeys: My Mod" if it has none outside the game's
+groups.
 - **A change made there** stays in your mod. **Default** puts your mod's keys back.
 - **A change made in the game without a mod** counts in every mod, except where the mod asks for that command or key.
 - They are kept in `occ_settings.ini` while your mod is off, as `mod_keys.MyMod/…`.
@@ -130,5 +132,5 @@ both ask for one command or key.
 In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_get_key_commands).
 
 ## How it was verified
-Read from OCC's code at 261b1e31, whose tests cover the list, the groups, who gets a key, the player's sets and the
+Read from OCC's code at 093e3b72, whose tests cover the list, the groups, who gets a key, the player's sets and the
 presses. The code above has been built with OCC's header. None of it has been seen in a match or on the page.

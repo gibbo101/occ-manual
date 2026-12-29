@@ -1,8 +1,8 @@
 ---
 title: "Mouse pointers"
-description: "Add mouse pointers of your own and let your DLL choose which one shows over each cell, in place of patching EA's client."
-tags: [OCC, mod authors, OCC_Get_Pointer, MOUSEPOINTERS.XML, cursor, out of range]
-holds_for: OCC 261b1e31
+description: "Add mouse pointers of your own, name one for each superweapon in a file, or let your DLL choose which one shows over each cell, in place of patching EA's client."
+tags: [OCC, mod authors, OCC_Get_Pointer, MOUSEPOINTERS.XML, WeaponPointers_Mod.xml, superweapon, cursor, out of range]
+holds_for: OCC 093e3b72
 status: working
 unproven: [the code on this page in a match]
 ---
@@ -37,7 +37,38 @@ The art goes beside your other textures, in `Data/ART/TEXTURES/SRGB`: one pictur
 `MY_OUT_OF_RANGE_00.tga`, `MY_OUT_OF_RANGE_01.tga` and on. `HotX` and `HotY` are the point that clicks, in pixels.
 Larger pointers for the player who wants them go in `MOUSEPOINTERSX2.XML`; without an entry there the usual one shows.
 
-## Choose one
+## A pointer for each superweapon
+This needs no DLL. In `Data/XML/WeaponPointers_Mod.xml`, which EA's client passes over, name the pointer a superweapon
+is aimed with:
+
+```xml
+<WeaponPointers>
+    <Aim Weapon="9" Pointer="POINTER_PLAYER_SUPERWEAPON_AIRSTRIKE"/>
+    <Aim Weapon="40" Pointer="MY_NET_POINTER"/>
+</WeaponPointers>
+```
+
+`Pointer` is one of the game's or of a mod's. `Weapon` is the number the DLL sends as the `SuperWeaponType`. The 40 here
+is a weapon of your own DLL's, so leave that line out in a mod without one.
+
+| | | | |
+|---|---|---|---|
+| 2 | Nuke | 8 | Paratroopers |
+| 3 | Air strike | 9 | Spy plane |
+| 4 | Ion Cannon | 10 | Iron Curtain |
+| 5 | Sonar pulse | 11 | GPS |
+| 6 | Chronosphere | 12 | The Chronosphere's destination |
+| 7 | Parabombs | 13 and on | Weapons of a DLL's own |
+
+- **2 to 12 are the game's,** and any mod can name a pointer for them. **From 13 on** only the mod whose DLL plays can.
+- **Give a weapon of your own its own number.** One sent as the spy plane's 9 shares the spy plane's pointer. 0 and 1
+  mean no weapon and an unknown one, and can't have a pointer.
+- **Weapons you leave out** keep the game's: a pointer of their own for 2, 3, 4, 6 and 12, and for all others the plain
+  crosshair.
+
+For a pointer that changes with the cell, such as one for out of range, your DLL chooses it, as follows.
+
+## Choose one by cell
 **Your DLL needs [`OCC_Contract`](../contract/occ-exports.md#the-header) first,** or OCC makes none of its calls. Copy
 the header `occ_mod.h` from there.
 
@@ -57,7 +88,8 @@ OCC_API int32_t OCC_CALL OCC_Get_Pointer(const OccHeld* held, int32_t cell_x, in
 
 - **`held`** says what the player has on the pointer: a superweapon, [your sidebar button](sidebar-buttons.md) or
   nothing.
-- `client_pointer` is the name OCC would show, so you can change one pointer and leave the rest.
+- `client_pointer` is the name OCC would show, so you can change one pointer and leave the rest. **For a superweapon go
+  by `held` and not by this name,** as a mod's file may have changed it.
 - **It is asked every frame** with the pointer over the map, and over the radar while an order could be given there: be
   quick, and change nothing in the match.
 - **It isn't asked** while a building is being placed, while the view scrolls at the screen's edge, or while the match
@@ -71,6 +103,7 @@ OCC_API int32_t OCC_CALL OCC_Get_Pointer(const OccHeld* held, int32_t cell_x, in
 In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_get_pointer).
 
 ## How it was verified
-Read from OCC's code at 261b1e31. Before the call had this name and form, OCC's test notes have Tiberian Factions' DLL
-naming pointers of its own in and out of a weapon's range, and over a vehicle to be picked up. The code above has been
-built with OCC's header, but not run in this form.
+Read from OCC's code at 093e3b72, whose tests cover the file. OCC's test notes have a mod's file changing the nuke's
+pointer in a match, and [the check](check-your-mod.md) read the file above. Before the call had this name and form,
+OCC's test notes have Tiberian Factions' DLL naming pointers of its own in and out of a weapon's range, and over a
+vehicle to be picked up. The code above has been built with OCC's header, but not run in this form.

@@ -27,6 +27,7 @@ that is different.
 | A faction's crest, name, sidebar, radar and announcer | [Your factions, text and art in data](faction-data.md) | Whole mod, on the page |
 | A look the player picks, or your DLL decides | [The same page](faction-data.md#a-look-the-player-picks) | Code on the page |
 | Your own deploy and camera keys, one-click superweapons | [Keys and superweapon clicks](keys-and-superweapons.md) | Code on the page |
+| A pointer for each superweapon, without a DLL | [Mouse pointers](mouse-pointers.md#a-pointer-for-each-superweapon) | File on the page |
 | Mouse pointers of your own | [Mouse pointers](mouse-pointers.md) | The same mod; code on the page |
 | Range rings while placing or aiming, and other marks for one player | [Aiming and placing](aiming-and-placing.md) | [Whole mod](example-dll-mod.md), in OCC's source |
 | Buttons beside Repair and Sell | [Sidebar buttons](sidebar-buttons.md) | Code on the page |

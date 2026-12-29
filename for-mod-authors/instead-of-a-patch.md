@@ -26,7 +26,7 @@ OCC's public release they [may still change](../contract/rules.md).
 |---|---|---|
 | What the deploy and camera keys act on, select all | [Keys and superweapon clicks](keys-and-superweapons.md) | In OCC |
 | A superweapon that fires on one click | [The same page](keys-and-superweapons.md#superweapons-on-one-click) | In OCC |
-| The pointer for a superweapon, an action or a place out of range | [Mouse pointers](mouse-pointers.md) | In OCC |
+| The pointer for a superweapon, an action or a place out of range | [Mouse pointers](mouse-pointers.md). For a superweapon a [file](mouse-pointers.md#a-pointer-for-each-superweapon) is enough | In OCC |
 | Range rings while a building is placed or a weapon aimed, and other pictures only one player sees | [Aiming and placing](aiming-and-placing.md) | In OCC |
 | A button beside Repair and Sell, and its aim | [Sidebar buttons](sidebar-buttons.md) | In OCC |
 | The power meter's fixed scale | [A settings page](settings-page.md#settings-occ-carries-out-itself) | In OCC |

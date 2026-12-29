@@ -38,7 +38,7 @@ there are.
 ## May still change: what is OCC's
 
 - [the calls in the header `occ_mod.h`](occ-exports.md), their structs, bits and numbers;
-- [the five files that only OCC reads](data-files.md#the-files-only-occ-reads);
+- [the six files that only OCC reads](data-files.md#the-files-only-occ-reads);
 - the names of the widgets that OCC looks for in your scenes;
 - [`~` before an asset name](../for-mod-authors/more-art.md#see-through-objects), `AmbientSFXEnvironmentName` in a map,
   and `MissionLabel` in a mission type.

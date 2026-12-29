@@ -1,8 +1,8 @@
 ---
 title: "Data files"
 description: "Every data file that OCC reads from a mod, whose format it has, and an exact reference for the two short ones that only OCC reads, and GameConstants_Mod.xml."
-tags: [OCC, contract, XML, Tilesets_Mod.xml, MapFades_Mod.xml, GameConstants_Mod.xml, GameObjectFiles.xml, SFXEventFiles.xml, data files]
-holds_for: OCC 261b1e31
+tags: [OCC, contract, XML, Tilesets_Mod.xml, MapFades_Mod.xml, WeaponPointers_Mod.xml, GameConstants_Mod.xml, GameObjectFiles.xml, SFXEventFiles.xml, data files]
+holds_for: OCC 093e3b72
 status: working
 unproven: []
 ---
@@ -28,12 +28,12 @@ All go in `Data/XML`. EA's client passes over them.
 | `Pages_Mod.xml` | [A settings page, a list of add-ons, and the lobby's factions, colours and tabs of maps](pages-xml.md) |
 | `Tilesets_Mod.xml` | [More tileset files](#tilesets_modxml) |
 | `MapFades_Mod.xml` | [Fades of the map](#mapfades_modxml) |
+| `WeaponPointers_Mod.xml` | [The pointer each superweapon is aimed with](#weaponpointers_modxml) |
 
 **Until OCC's public release their entries [may still change](rules.md).**
 
 ### Version and Game
-
-Two attributes of the outer element of each of the five, both optional:
+Two attributes of the outer element of each of the six, both optional:
 - **`Version="1"`:** the [contract](rules.md) the file was written for, 1 if left out. A file for a later one is still
   read, and the log says that this OCC is older.
 - **`Game="RA"` or `"TD"`:** the game it is for. OCC passes over one for Tiberian Dawn, and the log says so.
@@ -46,7 +46,7 @@ own elements of `Campaigns_Mod.xml` only [`--check`](../for-mod-authors/check-yo
 ## Rules for every XML file
 - **UTF-8,** with or without a byte order mark, whatever `encoding` the file names. No CDATA and no DTD.
 - **Only `&amp;`, `&lt;`, `&gt;`, `&quot;` and `&apos;`** are turned into their characters. Type any other as itself.
-- **Element and attribute names** count in any case in the five files that only OCC reads. In EA's, write them as the
+- **Element and attribute names** count in any case in the six files that only OCC reads. In EA's, write them as the
   game's own file does.
 - **Write a name exactly as it stands where it is defined.** Case counts for mouse pointers, team colours, `RedAlert` in
   `ExternalGameID` and the widgets of a scene, and for a name your DLL returns. It doesn't for files, textures, sound
@@ -147,6 +147,22 @@ An entry needs a `Sound` or a `Number`; with both, both must fit. The lists are 
 first entry that fits counts. One with a mistake is left out whole, and the log says `map fades:` with its line in the
 file. With `Off="true"` the times and the tint aren't looked at.
 
+## WeaponPointers_Mod.xml
+```xml
+<WeaponPointers>
+    <Aim Weapon="9" Pointer="POINTER_PLAYER_SUPERWEAPON_AIRSTRIKE"/>
+</WeaponPointers>
+```
+
+| Attribute | Type | Left out |
+|---|---|---|
+| `Weapon` | Whole number from 2: [the superweapon](../for-mod-authors/mouse-pointers.md#a-pointer-for-each-superweapon) | The entry is left out |
+| `Pointer` | A name in the game's `MOUSEPOINTERS.XML` or a mod's, in any case | The entry is left out |
+
+The lists are joined, the winning mod's first, and the first entry for a weapon counts. **From 13 on, only the mod whose
+DLL plays can name a weapon.** An entry that can't be used is left out, and the log says `weapon pointers:` with its
+line; the next entry for that weapon then counts.
+
 ## GameConstants_Mod.xml
 The format is EA's. Only the winning mod's file is read.
 
@@ -183,4 +199,4 @@ no others:
 | `RadarMapResolution` | Pixels each way of the radar's picture of the ground, 1024 in the game. Over 2048 it is halved until it isn't |
 
 ## How it was verified
-Read from OCC's code at 261b1e31, whose tests cover the limits, the merging, the lists of files and broken files.
+Read from OCC's code at 093e3b72, whose tests cover the limits, the merging, the lists of files and broken files.
