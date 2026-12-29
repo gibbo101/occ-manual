@@ -133,8 +133,8 @@ A few things are asked outside a round. They must leave the match as it was:
 
 **A [double click](../playing/controls.md#double-click)** comes as other calls: `CNC_Clear_Object_Selection`, unless
 Shift is held, and `CNC_Select_Object` for each thing of that kind in view. For a building with `is_factory` it is that
-building alone, if it wasn't selected, and one left click on it. For a lone `MCV` or `FACT` it is
-`INPUT_REQUEST_COMMAND_AT_POSITION` on it.
+building alone, if it wasn't selected, and one left click on it. For a lone `MCV` or `FACT` that your DLL says is
+selected it is `INPUT_REQUEST_COMMAND_AT_POSITION` on it.
 
 ## Loading a save
 A save is loaded on a fresh copy of your DLL, **on which no match was ever started**. That copy plays on. It is told, in

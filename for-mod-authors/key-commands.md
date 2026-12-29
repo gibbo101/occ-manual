@@ -3,8 +3,8 @@ title: "Key commands"
 description: "Give your mod key commands of its own that the player finds on the Bindings page, and give the game's commands other keys, such as W, A, S and D to move the map, with two functions in your DLL."
 tags: [OCC, mod authors, OCC_Get_Key_Commands, OCC_Handle_Command, hotkeys, bindings, WASD, OCC_KEY_TAKE, key set]
 holds_for: OCC e3eba797
-status: built, not yet played
-unproven: [a mod's own command and a mod's keys in a match, the Bindings page with a mod's commands on it]
+status: working
+unproven: []
 ---
 
 > [!NOTE]
@@ -134,4 +134,7 @@ In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_get_key
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the list, the groups, who gets a key, the player's sets and the
-presses. The code above has been built with OCC's header. None of it has been seen in a match or on the page.
+presses. The code above has been built with OCC's header. At the same commit a mod with key commands was played, started
+through Steam: its own stood at the top of the Bindings page, one was given another key there, and OCC asked before it
+took a key that was in use. Three commands reached the DLL, and the mod had W, A, S and D from the game's commands. With
+the mod off all of it was gone.

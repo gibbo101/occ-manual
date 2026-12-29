@@ -26,9 +26,9 @@ Workshop's and your mods' are on Mission Select's Custom Maps tab, and can be sa
   won stays on Mission Select.
 - **Mission Select** lists each mission you have unlocked, with a mark for the hardest difficulty you won it at.
   **Introduction** plays its opening films. **Completion** plays its winning ones, once you have won it.
-- **Easy, Normal or Hard** is a slider on both. It changes only your own side: its strength, speed, costs and the like,
-  by [the game's rules](../for-mod-authors/ai-difficulty.md#what-ai-difficulty-does-by-itself). The enemy always plays
-  by Normal's.
+- **Casual, Normal or Hard** is a slider on both. It changes only your own side: its strength, speed, costs and the
+  like, by [the game's rules](../for-mod-authors/ai-difficulty.md#what-ai-difficulty-does-by-itself). The enemy always
+  plays by Normal's.
 
 ## What a mission's end leads to
 | After | OCC |
@@ -120,5 +120,6 @@ so taking the mod out and putting it back loses nothing. Progress made in EA's c
 Read from OCC's code at e3eba797, whose tests cover the stages, what each win opens, the kept file, films' order, the
 carried units and timers, and the hidden button and what it opens. OCC's test notes have, with the stock DLL: a loss
 replayed and won, the campaign map opening the next mission, Allied 10A leading to 10B with its timer, films before,
-during and after missions, and scheduled lines through a pause and three loads. No campaign has been played through from
-start to end on record.
+during and after missions, and scheduled lines through a pause and three loads. At e3eba797 a mission was played with
+Casual's prices and with Hard's, which also held after a load. No campaign has been played through from start to end on
+record.

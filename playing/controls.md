@@ -47,9 +47,12 @@ a right click gives the order instead of dropping the selection. It still gives 
 | On | What the second click does |
 |---|---|
 | Something of yours | Selects everything of its kind in view, and nothing else. With Shift, adds it to the selection |
-| Your only MCV or construction yard in view | Deploys it, or packs it up, once it is selected. So from the start it takes three clicks |
+| Your only MCV or construction yard in view | Deploys it, or packs it up. The first click selects it, if it wasn't selected |
 | A building that makes units | Makes it the primary one. If it was already selected, it ends as it was |
 | Anything else | The same as any click |
+
+If the second click on an MCV or a yard comes before the game's next tick, it only selects, like the
+first. Click once more.
 
 A quick second click on a cameo, a tab or a button that is let go over the map does nothing there, so what the first
 click took up stays in hand.

@@ -27,7 +27,7 @@ most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also whe
 | The example campaign won, lost and saved | One match each | [Add a campaign](for-mod-authors/campaign-mod.md) |
 | The example settings page | One run | [A settings page](for-mod-authors/settings-page.md) |
 | A match started from a mod's own faction list, or from its tab of maps | One match each | [Factions and colours](for-mod-authors/lobby-lists.md), [skirmish maps](for-mod-authors/skirmish-maps.md) |
-| A DLL's marks and key commands, and the code on these pages with the calls' new names | A match with a DLL that has them | [Aiming and placing](for-mod-authors/aiming-and-placing.md), [key commands](for-mod-authors/key-commands.md), [the calls OCC adds](contract/occ-exports.md) |
+| A DLL's marks, and the code on these pages with the calls' new names | A match with a DLL that has them | [Aiming and placing](for-mod-authors/aiming-and-placing.md), [the calls OCC adds](contract/occ-exports.md) |
 | An add-on's Get button, and a real DLL that makes an add-on | A click with a Workshop item; a DLL with real work | [Add-ons](for-mod-authors/add-ons.md) |
 | A save loaded on a fresh copy of the DLL, in a match played by hand | Save, load and play on, from each place | [Saving and loading](playing/saves.md), [how OCC drives your DLL](contract/how-occ-calls-your-dll.md) |
 | A mod's own lists of object and sound event files | A match with a mod that has them, seen and heard | [Data files](contract/data-files.md) |

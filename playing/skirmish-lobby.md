@@ -17,12 +17,12 @@ You set up a match against the computer and want to know what a choice does. Or 
 want to know where a value comes from.
 
 ## The players
-The lobby opens with you and one Normal computer player.
+The lobby opens with you and one Medium computer player.
 
 | To | Do this |
 |---|---|
 | Add a computer player | Add AI, or pick a difficulty in the name list of an open row |
-| Change its difficulty, or remove it | Its name list: Easy, Normal, Hard, or kick |
+| Change its difficulty, or remove it | Its name list: Easy, Medium, Hard, or kick |
 | Pick a faction | The faction's list. Random picks one of the countries as the match starts |
 | Pick a colour | One that nobody else has |
 | Make a team | Give the players the same number, 1 to 8. Random gives a number that nobody else has |

@@ -38,6 +38,8 @@ OCC_API void OCC_CALL OCC_Set_AI_Levels(const OccAiLevels* levels)
 
 - **The numbers:** 1 Easy, 2 Normal, 3 Hard, which is how strong an opponent the player picked. 0 means that OCC doesn't
   know: do what you would without the call, and after a load keep what the save holds.
+- **On the screen the names differ.** In English the lobby has Easy, Medium and Hard, and a mission's slider Casual,
+  Normal and Hard. This page uses the names in EA's files.
 - **They aren't EA's `DiffType`.** That is a house's own handicap, so `DIFF_EASY` makes an AI stronger and `DIFF_HARD`
   weaker. For `Assign_Handicap`, turn them round: `(DiffType)(3 - ai.level)` gives a Hard AI `DIFF_EASY`. Never do that
   with a 0.
@@ -58,8 +60,8 @@ sends with EA's `CNC_Config` are the same for every AI difficulty: nobody hits h
 whichever handicap a DLL gives a house. In EA's published source a computer house on `DIFF_HARD` still differs in two
 ways: it doesn't replace a lost harvester, and its vehicles don't choose to run infantry over.
 
-**In a mission,** Easy, Normal and Hard change the values of the player's own house alone, by EA's `CNCRULES.XML`. OCC
-reads the game's own copy of that file, and not a mod's.
+**In a mission,** Easy (Casual on the slider), Normal and Hard change the values of the player's own house alone, by
+EA's `CNCRULES.XML`. OCC reads the game's own copy of that file, and not a mod's.
 
 ## State
 In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_set_ai_levels).
@@ -67,5 +69,6 @@ In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_set_ai_
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the start, the restart and the load. At 01af5ad1, before the call
 had this name and form, a Medium and a Hard AI from the lobby came as 2 and 3. OCC's test notes have three AIs of
-Tiberian Factions' each playing at its own difficulty, also after a load and a restart. The code above has been built
-with OCC's header, but not run in this form.
+Tiberian Factions' each playing at its own difficulty, also after a load and a restart. At e3eba797 the three were
+seen in a match again.
+The code above has been built with OCC's header, but not run in this form.
