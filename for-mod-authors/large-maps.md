@@ -45,5 +45,5 @@ The engine in the Field Manual's page goes to 255 cells a side.
 
 ## How it was verified
 Read from OCC's code at 261b1e31. OCC's test notes have a map of 208 by 101 cells scrolled over to its last rows with
-Tiberian Factions' DLL. No orders were given in that run. The code above hasn't been built or run with the call's new
-name.
+Tiberian Factions' DLL. No orders were given in that run. The code above has been built with OCC's header, but not run
+in this form.

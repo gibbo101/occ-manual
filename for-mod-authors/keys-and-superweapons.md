@@ -88,4 +88,5 @@ In OCC. Exact numbers and rules: [The calls OCC adds](../contract/occ-exports.md
 ## How it was verified
 Read from OCC's code at 261b1e31, whose tests check the numbers. At d42c6b6a, before the calls had these names, the same
 code for the two keys was played in OCC: the deploy key deployed a construction vehicle, and the camera key went back to
-its yard. The code above, with the new names, hasn't been built or run, and the superweapon's click has never been run.
+its yard. With the new names, the code for `OCC_Get_Requests` has been built with OCC's header, but none of it has been
+run. The superweapon's click has never been run.

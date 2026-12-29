@@ -134,7 +134,7 @@ two lists, in the format of the game's:
 
 | Attribute | Type | Left out |
 |---|---|---|
-| `Sound` | A sound event's whole name, in any case | Any name, if there is a `Number` |
+| `Sound` | A sound's name as the DLL sends it, without `RAR_SFX_`, in any case | Any name, if there is a `Number` |
 | `Number` | Whole number | Any number, if there is a `Sound` |
 | `Out`, `Hold`, `Back` | Seconds, 0 to 60 | 1, 0, 1 |
 | `Tint` | Red, green and blue, 0 to 255, commas between | The game's grey |

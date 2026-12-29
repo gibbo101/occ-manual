@@ -27,7 +27,7 @@ starts it, whether or not it is heard. In EA's client that is fixed. In OCC, `Da
 
 | Attribute | |
 |---|---|
-| `Sound` | The sound event's name, whole |
+| `Sound` | The sound's name as your DLL sends it, without the `RAR_SFX_` that OCC [puts before it](sound.md) |
 | `Number` | Or its number. With both, both must fit |
 | `Out`, `Hold`, `Back` | Seconds to go grey, stay and come back, 0 to 60. Usually 1, 0 and 1 |
 | `Tint` | The grey's colour, as red, green and blue from 0 to 255 |

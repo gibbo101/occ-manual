@@ -72,5 +72,5 @@ In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_get_poi
 
 ## How it was verified
 Read from OCC's code at 261b1e31. Before the call had this name and form, OCC's test notes have Tiberian Factions' DLL
-naming pointers of its own in and out of a weapon's range, and over a vehicle to be picked up. The code above hasn't
-been built or run in this form.
+naming pointers of its own in and out of a weapon's range, and over a vehicle to be picked up. The code above has been
+built with OCC's header, but not run in this form.

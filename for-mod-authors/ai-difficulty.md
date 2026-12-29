@@ -67,5 +67,5 @@ In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_set_ai_
 ## How it was verified
 Read from OCC's code at 261b1e31, whose tests cover the start, the restart and the load. At 01af5ad1, before the call
 had this name and form, a Medium and a Hard AI from the lobby came as 2 and 3. OCC's test notes have three AIs of
-Tiberian Factions' each playing at its own difficulty, also after a load and a restart. The code above hasn't been built
-or run in this form.
+Tiberian Factions' each playing at its own difficulty, also after a load and a restart. The code above has been built
+with OCC's header, but not run in this form.

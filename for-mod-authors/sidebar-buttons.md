@@ -69,4 +69,4 @@ In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_get_map
 Read from OCC's code at 261b1e31. At d42c6b6a, before the call had this name and form, the same button was played in
 OCC: it stood between Sell and Map, lit up under the pointer, gave its own pointer over the map, and its clicks on a
 building and on the ground came with their cells. OCC's test notes have Tiberian Factions' power button switching
-buildings off and on. The code above hasn't been built or run in this form.
+buildings off and on. The code above has been built with OCC's header, but not run in this form.

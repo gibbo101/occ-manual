@@ -80,5 +80,5 @@ In OCC. A whole mod to copy that draws such a ring is on [An example mod with a 
 
 ## How it was verified
 Read from OCC's code at 261b1e31, whose tests cover the marks, and what is held. The code above follows the example mod
-in OCC's source, whose DLL OCC's tests load and ask for its ring. No mark has been seen in a match, and the code hasn't
-been built in this form.
+in OCC's source, whose DLL OCC's tests load and ask for its ring. The code has been built with OCC's header. No mark has
+been seen in a match.

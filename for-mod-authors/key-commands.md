@@ -131,4 +131,4 @@ In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_get_key
 
 ## How it was verified
 Read from OCC's code at 261b1e31, whose tests cover the list, the groups, who gets a key, the player's sets and the
-presses. None of it has been seen in a match or on the page, and the code above hasn't been built.
+presses. The code above has been built with OCC's header. None of it has been seen in a match or on the page.

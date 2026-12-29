@@ -361,6 +361,6 @@ None of the three is promised.
 ## How it was verified
 Read from OCC's code and header at 261b1e31. The header checks each struct's size as it is compiled, and OCC's tests
 cover the calls, their limits, the marks, the key commands and the lines in the log. Before the calls had these names
-and forms, deploy, camera, the map tools, the pointer, the AIs' difficulties and the add-ons were each used in OCC. In
-the new form none has been played for this manual yet. No mark and no key command of a mod's own has been seen in a
-match.
+and forms, deploy, camera, the map tools, the pointer, the AIs' difficulties and the add-ons were each used in OCC. For
+this manual the declarations and the sizes and places in the table were compiled against the header. In the new form no
+call has been played for it yet. No mark and no key command of a mod's own has been seen in a match.

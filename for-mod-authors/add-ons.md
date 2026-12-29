@@ -189,4 +189,4 @@ Read from OCC's code at 261b1e31, whose tests cover the list, needs, the notice 
 the two calls had these names, the C++ above was built into [Vanilla
 Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for the functions
 that are yours to write, and used from OCC's main menu: switched on, its count shown as it worked, finished, switched
-off, and cancelled on a second go. It hasn't been built or run with the new names.
+off, and cancelled on a second go. With the new names it has been built with OCC's header, but not run.

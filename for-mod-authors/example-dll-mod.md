@@ -50,4 +50,5 @@ would take that file in place of its whole list.
 
 ## How it was verified
 Read from OCC's source at 261b1e31. OCC's tests build the DLL, load it and check its answers, its ring, and that EA's
-calls reach the game's DLL. It hasn't been played for this page.
+calls reach the game's DLL. For this page it was built with the MinGW line above, and [the check](check-your-mod.md)
+found no problems in it. It hasn't been played.
