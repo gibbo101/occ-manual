@@ -2,7 +2,7 @@
 title: "Aiming and placing"
 description: "Draw range rings and other marks on the map for one player alone, by what that player is placing or aiming, with OCC_Get_Marks."
 tags: [OCC, mod authors, OCC_Get_Marks, OccHeld, marks, cursor report, range ring, placement, superweapon aim]
-holds_for: OCC 261b1e31
+holds_for: OCC e3eba797
 status: working
 unproven: [marks in a match]
 ---
@@ -74,11 +74,14 @@ For the pointer's own picture by cell, use [`OCC_Get_Pointer`](mouse-pointers.md
 list](https://gibbo101.github.io/remastered-modding-field-manual/art/how-the-launcher-draws-sprites#worked-example-a-range-ring).
 In OCC leave those out, or both show. That `OCC_Contract` was called tells your DLL which client it is in.
 
+**A mark is drawn while its middle is within 8 cells of the view.** So make a big ring of many small marks, as above.
+One large picture would vanish while part of it should still show.
+
 ## State
 In OCC. A whole mod to copy that draws such a ring is on [An example mod with a DLL](example-dll-mod.md). Exact rules:
 [The calls OCC adds](../contract/occ-exports.md#occ_get_marks).
 
 ## How it was verified
-Read from OCC's code at 261b1e31, whose tests cover the marks, and what is held. The code above follows the example mod
+Read from OCC's code at e3eba797, whose tests cover the marks, and what is held. The code above follows the example mod
 in OCC's source, whose DLL OCC's tests load and ask for its ring. The code has been built with OCC's header. No mark has
 been seen in a match.

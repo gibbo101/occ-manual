@@ -2,7 +2,7 @@
 title: Make a scene file
 description: Write a .BUI screen for OCC from a plain JSON list with OCC's make_scene.py - the fields, a short example, and its limits.
 tags: [OCC, mod authors, BUI, scene, make_scene.py, JSON, GUITEXTURESETS, settings page, picker]
-holds_for: OCC d42c6b6a
+holds_for: OCC e3eba797
 status: working
 unproven: [the short example on this page run as it is]
 ---
@@ -64,5 +64,5 @@ The example mod has two full lists in `docs/examples/my-mod`: `my_settings.json`
 main menu.
 
 ## How it was verified
-Read from `make_scene.py` and its test at OCC d42c6b6a, which makes the example's scene again and compares the two, and
+Read from `make_scene.py` and its test at OCC e3eba797, which makes the example's scene again and compares the two, and
 from OCC's drawing of words.

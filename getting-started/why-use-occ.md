@@ -2,7 +2,7 @@
 title: "Why use OCC?"
 description: "What OCC does better than EA's client, for players and for mod authors, and what it doesn't do yet."
 tags: [OCC, EA's client, players, mod authors, comparison, features]
-holds_for: OCC d42c6b6a
+holds_for: OCC e3eba797
 status: working
 unproven: [final figures for loading times and memory]
 ---
@@ -26,6 +26,8 @@ again](../playing/turning-occ-off.md).
 
 - **Mods in the order you choose.** The [Mods page](../playing/mods.md) shows which mod wins where two change the same
   thing. A mod that can't run beside another turns orange and says why.
+- **Missions of your own**, and the Workshop's, [on Mission Select](../playing/own-missions.md). One that can't be
+  played says why.
 - **The 1996 sidebar** with [classic graphics](../playing/classic-graphics.md). You can keep the remastered one instead.
 - **The whole of a wide screen.** On an ultrawide monitor the map [fills the width](../playing/screens.md), with no
   black bars.
@@ -49,24 +51,25 @@ Much of what used to need such a patch is built in, set in a data file or by you
 | [A list of its add-ons](../for-mod-authors/add-ons.md), with a notice in the menu | Data files, and the DLL for one it makes |
 | [A faction's crest, name, sidebar and announcer](../for-mod-authors/faction-data.md) | Data files, or the DLL |
 | [Factions and colours](../for-mod-authors/lobby-lists.md) the lobby offers, and [tabs](../for-mod-authors/skirmish-maps.md#tabs-and-headings) for its maps | A data file |
-| [Mouse pointers of your own](../for-mod-authors/mouse-pointers.md) | The DLL |
+| [Mouse pointers of your own](../for-mod-authors/mouse-pointers.md) | The DLL, or a data file for superweapons |
+| [Keys and commands of your own](../for-mod-authors/key-commands.md) on the Bindings page | The DLL |
 | [Range rings](../for-mod-authors/aiming-and-placing.md) while placing or aiming | The DLL |
 | [Buttons beside Repair and Sell](../for-mod-authors/sidebar-buttons.md) | The DLL |
 | [Superweapons that fire on one click](../for-mod-authors/keys-and-superweapons.md), and your own deploy key | The DLL |
 | [Each AI's own difficulty](../for-mod-authors/ai-difficulty.md) from the lobby | The DLL |
 
 The whole list, with what is still missing, is in [Instead of a patch](../for-mod-authors/instead-of-a-patch.md). Until
-OCC's public release the DLL's calls [may still change](../contract/rules.md).
+OCC's public release the DLL's calls [may still change](../contract/rules.md). OCC can also [check a
+mod](../for-mod-authors/check-your-mod.md) for mistakes without starting the game.
 
 ## What it doesn't do yet
 - **LAN and online play, co-op and chat.** OCC is for skirmishes against the computer and the campaigns.
 - **Tiberian Dawn.** It starts in EA's client as before.
 - **Controllers, Steam's achievements,** and saves shared between PCs through Steam.
-- **Custom single-player missions.** Custom skirmish maps do work.
 
 For any of these you can [play in EA's client](installing.md#play-once-in-eas-client) and come back. Every gap we know
 of is in [What isn't in OCC yet](../playing/what-doesnt-work.md).
 
 ## How it was verified
-Gathered from the pages linked here, OCC's code at d42c6b6a and its own list of differences from EA's client. Each
+Gathered from the pages linked here, OCC's code at e3eba797 and its own list of differences from EA's client. Each
 linked page says how it was checked.

@@ -2,7 +2,7 @@
 title: "A list of your mod's add-ons"
 description: "Show your mod's own add-ons on OCC's Mods page - packs that are mods of their own, each loaded with what it needs, and ones your game DLL makes on the player's PC - with a menu button and a notice while one is off."
 tags: [OCC, mod authors, add-ons, Pages_Mod.xml, AddOns, AddOn, MenuButton, Notice, Workshop, MadeBy, OCC_Get_Add_On, OCC_Handle_Add_On_Request, my-mod]
-holds_for: OCC 261b1e31
+holds_for: OCC e3eba797
 status: working
 unproven: ["a published mod using it", "a finished DLL that makes an add-on: seen with a test one", "the Get button"]
 ---
@@ -185,7 +185,7 @@ The exact form is on [The calls OCC adds](../contract/occ-exports.md#occ_get_add
 It passes over all this. Your add-ons are plain mods there, for the player to tick by hand.
 
 ## How it was verified
-Read from OCC's code at 261b1e31, whose tests cover the list, needs, the notice and the DLL's calls. At 01af5ad1, before
+Read from OCC's code at e3eba797, whose tests cover the list, needs, the notice and the DLL's calls. At 01af5ad1, before
 the two calls had these names, the C++ above was built into [Vanilla
 Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for the functions
 that are yours to write, and used from OCC's main menu: switched on, its count shown as it worked, finished, switched

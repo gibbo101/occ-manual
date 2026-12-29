@@ -2,7 +2,7 @@
 title: "An example mod with a DLL"
 description: "A whole small mod for OCC whose DLL uses OCC's calls - its own pointer over the map and a ring round a defence being placed - built with one line, without building the game."
 tags: [OCC, mod authors, example mod, DLL, occ_mod.h, OCC_Contract, OCC_Get_Pointer, OCC_Get_Marks, MinGW, Visual Studio]
-holds_for: OCC 261b1e31
+holds_for: OCC e3eba797
 status: built, not yet played
 unproven: [the example in a match]
 ---
@@ -49,6 +49,6 @@ from EA's source.
 would take that file in place of its whole list.
 
 ## How it was verified
-Read from OCC's source at 261b1e31. OCC's tests build the DLL, load it and check its answers, its ring, and that EA's
+Read from OCC's source at e3eba797. OCC's tests build the DLL, load it and check its answers, its ring, and that EA's
 calls reach the game's DLL. For this page it was built with the MinGW line above, and [the check](check-your-mod.md)
 found no problems in it. It hasn't been played.

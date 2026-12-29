@@ -2,7 +2,7 @@
 title: More art
 description: Add tileset files of your own or Tiberian Dawn's in Tilesets_Mod.xml, name terrain for new theatres, pack art in your own MEG, draw an object see-through with a ~, and read what OCC says of missing art.
 tags: [OCC, mod authors, art, Tilesets_Mod.xml, Prefix, CNCRATheaterTilesets, theatre, MEG, archive, see-through, missing art, TILEPATCHES]
-holds_for: OCC 4fe14bd5
+holds_for: OCC e3eba797
 status: working
 unproven: [the parts on this page run as written, a mod's own MEG in a published mod]
 ---
@@ -33,12 +33,16 @@ of Red Alert's own tilesets.
 - **They come last.** A tile that Red Alert's own tilesets have, or your copies of them, wins.
 - At most 64 files are read, from all mods together.
 
+- **Art of 256 pixels or more** is drawn cut down unless [the same file names it](drawing.md#how-big) in a `FullSize`.
+- **A picture that isn't in its tileset's folder** is looked for by its file name alone, straight in
+  `Data/ART/TEXTURES/SRGB`, as in EA's client. It has to be a loose file.
+
 A whole mod that uses this is on [Your factions, text and art in data](faction-data.md#an-example-to-copy).
 
 ## Theatres
 Your DLL names a map's theatre by number. `CNCRATheaterTilesets` in your `GameConstants_Mod.xml` gives each number its
-terrain tileset, from 0: add to the end of the list, or replace it with `overwrite="true"`. If you replace it, name
-`RA_Terrain_Snow` and `RA_Terrain_Interior` again. The game has `TD_Terrain_Desert`, `TD_Terrain_Temperate` and
+terrain tileset, from 0: add to the end of the list, or replace it with an `overwrite` attribute. If you replace it,
+name `RA_Terrain_Snow` and `RA_Terrain_Interior` again. The game has `TD_Terrain_Desert`, `TD_Terrain_Temperate` and
 `TD_Terrain_Winter` ready to name.
 
 ## Pack your art
@@ -64,11 +68,12 @@ that, or a list of your own.
 | On screen | In the log | Cause |
 |---|---|---|
 | A see-through white box | `art: no tileset has WALL shape 3` | No tileset names that tile |
-| Nothing | Nothing | A tileset names a picture that isn't there, or your DLL gives a width or height of 256 |
+| A see-through white cell of ground | `ground: no tileset has the tile of 12 cells, …` | The same, for the ground |
+| Nothing | Nothing | A tileset names a picture that isn't there, or your DLL gives [a width or height of 256](drawing.md#how-big) without a `FullSize` |
+| Magenta ground | Nothing | A tileset names a picture for a ground cell that isn't there |
 | Far too small or thin | Nothing | Your DLL gives [a width or height over 256](drawing.md#how-big) |
-| Magenta ground | Nothing | The same, for a ground cell |
-| Either of the two | `art: trouble with …` | The picture is there but can't be read |
+| Nothing, or magenta ground | `art: trouble with …` | The picture is there but can't be read |
 
 ## How it was verified
-Read from OCC's code at 4fe14bd5, whose tests cover the search order, the prefix, both kinds of archive and the
+Read from OCC's code at e3eba797, whose tests cover the search order, the prefix, both kinds of archive and the
 theatres. OCC's test notes have Tiberian Dawn's units and a theatre of its terrain drawn.

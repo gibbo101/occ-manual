@@ -2,7 +2,7 @@
 title: "Integrating a mod"
 description: "The short path to OCC for each kind of mod - data only, a game DLL made for EA's client, a DLL that uses OCC's own calls, and a mod that patches EA's client - with what to change, how to test it, and how one mod serves both clients."
 tags: [OCC, mod authors, integrate, stable, rely, data mod, RedAlert.dll, extensions, ClientG patch, both clients, test]
-holds_for: OCC 261b1e31
+holds_for: OCC e3eba797
 status: working
 unproven: [most published mods, a crash report in Event Viewer]
 ---
@@ -135,7 +135,7 @@ hold](../contract/how-occ-calls-your-dll.md#loading-a-save). One at a load, a re
 thread, timer or hook of yours that was [still running in the old copy](../contract/how-occ-calls-your-dll.md#loading).
 
 ## How it was verified
-Read from OCC's code at 231df76b. OCC's test notes have matches with the stock DLL; [Tiberian
+Read from OCC's code at e3eba797. OCC's test notes have matches with the stock DLL; [Tiberian
 Factions](https://steamcommunity.com/sharedfiles/filedetails/?id=3729834253), a large mod by OCC's own maker, which
 patches EA's client and uses each of OCC's calls made for a match; CFE Patch Redux; and one short match each, with a
 save and a load, of seven more published mods. One of those seven can crash after a load, by a fault of its own that it

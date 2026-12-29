@@ -2,7 +2,7 @@
 title: "What a mod can rely on"
 description: "What of OCC a mod can build on today, what may change and what never to rely on, and how to write a mod that survives a change."
 tags: [OCC, contract, stable, version, compatibility, rely]
-holds_for: OCC 261b1e31
+holds_for: OCC e3eba797
 status: working
 unproven: []
 ---
@@ -62,4 +62,4 @@ there are.
   version and the build; give both.
 
 ## How it was verified
-The lists are those of the pages above, read from OCC's code, its header and its design notes at 261b1e31.
+The lists are those of the pages above, read from OCC's code, its header and its design notes at e3eba797.

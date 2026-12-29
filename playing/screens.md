@@ -2,7 +2,7 @@
 title: Screens and windows
 description: How OCC fills any screen or window, ultrawide included; the three window modes; how the sidebar and map share the width; and how much map a zoom step shows.
 tags: [OCC, ultrawide, window, resolution, full screen, borderless, sidebar, zoom, CNCZoomFactors]
-holds_for: OCC 7aa9f927
+holds_for: OCC e3eba797
 status: working
 unproven: [frame rate and the mouse on an ultrawide monitor, exclusive full screen]
 ---
@@ -52,3 +52,5 @@ A wider screen shows more cells at the sides, a taller one more above and below.
 Read from OCC's code at 7aa9f927. OCC's tests check the sidebar's width from 800x1280 to 5120x1440, the zoom's sizes and
 where the view stops. OCC's test notes have matches at 1280x800, 1920x1080, 2560x1080, 3440x1440 and 5120x1440.
 Unproven: frame rate and the mouse on an ultrawide monitor, and exclusive full screen.
+
+Checked against OCC's changes up to e3eba797.

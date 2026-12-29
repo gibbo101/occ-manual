@@ -2,7 +2,7 @@
 title: Testing OCC without a person at the screen
 description: "How an agent or a script runs OCC unattended: unit tests, a silent run on a virtual screen with real keys, the map that shows everything at once, the scripted demo, the log lines that prove a step, screenshots, and the rules that keep a run honest."
 tags: [OCC, agents, testing, Wine, Xvfb, xdotool, demo, verify_map, OCC_DOCUMENTS, side by side]
-holds_for: OCC 01af5ad1
+holds_for: OCC e3eba797
 status: working
 unproven: [the script on this page run as written]
 ---
@@ -102,6 +102,19 @@ To reach a match's end at once, set `OCC_MENU=0`, `OCC_BASES=0` and `OCC_UNITS=0
 A build made with `-DOCC_DEV_BUILD=ON` has them. **Ctrl+Shift+T** turns them on: builds finish, superweapons charge, the
 shroud goes and 100,000 credits come. They need the stock DLL and one human. A release never has them.
 
+## Calls that change the match
+Most of the calls OCC adds [must leave the match as it was](../contract/occ-exports.md#rules-for-all-of-them). A build
+with `-DOCC_DEV_BUILD=ON` tests that, with any mod's DLL: now and then it makes one of them twice and compares the match
+before and after.
+
+| Line in `occ_client.log` | What it means |
+|---|---|
+| `contract: 4 of the mod's calls are watched for changes to the match` | The watch is on |
+| `contract: OCC_Get_… gave two answers to the same question` | The answer hangs on something that isn't in the question or the match |
+| `contract: OCC_Get_… changed the match: …` | The call changed what is named after it |
+
+Each call is named once.
+
 ## Side by side with EA's client
 `tools/side_by_side/` plays one list of menu clicks on EA's client and on OCC and pairs the pictures. EA's client writes
 to the player's own settings and saves: copy those first and put them back.
@@ -114,5 +127,5 @@ to the player's own settings and saves: copy those first and put them back.
 - Stop only the programs your script started.
 
 ## How it was verified
-Read from OCC's code and scripts at 01af5ad1. OCC's test notes have runs like these throughout, at 1280x800
+Read from OCC's code and scripts at e3eba797. OCC's test notes have runs like these throughout, at 1280x800
 to 5120x1440. The script above hasn't been run in this form.

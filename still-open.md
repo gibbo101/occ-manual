@@ -2,7 +2,7 @@
 title: Still open
 description: What this manual hasn't checked, what would settle each, and the example mods that are missing.
 tags: [OCC, manual, unchecked, examples, contributing]
-holds_for: OCC d42c6b6a
+holds_for: OCC e3eba797
 status: working
 unproven: []
 ---
@@ -39,6 +39,10 @@ most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also whe
 | Any language but English | A match with the game set to German in Steam | [Languages](for-mod-authors/languages.md) |
 | A campaign played from start to end | Playing one | [Campaigns](playing/campaigns.md) |
 
+## In work
+- **A 64-bit OCC,** with a small 32-bit helper for today's mods. It isn't in use yet.
+  [What it could mean for your DLL](contract/occ-exports.md#what-could-affect-these-later).
+
 ## Examples missing
 If you make one of these, others would like to copy it.
 
@@ -51,6 +55,7 @@ exists yet for:
 - a mod's own tileset with a new unit, a new theatre, or a MEG archive;
 - map fades, build keys, and an ambience of a mod's own;
 - moving pictures and films in a screen;
+- a list of a mod's own for the bonus gallery;
 - music on the loading screen, and music by faction from a settings page.
 
 ## How it was verified

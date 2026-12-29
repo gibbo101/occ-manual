@@ -1,8 +1,8 @@
 ---
 title: Campaigns
-description: What follows a won or lost mission, when a mission's films play and what the DLL hears of them, lines shown at set times, how to find the Ant missions, how one mission's units and timer reach another, and where progress is kept.
+description: How a mission is started and what its difficulty changes, what follows a won or lost mission, when a mission's films play and what the DLL hears of them, lines shown at set times, how to find the Ant missions, how one mission's units and timer reach another, and where progress is kept.
 tags: [OCC, campaign, mission, movies, briefing, Mission Select, campaign map, retry, RestoreAllUnits, RestoreMissionTimer, MapStageUnlock, ScheduledText, Ant missions, Jurassic_Button_1, progress, occ_campaigns.ini]
-holds_for: OCC 4fe14bd5
+holds_for: OCC e3eba797
 status: working
 unproven: [the Ant missions played through, a campaign played through mission by mission, a scheduled line's sound heard on speakers, an after-score film, Tiberian Dawn's films]
 ---
@@ -21,6 +21,15 @@ your own, start at [Add a campaign](../for-mod-authors/campaign-mod.md).
 Or you want to play [the Ant missions](#the-ant-missions), or [a mission of your own](own-missions.md): yours, the
 Workshop's and your mods' are on Mission Select's Custom Maps tab, and can be saved and loaded.
 
+## Starting a mission
+- **Start New Game** asks for your side and starts that campaign over at its first mission. What you have unlocked and
+  won stays on Mission Select.
+- **Mission Select** lists each mission you have unlocked, with a mark for the hardest difficulty you won it at.
+  **Introduction** plays its opening films. **Completion** plays its winning ones, once you have won it.
+- **Easy, Normal or Hard** is a slider on both. It changes only your own side: its strength, speed, costs and the like,
+  by [the game's rules](../for-mod-authors/ai-difficulty.md#what-ai-difficulty-does-by-itself). The enemy always plays
+  by Normal's.
+
 ## What a mission's end leads to
 | After | OCC |
 |---|---|
@@ -32,15 +41,15 @@ Workshop's and your mods' are on Mission Select's Custom Maps tab, and can be sa
 A mission started from Mission Select goes back there wherever the table says the main menu, and after Quit.
 
 What a win opens is its mission type's `MapStageUnlock`, a stage of the campaign's `CampaignMapSelectMapClass`. Every
-mission of that stage is then in Mission Select.
+mission of that stage is then in Mission Select, if its instance has `ShowOnMissionSelect`.
 
 Winning an earlier mission again leaves a campaign that stands further on where it is, unless the campaign has
 `SkipMapSelectScreen`. EA's client sets it back.
 
 ## The Ant missions
 The four are hidden, as in EA's client. To find them, hold **Shift** and click the loudspeaker at the top right of the
-main menu. You hear an ant bite, and Mission Select's Ant tab opens with the first mission. Without Shift nothing
-happens.
+main menu. You hear an ant bite, and from then on Mission Select has the Ant tab, with the first mission. Without Shift
+nothing happens.
 
 - **Winning one starts the next** at once, with no score screen or map between them. After the last, Mission Select
   opens.
@@ -108,7 +117,7 @@ reason is in OCC's log.
 so taking the mod out and putting it back loses nothing. Progress made in EA's client isn't read, and never changed.
 
 ## How it was verified
-Read from OCC's code at 4fe14bd5, whose tests cover the stages, what each win opens, the kept file, films' order, the
+Read from OCC's code at e3eba797, whose tests cover the stages, what each win opens, the kept file, films' order, the
 carried units and timers, and the hidden button and what it opens. OCC's test notes have, with the stock DLL: a loss
 replayed and won, the campaign map opening the next mission, Allied 10A leading to 10B with its timer, films before,
 during and after missions, and scheduled lines through a pause and three loads. No campaign has been played through from

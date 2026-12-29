@@ -2,7 +2,7 @@
 title: Tooltips
 description: "The boxes OCC shows where the pointer rests: a cameo's name, key, cost, power, build time and description; an object's name on the map; the buttons and the power meter; and where a mod's own words come from."
 tags: [OCC, tooltips, sidebar, cameos, objects, shroud, RABUILDABLES, ObjectNameTextID, ObjectDescriptionTextID, RA_TOOLTIP_SIDEBAR_OBJECT, build time]
-holds_for: OCC 7aa9f927
+holds_for: OCC e3eba797
 status: working
 unproven: [the boxes' places at window sizes other than 1920x1080 against EA's client's, a mod's own tooltip scene in a match]
 ---
@@ -52,5 +52,5 @@ Give each buildable an entry in `Data/XML/OBJECTS/UNITS/RABUILDABLES.XML` and it
 name, a cameo's box shows the asset name, and an object on the map has no box.
 
 ## How it was verified
-Read from OCC's code at 7aa9f927; its tests cover the words, figures, timing and places. OCC's test notes have the boxes
+Read from OCC's code at e3eba797; its tests cover the words, figures, timing and places. OCC's test notes have the boxes
 compared with pictures of EA's client at 1920 by 1080. Other window sizes haven't been compared.

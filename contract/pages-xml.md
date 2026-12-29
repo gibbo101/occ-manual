@@ -2,7 +2,7 @@
 title: "Pages_Mod.xml"
 description: "Every element and attribute of Pages_Mod.xml, for a settings page, a list of add-ons, and the lobby's factions, colours and tabs of maps, every widget of the page's scene, and the rules of the file the choices are kept in."
 tags: [OCC, contract, Pages_Mod.xml, SettingsPage, OneByOne, MenuButton, widgets, ini, AddOns, AddOn, Lobby, Factions, Colours, MapTabs, MapTab, MapGroup]
-holds_for: OCC 01af5ad1
+holds_for: OCC e3eba797
 status: working
 unproven: []
 ---
@@ -176,7 +176,8 @@ In the same `Lobby`, one `MapTabs`:
 ## Several mods
 Each mod has its own pages and its own list of add-ons. A `Widget` that several name in a `MenuButton` is the winning
 mod's, and the log names the pages that don't open for it. Where two name one widget in their `Notice`, it shows while
-either has something. For a `SidebarScene`, `PowerMeter` or `Music` that two mods set, the one [lower in the player's
+either has something, and a button for add-ons then opens the list of the first mod that has. For a `SidebarScene`,
+`PowerMeter` or `Music` that two mods set, the one [lower in the player's
 list](../for-mod-authors/how-mods-load.md#the-order) counts.
 
 Tabs of maps with one `Name` are one tab, and so are groups with one `Name` in it. All their maps are listed. Where two
@@ -188,11 +189,12 @@ Factions and colours are one list too: [how they are joined](../for-mod-authors/
 ## In the log
 - `mod pages:` names what the file got wrong, with its line, and the widgets a page's scene lacks. The smallest part
   that is wrong is left out, down to one setting.
+- Of two `AddOns` or `Lobby` elements, two pages with one name or two settings with one key, the first is kept.
 - `front end: a mod's map tab names` a map that the lobby doesn't have.
 - `lobby: the factions and colours of … aren't offered` names a mod whose own game DLL doesn't play.
 - `mod settings:` names what each match took.
 
 ## How it was verified
-Read from OCC's code at 01af5ad1, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
+Read from OCC's code at e3eba797, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
 lobby's lists and the tabs of maps. OCC's test notes have each used or seen with small mods. The Help button opened a
 small mod's add-ons from the game's own main menu.

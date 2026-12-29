@@ -1,8 +1,8 @@
 ---
 title: Mouse, keys and scrolling
-description: "OCC's mouse and keys: selecting and ordering, scrolling, zoom, the radar, the keys from the game's own bindings and how a mod changes them, build keys, repair and sell, beacons and superweapons."
-tags: [OCC, controls, keys, mouse, bindings, INPUTTRANSLATORCONFIGURATIONS, CNCModGameCommands, superweapons, zoom, CNCZoomFactors, radar, beacon, bookmarks]
-holds_for: OCC 01af5ad1
+description: "OCC's mouse and keys: selecting and ordering, the double click, scrolling, zoom, the radar, the keys from the game's own bindings and how a mod changes them, build keys, repair and sell, beacons and superweapons."
+tags: [OCC, controls, keys, mouse, double click, bindings, INPUTTRANSLATORCONFIGURATIONS, CNCModGameCommands, superweapons, zoom, CNCZoomFactors, radar, beacon, bookmarks]
+holds_for: OCC e3eba797
 status: working
 unproven: [controllers and Steam Input, the drag distance and scroll speeds against EA's client side by side, a queued move keeping its target, the drag scroll on a key]
 ---
@@ -15,27 +15,44 @@ unproven: [controllers and Steam Input, the drag distance and scroll speeds agai
 ## When you need this
 You play a match in OCC, or your mod rebinds keys or adds things to build and you want to know what OCC does with them.
 
-The controls are EA's client's. What OCC adds or does differently is in [Beyond EA's client](#beyond-eas-client).
+The controls are EA's client's, [the double click](#double-click) among them. What OCC adds or does differently is in
+[Beyond EA's client](#beyond-eas-client).
 
 ## The mouse
 | Do this | What happens |
 |---|---|
 | Left click on the map | The game decides: select, move, attack, enter, deploy |
+| [Double click](#double-click) on one of yours | Selects all of its kind in view |
 | Drag a box | Selects your units in it; with Shift, adds them. A box starts 50 pixels from the press |
 | Right click on the map | Drops the selection, or gives up a placement, an aim or a mode |
 | Hold the middle button, or drag the right one | Scrolls toward the pointer, faster the further you drag |
 | Pointer at the screen's edge | Scrolls |
 | Wheel over the map | Zooms, about the pointer |
-| Left click on a cameo | Starts a build, picks up a finished building, or aims a ready superweapon. With Shift, queues five of a unit, if Unit Queueing is on |
-| Right click on a cameo | Holds the build; again, takes one from the queue, then cancels |
+| Left click on a cameo | Starts a build, picks up a finished building, or aims a ready superweapon. On a held build, goes on with it. With Shift, queues five of a unit, if Unit Queueing is on |
+| Right click on a cameo | Holds the build; again, takes one from the queue, then cancels. With Shift, takes up to five from the queue. On a finished building, gives it up |
 | Wheel over the sidebar | Scrolls the cameos |
 | Press on the radar | Looks there, and follows a drag; gives the order there when you have units selected, or fires what is aimed |
 | Wheel over the radar | Looks there and zooms |
 
 The pointer shows what a left click would do, from the DLL's own answer for that cell or object.
 
+**Pressing a cameo, a tab or a button under the radar and letting go over the map** is a click there. So you can drag a
+finished building onto the map, or a ready superweapon onto its target. Up to 98 of one unit can wait in the queue.
+
 Options > Game Settings can put orders on the right button, turn off right-click and edge scrolling, set the scroll
-speed, hold the pointer in the window and enlarge it.
+speed, hold the pointer in the window and enlarge it. **With orders on the right button** a left click only selects, and
+a right click gives the order instead of dropping the selection. It still gives up a placement, an aim or a mode first.
+
+## Double click
+| On | What the second click does |
+|---|---|
+| Something of yours | Selects everything of its kind in view, and nothing else. With Shift, adds it to the selection |
+| Your only MCV or construction yard in view | Deploys it, or packs it up, once it is selected. So from the start it takes three clicks |
+| A building that makes units | Makes it the primary one. If it was already selected, it ends as it was |
+| Anything else | The same as any click |
+
+A quick second click on a cameo, a tab or a button that is let go over the map does nothing there, so what the first
+click took up stays in hand.
 
 ## The keys
 These are the game's defaults. Options > Bindings changes them.
@@ -75,7 +92,7 @@ its target.
 
 ## Zoom
 The steps are `CNCZoomFactors` in `GameConstants.xml`. A mod's `Data/XML/GameConstants_Mod.xml` adds to the list, or
-replaces it when marked `overwrite="true"`. Each turn of the wheel is a step. The step is kept for the next match.
+replaces it when it has an `overwrite` attribute. Each turn of the wheel is a step. The step is kept for the next match.
 How much map a step shows is in [Screens and windows](screens.md#how-much-map-you-see).
 
 ## Repair, sell and the buttons under the radar
@@ -90,7 +107,7 @@ up. A DLL can take these clicks over, so that a weapon with nothing to aim fires
 
 ## Beacons
 The stock DLL takes a beacon only in a match with two humans, which OCC can't start yet. A mod's DLL may take one
-alone.
+alone. Its mark on the radar is in its owner's colour.
 
 ## For your mod
 - **Bindings:** OCC reads `INPUTTRANSLATORCONFIGURATIONS.XML`, the first mod's copy in `Data/XML` in place of the
@@ -104,6 +121,8 @@ alone.
 - **Commands with names of their own, and other keys for the game's:** [Key
   commands](../for-mod-authors/key-commands.md).
 - **A key for a new cameo:** [Build keys](../for-mod-authors/build-keys.md).
+- **A double click** takes two things to be of one kind when your DLL gives them the same type and asset name. It
+  deploys only what is named `MCV` or `FACT`, and makes primary what has `is_factory`.
 - **Select all** goes by what your DLL exports, not by names: it leaves out units with `can_harvest` or `is_deployable`.
 - **Deploy** uses your DLL's own request where it [offers one](../for-mod-authors/keys-and-superweapons.md), and OCC's
   way otherwise.
@@ -116,6 +135,6 @@ alone.
 - **Letting go outside the window** gives no order.
 
 ## How it was verified
-Read from OCC's code at 01af5ad1, whose tests cover the clicks, boxes, keys and modes. OCC's test notes have them
+Read from OCC's code at e3eba797, whose tests cover the clicks, boxes, keys and modes. OCC's test notes have them
 played. Not compared with EA's client side by side: the drag distance, clicks on the black past the map, and scroll
 speeds other than the default. Steam Input is untested.

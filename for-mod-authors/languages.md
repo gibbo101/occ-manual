@@ -2,7 +2,7 @@
 title: Languages
 description: "Which language OCC runs in and how to try another, and how a mod brings its text, announcer lines, films and subtitles in more than one."
 tags: [OCC, mod authors, language, translation, localisation, LANGUAGE, OCC_LANGUAGE, ModText.csv, DE-DE, FR-FR, speech, subtitles, MOVIEAUDIOEVENTFILES_GERMAN.XML, typeface, font, TEXT_MOD_FROM_FONT_A_NAME]
-holds_for: OCC 01af5ad1
+holds_for: OCC e3eba797
 status: working
 unproven: [OCC seen and heard in a language other than English, a mod with text or speech in two languages played]
 ---
@@ -151,6 +151,6 @@ of its pictures, not seconds:
   or its films lose their subtitles.
 
 ## How it was verified
-Read from OCC's code at 01af5ad1, whose tests cover the choice of language, the columns, the letter sizes, the swapped
+Read from OCC's code at e3eba797, whose tests cover the choice of language, the columns, the letter sizes, the swapped
 typefaces, the announcer's files and the subtitles' times, and find the game's own text in all nine languages. Nobody
 has yet played OCC in another language than English.

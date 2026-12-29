@@ -40,7 +40,7 @@ game doesn't allow. **For making a mod**, and for anything about EA's own client
 > techniques at your own risk.
 
 ## How to read a page
-- **"Holds for OCC d42c6b6a"** names the version of OCC's source that a page was checked against, by the first letters
+- **"Holds for OCC e3eba797"** names the version of OCC's source that a page was checked against, by the first letters
   of its commit. The same letters stand under Exit Game on OCC's main menu.
 - **"Unproven"** lists what was read from OCC's code but not yet seen to work. The most important are on
   [Still open](still-open.md).
@@ -109,6 +109,7 @@ What a mod may code against.
 
 ### Playing
 - [Mouse, keys and scrolling](playing/controls.md)
+- [The skirmish lobby](playing/skirmish-lobby.md)
 - [The options, page by page](playing/options.md)
 - [Accessibility mode and the word filter](playing/accessibility.md)
 - [Mods and their order](playing/mods.md)
@@ -120,6 +121,7 @@ What a mod may code against.
 - [Campaigns](playing/campaigns.md)
 - [Custom and Workshop maps](playing/custom-maps.md)
 - [Missions of your own](playing/own-missions.md)
+- [The bonus gallery](playing/bonus-gallery.md)
 - [Music](playing/music.md)
 - [Tooltips](playing/tooltips.md)
 - [Messages and the match's end](playing/messages-and-game-over.md)

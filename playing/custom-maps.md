@@ -2,7 +2,7 @@
 title: Custom and Workshop maps
 description: Where OCC finds .mpr maps (the player's folder, each mod's Data/Maps, the Workshop), which are left out or red and why, maps over 128 cells, and what your DLL is asked.
 tags: [OCC, custom maps, Workshop, .mpr, Local_Custom_Maps, Data/Maps, MAPDATA.PGM, occ_maps, CNC_Start_Custom_Instance, NewINIFormat]
-holds_for: OCC 01af5ad1
+holds_for: OCC e3eba797
 status: working
 unproven: [a custom map whose file has gone or that the DLL refuses, maps from more than one mod in a run, a map near 8 MB]
 ---
@@ -51,6 +51,6 @@ in OCC's log.
 - A start's number is its place among the starts the map has, so a map without waypoint 0 still works.
 
 ## How it was verified
-Read from OCC's code at 01af5ad1, whose tests cover the folders, the reasons a map is red, gaps in the starts, both cell
+Read from OCC's code at e3eba797, whose tests cover the folders, the reasons a map is red, gaps in the starts, both cell
 widths and the Workshop's archive. OCC's test notes have a map in a folder and a Workshop map played with the
 stock DLL, a broken map shown in red, and the message over the lobby for a map whose mod was off.

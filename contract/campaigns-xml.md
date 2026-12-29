@@ -2,7 +2,7 @@
 title: "Campaigns_Mod.xml"
 description: "Every element of Campaigns_Mod.xml and the parts of EA's campaign data that OCC reads - types, defaults, limits, how mods merge, the widgets of a picker page and what the log says."
 tags: [OCC, contract, Campaigns_Mod.xml, Group, Tab, PlayerMissions, Look, Picker, Instance, CampaignMapSelectMapClass]
-holds_for: OCC 261b1e31
+holds_for: OCC e3eba797
 status: working
 unproven: [two mods that both change the game's own group]
 ---
@@ -167,7 +167,7 @@ so on, 16 at most. An `Instance` here is for missions; official skirmish maps co
 | `OverrideMapName` | The map's file in `CCDATA`: letters, digits, `_`, `-` and dots, 64 at most, with no dot first and no two together. A wrong name leaves the mission out |
 | `Mission`, `ScenarioVariant`, `ScenarioDirection` | The game's numbering: a number, `A` to `D`, and `West` or left out. They pick the map where there is no `OverrideMapName`. **Always give `Mission`**, as [the label](#a-missions-label) counts by it |
 | `House` | The player's, by the DLL's name for it. If the DLL refuses it, the mission starts as Greece |
-| `CDLocation` | The game's data folder for the map: letters, digits, `_` and `-`, 32 at most. `CD1` if left out |
+| `CDLocation` | The game's data folder for the map: letters, digits, `_` and `-`, 32 at most. A wrong name leaves the mission out. `CD1` if left out |
 | `ShowOnMissionSelect`, `IsUnlockedAtStart` | `true` lists it, and lists it from the start. Without the first it is never listed |
 | `LocationNameTextID`, `MissionBriefingTextID`, `MissionSelectMapTexture` | Its name, briefing and picture |
 | `IntroMovieName`, `BriefMovieName`, `ActionMovieName` | Films of the Introduction button on Mission Select and the load page. **The mission itself plays those your DLL asks for** |
@@ -176,7 +176,7 @@ so on, 16 at most. An `Instance` here is for missions; official skirmish maps co
 | `AmbientMusicEventName`, `AmbientSFXEnvironmentName` | Music, without `RAR_`, and ambience |
 | `DefaultToLegacyGraphics` | `true` opens it in classic graphics, until the player first uses the switch |
 | `ExpansionType` | For a tab's `Expansion`, and the label |
-| `OriginalPlatform` | `PSX` or `N64` puts a word before the label |
+| `OriginalPlatform` | `PSX` or `N64` puts a word before the label, where that is made of the side and the number |
 | `ExternalGameID` | `RedAlert`. Without it a `ScheduledText` never says that the timer started |
 | `DefaultCampaignName` | The campaign it belongs to. A tab of a mod's lists it under that one alone |
 | `JumpToMissionOnComplete` | **The name of the mission** that a win starts at once, a mission type or instance of the same campaign. `true` does nothing |
@@ -201,5 +201,5 @@ can't have, with its line, a state that isn't one, a campaign or a button's art 
 isn't in the scene.
 
 ## How it was verified
-Read from OCC's code at 261b1e31, whose tests cover the groups, tabs, looks, the picker's widgets and two mods' files.
-`PlayerMissions` and the group's `ID` were read at d06cde32, with their tests.
+Read from OCC's code at e3eba797, whose tests cover the groups, tabs, looks, the picker's widgets and two mods' files.
+`PlayerMissions` and the group's `ID` were read with their tests.

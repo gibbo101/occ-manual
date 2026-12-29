@@ -2,7 +2,7 @@
 title: "Data files"
 description: "Every data file that OCC reads from a mod, whose format it has, and an exact reference for the two short ones that only OCC reads, and GameConstants_Mod.xml."
 tags: [OCC, contract, XML, Tilesets_Mod.xml, MapFades_Mod.xml, WeaponPointers_Mod.xml, GameConstants_Mod.xml, GameObjectFiles.xml, SFXEventFiles.xml, data files]
-holds_for: OCC 093e3b72
+holds_for: OCC e3eba797
 status: working
 unproven: []
 ---
@@ -118,6 +118,7 @@ two lists, in the format of the game's:
 ```xml
 <TilesetFiles>
     <File Prefix="TD">Tilesets\TD_Units.xml</File>
+    <FullSize>MYBEAM</FullSize>
 </TilesetFiles>
 ```
 
@@ -125,6 +126,7 @@ two lists, in the format of the game's:
 |---|---|
 | `File`, its text | A tileset file, from `Data/XML`: a mod's, else the game's. `..` and `:` aren't allowed |
 | `Prefix` | Put before each tile's name. None if left out |
+| `FullSize`, its text | An asset name as the DLL gives it, in any case, without a `~` before it. It is drawn at its whole size [from 256 pixels up](../for-mod-authors/drawing.md#how-big). All the mods' names count |
 | At most | 64 `File`s, over all the mods |
 | Merging | The lists are joined, the winning mod's first. Red Alert's own tiles, with the mods' copies, win over listed ones. Of two listed tiles with one name the first counts, and the log says whose |
 
@@ -194,9 +196,9 @@ no others:
 | `DragSelectOutlinePixelWidth` | Whole pixels, of the screen's own |
 | `BasicTooltipDisplaySpeedMaxSeconds`, `BasicTooltipDisplaySpeedIncrementSeconds` | Seconds, for the tooltip's slider |
 | `GraphicsSwapHelperDelaySeconds`, `GraphicsSwapHelperShowSeconds` | Seconds, for the prompt that names the classic graphics key; 10 and 60 if no file has them |
-| `LoadingScreenHintTextIDs` | Items are `entry`, small, each with a `TextID` and a `BaseFaction`: `Unspecified`, or the `Faction3` to `Faction10` it is for. Without a `BaseFaction` it never shows |
+| `LoadingScreenHintTextIDs` | Items are `entry`, small, each with a `TextID` and a `BaseFaction`: `Unspecified` or `Faction5`, in that case. With any other, or none, it never shows |
 | `BattleLoadHintCycleSeconds` | Seconds |
 | `RadarMapResolution` | Pixels each way of the radar's picture of the ground, 1024 in the game. Over 2048 it is halved until it isn't |
 
 ## How it was verified
-Read from OCC's code at 093e3b72, whose tests cover the limits, the merging, the lists of files and broken files.
+Read from OCC's code at e3eba797, whose tests cover the limits, the merging, the lists of files and broken files.

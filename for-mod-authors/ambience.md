@@ -2,7 +2,7 @@
 title: Ambience
 description: Choose the background sound of a map - in the map file itself in OCC, in INSTANCES.XML as in EA's client, or with an environment of your own in AMBIENTSFXAUDIO.XML.
 tags: [OCC, mod authors, ambience, AmbientSFXEnvironmentName, AMBIENTSFXAUDIO.XML, INSTANCES.XML, wind, birds]
-holds_for: OCC 7aa9f927
+holds_for: OCC e3eba797
 status: working
 unproven: [a map's own line heard, the entries on this page run as written]
 ---
@@ -56,5 +56,8 @@ are two entries with the same environment name. The delays are the shortest and 
 
 Both events must be in your `SFXEVENTSNONLOCALIZED.XML`: [Sound](sound.md).
 
+**If you hear nothing:** the ambience is silent while Effects is on Classic in Options > Audio. The log's `ambience:`
+line names the environment of each match, and says so if the game's data lacks it.
+
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests cover the three places and a mod's own entry.
+Read from OCC's code at e3eba797, whose tests cover the three places and a mod's own entry.

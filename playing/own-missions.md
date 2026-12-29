@@ -2,7 +2,7 @@
 title: "Missions of your own"
 description: "Where a single-player mission you made or subscribed to goes, what makes a map a mission, and what happens at Restart, a win, a loss and a load."
 tags: [OCC, custom mission, SoloMission, .mpr, Mission Select, Custom Maps tab, Local_Custom_Maps, Workshop, briefing, SkipScore, map maker]
-holds_for: OCC d06cde32
+holds_for: OCC e3eba797
 status: working
 unproven: ["a mission of one's own played from start to end"]
 ---
@@ -44,7 +44,7 @@ Text=Take the bridge before dawn.@@Lose no engineer.
 | Key | |
 |---|---|
 | `Name`, `Author` | The title in the list, and the line under it once the mission is picked |
-| `Player` | The house you play, and so the look of the match and [the countries' colours](../for-mod-authors/drawing.md#colours). The row has the Soviet picture for `USSR`, `Ukraine` and names that start with `Bad`, else the Allied one |
+| `Player` | The house you play, and so [the look of the match](../for-mod-authors/faction-data.md#in-a-campaign-mission) and [the countries' colours](../for-mod-authors/drawing.md#colours). The row has the Soviet picture for `USSR`, `Ukraine` and names that start with `Bad`, else the Allied one |
 | `Intro`, `Brief`, `Action` | Films before the mission, [by their names](campaigns.md#films-and-briefings) |
 | `Win`, `Win2` to `Win4`, `Lose` | Films after it |
 | `SkipScore` | `yes`: no score screen after a win |
@@ -55,7 +55,7 @@ That is all it needs to be listed. It needs no starting places, unlike a map for
 ## Play it
 Mission Select, the **Custom Maps** tab, a folder if there is one, the mission, Start. A mod's missions are in every
 folder's list, after your own. The page has no difficulty for them: it is the one you last left the slider on in another
-tab.
+tab. [What it changes](campaigns.md#starting-a-mission) is the same as in a campaign.
 
 | When | |
 |---|---|
@@ -80,5 +80,5 @@ tab.
 - A save that EA's client made of such a mission doesn't load in OCC.
 
 ## How it was verified
-Read from OCC's code at d06cde32, whose tests cover the list, its folders and reasons, the briefing and the tab. It
+Read from OCC's code at e3eba797, whose tests cover the list, its folders and reasons, the briefing and the tab. It
 hasn't been played for this page.

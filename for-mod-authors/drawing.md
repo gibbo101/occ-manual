@@ -1,10 +1,10 @@
 ---
 title: How the map is drawn
 description: Where OCC finds the art for each thing your DLL names, how big it is drawn, the order things are drawn in, team colours, movement, beams, the ground and the radar, as a mod author needs to know them.
-tags: [OCC, drawing, tilesets, draw order, team colours, TeamColours, GOOD, BAD, CNCRATEAMCOLORS.XML, smoothing, beams, ground, animation, radar, shroud]
-holds_for: OCC 4fe14bd5
+tags: [OCC, drawing, tilesets, FullSize, big art, draw order, team colours, TeamColours, GOOD, BAD, CNCRATEAMCOLORS.XML, smoothing, beams, ground, animation, radar, shroud]
+holds_for: OCC e3eba797
 status: working
-unproven: [the order of bars, wrench and brackets among themselves in EA's client]
+unproven: [art drawn whole with `FullSize`, the order of bars, wrench and brackets among themselves in EA's client]
 ---
 
 > [!NOTE]
@@ -42,8 +42,16 @@ fences, crates, craters and bibs.
   is.
 - **The draw flags place it:** centred on its position, standing on it, or with its top-left corner there.
 - **A width or height of 256 or more starts again from 0**, as in EA's client: 288 is drawn at 32, and 256 not at all.
-  For a bigger object give a smaller size and a `scale`, which is applied after this: 240 at ten times its size is drawn
-  whole.
+  To have bigger art drawn whole, name it in your `Data/XML/Tilesets_Mod.xml`, as your DLL names it but without a `~`:
+
+  ```xml
+  <TilesetFiles>
+      <FullSize>MYBEAM</FullSize>
+  </TilesetFiles>
+  ```
+
+  EA's client doesn't know that file. For both, give a smaller size and a `scale`, which is applied after this: 240 at
+  ten times its size is drawn whole.
 - **With a width or height of 0** nothing is drawn.
 
 Ground tiles always fill their cell.
@@ -74,8 +82,8 @@ player's colour for whatever their house owns, whichever colour number your DLL 
 its owner set: EA's code sends no colour number for an animation.
 
 **In a mission** the first of these that gives a colour counts:
-1. The one your DLL or the campaign's [`TeamColours`](campaign-mod.md#look) names for the house. Units and buildings can
-   have different ones.
+1. The one the campaign's [`TeamColours`](campaign-mod.md#look) name for the house, then your DLL's. Units and buildings
+   can have different ones.
 2. In a campaign's mission without an `ExpansionType`, yours included, and in [the player's own
    missions](../playing/own-missions.md): `GOOD`'s for Greece, England and France, and `BAD`'s for USSR and Ukraine.
    Those on the player's own side are left out of this. A player of any other house, such as Spain or `GoodGuy`, has
@@ -94,6 +102,8 @@ one of the two's shapes, change the other's alike.
 Objects are where the last tick put them. With **Smoothing** on in Options, each glides there over the next frames.
 Beams stay where the tick put them.
 
+While the player info's `screen_shake` is above 0, the map jumps up or down by up to a twelfth of a cell each frame.
+
 ## Beams
 A beam, such as an Obelisk's, is a line on an object: `lines` and `num_lines` in the object state, up to three.
 - **The ends** are in map pixels, 24 to a cell.
@@ -110,14 +120,15 @@ A beam, such as an Obelisk's, is a line on an object: `lines` and `num_lines` in
 
 ## The radar
 It shows the played cells while the sidebar state says `radar_map_active`: a picture of the ground, walls and trees, ore
-as diamonds, and units and buildings in their team's `RadarMapColor`, with the shroud over them. The ground's picture is
-made from the tiles' own as a match loads, 1024 pixels each way unless your
+as diamonds, and units and buildings in their team's `RadarMapColor`, one dot for each unit, with the shroud over them.
+A beacon's mark, for an object your DLL names `BEACON`, is in its owner's colour. The ground's picture is made from the
+tiles' own as a match loads, 1024 pixels each way unless your
 [`RadarMapResolution`](../contract/data-files.md#gameconstants_modxml) says otherwise. Cells your DLL marks as jammed
 show static; when it says the whole radar is jammed, the map goes. The film and picture around it are the
 [faction's](faction-data.md).
 
 ## How it was verified
-Read from OCC's code at 4fe14bd5, whose tests cover the search, the sizes, the order, the colours, beams and the radar.
+Read from OCC's code at e3eba797, whose tests cover the search, the sizes, the order, the colours, beams and the radar.
 OCC's test notes have them compared with pictures and films of EA's client, a mod's ring of pieces sent at 288 among
-them. The colours in a mission were read at d06cde32, with their tests; the notes have them seen the same in EA's client
+them. The colours in a mission were read with their tests; the notes have them seen the same in EA's client
 for a Greek and a Soviet player.

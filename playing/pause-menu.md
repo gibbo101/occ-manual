@@ -2,7 +2,7 @@
 title: The pause menu
 description: What each button of the pause menu does, when it is greyed or hidden, what stops while it is open, which options act on the match being played, and how a mod gives it its own art.
 tags: [OCC, pause menu, Escape, Options, Restart, Quit, Save, Load, TacticalPauseMenu, GUIFileNames, UI_GameOptionsConsolidated]
-holds_for: OCC 01af5ad1
+holds_for: OCC e3eba797
 status: working
 unproven: [the menu with two humans or more, a Restart the DLL refuses, a mod's own pause menu or Options scene]
 ---
@@ -28,7 +28,8 @@ Escape, or the Menu button in the top bar, opens it.
 | Restart | Asks, then starts the match again on a freshly loaded DLL | Hidden with two humans or more |
 | Quit | Asks, then goes back to the lobby, Mission Select or the main menu | |
 
-In a campaign mission a panel beside the buttons shows its name, number and briefing.
+In a campaign mission a panel beside the buttons shows its name, number and briefing. In [a mission of your
+own](own-missions.md) it has "Custom Maps" in the number's place.
 
 If your DLL refuses to start the match again on Restart, OCC closes, with exit code 3.
 
@@ -55,6 +56,6 @@ Name a scene under `GUIFileNames` in `Factions_Mod.xml` or `FACTIONS.XML`: `Tact
 scene holds two whole menus, `ALLIED` and `SOVIET`, and OCC shows the one for the player's side.
 
 ## How it was verified
-Read from OCC's code at 01af5ad1, whose tests cover which buttons show, the questions and what each page may change.
+Read from OCC's code at e3eba797, whose tests cover which buttons show, the questions and what each page may change.
 OCC's test notes have the menu, every Options page, Save, Restart and Quit used over skirmishes and missions of both
 sides. Two humans and a refused Restart are covered by tests alone.

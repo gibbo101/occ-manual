@@ -2,7 +2,7 @@
 title: Saving and loading
 description: Quick saves and named saves, where OCC keeps them, when a save stops loading, which of EA's client's saves OCC loads, and what your DLL is asked to do.
 tags: [OCC, save, load, quick save, CNC_Save_Load, occ_saves, UI_LoadGame, UI_SaveGamePopup, EA's saves, save_game, .sav, OverrideMapName]
-holds_for: OCC 231df76b
+holds_for: OCC e3eba797
 status: working
 unproven: [a save loaded on a fresh copy in a match played by hand, a skirmish saved in EA's client, a mod's own Load or Save scene, a save taken to another PC]
 ---
@@ -17,10 +17,14 @@ A save won't load, or players save matches of your mod and you want to know what
 stops working.
 
 ## Saving
-- **Ctrl+N** makes a new quick save each time. The newest five of each kind are kept: campaign, skirmish and custom map.
+- **Ctrl+N** makes a new quick save each time. The newest five of each kind are kept: campaign, skirmish, and custom
+  maps together with [missions of your own](own-missions.md).
 - **Ctrl+L** loads the save made last, by the key or the menu; with none made since OCC started, the newest in the list.
 - **The pause menu's Save** asks for a name. It asks again before it replaces a save.
 - **Load** is in the pause menu, on the main menu and in the question after a lost mission.
+
+**On the Load screen** a mission's save is called Allied or Soviet Campaign by the country you played, and GDI or Nod
+Campaign where the mission names one of those.
 
 Saving needs a DLL with `CNC_Save_Load` and exactly one human in the match. With too little space left on the drive OCC
 saves nothing and says so.
@@ -64,7 +68,7 @@ For your mod:
 | Call | When |
 |---|---|
 | `CNC_Save_Load(true, …)` | To save, with a new file name each time; the third argument is null. Answer true for success. OCC then checks that the file is there and not empty too |
-| `CNC_Save_Load(false, …)` | To load, on a [fresh copy of your DLL](../contract/how-occ-calls-your-dll.md#loading-a-save) on which no match was started. The game type is `GAME_NORMAL` for a campaign mission and `GAME_GLYPHX_MULTIPLAYER` for a skirmish |
+| `CNC_Save_Load(false, …)` | To load, on a [fresh copy of your DLL](../contract/how-occ-calls-your-dll.md#loading-a-save) on which no match was started. The game type is `GAME_NORMAL` for a mission, the player's own too, and `GAME_GLYPHX_MULTIPLAYER` for a skirmish |
 
 **After a load your DLL's globals have their first values,** so whatever a match needs has to be in the save: [what that
 asks of your code](../contract/how-occ-calls-your-dll.md#what-that-asks-of-your-code).
@@ -77,7 +81,7 @@ Name a scene under `GUIFileNames` in **`Faction5`'s entry** of `Factions_Mod.xml
 is played: `RA/RA_UI_LoadGame` for Load and `RA/RA_UI_SaveGamePopup` for Save.
 
 ## How it was verified
-Read from OCC's code at 231df76b, whose tests cover the notes, the fresh copy, damaged and cut-off saves, a full drive,
+Read from OCC's code at e3eba797, whose tests cover the notes, the fresh copy, damaged and cut-off saves, a full drive,
 and which map, mods and DLL a save needs. From before saves were loaded on a fresh copy, OCC's test notes have
 skirmishes and missions saved and loaded from each place, one loaded from inside another, and a mission saved by EA's
 client loaded, with EA's files unchanged afterwards. A skirmish saved in EA's client has only been tried with one made

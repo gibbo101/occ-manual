@@ -2,7 +2,7 @@
 title: "Skirmish maps"
 description: "Two ways to bring skirmish maps with a mod - as custom maps, which merge, or on the lobby's Official list, which takes a whole INSTANCES.XML - and how to sort the list into tabs with headings."
 tags: [OCC, mod authors, skirmish maps, Data/Maps, INSTANCES.XML, CNCMAPPREVIEWDATA.XML, OverrideMapName, lobby, Pages_Mod.xml, MapTabs, MapGroup]
-holds_for: OCC d42c6b6a
+holds_for: OCC e3eba797
 status: working
 unproven: [a mod other than Tiberian Factions adding official maps, tabs of maps from a mod played with, a tab's button of a mod's own]
 ---
@@ -104,6 +104,6 @@ Custom maps and tabs are in OCC. Until OCC's public release the tabs' format may
 which several mods can each add official maps.
 
 ## How it was verified
-Read from OCC's code at d42c6b6a, whose tests cover the list, both kinds of map, a missing file, and the tabs with their
+Read from OCC's code at e3eba797, whose tests cover the list, both kinds of map, a missing file, and the tabs with their
 merging and buttons. OCC's test notes have
 custom maps from a folder and the Workshop played, and the example's tab seen in the lobby but not opened.

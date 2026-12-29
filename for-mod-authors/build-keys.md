@@ -2,7 +2,7 @@
 title: Build keys
 description: Give your mod's own buildings, units and superweapons a key and a row on the Bindings page, with CNCModGameCommands.xml and your input configuration.
 tags: [OCC, mod authors, hotkeys, bindings, CNCModGameCommands.xml, INPUTTRANSLATORCONFIGURATIONS.XML, GAME_COMMAND_RA_MOD_CUSTOM_BUILD]
-holds_for: OCC 7aa9f927
+holds_for: OCC e3eba797
 status: working
 unproven: [the parts on this page run as written]
 ---
@@ -69,4 +69,4 @@ side, which is the same in OCC. In OCC a mod can also give them their first key:
    to `_4`, in the context `TACTICAL_CNC`.
 
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests cover the pairs and the tabs' keys.
+Read from OCC's code at e3eba797, whose tests cover the pairs and the tabs' keys.

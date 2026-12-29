@@ -2,7 +2,7 @@
 title: "Mouse pointers"
 description: "Add mouse pointers of your own, name one for each superweapon in a file, or let your DLL choose which one shows over each cell, in place of patching EA's client."
 tags: [OCC, mod authors, OCC_Get_Pointer, MOUSEPOINTERS.XML, WeaponPointers_Mod.xml, superweapon, cursor, out of range]
-holds_for: OCC 093e3b72
+holds_for: OCC e3eba797
 status: working
 unproven: [the code on this page in a match]
 ---
@@ -103,7 +103,7 @@ OCC_API int32_t OCC_CALL OCC_Get_Pointer(const OccHeld* held, int32_t cell_x, in
 In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_get_pointer).
 
 ## How it was verified
-Read from OCC's code at 093e3b72, whose tests cover the file. OCC's test notes have a mod's file changing the nuke's
+Read from OCC's code at e3eba797, whose tests cover the file. OCC's test notes have a mod's file changing the nuke's
 pointer in a match, and [the check](check-your-mod.md) read the file above. Before the call had this name and form,
 OCC's test notes have Tiberian Factions' DLL naming pointers of its own in and out of a weapon's range, and over a
 vehicle to be picked up. The code above has been built with OCC's header, but not run in this form.

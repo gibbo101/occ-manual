@@ -2,7 +2,7 @@
 title: "Key commands"
 description: "Give your mod key commands of its own that the player finds on the Bindings page, and give the game's commands other keys, such as W, A, S and D to move the map, with two functions in your DLL."
 tags: [OCC, mod authors, OCC_Get_Key_Commands, OCC_Handle_Command, hotkeys, bindings, WASD, OCC_KEY_TAKE, key set]
-holds_for: OCC 093e3b72
+holds_for: OCC e3eba797
 status: built, not yet played
 unproven: [a mod's own command and a mod's keys in a match, the Bindings page with a mod's commands on it]
 ---
@@ -110,7 +110,8 @@ An entry named after a command of the game's gives that command a key. OCC still
 - **A key with something held is another key.** Shift+A still selects all on the map.
 
 ## Who gets a key
-**A press with exactly a command's key and what is held with it** is that command's.
+**A press with exactly a command's key and what is held with it** is that command's. The one exception is the held key
+for queued moves, Q: a press of Ctrl+Q does your command and queues moves as well.
 
 **A key belongs to one command.** Without `OCC_KEY_TAKE`, your command starts without its key if one of the game's has
 it, or an earlier one of yours, and the log says which. With it, the game's command goes without, for as long as your
@@ -132,5 +133,5 @@ both ask for one command or key.
 In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_get_key_commands).
 
 ## How it was verified
-Read from OCC's code at 093e3b72, whose tests cover the list, the groups, who gets a key, the player's sets and the
+Read from OCC's code at e3eba797, whose tests cover the list, the groups, who gets a key, the player's sets and the
 presses. The code above has been built with OCC's header. None of it has been seen in a match or on the page.

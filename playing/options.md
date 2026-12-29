@@ -2,7 +2,7 @@
 title: The options, page by page
 description: Every setting on OCC's Options screen - Game Settings, Graphics, Audio, Bindings and Mods - with what it does and its usual value, when it takes effect, and what Escape puts back.
 tags: [OCC, players, Options, settings, graphics, resolution, VSync, audio, music, bindings, health bars, scroll speed, classic sidebar]
-holds_for: OCC 01af5ad1
+holds_for: OCC e3eba797
 status: working
 unproven: [gamma seen on a screen, exclusive full screen, more than one monitor]
 ---
@@ -98,5 +98,5 @@ The keys themselves are on [Mouse, keys and scrolling](controls.md).
 [Mods and their order](mods.md).
 
 ## How it was verified
-Each setting was read from OCC's code at 01af5ad1 and its settings file. OCC's test notes have the pages used and
+Each setting was read from OCC's code at e3eba797 and its settings file. OCC's test notes have the pages used and
 compared with EA's client. Gamma, exclusive full screen and a second monitor haven't been seen.

@@ -2,7 +2,7 @@
 title: What your mod can expect in OCC
 description: What a mod made for EA's client can count on unchanged in OCC, what is lost, what differs, and a short check to run on your mod.
 tags: [OCC, mod authors, compatibility, ClientG patch, shaders, GetAsyncKeyState, DLL mods, data mods, checklist]
-holds_for: OCC d42c6b6a
+holds_for: OCC e3eba797
 status: working
 unproven: [most published mods, DLLs that call Windows for windows or sound of their own]
 ---
@@ -45,12 +45,13 @@ client](integrating-a-mod.md#a-mod-that-patches-eas-client).
 - **Only one mod's game code plays.** A second mod with a DLL is left out whole, art and all.
 - **The DLL is loaded afresh for each match**, restart and [load of a
   save](../contract/how-occ-calls-your-dll.md#loading-a-save). The first match uses the copy that OCC loaded as it
-  started, unless your DLL [makes add-ons](add-ons.md#an-add-on-your-dll-makes).
+  started, unless your DLL [makes add-ons](add-ons.md#an-add-on-your-dll-makes), or has [key commands](key-commands.md)
+  and the player has opened the Bindings page.
 - **A mission takes its own map and house**, so it needs no stock mission to stand in for it.
 
 ## Check your mod
 [Test it](integrating-a-mod.md#test-it) has the list.
 
 ## How it was verified
-Read from OCC's code at d42c6b6a. Which mods were played is in [Integrating a
+Read from OCC's code at e3eba797. Which mods were played is in [Integrating a
 mod](integrating-a-mod.md#how-it-was-verified). Others were compared with OCC's code by their files alone.

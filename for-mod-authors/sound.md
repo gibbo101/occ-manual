@@ -2,7 +2,7 @@
 title: Sound
 description: How OCC turns your DLL's sound events into sound - names and sets, where samples are found, how loud and to which side, how many at once, priorities, and why one isn't heard.
 tags: [OCC, sound, SFXEVENTSNONLOCALIZED.XML, SFXEventFiles.xml, RAR_SFX, RAC_SFX, samples, volume, priority, Max2DInstances, announcer, ADPCM]
-holds_for: OCC 231df76b
+holds_for: OCC e3eba797
 status: working
 unproven: [distance and speech lowering compared by ear with EA's client]
 ---
@@ -37,10 +37,12 @@ says](../playing/announcer-lines.md) and [a map's ambience](ambience.md).
 slider.
 
 **On the map**, a sound in view is at full volume in the middle, at any zoom. Outside the view it fades in a straight
-line and moves to its side: one view away in any direction it is at its faintest, 3%. One width to the side, it plays
-from that side alone. A sound's place is taken as it starts.
+line and moves to its side: one view away in any direction it is at its faintest, 3%. A higher
+`AudioLand2DSaturationDistanceFactor` in your copy of `AUDIO_CONSTANTS.XML` makes it fade sooner; the game has 2. One
+width to the side, it plays from that side alone. A sound's place is taken as it starts.
 
 **While someone speaks** (the announcer, a unit's reply), effects and music are held to 5% of full volume.
+An event with `IsGUI` true isn't, nor another voice: one with `IsUnitResponseVO`, `IsHUDVO` or `IsAmbientVO`.
 `MaxSFXVolumeDuringSpeech` and `MaxMusicVolumeDuringSpeech` in `AUDIO_SYSTEM_CONSTANTS.XML` set that; 1 turns it off.
 
 ## How many at once
@@ -52,10 +54,28 @@ from that side alone. A sound's place is taken as it starts.
 - **Announcer lines** go one at a time. Two may wait; an older one is dropped.
 - A sample is loaded as it is first wanted. One that takes over a quarter of a second isn't played that time.
 
+## The sounds of buttons and keys
+OCC plays these itself, and a mod can change them:
+
+| Name | When |
+|---|---|
+| `GUI_Common_Click` | Most clicks in the menus and on the sidebar |
+| `GUI_SubMenu_Select` | A click on a cameo, and on the options' controls |
+| `GUI_Game_Command_GUI`, `GUI_Negative_Feedback` | A key that did something in a match, and one that couldn't |
+| `GUI_Chat_Message_Displayed` | A new message in a match |
+| `GUI_Dialog_Box_Yes_No_Confirmation_Alert` | A question opens. Silent in the game |
+| `SFX_GUI_Repair_Mode_Activate`, `…_Deactivate`, `SFX_GUI_Sell_Mode_Activate`, `…_Deactivate` | Repair or Sell goes on or off |
+| `SFX_GUI_RA_SUPERWEAPON_READY` | A superweapon is ready |
+
+Those that start with `GUI_` are looked up first, in the `SFXMap` of the block without a name in `AUDIO_GUI.XML`, in
+`Data/XML/AUDIO`. The winning mod's copy takes the game's place. It gives each the name of an event, or nothing for
+silence. The others are events themselves.
+
 ## When it isn't heard
 | In `occ_client.log` | Cause |
 |---|---|
 | `sound: nothing for <event>` | No such event, or the sample it picked is missing or in a format OCC can't read |
+| `front end: no sound <event> …`, `front end: <event> not played, …` | The same two, in the menus |
 | `sound: <event> not played, …` | The reason follows: too many at once, still loading, for another player |
 | `no sound: …` | No sound device, or no XAudio2 2.9. OCC then runs silent |
 | Nothing | A volume is 0, or OCC is in the background with its sound off. `BUTTON` and `RAMENU1` never play, nor does `CASHTURN` under the shroud |
@@ -63,5 +83,5 @@ from that side alone. A sound's place is taken as it starts.
 Each is said once. `OCC_SOUND_LOG=1` logs every sound asked for, and how loud.
 
 ## How it was verified
-Read from OCC's code at 231df76b, whose tests cover each rule here. OCC's test notes have effects, voices and lines of
+Read from OCC's code at e3eba797, whose tests cover each rule here. OCC's test notes have effects, voices and lines of
 the game and of Tiberian Factions played. The rules for distance and for speech weren't compared by ear.

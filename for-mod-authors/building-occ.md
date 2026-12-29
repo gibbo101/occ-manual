@@ -2,7 +2,7 @@
 title: Building OCC
 description: Build OCC from its source on Linux - the tools, the Windows program players run, the tests, the optional film decoder, and putting the build in the game as a mod.
 tags: [OCC, build, source, CMake, Ninja, mingw-w64, Wine, ctest, Librempeg, stage_mod.sh, GPL]
-holds_for: OCC d42c6b6a
+holds_for: OCC e3eba797
 status: not followed from start to end by anyone who hasn't built OCC before
 unproven: [every step on this page as a newcomer would do it, building on Windows]
 ---
@@ -105,7 +105,8 @@ WINEPREFIX="$HOME/occ-test-prefix" xvfb-run -a ctest --test-dir build/win32
 ```
 
 The usual build is optimised and keeps its debugging names. `-DOCC_DEV_BUILD=ON` adds the
-[test cheats](../for-agents/testing-occ.md#test-cheats); never give such a build to players.
+[test cheats](../for-agents/testing-occ.md#test-cheats) and [a watch on your DLL's
+calls](../for-agents/testing-occ.md#calls-that-change-the-match); never give such a build to players.
 
 ## 4. The films (optional)
 Without this step OCC works and shows no films. The decoder is Librempeg, a fork of FFmpeg. The script fetches one fixed
@@ -164,5 +165,5 @@ i686-w64-mingw32-addr2line -f -C -e build/win32/occ_client.exe 0x4A1B2C
 ```
 
 ## How it was verified
-Read from OCC's `CMakeLists.txt`, scripts and notes at d42c6b6a. OCC itself is built this way. The zip of d42c6b6a was
+Read from OCC's `CMakeLists.txt`, scripts and notes at e3eba797. OCC itself is built this way. The zip of d42c6b6a was
 compared with that commit: all is there but the design notes. The steps weren't run from it.

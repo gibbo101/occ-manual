@@ -2,7 +2,7 @@
 title: Fades of the map
 description: Change or remove the grey fade the map makes at a chrono teleport, or give one to another sound, with MapFades_Mod.xml.
 tags: [OCC, mod authors, MapFades_Mod.xml, chronoshift, fade, grey, CHRONO2, Tint]
-holds_for: OCC 7aa9f927
+holds_for: OCC e3eba797
 status: working
 unproven: [the file on this page run as written]
 ---
@@ -27,7 +27,7 @@ starts it, whether or not it is heard. In EA's client that is fixed. In OCC, `Da
 
 | Attribute | |
 |---|---|
-| `Sound` | The sound's name as your DLL sends it, without the `RAR_SFX_` that OCC [puts before it](sound.md) |
+| `Sound` | The sound's name as your DLL sends it, without the `RAR_SFX_` that OCC [puts before it](sound.md). It has to be the whole name: a unit's reply has an ending such as `.V00` |
 | `Number` | Or its number. With both, both must fit |
 | `Out`, `Hold`, `Back` | Seconds to go grey, stay and come back, 0 to 60. Usually 1, 0 and 1 |
 | `Tint` | The grey's colour, as red, green and blue from 0 to 255 |
@@ -40,5 +40,5 @@ starts it, whether or not it is heard. In EA's client that is fixed. In OCC, `Da
 The log has a line for each fade that starts, and names an entry it can't use.
 
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests cover the times, the tint, the order and the pause. The game's own fade
+Read from OCC's code at e3eba797, whose tests cover the times, the tint, the order and the pause. The game's own fade
 was compared with films of EA's client.

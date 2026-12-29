@@ -2,7 +2,7 @@
 title: Accessibility mode and the word filter
 description: What OCC's accessibility mode reads aloud and makes easier to see, what the profanity filter covers in map names, and what your mod can supply for both.
 tags: [OCC, players, mod authors, accessibility, text-to-speech, voice, TEXT_TTS, profanity filter, _Accessibility, chat scene]
-holds_for: OCC 01af5ad1
+holds_for: OCC e3eba797
 status: working
 unproven: [heard on a computer with a voice installed, compared with EA's client]
 ---
@@ -21,8 +21,8 @@ Both are in Options > Game Settings. The word filter is on until you turn it off
 **It is there only while the game's text is US English,** as in EA's client. In any other language its box is hidden and
 it does nothing.
 
-**Every message in a match is white,** on a wider list with larger letters and a dark back. It changes at once. The list
-shows about two rows, and the rest with its scroll bar.
+**Every message in a match is white,** on a wider list with larger letters and a dark back. It changes at once. In the
+game's own scene the list always has room for three rows, and a fourth brings its scroll bar.
 
 **OCC reads the menus aloud,** with the text-to-speech voice Windows is set to. Its speed and volume are set in Windows
 too: the volumes in Options don't change it.
@@ -44,6 +44,7 @@ too: the volumes in Options don't change it.
 It puts stars in place of the words on the game's own list, a star for each letter. It covers what other players
 named:
 - custom maps, their authors and their folders, in the lobby and on the loading screen;
+- [missions of your own](own-missions.md) on Mission Select: names, authors, briefings and folders;
 - the same names on the Load and Save screens.
 
 Only the picture changes: maps, saves and the log keep the names. The game's own text and the names you give
@@ -68,6 +69,6 @@ With `OCC_VOICE=0` nothing is spoken, and each line goes to the log after `voice
 [Running OCC](../for-mod-authors/running-occ.md#every-other-setting) says how to set it.
 
 ## How it was verified
-Read from OCC's code at 01af5ad1, whose tests cover the spoken lines, their order, the filter's matching and the white
+Read from OCC's code at e3eba797, whose tests cover the spoken lines, their order, the filter's matching and the white
 list. In a run with `OCC_VOICE=0` the log had the lines for the lobby, its lists, a start picked and the pause menu, and
 none for the greyed buttons. The voice hasn't been heard on a computer that has one.

@@ -2,7 +2,7 @@
 title: "Keys and superweapon clicks"
 description: "Let your DLL decide what the deploy and camera keys do, which units select all leaves out, and which superweapons fire on one click, in place of patching EA's client."
 tags: [OCC, mod authors, OCC_Get_Requests, deploy key, camera key, select all, superweapon, one click]
-holds_for: OCC 261b1e31
+holds_for: OCC e3eba797
 status: working
 unproven: [the superweapon click in a match]
 ---
@@ -86,7 +86,7 @@ Your DLL can also bring commands with names and keys that the player can change,
 In OCC. Exact numbers and rules: [The calls OCC adds](../contract/occ-exports.md).
 
 ## How it was verified
-Read from OCC's code at 261b1e31, whose tests check the numbers. At d42c6b6a, before the calls had these names, the same
+Read from OCC's code at e3eba797, whose tests check the numbers. At d42c6b6a, before the calls had these names, the same
 code for the two keys was played in OCC: the deploy key deployed a construction vehicle, and the camera key went back to
 its yard. With the new names, the code for `OCC_Get_Requests` has been built with OCC's header, but none of it has been
 run. The superweapon's click has never been run.

@@ -2,7 +2,7 @@
 title: How OCC drives your DLL
 description: The calls OCC makes to a Red Alert game DLL, in order - loading, setting up, starting a match, each tick and its round of states, loading a save on a fresh copy - with the exports it needs and the optional ones.
 tags: [OCC, game DLL, CNC_Init, CNC_Advance_Instance, CNC_Get_Game_State, InstanceServerG, state round, exports, tick, save, globals, fresh copy, memory]
-holds_for: OCC 278e831c
+holds_for: OCC e3eba797
 status: working
 unproven: [a save loaded on a fresh copy in a match played by hand]
 ---
@@ -26,8 +26,9 @@ The first match usually plays on that copy. Close OCC before you put a new build
 **Each later match, each restart and each load of a save runs on a fresh copy of your DLL.** The old copy is unloaded
 first, so every global and static starts from its first value.
 
-**No export is called before it goes,** only Windows' own detach in `DllMain`. By then your threads must have ended, and
-your timers and hooks be gone: what still runs in a DLL that is unloaded crashes the program.
+**No export tells it that it goes,** only Windows' own detach in `DllMain`. If the player holds a building, an aim or a
+mode at a restart or a load, the usual requests that give it up come first. By the detach your threads must have ended,
+and your timers and hooks be gone: what still runs in a DLL that is unloaded crashes the program.
 
 If something still holds the old copy, such as a thread of yours with its own reference to the DLL, OCC waits up to a
 second. Then the match runs on the old copy with its old state, and the log says `a copy of the game DLL was still in
@@ -35,7 +36,8 @@ memory`.
 
 **At the main menu** a DLL that [makes add-ons](../for-mod-authors/add-ons.md#an-add-on-your-dll-makes) is loaded in a
 copy that never plays, in place of any other. That copy does get calls before it goes: a cancel for each add-on it was
-asked anything about, and then up to 11 seconds to stop.
+sent a request for, and then up to 11 seconds to stop. A DLL with [key commands](occ-exports.md#occ_get_key_commands)
+gets such a copy too, once the player opens the Bindings page there.
 
 The working folder is the game's install, as EA's DLL needs. There is no `ClientG.exe` and no match server.
 
@@ -74,9 +76,13 @@ development build.
 5. The match itself:
    - **A skirmish:** `CNC_Set_Multiplayer_Data`, then `CNC_Start_Instance_Variation` with `GAME_GLYPHX_MULTIPLAYER`, or
      `CNC_Start_Custom_Instance` for an `.mpr`. Then OCC's own `OCC_Set_AI_Levels`, if you offer it.
-   - **A mission:** `CNC_Restore_Carryover_Objects`, if units were carried over, then `CNC_Start_Instance_Variation`
-     with the mission's house, its map file and `GAME_NORMAL`. If your DLL refuses that house, the same again with a
-     side any DLL can start: Greece for a mod's campaign. Then `CNC_Start_Mission_Timer`, if a timer was carried over.
+   - **A campaign's mission:** `CNC_Restore_Carryover_Objects`, if units were carried over, then
+     `CNC_Start_Instance_Variation` with the mission's house, its map file and `GAME_NORMAL`. If your DLL refuses that
+     house, the same again with a side any DLL can start: Greece for a mod's campaign. Then `CNC_Start_Mission_Timer`,
+     if a timer was carried over.
+   - **[A mission of the player's own](../playing/own-missions.md):** `CNC_Start_Custom_Instance` alone, with 10 for the
+     build level and false for multiplayer. Its data folder is `…\RED_ALERT\CUSTOMMAPS`, in `CNC_Init` too. Your DLL
+     reads the player's house from the map.
 6. `CNC_Set_Difficulty`, then `CNC_Get_Start_Game_Info` for each player.
 7. The static map, and one round of states, below.
 8. `CNC_Handle_Game_Request` with loading done (`INPUT_GAME_LOADING_DONE`).
@@ -118,12 +124,17 @@ A few things are asked outside a round. They must leave the match as it was:
 | `OCC_Get_Cell_Action` | The same, but only on a large map with something selected, and at a click on the radar |
 | `OCC_Get_Marks` | After each round, and when what the player holds changes |
 | `OCC_Get_Requests`, `OCC_Get_Map_Tools` | After each start, restart and load |
-| `CNC_Get_Palette` | After a round with a beam in it |
-| `CNC_Get_Palette`, `CNC_Get_Visible_Page` | After each round in classic graphics |
-| The static map | Again after a load or a restart |
-| The other players' info | Ten times a second while the list of players is open. With a DLL that has marks, also once as a match starts, restarts or is loaded |
+| `CNC_Get_Palette` | After each round |
+| `CNC_Get_Visible_Page` | After each round in classic graphics |
+| The static map | Twice as a match starts from the menus, and again after a load or a restart |
+| The other players' info | In a skirmish as it starts, restarts, is loaded and is decided, the player's own too. Ten times a second while the list of players is open |
 | The other players' sidebars | While the 1996 sidebar shows its list of players |
 | Objects | Once for each selected unit at the deploy key, if your DLL doesn't take that request |
+
+**A [double click](../playing/controls.md#double-click)** comes as other calls: `CNC_Clear_Object_Selection`, unless
+Shift is held, and `CNC_Select_Object` for each thing of that kind in view. For a building with `is_factory` it is that
+building alone, if it wasn't selected, and one left click on it. For a lone `MCV` or `FACT` it is
+`INPUT_REQUEST_COMMAND_AT_POSITION` on it.
 
 ## Loading a save
 A save is loaded on a fresh copy of your DLL, **on which no match was ever started**. That copy plays on. It is told, in
@@ -192,5 +203,5 @@ megabytes can still run out.
 - What matches take in all is on [How OCC compares with EA's client](../getting-started/beside-eas-client.md#memory).
 
 ## How it was verified
-Read from OCC's code at 278e831c (`src/host`), whose tests check the order of a start, a load and a round, which late
+Read from OCC's code at e3eba797 (`src/host`), whose tests check the order of a start, a load and a round, which late
 ticks are played and dropped, and what goes when room is low. The advice for your code follows from that order.

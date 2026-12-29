@@ -2,7 +2,7 @@
 title: Linux and the Steam Deck
 description: What is different when you play OCC on Linux or a Steam Deck - where its files are, the pointer, and touch.
 tags: [OCC, Linux, Proton, Steam Deck, prefix, compatdata, touch]
-holds_for: OCC 7aa9f927
+holds_for: OCC e3eba797
 status: working
 unproven: [the Steam Deck's own controls]
 ---
@@ -42,3 +42,5 @@ A tap works as a click. On the Mods page a swipe scrolls, and a row held for a m
 ## How it was verified
 Read from OCC's code at 7aa9f927. OCC's test notes have menus and skirmishes played, the hand-over from EA's client, OCC
 turned off, and rows on the Mods page dragged by touch.
+
+Checked against OCC's changes up to e3eba797.

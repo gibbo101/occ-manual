@@ -2,7 +2,7 @@
 title: "Factions_Mod.xml"
 description: "Every field of Factions_Mod.xml that OCC reads - its place, what it takes, what happens without it, how several mods merge, and what the log says of a mistake."
 tags: [OCC, contract, Factions_Mod.xml, SFXMap, ScoreBarSet, RadarOnSheet, GUIFileNames, FACTIONS.XML]
-holds_for: OCC 261b1e31
+holds_for: OCC e3eba797
 status: working
 unproven: []
 ---
@@ -68,7 +68,8 @@ EA's names for four of them work too: `FACTION_EVENT_GUI_SFX_MISSION_COMPLETE`, 
 ## Scenes by key
 | `Key` | Whose entry counts |
 |---|---|
-| `TacticalPauseMenu`, `UI_LoadingScreen`, `UI_GameOptionsConsolidated`, `RevertDialog` | In a match, the player's country's; then `Faction5`'s; then the game's own scene |
+| `TacticalPauseMenu`, `UI_GameOptionsConsolidated`, `RevertDialog` | In a match, the player's country's; then `Faction5`'s; then the game's own scene |
+| `UI_LoadingScreen` | The same for a skirmish. For any mission `Faction5`'s, whoever plays it; then the game's own scene |
 | `DialogBox` | In a match, the country's; then `Data/ART/GUI/DialogBox.BUI`. If that has no usable box, and in the menus, `Faction5`'s |
 | `UI_Skirmish_GameLobby`, `RA/RA_MissionSelect`, `RA/RA_Campaign_Select`, `CNC/CNC_MapSelect`, `UI_Retry`, `RA/RA_UI_SaveGamePopup`, `RA/RA_UI_LoadGame` | `Faction5`'s, for every player |
 
@@ -98,4 +99,4 @@ scenes are tried in turn until one can be used. An empty field counts as left ou
 A name that the game's own `FACTIONS.XML` has is never called wrong, even where OCC doesn't use it.
 
 ## How it was verified
-Read from OCC's code at 261b1e31, whose tests cover the fields, the order and the codes.
+Read from OCC's code at e3eba797, whose tests cover the fields, the order and the codes.

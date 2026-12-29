@@ -2,7 +2,7 @@
 title: What OCC is and how it starts
 description: OCC is an open-source client for C&C Remastered that runs a match, the menus and the campaigns in its own window in place of EA's client; what works, what it needs, and how it starts from Steam.
 tags: [OCC, EA's client, ClientG, hand-off, Steam, licence]
-holds_for: OCC 7aa9f927
+holds_for: OCC e3eba797
 status: working
 unproven: [Steam's overlay]
 ---
@@ -63,3 +63,5 @@ list of ticked mods. How the hand-over works inside is in
 Read from OCC's code at 7aa9f927. OCC's test notes have the hand-over through Steam with EA's client 1.153: EA's client
 and its game picker closed, the film and the menu came, matches and missions were played, and Steam showed the game as
 played until OCC closed. Unproven: Steam's overlay.
+
+Checked against OCC's changes up to e3eba797.

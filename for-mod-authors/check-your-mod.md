@@ -2,7 +2,7 @@
 title: "Check your mod"
 description: "Have OCC read your mod without starting the game and list what is wrong - misspelt names with their line, pictures, scenes, sounds and texts that aren't there, and what your DLL lacks."
 tags: [OCC, mod authors, agents, --check, occ_check.log, validate, misspelt, missing texture, exit code]
-holds_for: OCC 093e3b72
+holds_for: OCC e3eba797
 status: working
 unproven: ["`--with` in a run"]
 ---
@@ -30,7 +30,7 @@ My-Mod 1.2, for RA, load_order 1
 Factions_Mod.xml: 2 factions
   line 12: a DefaultIcons has no LargeIconNmae: did you mean LargeIconName?
 Pages_Mod.xml: 1 settings page, 9 settings
-  line 20: there is no scene MY_SIDEBAR.BUI
+  line 20: there is no scene Art/GUI/MY_SIDEBAR.BUI
 RedAlert.dll: 32-bit, contract calls OCC_Contract, OCC_Get_Marks; all of EA's calls
 2 problems
 ```
@@ -70,7 +70,7 @@ A field of EA's own in `Campaigns_Mod.xml` that OCC doesn't use is a note and no
 right.
 
 ## How it was verified
-Read from OCC's code at 093e3b72, whose tests run it on whole and broken mods. For this page it was run on the example
+Read from OCC's code at e3eba797, whose tests run it on whole and broken mods. For this page it was run on the example
 mod with a DLL, which had no problems, on a file with a misspelt name, which it gave with its line and the right name,
 and on a folder that isn't there. The three ended with 0, 1 and 2. It was also run on this manual's own examples of data
 files. The lines above are the example in OCC's notes.

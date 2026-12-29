@@ -2,7 +2,7 @@
 title: Moving pictures
 description: Change the game's moving pictures, such as the loading spinner and the radar's sheets, and the small films on the score screens - TEXTURELIBRARY.GTL entries and movie widgets.
 tags: [OCC, mod authors, animation, TEXTURELIBRARY.GTL, movie widget, BK2, scene, loading spinner]
-holds_for: OCC 7aa9f927
+holds_for: OCC e3eba797
 status: working
 unproven: [a mod's own sheet or film in a screen]
 ---
@@ -40,5 +40,5 @@ whether it loops, has sound and lets the background show through. **Other screen
 - They need a build of OCC with its movie decoder.
 
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests cover the sheets, and films in a scene. OCC's test notes have the game's
+Read from OCC's code at e3eba797, whose tests cover the sheets, and films in a scene. OCC's test notes have the game's
 own of both kinds seen. No mod's has been tried.

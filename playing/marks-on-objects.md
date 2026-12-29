@@ -2,7 +2,7 @@
 title: Marks on objects
 description: "What OCC draws over units and buildings from the DLL's object state: brackets, health bars, pips, group digits, the primary factory's star, the healer's cross, what a spy reads, FAKE, the repair wrench, the flash and the Iron Curtain; and which go by type name."
 tags: [OCC, pips, health bars, control groups, formation, primary factory, medic, spy, fake, repair, flash, Iron Curtain, selection, Common_UI]
-holds_for: OCC 231df76b
+holds_for: OCC e3eba797
 status: working
 unproven: [what a spy reads seen in a match, whether EA's client matches healers and spied buildings by type name]
 ---
@@ -52,7 +52,7 @@ All of it is the game's `Common_UI` tileset, `DATA\XML\TILESETS\COMMON_UI.XML`: 
 over the game's, so it needs only your own shapes.
 
 ## How it was verified
-Read from OCC's code at 231df76b, whose tests cover each mark's art, place, size and who sees it. OCC's test notes have
+Read from OCC's code at e3eba797, whose tests cover each mark's art, place, size and who sees it. OCC's test notes have
 brackets, bars, pips, digits, the star, the cross, the formation mark, the wrench, FAKE and the flash seen with Tiberian
 Factions' DLL. What a spy reads is covered by tests alone. It isn't known whether EA's client picks healers and spied
 buildings by name too.

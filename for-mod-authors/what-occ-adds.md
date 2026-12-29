@@ -2,7 +2,7 @@
 title: What OCC adds for mods
 description: Every way OCC gives a mod to add something, with its page and whether there is an example to copy; and what a mod had to patch in EA's client before.
 tags: [OCC, mod authors, index, extensions, examples, campaigns, settings page, factions, tilesets, patches]
-holds_for: OCC 261b1e31
+holds_for: OCC e3eba797
 status: working
 unproven: []
 ---
@@ -28,20 +28,21 @@ that is different.
 | A look the player picks, or your DLL decides | [The same page](faction-data.md#a-look-the-player-picks) | Code on the page |
 | Your own deploy and camera keys, one-click superweapons | [Keys and superweapon clicks](keys-and-superweapons.md) | Code on the page |
 | A pointer for each superweapon, without a DLL | [Mouse pointers](mouse-pointers.md#a-pointer-for-each-superweapon) | File on the page |
-| Mouse pointers of your own | [Mouse pointers](mouse-pointers.md) | The same mod; code on the page |
+| Mouse pointers of your own | [Mouse pointers](mouse-pointers.md) | [Whole mod](example-dll-mod.md), in OCC's source; code on the page |
 | Range rings while placing or aiming, and other marks for one player | [Aiming and placing](aiming-and-placing.md) | [Whole mod](example-dll-mod.md), in OCC's source |
 | Buttons beside Repair and Sell | [Sidebar buttons](sidebar-buttons.md) | Code on the page |
 | Each AI's own difficulty | [AI difficulty](ai-difficulty.md) | Code on the page |
 | Maps over 128 cells a side, skirmish maps | [Large maps](large-maps.md), [skirmish maps](skirmish-maps.md) | Code on the page |
 | Which factions and colours the lobby offers | [Factions and colours in the lobby](lobby-lists.md) | In the settings page's mod |
 | Tabs and headings for maps in the lobby | [Tabs and headings](skirmish-maps.md#tabs-and-headings) | In the settings page's mod |
-| Tileset files of your own, Tiberian Dawn's art, new theatres, packed art, see-through units | [More art](more-art.md) | Parts on the page |
+| Tileset files of your own, Tiberian Dawn's art, art larger than 255 pixels, new theatres, packed art, see-through units | [More art](more-art.md) | Parts on the page |
 | Another fade, or none, when a sound plays | [Fades of the map](map-fades.md) | One file, on the page |
 | Commands of your own with a key, and other keys for the game's | [Key commands](key-commands.md) | Code on the page |
 | Keys for your own buildings and units | [Build keys](build-keys.md) | Parts, on the page |
 | Moving pictures of your own in place of the game's, and films on the score screens | [Moving pictures](moving-pictures.md) | None yet |
 | An ambience for a map | [Ambience](ambience.md) | Parts, on the page |
 | Lines at set times in a mission | [Campaigns](../playing/campaigns.md#lines-at-set-times) | Part, on the page |
+| Your own list for the bonus gallery | [The bonus gallery](../playing/bonus-gallery.md#a-list-of-your-mods-own) | None yet |
 | Music on the loading screen | [Music](../playing/music.md#your-own-music) | None yet |
 | A screen made without a scene editor | [Make a scene file](scene-files.md) | In the settings page's mod |
 
@@ -54,4 +55,4 @@ mod](check-your-mod.md). If something is missing or unclear, that is worth [repo
 as much as a fault.
 
 ## How it was verified
-The list was gathered from OCC's code and design notes at d42c6b6a.
+The list was gathered from OCC's code and design notes at e3eba797.

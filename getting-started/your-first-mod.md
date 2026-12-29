@@ -2,7 +2,7 @@
 title: "Your first mod in OCC"
 description: "Make a mod of two small text files, load it in OCC and see it work - then where to go for the kind of mod you want to make."
 tags: [OCC, first mod, tutorial, ccmod.json, Factions_Mod.xml, mod authors]
-holds_for: OCC 261b1e31
+holds_for: OCC e3eba797
 status: working
 unproven: [the log of a match with the mod not loaded, the log of a match as another country]
 ---
@@ -109,3 +109,5 @@ Followed step by step with OCC at 7aa9f927, started through Steam: the two files
 loaded on the Mods page, and Spain showed GDI's crest. Then the mistakes above were made one at a time, and the Mods
 page or the log answered as this page says. Two were not made, and are read from OCC's code: playing with the mod not
 loaded, and playing another country.
+
+Checked against OCC's changes up to e3eba797.

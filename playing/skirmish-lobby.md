@@ -1,0 +1,63 @@
+---
+title: The skirmish lobby
+description: "How to set up a skirmish in OCC: adding computer players, factions, colours, teams and starts, the four game modes, what the rules do, and what is kept for the next time."
+tags: [OCC, players, skirmish, lobby, AI, difficulty, team, start, game mode, bases off, capture the flag, credits, starting units]
+holds_for: OCC e3eba797
+status: working
+unproven: []
+---
+
+> [!NOTE]
+> EA has not endorsed and does not support this product.
+
+# The skirmish lobby
+
+## When you need this
+You set up a match against the computer and want to know what a choice does. Or your mod's DLL gets its options and you
+want to know where a value comes from.
+
+## The players
+The lobby opens with you and one Normal computer player.
+
+| To | Do this |
+|---|---|
+| Add a computer player | Add AI, or pick a difficulty in the name list of an open row |
+| Change its difficulty, or remove it | Its name list: Easy, Normal, Hard, or kick |
+| Pick a faction | The faction's list. Random picks one of the countries as the match starts |
+| Pick a colour | One that nobody else has |
+| Make a team | Give the players the same number, 1 to 8. Random gives a number that nobody else has |
+| Pick a start | Click it on the map's picture. A free one goes to the next player without a start, in turn. A taken one becomes free again |
+
+- **The map sets how many can play.** Picking a smaller one drops the computer players that don't fit. Every new map
+  puts all starts back to random.
+- **What a difficulty does** is up to the mod: [with the game alone,
+  nothing](../for-mod-authors/ai-difficulty.md#what-ai-difficulty-does-by-itself).
+- **A mod can change** [which factions and colours are there](../for-mod-authors/lobby-lists.md).
+
+## The maps
+Official has the game's maps and those that mods add to them, sorted by name, climate, size or players with a click on
+the heading. Custom has [your own, the mods' and the Workshop's](custom-maps.md). A mod can add
+[tabs](../for-mod-authors/skirmish-maps.md#tabs-and-headings).
+
+## The rules
+| Game mode | |
+|---|---|
+| Destroy structures | A player with no building and no MCV has lost |
+| Bases on | The same bases, without that rule |
+| Bases off | Everyone starts with units alone. Tech level, credits and ore are grey, and the credits go to the slider's lowest |
+| Capture the flag | Each player has a flag to guard |
+
+**No starting units** means at least 2,500 credits with bases on, and two units each with bases off.
+
+Unit queueing is the only choice your DLL never hears of. The rest reach it as EA's client sends them, with the two
+changes above already made.
+
+## What is kept
+**For the next start of OCC:** the map, your faction, the game mode, and each slider and box you changed.
+**Until you close OCC:** the players, colours, teams and starts.
+
+The first time, OCC takes the kept ones from EA's client. Quickmatch, Join, Host and User Maps are grey: [What isn't in
+OCC yet](what-doesnt-work.md).
+
+## How it was verified
+Read from OCC's code at e3eba797, whose tests cover the rows, the lists, the starts, the modes and what is kept.

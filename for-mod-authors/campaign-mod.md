@@ -2,7 +2,7 @@
 title: Add a campaign
 description: Give a mod campaigns of its own on Mission Select with one file, Campaigns_Mod.xml - start from OCC's example mod, then groups, tabs, looks, several missions, choices on the campaign map and a picker page.
 tags: [OCC, mod authors, campaign, Campaigns_Mod.xml, Mission Select, ModCampaigns, Group, Tab, PlayerMissions, Look, Picker, Instance, MapStageUnlock, ShowOnMissionSelect]
-holds_for: OCC 7aa9f927
+holds_for: OCC e3eba797
 status: working
 unproven: [the example mission won and lost, a campaign with a choice on the campaign map from a mod]
 ---
@@ -164,6 +164,6 @@ EA's client doesn't read this file. Such a mod keeps its missions in copies of E
 mod, and can use `Campaigns_Mod.xml` for its tabs and looks in OCC.
 
 ## How it was verified
-Read from OCC's code and its example at 7aa9f927, whose tests read the example's own files. It hasn't been checked for
-this page that the example mission can be won and lost. The tab for the player's own missions was read at d06cde32, with
+Read from OCC's code and its example at e3eba797, whose tests read the example's own files. It hasn't been checked for
+this page that the example mission can be won and lost. The tab for the player's own missions was read with
 its tests, and hasn't been tried in a mod.

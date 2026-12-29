@@ -2,7 +2,7 @@
 title: Installing OCC
 description: Get OCC from the Steam Workshop, tick it in EA's Mods list, check that it is running, what Steam's updates do, what to do if one breaks something, and starting EA's client once.
 tags: [OCC, players, install, Workshop, Options, Mods, requirements, Steam Deck, update]
-holds_for: OCC ff126229
+holds_for: OCC e3eba797
 status: working
 unproven: [an update that raises OCC's version number]
 ---
@@ -69,3 +69,5 @@ next start opens it again.
 The hand-over, the first start's mods, the Shift key and what the needs are were read from OCC's code at ff126229. OCC's
 test notes have it installed as a Workshop item, started through EA's client, and updated by Steam. An update that
 raises the version number hasn't been seen.
+
+Checked against OCC's changes up to e3eba797.

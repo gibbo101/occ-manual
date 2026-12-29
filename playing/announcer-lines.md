@@ -2,7 +2,7 @@
 title: Announcer lines OCC says itself
 description: The announcer lines that the client says rather than the DLL, when OCC says each, and how a mod gives them its own voice.
 tags: [OCC, EVA, announcer, speech, SLCTTGT1, BCT1, MISNWON1, MISNLST1, NODEPLY1, REPAIR1, NOPOWR1, SAVE1, LOAD1, SFXMap]
-holds_for: OCC 7aa9f927
+holds_for: OCC e3eba797
 status: working
 unproven: [repairing and insufficient power heard in a match, the lines heard on speakers beside EA's client]
 ---
@@ -46,5 +46,5 @@ The log names a line once: `sound: nothing for <name>` when the sound tables or 
 logs every line asked for.
 
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests cover each rule and the clicks left silent. OCC's test notes have select
+Read from OCC's code at e3eba797, whose tests cover each rule and the clicks left silent. OCC's test notes have select
 target and battle control terminated recorded, and cannot deploy here found in the log.

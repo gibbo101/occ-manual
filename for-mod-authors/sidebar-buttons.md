@@ -2,7 +2,7 @@
 title: "Sidebar buttons"
 description: "Add a button beside Repair and Sell that turns on a mode of your own, with its own art, tooltip and pointer, in place of patching EA's client."
 tags: [OCC, mod authors, OCC_Get_Map_Tools, sidebar button, power button, map tool, mode]
-holds_for: OCC 261b1e31
+holds_for: OCC e3eba797
 status: working
 unproven: [a DLL that lists more than one button]
 ---
@@ -66,7 +66,7 @@ its start.
 In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_get_map_tools).
 
 ## How it was verified
-Read from OCC's code at 261b1e31. At d42c6b6a, before the call had this name and form, the same button was played in
+Read from OCC's code at e3eba797. At d42c6b6a, before the call had this name and form, the same button was played in
 OCC: it stood between Sell and Map, lit up under the pointer, gave its own pointer over the map, and its clicks on a
 building and on the ground came with their cells. OCC's test notes have Tiberian Factions' power button switching
 buildings off and on. The code above has been built with OCC's header, but not run in this form.

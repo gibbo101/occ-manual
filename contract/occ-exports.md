@@ -2,7 +2,7 @@
 title: "The calls OCC adds"
 description: "Exact reference for the twelve functions a game DLL can export for OCC and the three requests it can take - the header to copy, signatures, struct layouts, when each is called, allowed values, and what OCC does with a wrong or missing answer."
 tags: [OCC, contract, occ_mod.h, OCC_Contract, OCC_Get_Requests, OCC_Get_Pointer, OCC_Get_Marks, OCC_Get_Cell_Action, OCC_Get_Map_Tools, OCC_Get_Faction_Data, OCC_Set_AI_Levels, OCC_Get_Key_Commands, OCC_Handle_Command, OCC_Get_Add_On, OCC_Handle_Add_On_Request, CNC_Get_Extensions, exports]
-holds_for: OCC 261b1e31
+holds_for: OCC e3eba797
 status: built, only partly played
 unproven: ["marks in a match", "a mod's own key commands in a match", "OCC_Get_Cell_Action answering an order on a large map", "a DLL that lists more than one map tool"]
 ---
@@ -97,7 +97,8 @@ and neither `CNC_Init` nor anything else.
 | `CNC_Handle_SuperWeapon_Request`, for aims and map tools | The playable area's corner, in pixels, 24 to a cell | `Coord_Cell(Map.Pixel_To_Coord(x1, y1))` |
 
 ## OCC_Contract
-Return `OCC_CONTRACT`, the number of the header you built with, which is 1 today. `client_version` is OCC's number.
+Return `OCC_CONTRACT`, the number of the header you built with, which is 1 today. With 0 it is as if you had no such
+call. `client_version` is OCC's number.
 - **The number goes up by one with each addition,** and the header names the number beside what was added.
 - **A DLL built for a later number still runs.** The log says that this OCC is older than the mod expects.
 - **The call also tells your DLL that OCC runs it,** and not EA's client.
@@ -123,8 +124,8 @@ the header.
 - A right click on the cameo sends nothing. A build key on it counts as a click.
 - **Whenever an aim ends, OCC sends EA's cancel-place request** with the weapon's type and ID: when the player gives it
   up, and also right after the place request when they fire. So it doesn't mean that they backed out.
-- **One aim you start during another replaces it, and nothing is sent for the first.** Clear what you kept for it
-  yourself.
+- **An aim you start during another weapon's** gives that one up, with the same cancel-place request. Start one for the
+  weapon already being aimed, and nothing is sent.
 - OCC then no longer says "insufficient power" at a click on a weapon that waits for power.
 - Without the bit, OCC aims every ready superweapon itself.
 
@@ -215,7 +216,7 @@ round](../for-mod-authors/ai-difficulty.md).
 | `field` | `house` | Answer |
 |---|---|---|
 | `Faction` | The player's house in a mission, 0 to 9 | `Faction3` to `Faction10`, whose look the mission has |
-| `SceneName` | The country whose look the match has, 0 to 7. In a mission that is the one you gave for `Faction`, else 3 (England) or 2 (Russia) | The match scene, such as `Art/GUI/MY_Tactical.bui` |
+| `SceneName` | The country whose look the match has, 0 to 7. In a mission that is the one you gave for `Faction`, else 3 (England) or 2 (Russia), or in the player's own missions [the map's](../for-mod-authors/faction-data.md#in-a-campaign-mission) | The match scene, such as `Art/GUI/MY_Tactical.bui` |
 | `LargeIconName`, `ObjectNameTextID`, `RadarOnSheet`, `RadarStaticSheet` | The same | As in [`Factions_Mod.xml`](../for-mod-authors/faction-data.md) |
 | `UnitTeamColor`, `StructureTeamColor` | Each house, 0 to 11. In a skirmish the players' colours stay the lobby's | A colour's name in `CNCRATEAMCOLORS.XML` |
 | `ScoreBarSet` | Each of 0 to 7 | An art set in `GUITEXTURESETS.XML` |
@@ -286,7 +287,7 @@ Return 0 if you couldn't start on it, else anything else.
 
 - **Return at once from both calls.** The work goes on a thread of your own that [holds a reference to your
   DLL](../for-mod-authors/add-ons.md#an-add-on-your-dll-makes), with the state at working from the first moment.
-- **Before a match** each add-on you were asked anything about gets a cancel, on the thread that loads the match. OCC
+- **Before a match** each add-on you were sent a request for gets a cancel, on the thread that loads the match. OCC
   waits up to 11 seconds for the copy to go, else the match starts on it. A turn on or off that was stopped is asked for
   again back at the menu.
 - **As OCC closes** it sends the same cancel and waits up to 2 seconds.
@@ -346,6 +347,7 @@ their names.
 | `map tool:` | A tool you listed, one line each. `map buttons:` says whether your scene's buttons or OCC's row are used |
 | `key: request 256 of the mod's`, or `257` | The deploy or camera key was sent to you |
 | `sidebar request 512` | A click on a superweapon was sent to you |
+| `contract: … doesn't know the command …` | You returned 0 from `OCC_Handle_Command` for a command you listed |
 | `keys:` | What was wrong with a key command, and which key each lost |
 | `key: DropSmoke at cell 40,52` | Your own command of that name was sent to you |
 | `factions: the game DLL gives` | An answer of `OCC_Get_Faction_Data` |
@@ -361,7 +363,7 @@ OCC is a 32-bit Red Alert client without multiplayer today. If that changes:
 None of the three is promised.
 
 ## How it was verified
-Read from OCC's code and header at 261b1e31. The header checks each struct's size as it is compiled, and OCC's tests
+Read from OCC's code and header at e3eba797. The header checks each struct's size as it is compiled, and OCC's tests
 cover the calls, their limits, the marks, the key commands and the lines in the log. Before the calls had these names
 and forms, deploy, camera, the map tools, the pointer, the AIs' difficulties and the add-ons were each used in OCC. For
 this manual the declarations and the sizes and places in the table were compiled against the header. In the new form no

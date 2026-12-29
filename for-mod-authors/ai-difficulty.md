@@ -2,7 +2,7 @@
 title: "AI difficulty"
 description: "Receive the difficulty the player picked for each computer player, in place of reading EA's lobby from memory."
 tags: [OCC, mod authors, OCC_Set_AI_Levels, AI, difficulty, lobby]
-holds_for: OCC 261b1e31
+holds_for: OCC e3eba797
 status: working
 unproven: []
 ---
@@ -65,7 +65,7 @@ reads the game's own copy of that file, and not a mod's.
 In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_set_ai_levels).
 
 ## How it was verified
-Read from OCC's code at 261b1e31, whose tests cover the start, the restart and the load. At 01af5ad1, before the call
+Read from OCC's code at e3eba797, whose tests cover the start, the restart and the load. At 01af5ad1, before the call
 had this name and form, a Medium and a Hard AI from the lobby came as 2 and 3. OCC's test notes have three AIs of
 Tiberian Factions' each playing at its own difficulty, also after a load and a restart. The code above has been built
 with OCC's header, but not run in this form.

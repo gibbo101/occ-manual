@@ -2,7 +2,7 @@
 title: "A mod's folder"
 description: "Every place in a mod's folder that OCC looks in, what it takes from there, and in which order it searches."
 tags: [OCC, contract, mod folder, ccmod.json, CCDATA, Data, search order]
-holds_for: OCC 7aa9f927
+holds_for: OCC e3eba797
 status: working
 unproven: []
 ---
@@ -58,6 +58,8 @@ File and folder names match in any case.
   `UNITS/MYTANK.ZIP` for `UNITS/MYTANK/`. In it are `.TGA` files, each with a `.META` of the same name if it was
   cropped, and no `.DDS`. A loose file of the same mod comes first.
 - **In a `.MEG`:** [More art](../for-mod-authors/more-art.md#pack-your-art).
+- **A tile's picture that isn't in its tileset's folder** is looked for by its file name alone, loose, straight in
+  `SRGB`.
 - **The UI atlas,** `MT_COMMANDBAR_COMMON`: a `.MTD` that lists its regions, with a `.TGA` or `.DDS`. A region's name
   can stand wherever a page here says "UI atlas region". OCC reads no other atlas.
 
@@ -79,4 +81,4 @@ Which files merge instead is on [How mods load and merge](../for-mod-authors/how
 - **A name that another mod may have**, for scenes, textures and text IDs. Start yours with something of your own.
 
 ## How it was verified
-Read from OCC's code at 7aa9f927, whose tests cover the search order, the reading of `ccmod.json` and the copies.
+Read from OCC's code at e3eba797, whose tests cover the search order, the reading of `ccmod.json` and the copies.

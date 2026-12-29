@@ -2,7 +2,7 @@
 title: A settings page
 description: Let players change your mod's settings on a page of its own - Pages_Mod.xml, the scene and its widget names, the .ini file your DLL reads, and the settings OCC carries out itself.
 tags: [OCC, mod authors, settings, Pages_Mod.xml, ModPages, SettingsPage, ini, SidebarScene, PowerMeter, Music, my-mod]
-holds_for: OCC 01af5ad1
+holds_for: OCC e3eba797
 status: working
 unproven: [a DLL outside OCC's tests reading the file, a mod other than Tiberian Factions using it]
 ---
@@ -122,5 +122,5 @@ mod](check-your-mod.md) says it without a start. A page that
 lacks something has no Settings button.
 
 ## How it was verified
-Read from OCC's code and its example at 01af5ad1, whose tests read the example's own files. OCC's test notes have a page
+Read from OCC's code and its example at e3eba797, whose tests read the example's own files. OCC's test notes have a page
 of Tiberian Factions' used, and the example's main menu. The example's settings page hasn't been run for this page.

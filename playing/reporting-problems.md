@@ -2,7 +2,7 @@
 title: When something goes wrong
 description: What to try first, what to send when OCC crashes or misbehaves, where its two logs are, why to copy them before the next start, and what personal details a log can hold.
 tags: [OCC, players, crash, log, occ_client.log, occ_handoff.log, report, bug, privacy, troubleshooting]
-holds_for: OCC 7aa9f927
+holds_for: OCC e3eba797
 status: working
 unproven: [a crash report from a player]
 ---
@@ -73,3 +73,5 @@ are asked for it.
 ## How it was verified
 The logs' places and what they leave out were read from OCC's code at 7aa9f927, whose tests cover the names. No crash
 report from a player has been seen.
+
+Checked against OCC's changes up to e3eba797.

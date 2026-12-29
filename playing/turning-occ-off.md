@@ -2,7 +2,7 @@
 title: Turning OCC off
 description: How to go back to EA's client from inside OCC or without it, what happens to your mods, saves and settings, and how to remove OCC.
 tags: [OCC, players, turn off, uninstall, Options, Mods, Shift, EA's client, saves]
-holds_for: OCC ff126229
+holds_for: OCC e3eba797
 status: working
 unproven: [removing OCC while it is still ticked]
 ---
@@ -51,3 +51,5 @@ Turn OCC off first, then unsubscribe on its Workshop page. To remove what it kep
 ## How it was verified
 Read from OCC's code at ff126229, whose tests cover the list it writes. OCC's test notes have it turned off many times,
 each reaching EA's client. Unsubscribing with OCC still ticked hasn't been tried.
+
+Checked against OCC's changes up to e3eba797.

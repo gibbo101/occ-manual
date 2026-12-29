@@ -2,7 +2,7 @@
 title: Your factions, text and art in data
 description: A small example mod for OCC in four data files, then what each can hold - a faction's crest, name, match scene, radar pictures and announcer lines in Factions_Mod.xml, a look the player picks through OCC_Get_Faction_Data, text in any .csv, and more tileset files, Tiberian Dawn's among them, in Tilesets_Mod.xml.
 tags: [OCC, mod authors, example mod, Factions_Mod.xml, FACTIONS.XML, crest, EVA, SFXMap, ScoreBarSet, score screen, RadarOnSheet, RadarStaticSheet, radar, ANIM_RADARON, mission timer, OCC_Get_Faction_Data, ModText.csv, Tilesets_Mod.xml]
-holds_for: OCC 231df76b
+holds_for: OCC e3eba797
 status: working
 unproven: [a DLL's own answer for ScoreBarSet or the radar's sheets, a mod's own TEXTURELIBRARY.GTL entry, a faction's radar film as the radar comes up, the example in EA's client, the example's quit line by ear (the log only), listed effects and overlays on screen, a mod's own timer art in a match]
 ---
@@ -162,7 +162,13 @@ is `<Entry><Key>DialogBox</Key><Value>MyMod/MyBox</Value></Entry>`, for `Data/AR
 ### In a campaign mission
 A mission has one faction's look from its first screen to its last: the scene, crest, pause menu, briefing, score screen
 and announcer. That is the one your DLL names, below, or else `Faction6`, England, for a mission played as an Allied
-country and `Faction5`, Russia, for the USSR or Ukraine. The country's name isn't shown.
+country and `Faction5`, Russia, for the USSR or Ukraine. The country's name isn't shown. Its loading screen is always
+`Faction5`'s.
+
+**[A mission of the player's own](../playing/own-missions.md)** looks like the country its map names in `Player`: that
+country's own entry for Spain, Greece, USSR, England, Ukraine and France, and England's for Germany. A name that starts
+with `Good` has Greece's look. One that starts with `Bad`, and any other, has the USSR's. A `Faction` from your DLL
+comes before that here too.
 
 ### The mission timer in your scene
 If your match scene moves or restyles the mission timer, keep two names
@@ -275,8 +281,8 @@ OCC asks for one field at a time, as each match loads:
 | `ScoreBarSet` | All eight countries, as a skirmish ends | As in the file |
 
 A setting on a [settings page](settings-page.md) can name the match scene without any code, and comes before the DLL.
-Your answer comes before every file's. Return 0 for a field you leave to the files, and for any you don't know, as
-OCC may ask for more later.
+Your answer comes before every file's, but for a campaign's own [`TeamColours`](campaign-mod.md#look). Return 0 for a
+field you leave to the files, and for any you don't know, as OCC may ask for more later.
 
 ## Text: any `.csv` under `Data`
 OCC reads the same files as EA's client, merged by text ID across every mod, in the [player's
@@ -304,6 +310,7 @@ game's Tiberian Dawn ones, or both:
   few and list the rest. That is why the example needs `TD`: Red Alert has an `MCV` too.
 - **Everything** is drawn from it: the ground, smudges, overlays, objects and effects.
 - **At most 64 files** are read, over all the mods.
+- **Art of 256 pixels or more** needs [its name in the same file](drawing.md#how-big).
 
 ## Several mods at once
 OCC takes each field, line, text and tile from the first mod that gives it, from the lowest `load_order` in `ccmod.json`
@@ -326,7 +333,7 @@ OCC skips what it can't use and falls back to the next source. `occ_client.log`,
 A tileset file that isn't there, or won't read, has a line with its name.
 
 ## How it was verified
-Checked against OCC's code at 231df76b, whose tests cover the entries by country, which mod's value wins, the DLL's
+Checked against OCC's code at e3eba797, whose tests cover the entries by country, which mod's value wins, the DLL's
 answers, the path rules and the rows of text. OCC's test notes have the example above built from this page's own blocks
 and run with the stock DLL, both ways it describes: the vehicle, crest and name showed, and the log named the quit line.
 The radar's example and a `RadarStaticSheet` were run the same way. Those runs were on earlier builds. Tiberian
