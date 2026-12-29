@@ -2,7 +2,7 @@
 title: What OCC adds for mods
 description: Every way OCC gives a mod to add something, with its page and whether there is an example to copy; and what a mod had to patch in EA's client before.
 tags: [OCC, mod authors, index, extensions, examples, campaigns, settings page, factions, tilesets, patches]
-holds_for: OCC a0da2e33
+holds_for: OCC 19c916e7
 status: working
 unproven: []
 ---
@@ -23,6 +23,7 @@ that is different.
 |---|---|---|
 | Campaigns of your own on Mission Select | [Add a campaign](campaign-mod.md) | Whole mod, in OCC's source |
 | A page of settings for the player | [A settings page](settings-page.md) | Whole mod, in OCC's source |
+| A DLL that is told the player's settings, or holds OCC's data files itself | [Data and settings from your DLL](data-from-your-dll.md) | Code on the page |
 | A list of your mod's add-ons, with a notice in the menu | [A list of your mod's add-ons](add-ons.md) | In the settings page's mod; code on the page |
 | A faction's crest, name, sidebar, radar and announcer | [Your factions, text and art in data](faction-data.md) | Whole mod, on the page |
 | Factions beside the eight countries | [Factions of your own](own-factions.md) | Whole mod, on the page |
@@ -56,4 +57,4 @@ mod](check-your-mod.md). If something is missing or unclear, that is worth [repo
 as much as a fault.
 
 ## How it was verified
-The list was gathered from OCC's code and design notes at a0da2e33.
+The list was gathered from OCC's code and design notes at 19c916e7.

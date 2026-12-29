@@ -1,8 +1,8 @@
 ---
 title: A settings page
-description: Let players change your mod's settings on a page of its own - Pages_Mod.xml, the scene and its widget names, the .ini file your DLL reads, and the settings OCC carries out itself.
-tags: [OCC, mod authors, settings, Pages_Mod.xml, ModPages, SettingsPage, ini, SidebarScene, PowerMeter, Music, my-mod]
-holds_for: OCC a0da2e33
+description: Let players change your mod's settings on a page of its own - Pages_Mod.xml, the scene and its widget names, how your DLL is told the choices or reads them, and the settings OCC carries out itself.
+tags: [OCC, mod authors, settings, OCC_Set_Setting, Pages_Mod.xml, ModPages, SettingsPage, ini, SidebarScene, PowerMeter, Music, my-mod]
+holds_for: OCC 19c916e7
 status: working
 unproven: [a DLL outside OCC's tests reading the file, a mod other than Tiberian Factions using it]
 ---
@@ -16,7 +16,7 @@ unproven: [a DLL outside OCC's tests reading the file, a mod other than Tiberian
 Your mod has rules or looks that players should be able to change, without editing a file.
 
 You list the settings in one file and bring the page as a scene. OCC runs the page and writes the choices to an `.ini`
-file. Your DLL reads that file.
+file. Your DLL is told them, or reads that file.
 
 ## Start from the example
 [OCC's source](building-occ.md#get-the-source) has a whole mod: `docs/examples/my-mod`. Copy it to
@@ -85,7 +85,13 @@ Lay it out as you like, with these names on what OCC fills. Numbers count from 0
 
 The full list, with those for `OneByOne`, is on [Pages_Mod.xml](../contract/pages-xml.md#the-widgets).
 
-## The file your DLL reads
+## How your DLL gets the choices
+**OCC can tell it:** export [`OCC_Set_Setting`](data-from-your-dll.md#be-told-the-players-settings), and each setting
+comes before every match, those on their default too. Your DLL then reads no file in OCC.
+
+**Or it reads the file,** as a DLL without that call does, and any DLL in EA's client.
+
+### The file your DLL reads
 ```ini
 [Harvester]
 Flee=0
@@ -122,5 +128,6 @@ mod](check-your-mod.md) says it without a start. A page that
 lacks something has no Settings button.
 
 ## How it was verified
-Read from OCC's code and its example at a0da2e33, whose tests read the example's own files. OCC's test notes have a page
-of Tiberian Factions' used, and the example's main menu. The example's settings page hasn't been run for this page.
+Read from OCC's code and its example at 19c916e7, whose tests read the example's own files. OCC's test notes have a page
+of Tiberian Factions' used, and the example's main menu. The example's settings page hasn't been run for this page. A
+DLL was told its settings [in another run](data-from-your-dll.md#how-it-was-verified).

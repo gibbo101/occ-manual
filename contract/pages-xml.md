@@ -2,7 +2,7 @@
 title: "Pages_Mod.xml"
 description: "Every element and attribute of Pages_Mod.xml, for a settings page, a list of add-ons, and the lobby's factions, colours and tabs of maps, every widget of the page's scene, and the rules of the file the choices are kept in."
 tags: [OCC, contract, Pages_Mod.xml, SettingsPage, OneByOne, MenuButton, widgets, ini, AddOns, AddOn, Lobby, Factions, Colours, MapTabs, MapTab, MapGroup]
-holds_for: OCC a0da2e33
+holds_for: OCC 19c916e7
 status: working
 unproven: []
 ---
@@ -197,6 +197,6 @@ Factions and colours are one list too: [how they are joined](../for-mod-authors/
 - `mod settings:` names what each match took.
 
 ## How it was verified
-Read from OCC's code at a0da2e33, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
+Read from OCC's code at 19c916e7, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
 lobby's lists and the tabs of maps. OCC's test notes have each used or seen with small mods. The Help button opened a
 small mod's add-ons from the game's own main menu.

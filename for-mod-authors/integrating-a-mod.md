@@ -2,7 +2,7 @@
 title: "Integrating a mod"
 description: "The short path to OCC for each kind of mod - data only, a game DLL made for EA's client, a DLL that uses OCC's own calls, and a mod that patches EA's client - with what to change, how to test it, and how one mod serves both clients."
 tags: [OCC, mod authors, integrate, stable, rely, data mod, RedAlert.dll, extensions, ClientG patch, both clients, test]
-holds_for: OCC e3eba797
+holds_for: OCC 19c916e7
 status: working
 unproven: [most published mods, a crash report in Event Viewer]
 ---
@@ -69,6 +69,9 @@ Your DLL can export a few more functions, and OCC calls them. Start with the thi
 2. Export the calls you want, such as `OCC_Get_Pointer`.
 3. For the deploy and camera keys and superweapon clicks, list them in `OCC_Get_Requests` and answer each in EA's own
    function, before its `switch`.
+
+**What OCC's data files do, your DLL can do too,** by giving their text: [Data and settings from your
+DLL](data-from-your-dll.md). The two ways are equal, and a mod without a DLL uses the files.
 
 Every signature, size and rule is in [The calls OCC adds](../contract/occ-exports.md). A whole mod that builds with one
 line: [An example mod with a DLL](example-dll-mod.md).

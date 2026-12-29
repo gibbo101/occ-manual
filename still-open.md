@@ -2,7 +2,7 @@
 title: Still open
 description: What this manual hasn't checked, what would settle each, and the example mods that are missing.
 tags: [OCC, manual, unchecked, examples, contributing]
-holds_for: OCC a0da2e33
+holds_for: OCC 19c916e7
 status: working
 unproven: []
 ---
@@ -28,6 +28,7 @@ most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also whe
 | The example settings page | One run | [A settings page](for-mod-authors/settings-page.md) |
 | A match started from a mod's own faction list, or from its tab of maps | One match each | [Factions and colours](for-mod-authors/lobby-lists.md), [skirmish maps](for-mod-authors/skirmish-maps.md) |
 | A mod's own faction with another number than 8, with its own scene, crest or voice, or played by an AI | A match with a DLL that has one | [Factions of your own](for-mod-authors/own-factions.md) |
+| A settings page on the screen from a DLL's text, and another data file than `Pages_Mod.xml` from one | A start with a DLL that gives them | [Data and settings from your DLL](for-mod-authors/data-from-your-dll.md) |
 | A mark that moves with a unit, one in a team colour, and the code on these pages as it stands | A match with a DLL that has them | [Aiming and placing](for-mod-authors/aiming-and-placing.md), [the calls OCC adds](contract/occ-exports.md) |
 | An add-on's Get button, and a real DLL that makes an add-on | A click with a Workshop item; a DLL with real work | [Add-ons](for-mod-authors/add-ons.md) |
 | A save loaded on a fresh copy of the DLL, in a match played by hand | Save, load and play on, from each place | [Saving and loading](playing/saves.md), [how OCC drives your DLL](contract/how-occ-calls-your-dll.md) |
@@ -49,8 +50,8 @@ If you make one of these, others would like to copy it.
 
 OCC's source has three example mods: a campaign, a settings page, which also has an add-on and the lobby's lists, and [a
 DLL](for-mod-authors/example-dll-mod.md) with a pointer and a ring. The pages on [a faction's
-look](for-mod-authors/faction-data.md) and on [factions of your own](for-mod-authors/own-factions.md) have two more in
-their text. None exists yet for:
+look](for-mod-authors/faction-data.md), [factions of your own](for-mod-authors/own-factions.md) and [data from your
+DLL](for-mod-authors/data-from-your-dll.md) have three more in their text. None exists yet for:
 - a DLL with OCC's other calls: buttons, key commands, a one-click superweapon, its own deploy, each AI's difficulty;
 - a match scene of a faction's own with a radar sheet;
 - a campaign with several missions, a choice on the campaign map, or a picker page;

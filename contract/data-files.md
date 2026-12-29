@@ -2,7 +2,7 @@
 title: "Data files"
 description: "Every data file that OCC reads from a mod, whose format it has, and an exact reference for the two short ones that only OCC reads, and GameConstants_Mod.xml."
 tags: [OCC, contract, XML, Tilesets_Mod.xml, MapFades_Mod.xml, WeaponPointers_Mod.xml, GameConstants_Mod.xml, GameObjectFiles.xml, SFXEventFiles.xml, data files]
-holds_for: OCC e3eba797
+holds_for: OCC 19c916e7
 status: working
 unproven: []
 ---
@@ -19,7 +19,8 @@ OCC reads a file as it starts, leaves out what it can't use, and says so in `occ
 mod](../for-mod-authors/check-your-mod.md) lists the same without a start.
 
 ## The files only OCC reads
-All go in `Data/XML`. EA's client passes over them.
+All go in `Data/XML`. EA's client passes over them. A game DLL can [give the text of any of
+them](../for-mod-authors/data-from-your-dll.md) in place of its mod's file.
 
 | File | What it is for |
 |---|---|
@@ -202,4 +203,5 @@ no others:
 | `RadarMapResolution` | Pixels each way of the radar's picture of the ground, 1024 in the game. Over 2048 it is halved until it isn't |
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the limits, the merging, the lists of files and broken files.
+Read from OCC's code at e3eba797, whose tests cover the limits, the merging, the lists of files and broken files. What a
+DLL can give was read at 19c916e7.

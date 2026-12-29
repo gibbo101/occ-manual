@@ -2,7 +2,7 @@
 title: How OCC drives your DLL
 description: The calls OCC makes to a Red Alert game DLL, in order - loading, setting up, starting a match, each tick and its round of states, loading a save on a fresh copy - with the exports it needs and the optional ones.
 tags: [OCC, game DLL, CNC_Init, CNC_Advance_Instance, CNC_Get_Game_State, InstanceServerG, state round, exports, tick, save, globals, fresh copy, memory]
-holds_for: OCC a0da2e33
+holds_for: OCC 19c916e7
 status: working
 unproven: [a save loaded on a fresh copy in a match played by hand]
 ---
@@ -21,7 +21,8 @@ that offer them. But everything happens in **one program**: your DLL, the drawin
 
 ## Loading
 **OCC loads your DLL as it starts, before the menu,** so `DllMain` and what your globals do as they are made run there.
-It then asks for [factions of your own](occ-exports.md#occ_get_factions), if you offer the call.
+It then asks for [factions of your own](occ-exports.md#occ_get_factions) and [the text of OCC's data
+files](occ-exports.md#occ_get_data), if you offer those calls.
 The first match usually plays on that copy. Close OCC before you put a new build of the DLL in its place.
 
 **Each later match, each restart and each load of a save runs on a fresh copy of your DLL.** The old copy is unloaded
@@ -70,11 +71,12 @@ development build.
    ends the start.
 2. `CNC_Add_Mod_Path` for each mod's `CCDATA`, [the winning mod's first](../for-mod-authors/how-mods-load.md), then the
    game's `COMMUNITY` folder.
-3. `CNC_Init`, with a command line of `-CD` and the folder of the game's data that the map belongs to, such as
+3. OCC's own [`OCC_Set_Setting`](occ-exports.md#occ_set_setting), if you offer it, once for each setting.
+4. `CNC_Init`, with a command line of `-CD` and the folder of the game's data that the map belongs to, such as
    `…\RED_ALERT\Aftermath`.
-4. `CNC_Config`. For a skirmish every one of its multipliers for difficulty, the `Bias` fields, is at 1. For a mission
+5. `CNC_Config`. For a skirmish every one of its multipliers for difficulty, the `Bias` fields, is at 1. For a mission
    they are EA's, [for the player's own house](../for-mod-authors/ai-difficulty.md#what-ai-difficulty-does-by-itself).
-5. The match itself:
+6. The match itself:
    - **A skirmish:** OCC's own `OCC_Get_Factions`, if one of your factions plays. `CNC_Set_Multiplayer_Data`, then
      `CNC_Start_Instance_Variation` with `GAME_GLYPHX_MULTIPLAYER`, or `CNC_Start_Custom_Instance` for an `.mpr`. Then
      OCC's own `OCC_Set_AI_Levels`, if you offer it.
@@ -85,14 +87,14 @@ development build.
    - **[A mission of the player's own](../playing/own-missions.md):** `CNC_Start_Custom_Instance` alone, with 10 for the
      build level and false for multiplayer. Its data folder is `…\RED_ALERT\CUSTOMMAPS`, in `CNC_Init` too. Your DLL
      reads the player's house from the map.
-6. `CNC_Set_Difficulty`, then `CNC_Get_Start_Game_Info` for each player.
-7. The static map, and one round of states, below.
-8. `CNC_Handle_Game_Request` with loading done (`INPUT_GAME_LOADING_DONE`).
-9. In the first frame, the held keys: `CNC_Handle_Input` with the special keys if Ctrl, Alt or Shift is down, then
+7. `CNC_Set_Difficulty`, then `CNC_Get_Start_Game_Info` for each player.
+8. The static map, and one round of states, below.
+9. `CNC_Handle_Game_Request` with loading done (`INPUT_GAME_LOADING_DONE`).
+10. In the first frame, the held keys: `CNC_Handle_Input` with the special keys if Ctrl, Alt or Shift is down, then
    `CNC_Handle_Unit_Request` with queued movement on or off, once whichever it is. After that each comes as it changes.
    **Your first tick may come before them.**
 
-**After a restart** step 8 comes before step 7, and the round before the static map. Rely on neither order.
+**After a restart** step 9 comes before step 8, and the round before the static map. Rely on neither order.
 
 ## Each tick
 `CNC_Advance_Instance`, then **one round of states, once**:
@@ -141,7 +143,7 @@ selected it is `INPUT_REQUEST_COMMAND_AT_POSITION` on it.
 ## Loading a save
 A save is loaded on a fresh copy of your DLL, **on which no match was ever started**. That copy plays on. It is told, in
 this order:
-1. `OCC_Contract`, `CNC_Version`, `CNC_Add_Mod_Path`, `CNC_Init` and `CNC_Config`, as at a start.
+1. `OCC_Contract`, `CNC_Version`, `CNC_Add_Mod_Path`, `OCC_Set_Setting`, `CNC_Init` and `CNC_Config`, as at a start.
 2. `CNC_Save_Load(false, …)`, with the save's file.
 3. `OCC_Set_AI_Levels`, in a skirmish, if you offer it, with 0 for each AI [whose difficulty OCC doesn't
    know](occ-exports.md#occ_set_ai_levels).
@@ -157,9 +159,10 @@ saves; after a load only `-CD` in `CNC_Init` names it.
 - **Keep nothing in a global or a static that a save doesn't hold.** After a load it has its first value again. Write it
   into the save with the rest, or work it out anew once the save is read.
 - **Beware of lists of your own that point at units or buildings.** The save can't restore what it doesn't know of.
-- **Read your settings file in `CNC_Init`.** It comes before both a start and a load. Read where a match starts, the
-  settings are missing after a load. One that is a rule of the match belongs in the save too, or a saved match plays on
-  with whatever the file says today.
+- **Read your settings file in `CNC_Init`,** or have OCC [tell you the
+  settings](../for-mod-authors/data-from-your-dll.md#be-told-the-players-settings) just before it. That comes before
+  both a start and a load. Read where a match starts, the settings are missing after a load. One that is a rule of the
+  match belongs in the save too, or a saved match plays on with whatever the file says today.
 - **Don't save an address inside your DLL**, such as a function's or a table's. The next copy may lie elsewhere. EA's
   own code turns its pointers into numbers as it saves.
 - **Do once-only work where a match starts,** such as handing out units or a greeting. A load doesn't pass there, and
@@ -205,5 +208,5 @@ megabytes can still run out.
 - What matches take in all is on [How OCC compares with EA's client](../getting-started/beside-eas-client.md#memory).
 
 ## How it was verified
-Read from OCC's code at a0da2e33 (`src/host`), whose tests check the order of a start, a load and a round, which late
+Read from OCC's code at 19c916e7 (`src/host`), whose tests check the order of a start, a load and a round, which late
 ticks are played and dropped, and what goes when room is low. The advice for your code follows from that order.

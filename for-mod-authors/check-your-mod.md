@@ -2,7 +2,7 @@
 title: "Check your mod"
 description: "Have OCC read your mod without starting the game and list what is wrong - misspelt names with their line, pictures, scenes, sounds and texts that aren't there, and what your DLL lacks."
 tags: [OCC, mod authors, agents, --check, occ_check.log, validate, misspelt, missing texture, exit code]
-holds_for: OCC a0da2e33
+holds_for: OCC 19c916e7
 status: working
 unproven: ["`--with` in a run"]
 ---
@@ -63,7 +63,8 @@ occ_client.exe --check "C:\MyMods\My-Mod" "D:\Games\CnCRemastered" --with "C:\My
 - **A settings page's scene,** against [the widgets the page needs](../contract/pages-xml.md#the-widgets).
 - **The DLL,** read as a file: whether it is 32-bit, which of [OCC's calls](../contract/occ-exports.md) it has, any
   under an old name, and which of EA's it lacks. With [`OCC_Get_Factions`](own-factions.md) among them, any name that
-  could be one of its factions' passes, as only running the DLL would tell.
+  could be one of its factions' passes, as only running the DLL would tell. What it gives with
+  [`OCC_Get_Data`](data-from-your-dll.md) isn't checked either, and a note says so.
 
 A field of EA's own in `Campaigns_Mod.xml` that OCC doesn't use is a note and no problem, as EA's client may use it.
 
@@ -71,7 +72,7 @@ A field of EA's own in `Campaigns_Mod.xml` that OCC doesn't use is a note and no
 right.
 
 ## How it was verified
-Read from OCC's code at a0da2e33, whose tests run it on whole and broken mods. For this page it was run on the example
+Read from OCC's code at 19c916e7, whose tests run it on whole and broken mods. For this page it was run on the example
 mod with a DLL, which had no problems, on a file with a misspelt name, which it gave with its line and the right name,
 and on a folder that isn't there. The three ended with 0, 1 and 2. It was also run on this manual's own examples of data
 files. The lines above are the example in OCC's notes.

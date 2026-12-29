@@ -2,7 +2,7 @@
 title: "Why use OCC?"
 description: "What OCC does better than EA's client, for players and for mod authors, and what it doesn't do yet."
 tags: [OCC, EA's client, players, mod authors, comparison, features]
-holds_for: OCC a0da2e33
+holds_for: OCC 19c916e7
 status: working
 unproven: [final figures for loading times and memory]
 ---
@@ -47,7 +47,7 @@ Much of what used to need such a patch is built in, set in a data file or by you
 | You want | Set in |
 |---|---|
 | [Campaigns of your own](../for-mod-authors/campaign-mod.md) on Mission Select, with their own look | Data files |
-| [A settings page](../for-mod-authors/settings-page.md) for your mod | Data files |
+| [A settings page](../for-mod-authors/settings-page.md) for your mod, whose choices [your DLL is told](../for-mod-authors/data-from-your-dll.md) | Data files |
 | [A list of its add-ons](../for-mod-authors/add-ons.md), with a notice in the menu | Data files, and the DLL for one it makes |
 | [A faction's crest, name, sidebar and announcer](../for-mod-authors/faction-data.md) | Data files, or the DLL |
 | [Factions of your own](../for-mod-authors/own-factions.md) beside the eight countries | The DLL |
@@ -59,7 +59,8 @@ Much of what used to need such a patch is built in, set in a data file or by you
 | [Superweapons that fire on one click](../for-mod-authors/keys-and-superweapons.md), and your own deploy key | The DLL |
 | [Each AI's own difficulty](../for-mod-authors/ai-difficulty.md) from the lobby | The DLL |
 
-The whole list, with what is still missing, is in [Instead of a patch](../for-mod-authors/instead-of-a-patch.md). Until
+A DLL can also [give what the data files hold](../for-mod-authors/data-from-your-dll.md) itself. The whole list, with
+what is still missing, is in [Instead of a patch](../for-mod-authors/instead-of-a-patch.md). Until
 OCC's public release the DLL's calls [may still change](../contract/rules.md). OCC can also [check a
 mod](../for-mod-authors/check-your-mod.md) for mistakes without starting the game.
 
@@ -72,5 +73,5 @@ For any of these you can [play in EA's client](installing.md#play-once-in-eas-cl
 of is in [What isn't in OCC yet](../playing/what-doesnt-work.md).
 
 ## How it was verified
-Gathered from the pages linked here, OCC's code at a0da2e33 and its own list of differences from EA's client. Each
+Gathered from the pages linked here, OCC's code at 19c916e7 and its own list of differences from EA's client. Each
 linked page says how it was checked.

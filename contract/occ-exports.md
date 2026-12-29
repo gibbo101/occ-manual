@@ -1,8 +1,8 @@
 ---
 title: "The calls OCC adds"
-description: "Exact reference for the thirteen functions a game DLL can export for OCC and the three requests it can take - the header to copy, signatures, struct layouts, when each is called, allowed values, and what OCC does with a wrong or missing answer."
-tags: [OCC, contract, occ_mod.h, OCC_Contract, OCC_Get_Requests, OCC_Get_Pointer, OCC_Get_Marks, OCC_Get_Cell_Action, OCC_Get_Map_Tools, OCC_Get_Factions, OCC_Get_Faction_Data, OCC_Set_AI_Levels, OCC_Get_Key_Commands, OCC_Handle_Command, OCC_Get_Add_On, OCC_Handle_Add_On_Request, CNC_Get_Extensions, exports]
-holds_for: OCC a0da2e33
+description: "Exact reference for the fifteen functions a game DLL can export for OCC and the three requests it can take - the header to copy, signatures, struct layouts, when each is called, allowed values, and what OCC does with a wrong or missing answer."
+tags: [OCC, contract, occ_mod.h, OCC_Contract, OCC_Get_Requests, OCC_Get_Pointer, OCC_Get_Marks, OCC_Get_Cell_Action, OCC_Get_Map_Tools, OCC_Get_Factions, OCC_Get_Faction_Data, OCC_Get_Data, OCC_Set_Setting, OCC_Set_AI_Levels, OCC_Get_Key_Commands, OCC_Handle_Command, OCC_Get_Add_On, OCC_Handle_Add_On_Request, CNC_Get_Extensions, exports]
+holds_for: OCC 19c916e7
 status: built, only partly played
 unproven: ["OCC_Get_Factions with another house than 8 in a match", "a mark that moves with an object or has a team colour", "OCC_Get_Cell_Action answering an order on a large map", "a DLL that lists more than one map tool"]
 ---
@@ -39,9 +39,11 @@ OCC_API uint32_t OCC_CALL OCC_Contract(uint32_t client_version)
 ```cpp
 OCC_API uint32_t OCC_CALL OCC_Get_Requests(void);
 OCC_API void     OCC_CALL OCC_Set_AI_Levels(const OccAiLevels* levels);
+OCC_API void     OCC_CALL OCC_Set_Setting(const char* section, const char* key, const char* value);
 OCC_API void     OCC_CALL OCC_Get_Map_Tools(uint64_t player_id, OccMapTools* tools);
 OCC_API void     OCC_CALL OCC_Get_Factions(OccFactions* factions);
 OCC_API int32_t  OCC_CALL OCC_Get_Faction_Data(int32_t house, const char* field, char* answer, int32_t room);
+OCC_API int32_t  OCC_CALL OCC_Get_Data(const char* name, int32_t from, char* answer, int32_t room);
 OCC_API int32_t  OCC_CALL OCC_Get_Pointer(const OccHeld* held, int32_t cell_x, int32_t cell_y,
                                           const char* client_pointer, char* answer, int32_t room);
 OCC_API int32_t  OCC_CALL OCC_Get_Cell_Action(uint64_t player_id, int32_t cell_x, int32_t cell_y);
@@ -59,7 +61,8 @@ You can also write the declarations by hand: [Without the header](#without-the-h
 - **0 or an empty text means "nothing from me".** OCC then does what it does for a DLL without the call.
 - **You write your answers into room that OCC gives you,** and never return a pointer. `occ_put_text(to, room, text)`
   in the header copies a text safely.
-- **Texts are UTF-8 and end with a 0** inside their field. One without is cut there, and the log says which.
+- **Texts are UTF-8 and end with a 0** inside their field. One without is cut there, and the log says which. Only
+  [`OCC_Get_Data`](#occ_get_data)'s goes by its length.
 - **A struct starts with `size`,** the bytes OCC gave it. OCC has set the rest of one you fill to 0. Fill no more
   entries of a list than `OCC_ROOM(list)`, and leave the `spare` fields 0.
 - **What OCC passes in lasts only for the call.** Copy what you keep.
@@ -74,9 +77,11 @@ You can also write the declarations by hand: [Without the header](#without-the-h
 |---|---|---|
 | `OCC_Contract` | Once for each loaded copy of your DLL, before everything of EA's | No |
 | `OCC_Get_Requests`, `OCC_Get_Map_Tools` | After each start, restart and load | No |
+| `OCC_Set_Setting` | At each start, restart and load, before `CNC_Init`. Once for each setting on your mod's page | It sets the match up |
 | `OCC_Set_AI_Levels` | As a skirmish starts or restarts, and right after a save of one is loaded | It sets the match up |
 | `OCC_Get_Factions` | Once as OCC starts, and again at each start, restart and load of a match with one of your own factions in it | No |
 | `OCC_Get_Faction_Data` | As a match loads, and as a skirmish ends. As OCC starts, the three fields the lobby shows. A field can be asked for more than once | No |
+| `OCC_Get_Data` | Once as OCC starts, for each of six files. Again for the next part of a long text | No |
 | `OCC_Get_Pointer` | Each frame with the pointer over the playable map, or over the radar with something selected, aimed or in a mode. Not while a building is being placed, the view scrolls at the edge or by dragging, the pointer is on a list or the message bar, or the match is held or over | No |
 | `OCC_Get_Cell_Action` | The same, where the playable area has more than 16,384 cells and something is selected, over ground or an object the shroud hides | No |
 | `OCC_Get_Marks` | After each tick, and in between when what the player holds changes | No |
@@ -91,8 +96,9 @@ at moments, and in numbers, that differ from one PC to the next. Always give the
 **At the main menu the calls come in a copy of your DLL that never plays.** It has had `CNC_Add_Mod_Path` for each mod,
 and neither `CNC_Init` nor anything else.
 
-**As OCC starts,** `OCC_Get_Factions` and the lobby's fields come right after `OCC_Contract`, before even
-`CNC_Add_Mod_Path`. So answer them from your code, and not from a file of your mod's.
+**As OCC starts,** `OCC_Get_Factions`, `OCC_Get_Data` and the lobby's fields come right after `OCC_Contract`, before
+even `CNC_Add_Mod_Path`, and no setting has been told yet. So answer them from your code, and not from a file of your
+mod's.
 
 ## Three frames
 | Where | Counts from | To a cell in your DLL |
@@ -202,6 +208,19 @@ one is on. A mode stays on after a click. It ends:
 
 **Give the same tools all through a match,** as OCC picks their art and the sidebar at its start.
 
+## OCC_Set_Setting
+One call for each setting on the [settings page](../for-mod-authors/settings-page.md) of your DLL's mod. How to use it:
+[Data and settings from your DLL](../for-mod-authors/data-from-your-dll.md#be-told-the-players-settings).
+
+| | |
+|---|---|
+| `section`, `key` | The setting's `Section` and `Key` in `Pages_Mod.xml`. Of two settings with one pair, in any case of letters, only the first on the page is told |
+| `value` | The `Value` of the choice as it is then. A setting on its default comes too, and one that can't be used now comes with its default |
+
+- **After `CNC_Add_Mod_Path` and before `CNC_Init`,** on every copy of your DLL that plays, for a skirmish and a mission
+  alike.
+- **Your DLL's mod is the one whose `Data` folder it is in.** A DLL from anywhere else is told nothing.
+
 ## OCC_Set_AI_Levels
 `levels->count` entries, one per AI, each with a `player_id` and a `level`: 1 Easy, 2 Normal, 3 Hard, or 0 where OCC
 doesn't know. **These aren't EA's `DiffType` numbers**, where `DIFF_EASY` makes a house stronger: [turn them
@@ -252,6 +271,21 @@ The header has a name for each, such as `OCC_FACTION_SCENE`. Write the value to 
 Return 0 for any other field, as more may come. Your answer comes before every `Factions_Mod.xml`. Two things come
 before yours: a scene picked on a [settings page](../for-mod-authors/settings-page.md), and the team colours that a
 [campaign's look](../for-mod-authors/campaign-mod.md#look) gives. One it leaves out is still yours.
+
+## OCC_Get_Data
+The text of one of OCC's own data files, in place of the one in your DLL's mod. An example is on [Data and settings from
+your DLL](../for-mod-authors/data-from-your-dll.md).
+
+| | |
+|---|---|
+| `name` | `Pages_Mod.xml`, `Factions_Mod.xml`, `Campaigns_Mod.xml`, `Tilesets_Mod.xml`, `MapFades_Mod.xml` or `WeaponPointers_Mod.xml` |
+| `from` | The first byte wanted, 0 at first |
+| `answer`, `room` | Where to write the text from that byte on, as much as fits, with no 0 after it. The room is 16 KB today |
+| Returns | The whole text's length in bytes, the same each time, or 0 to leave it to the file. 1,048,576 at most |
+
+`occ_put_data(answer, room, text, from)` in the header does all of that for a text that ends with a 0. What isn't sound
+XML, or breaks a rule above, isn't taken: the log says why, and the file counts. Return 0 for any other name, as more
+may come.
 
 ## OCC_Get_Key_Commands
 Fill `commands->entries` and `commands->count`, with room for 256 today. What each command does for the player is on
@@ -382,6 +416,8 @@ their names.
 | `factions: the mod's own … is house … and looks like …` | A faction you listed that counts |
 | `factions: the game DLL's faction … is left out:` | One that can't be used, and [why](../for-mod-authors/own-factions.md#when-something-doesnt-show) |
 | `factions: the game DLL gives` | An answer of `OCC_Get_Faction_Data` |
+| `data: the game DLL's …` | A text from `OCC_Get_Data`: whether it is read, or [why not](../for-mod-authors/data-from-your-dll.md#when-something-doesnt-show) |
+| `settings: … told to the game DLL` | How many settings `OCC_Set_Setting` was told |
 | `mods: asked the game DLL to … its add-on` | A request was sent, and whether you could start on it. A look again isn't logged |
 
 ## What could affect these later
@@ -394,10 +430,10 @@ OCC is a 32-bit Red Alert client without multiplayer today. If that changes:
 None of the three is promised.
 
 ## How it was verified
-Read from OCC's code and header at a0da2e33. The header checks each struct's size as it is compiled, and OCC's tests
+Read from OCC's code and header at 19c916e7. The header checks each struct's size as it is compiled, and OCC's tests
 cover the calls, their limits, the marks, the key commands and the lines in the log. Before the calls had these names
 and forms, deploy, camera, the map tools, the pointer, the AIs' difficulties and the add-ons were each used in OCC. For
 this manual the declarations and the sizes and places in the table were compiled against the header. In the new form
 marks, the pointer, key commands and the AIs' difficulties have been played so far, also after a restart and a load, and
-so has a faction of a DLL's own as house 8. No mark that moves with an object or has a team colour has been seen in a
-match.
+so have a faction of a DLL's own as house 8, a `Pages_Mod.xml` from the DLL and its settings. No mark that moves with an
+object or has a team colour has been seen in a match.

@@ -85,6 +85,7 @@ What a mod may code against.
 - [A list of your mod's add-ons](for-mod-authors/add-ons.md)
 - [Your factions, text and art in data](for-mod-authors/faction-data.md)
 - [Factions of your own](for-mod-authors/own-factions.md)
+- [Data and settings from your DLL](for-mod-authors/data-from-your-dll.md)
 - [Keys and superweapon clicks](for-mod-authors/keys-and-superweapons.md)
 - [Key commands](for-mod-authors/key-commands.md)
 - [Mouse pointers](for-mod-authors/mouse-pointers.md)
