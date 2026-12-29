@@ -281,8 +281,8 @@ OCC asks for one field at a time, as each match loads:
 | `ScoreBarSet` | All eight countries, as a skirmish ends | As in the file |
 
 A setting on a [settings page](settings-page.md) can name the match scene without any code, and comes before the DLL.
-Your answer comes before every file's, but for a campaign's own [`TeamColours`](campaign-mod.md#look). Return 0 for a
-field you leave to the files, and for any you don't know, as OCC may ask for more later.
+Your answer comes before every file's, but for the colours a campaign's own [`TeamColours`](campaign-mod.md#look) give.
+Return 0 for a field you leave to the files, and for any you don't know, as OCC may ask for more later.
 
 ## Text: any `.csv` under `Data`
 OCC reads the same files as EA's client, merged by text ID across every mod, in the [player's

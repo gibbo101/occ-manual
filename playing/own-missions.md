@@ -4,7 +4,7 @@ description: "Where a single-player mission you made or subscribed to goes, what
 tags: [OCC, custom mission, SoloMission, .mpr, Mission Select, Custom Maps tab, Local_Custom_Maps, Workshop, briefing, SkipScore, map maker]
 holds_for: OCC e3eba797
 status: working
-unproven: ["a mission of one's own played from start to end"]
+unproven: []
 ---
 
 > [!NOTE]
@@ -81,5 +81,5 @@ tab. [What it changes](campaigns.md#starting-a-mission) is the same as in a camp
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the list, its folders and reasons, the briefing and the tab. At
-the same commit one was started with a mod's DLL, whose pointer showed in it. For this page none has been played to its
-end.
+the same commit one was played to its win, with its ending film and the score screen, and one was saved, then loaded
+from the main menu.

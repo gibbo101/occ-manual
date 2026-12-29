@@ -223,8 +223,8 @@ round](../for-mod-authors/ai-difficulty.md).
 
 The header has a name for each, such as `OCC_FACTION_SCENE`. Write the value to `answer`, of `room` bytes, and return 1.
 Return 0 for any other field, as more may come. Your answer comes before every `Factions_Mod.xml`. Two things come
-before yours: a scene picked on a [settings page](../for-mod-authors/settings-page.md), and the team colours of a
-[campaign's look](../for-mod-authors/campaign-mod.md#look).
+before yours: a scene picked on a [settings page](../for-mod-authors/settings-page.md), and the team colours that a
+[campaign's look](../for-mod-authors/campaign-mod.md#look) gives. One it leaves out is still yours.
 
 ## OCC_Get_Key_Commands
 Fill `commands->entries` and `commands->count`, with room for 256 today. What each command does for the player is on
