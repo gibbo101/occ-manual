@@ -3,8 +3,8 @@ title: "An example mod with a DLL"
 description: "A whole small mod for OCC whose DLL uses OCC's calls - its own pointer over the map and a ring round a defence being placed - built with one line, without building the game."
 tags: [OCC, mod authors, example mod, DLL, occ_mod.h, OCC_Contract, OCC_Get_Pointer, OCC_Get_Marks, MinGW, Visual Studio]
 holds_for: OCC e3eba797
-status: built, not yet played
-unproven: [the example in a match]
+status: working
+unproven: ["the example's own ring in a match"]
 ---
 
 > [!NOTE]
@@ -51,4 +51,6 @@ would take that file in place of its whole list.
 ## How it was verified
 Read from OCC's source at e3eba797. OCC's tests build the DLL, load it and check its answers, its ring, and that EA's
 calls reach the game's DLL. For this page it was built with the MinGW line above, and [the check](check-your-mod.md)
-found no problems in it. It hasn't been played.
+found no problems in it. At the same commit a DLL made from it was played: its pointer showed over the map, also in [a
+mission of the player's own](../playing/own-missions.md), and it drew a ring round the building about to be placed. The
+example's own ring, for a Pillbox, Turret or Flame Tower, hasn't been seen in a match.

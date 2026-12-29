@@ -80,5 +80,5 @@ tab. [What it changes](campaigns.md#starting-a-mission) is the same as in a camp
 - A save that EA's client made of such a mission doesn't load in OCC.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the list, its folders and reasons, the briefing and the tab. It
-hasn't been played for this page.
+Read from OCC's code at e3eba797, whose tests cover the list, its folders and reasons, the briefing and the tab. At
+the same commit one was started and played for a while with a mod's DLL, but not to its end.

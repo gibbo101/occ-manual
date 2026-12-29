@@ -137,4 +137,5 @@ Read from OCC's code at e3eba797, whose tests cover the list, the groups, who ge
 presses. The code above has been built with OCC's header. At the same commit a mod with key commands was played, started
 through Steam: its own stood at the top of the Bindings page, one was given another key there, and OCC asked before it
 took a key that was in use. Three commands reached the DLL, and the mod had W, A, S and D from the game's commands. With
-the mod off all of it was gone.
+the mod off all of it was gone. In another run a DLL's three commands, one of them in the Camera group, worked at a
+start, after a restart and after a quick load.

@@ -122,8 +122,8 @@ In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_get_poi
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the file. At the same commit a mod's file was read in OCC started
-through Steam, and in another run gave the atom bomb its pointer, over
-open map and over a building. [The check](check-your-mod.md) read the file above.
-Before the call had this name and form, OCC's test notes have Tiberian Factions' DLL naming pointers of its own in and
-out of a weapon's range, and over a vehicle to be picked up. The code above has been built with OCC's header, but not
-run in this form.
+through Steam, and in another run gave the atom bomb its pointer, over open map and over a building. A DLL made from
+OCC's example showed its own pointer over the map, also after a restart and a quick load. [The check](check-your-mod.md)
+read the file above. Before the call had this name and form, OCC's test notes have Tiberian Factions' DLL naming
+pointers of its own in and out of a weapon's range, and over a vehicle to be picked up. The code above has been built
+with OCC's header, but not run in this form.

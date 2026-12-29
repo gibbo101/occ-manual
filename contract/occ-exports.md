@@ -4,7 +4,7 @@ description: "Exact reference for the twelve functions a game DLL can export for
 tags: [OCC, contract, occ_mod.h, OCC_Contract, OCC_Get_Requests, OCC_Get_Pointer, OCC_Get_Marks, OCC_Get_Cell_Action, OCC_Get_Map_Tools, OCC_Get_Faction_Data, OCC_Set_AI_Levels, OCC_Get_Key_Commands, OCC_Handle_Command, OCC_Get_Add_On, OCC_Handle_Add_On_Request, CNC_Get_Extensions, exports]
 holds_for: OCC e3eba797
 status: built, only partly played
-unproven: ["marks in a match", "OCC_Get_Cell_Action answering an order on a large map", "a DLL that lists more than one map tool"]
+unproven: ["a mark that moves with an object or has a team colour", "OCC_Get_Cell_Action answering an order on a large map", "a DLL that lists more than one map tool"]
 ---
 
 > [!NOTE]
@@ -367,4 +367,5 @@ Read from OCC's code and header at e3eba797. The header checks each struct's siz
 cover the calls, their limits, the marks, the key commands and the lines in the log. Before the calls had these names
 and forms, deploy, camera, the map tools, the pointer, the AIs' difficulties and the add-ons were each used in OCC. For
 this manual the declarations and the sizes and places in the table were compiled against the header. In the new form
-key commands and the AIs' difficulties have been played so far. No mark has been seen in a match.
+marks, the pointer, key commands and the AIs' difficulties have been played so far, also after a restart and a load. No
+mark that moves with an object or has a team colour has been seen in a match.

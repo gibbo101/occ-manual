@@ -4,7 +4,7 @@ description: "Draw range rings and other marks on the map for one player alone, 
 tags: [OCC, mod authors, OCC_Get_Marks, OccHeld, marks, cursor report, range ring, placement, superweapon aim]
 holds_for: OCC e3eba797
 status: working
-unproven: [marks in a match]
+unproven: [the Pillbox's ring as on this page in a match, a mark that moves with an object, a mark in a team colour]
 ---
 
 > [!NOTE]
@@ -83,5 +83,6 @@ In OCC. A whole mod to copy that draws such a ring is on [An example mod with a 
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the marks, and what is held. The code above follows the example mod
-in OCC's source, whose DLL OCC's tests load and ask for its ring. The code has been built with OCC's header. No mark has
-been seen in a match.
+in OCC's source, whose DLL OCC's tests load and ask for its ring. The code has been built with OCC's header, but not run
+in this form. At the same commit a DLL made from the example drew a ring of dots round the building about to be placed:
+hidden under the shroud, gone with nothing held, and there again after a restart and a quick load.
