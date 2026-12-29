@@ -75,6 +75,7 @@ it was built from. After that:
   answers](../contract/occ-exports.md#in-the-log);
 - orders sent to the DLL and events it sent back;
 - how long starting took;
+- `first view:`, how many pictures a match's first view had to wait for, and how many it was shown without;
 - every five seconds of a match, the frame rate and the slowest frame. If that took over 50 ms, a line says what it went
   on: your DLL's ticks, sound, drawing, or art it had to wait for;
 - `the match didn't keep up`, when [ticks took too long](../contract/how-occ-calls-your-dll.md#what-it-costs) for the
@@ -105,7 +106,7 @@ fresh.
 | `OCC_LANGUAGE=DE-DE` | The [language](languages.md) to play in. `LANGUAGE=` on the command line comes before it |
 | `OCC_PLAYER_NAME=name` | The player's name; `Host` without it |
 | `OCC_CLASSIC=1` or `0` | Matches open in classic graphics, or in HD |
-| `OCC_ZOOM=n` | Start at the zoom step nearest this many screen pixels a cell |
+| `OCC_ZOOM=n` | Start at the zoom step nearest this many screen pixels a cell, never further out than [a small map](../playing/screens.md#the-maps-edges) allows |
 | **Without the menu** | |
 | `OCC_AI_HOUSE=n` | The computer's country, by the same numbers |
 | `OCC_UNITS=n` | Starting units beside the construction vehicle; none by default |

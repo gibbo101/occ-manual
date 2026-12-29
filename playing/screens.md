@@ -2,7 +2,7 @@
 title: Screens and windows
 description: How OCC fills any screen or window, ultrawide included; the three window modes; how the sidebar and map share the width; and how much map a zoom step shows.
 tags: [OCC, ultrawide, window, resolution, full screen, borderless, sidebar, zoom, CNCZoomFactors]
-holds_for: OCC e3eba797
+holds_for: OCC 4fc83142
 status: working
 unproven: [frame rate and the mouse on an ultrawide monitor, exclusive full screen]
 ---
@@ -45,7 +45,9 @@ A wider screen shows more cells at the sides, a taller one more above and below.
 ## The map's edges
 - The view stops at the last cells played on. Above the first row is a black strip as tall as the top bar, for the
   bar and messages.
-- A map smaller than the view sits in its middle, with black round it.
+- **On a small map you can't zoom out past it.** The zoom is held where a 16:9 view, sidebar included, just fits the
+  map's width or height, whichever comes first. Turns of the wheel that would show nothing are skipped.
+- On a wider or taller screen what lies past a small map is black.
 - A click on that black acts on the nearest cell of the map.
 
 ## How it was verified
@@ -53,4 +55,4 @@ Read from OCC's code at 7aa9f927. OCC's tests check the sidebar's width from 800
 where the view stops. OCC's test notes have matches at 1280x800, 1920x1080, 2560x1080, 3440x1440 and 5120x1440.
 Unproven: frame rate and the mouse on an ultrawide monitor, and exclusive full screen.
 
-Checked against OCC's changes up to e3eba797.
+Checked against OCC's changes up to e3eba797. The zoom on a small map was read at 4fc83142, and tests cover it.

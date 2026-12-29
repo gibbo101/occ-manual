@@ -2,7 +2,7 @@
 title: Messages and the match's end
 description: How OCC shows the messages the DLL sends, at the map's top left in the game's own words; what happens at victory, defeat and Quit; the score screens; and what is loaded afresh for the next match.
 tags: [OCC, messages, taunts, game over, victory, defeat, score screen, quit, ModText.csv, ScoreBarSet]
-holds_for: OCC d40584d7
+holds_for: OCC 4fc83142
 status: working
 unproven: [taunts and other players' defeats seen in a match, the result's announcer line heard on speakers, a mod's own score scene]
 ---
@@ -62,6 +62,10 @@ When the DLL's game over event names the player, or no player in a campaign:
 and a row for each player: resources gathered, units killed, buildings razed. Each bar is the player's share of its
 column's total. The figures are your DLL's own, from the game over event. A mod can name a faction's
 [bars](../for-mod-authors/faction-data.md#score-screen-bars) and icon.
+- **The order of the rows** goes by the player's shares of the three columns added up, whoever won. Equal ones keep the
+  lobby's order.
+- **The emblem behind them** is the side of the winner highest in the rows. After a draw it is the first row's, and
+  nobody is named as the winner.
 
 **After a won mission:** `UI_RA_SCORESCREEN_SINGLEPLAYER.BUI`. Time, leadership, efficiency, losses, credits left and
 the mission's eight best scores. A new one among them can be given a name of up to 20 letters. A win that unlocks
@@ -83,4 +87,4 @@ so.
 Read from OCC's code at d40584d7, whose tests cover the list, its timer, each kind of message, which game over events
 count, and the score screens' figures. OCC's test notes have skirmishes and missions ended, five matches in a row
 in one run, and the screens compared with pictures of EA's client. Taunts, defeats and leaving are covered by tests
-alone.
+alone. The order of the rows and the emblem were read at 4fc83142, and tests cover both.

@@ -94,6 +94,9 @@ development build.
    `CNC_Handle_Unit_Request` with queued movement on or off, once whichever it is. After that each comes as it changes.
    **Your first tick may come before them.**
 
+**The first picture waits for its art,** two seconds at most, at a start, a restart and a load. No tick runs meanwhile,
+and none is owed for it. At a start without a film or a briefing your first tick comes before the wait, else after it.
+
 **After a restart** step 9 comes before step 8, and the round before the static map. Rely on neither order.
 
 ## Each tick

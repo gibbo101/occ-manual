@@ -55,7 +55,7 @@ or the name of [a faction your DLL adds](../for-mod-authors/own-factions.md). A 
 
 | Field | Type | Left out |
 |---|---|---|
-| `ObjectNameTextID` | A text ID or plain words. One with `TEXT_` in it, no space and no text falls back to the country's name. | The country's name |
+| `ObjectNameTextID` | A text ID or plain words. One with `TEXT_` in it, no space and no text falls back to the country's name | The country's name |
 | `LargeIconName`, `SmallIconName` | A texture or a UI atlas region | The scene's logo; the country's flag |
 | `TopLevelGUIListAlt` | The `entry` with `PrimaryScene` `True` is the match scene. The others are searched for the scene that draws the match's messages | The country's |
 | `GUIFileNames` | `Key` is one of [these](#scenes-by-key). `Value` is a scene under `Data/ART/GUI`: bare, as `MyMod/MyBox`, or whole, as `Art/GUI/MyMod/MyBox.bui`. The extension can be left out | [Below](#scenes-by-key) |
