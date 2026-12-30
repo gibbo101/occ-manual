@@ -15,6 +15,8 @@ made for EA's client.
 **OCC isn't out yet:** neither its Workshop page nor its source is public. This manual is here ahead of it, for people
 who want to see what is coming or get a mod ready.
 
+![A fight in the first Allied mission, played in OCC](img/match.jpg)
+
 This manual is for players, for people who make mods, for people who build OCC, and for agents that work with it.
 
 - **New to OCC?** [Why use OCC?](getting-started/why-use-occ.md)
