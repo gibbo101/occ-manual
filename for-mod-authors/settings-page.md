@@ -2,7 +2,7 @@
 title: A settings page
 description: "Let players change your mod's settings under Mods Settings on OCC's main menu: one file, Pages_Mod.xml, for a page OCC draws itself, or a scene of your own, a button in your own menu, how your DLL is told the choices or reads them, and the settings OCC carries out itself."
 tags: [OCC, mod authors, settings, OCC_Set_Setting, Pages_Mod.xml, ModPages, SettingsPage, ini, SidebarScene, PowerMeter, Music, Mods Settings, MenuButton, ModsSettings, ModsChangelog, my-settings, my-mod]
-holds_for: OCC b37ce1ff
+holds_for: OCC 3c5e01a5f
 status: working
 unproven: ["a DLL outside OCC's tests reading the file", "the page of the example my-mod on the screen", "a mod with several pages on the screen"]
 ---
@@ -181,7 +181,7 @@ mod](check-your-mod.md) says it without a start. If your scene lacks something, 
 slip in a setting leaves out that setting, and a mod with none left has no settings button.
 
 ## How it was verified
-Read from OCC's code and its examples at b37ce1ff, whose tests read the examples' own files.
+Read from OCC's code and its examples at 3c5e01a5f, whose tests read the examples' own files.
 
 These were seen on the screen in builds that led up to it: the Mods Settings button, with one mod and with two, the
 list, OCC's own page with `my-settings` and with a mod whose DLL gave the file, a choice changed, and the question

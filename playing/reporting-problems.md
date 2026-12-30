@@ -2,7 +2,7 @@
 title: When something goes wrong
 description: What to try first, what to send when OCC crashes or misbehaves, where its two logs are, why to copy them before the next start, and what personal details a log can hold.
 tags: [OCC, players, crash, log, occ_client.log, occ_handoff.log, report, bug, privacy, troubleshooting]
-holds_for: OCC 922f2634
+holds_for: OCC 3c5e01a5f
 status: working
 unproven: [a crash report from a player]
 ---
@@ -69,10 +69,11 @@ goes on and says what happened:
 
 | What OCC says | What to do |
 |---|---|
-| "The game stopped working, so the match has ended. Your saves are safe." | The game's or a mod's code crashed or hung. Load your last save, or play the match without the mod. Send `occ_client.log`: it says where the crash was |
+| "The game stopped working, so the match has ended." | The game's or a mod's code crashed or hung. Load your last save, or play the match without the mod. Send `occ_client.log`: it says where the crash was |
 | A mod's name, then "couldn't be loaded, so no match can start. You can turn it off on the Mods page." | Turn the mod off, or get it again |
 | "The game couldn't be loaded, so no match can start." | Have Steam check the game's files, then send the log |
-| "OCC is missing a file it needs, so the match can't start. Installing OCC again puts it back." | `occ_game.exe` is gone or from another version. Unsubscribe from OCC, subscribe again, and tick it again if need be |
+| "OCC can't find occ_game.exe, so the match can't start. Please reinstall OCC." | The file is gone from OCC's folder. Unsubscribe from OCC, subscribe again, and tick it again if need be. If it goes again, see whether your antivirus program took it away |
+| "occ_game.exe is from another version of OCC, so the match can't start. Please reinstall OCC." | The same: unsubscribe and subscribe again |
 
 ## A match doesn't work
 | What you see | Try |
@@ -86,5 +87,5 @@ goes on and says what happened:
 The logs' places and what they leave out were read from OCC's code at 7aa9f927, whose tests cover the names. No crash
 report from a player has been seen.
 
-Why EA's client opens, and what OCC says when a match can't start or ends by itself, were read at 922f2634. Its tests
-crash, hang and remove the program that runs the game's code.
+Why EA's client opens, and what OCC says when a match can't start or ends by itself, were read at 922f2634, and
+the words of the messages at 3c5e01a5f. Its tests crash, hang and remove the program that runs the game's code.

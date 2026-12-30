@@ -2,9 +2,9 @@
 title: Installing OCC
 description: Get OCC from the Steam Workshop, tick it in EA's Mods list, check that it is running, what Steam's updates do, what to do if one breaks something, and starting EA's client once.
 tags: [OCC, players, install, Workshop, Options, Mods, requirements, Steam Deck, update]
-holds_for: OCC 922f2634
+holds_for: OCC 3c5e01a5f
 status: working
-unproven: [an update that raises OCC's version number]
+unproven: []
 ---
 
 > [!NOTE]
@@ -53,8 +53,11 @@ You can also [build OCC from its source](../for-mod-authors/building-occ.md), to
 own.
 
 ## Updates
-Steam updates OCC as it does any Workshop item, while the game is closed. **After an update that changes OCC's version,
-tick it again** on EA's Mods page.
+Steam updates OCC as it does any Workshop item, while the game is closed. **OCC stays ticked,** as its
+version on EA's Mods page is the same from release to release. The one that tells releases apart is on OCC's own main
+menu, and What's New there says what has changed.
+
+If EA's client opens after an update, look on its Mods page whether OCC is still ticked.
 
 **If an update breaks something**, Steam can't give you the version before, as it keeps only the newest. Until it is
 put right:
@@ -70,8 +73,7 @@ To stay in EA's client, untick OCC there, under **Options > Mods**.
 
 ## How it was verified
 The hand-over, the first start's mods, the Shift key and what the needs are were read from OCC's code at ff126229. OCC's
-test notes have it installed as a Workshop item, started through EA's client, and updated by Steam. An update that
-raises the version number hasn't been seen.
+test notes have it installed as a Workshop item, started through EA's client, and updated by Steam.
 
-Checked against OCC's changes up to 922f2634. The plate on the main menu was seen in a run of
+Checked against OCC's changes up to 3c5e01a5f. The plate on the main menu was seen in a run of
 cb792d2f.

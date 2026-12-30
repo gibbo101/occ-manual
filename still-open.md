@@ -25,7 +25,7 @@ most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also whe
 | What OCC says and does when a mod's DLL crashes, seen by a player; a debugger attached to the helper; a key read by a DLL in it | A match with a DLL that does each | [When something goes wrong](playing/reporting-problems.md), [integrating a mod](for-mod-authors/integrating-a-mod.md) |
 | Memory with OCC as the 64-bit program it is now | The same matches measured again | [OCC and EA's client in figures](getting-started/beside-eas-client.md) |
 | Every step of building OCC | Someone new following it | [Building OCC](for-mod-authors/building-occ.md) |
-| An update that raises OCC's version, and unsubscribing while ticked | Two versions on the Workshop | [Installing](getting-started/installing.md), [turning off](playing/turning-occ-off.md) |
+| Unsubscribing while OCC is ticked | Doing it once | [Turning OCC off](playing/turning-occ-off.md) |
 | The example campaign won, lost and saved | One match each | [Add a campaign](for-mod-authors/campaign-mod.md) |
 | The settings page of the example `my-mod`, and a mod with several pages | One run each | [A settings page](for-mod-authors/settings-page.md) |
 | A match started from a mod's own faction list, or from its tab of maps | One match each | [Factions and colours](for-mod-authors/lobby-lists.md), [skirmish maps](for-mod-authors/skirmish-maps.md) |

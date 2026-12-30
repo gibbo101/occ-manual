@@ -2,7 +2,7 @@
 title: "Check your mod"
 description: "Have OCC read your mod without starting the game and list what is wrong - misspelt names with their line, pictures, scenes, sounds and texts that aren't there, and what your DLL lacks."
 tags: [OCC, mod authors, agents, --check, occ_check.log, validate, misspelt, missing texture, exit code]
-holds_for: OCC b37ce1ff
+holds_for: OCC 3c5e01a5f
 status: working
 unproven: ["`--with` in a run"]
 ---
@@ -26,6 +26,7 @@ occ_client.exe --check "C:\MyMods\My-Mod"
 It opens no window, changes no setting and never runs the mod's DLL. So it is safe for a mod you have just downloaded.
 
 ```
+occ version 0.1.3, build 3c5e01a5, 64-bit
 My-Mod 1.2, for RA, load_order 1
 Factions_Mod.xml: 2 factions
   line 12: a DefaultIcons has no LargeIconNmae: did you mean LargeIconName?
@@ -34,6 +35,8 @@ Pages_Mod.xml: 1 settings page, 9 settings
 RedAlert.dll: 32-bit, contract calls OCC_Contract, OCC_Get_Marks; all of EA's calls
 2 problems
 ```
+
+**The first line is OCC's own version and build.** Give it along when you pass the answer on.
 
 **The answer is also in `occ_check.log`,** beside `occ_client.exe`, as the command prompt doesn't always show it.
 
@@ -45,7 +48,7 @@ RedAlert.dll: 32-bit, contract calls OCC_Contract, OCC_Get_Marks; all of EA's ca
 
 ## The game's folder, and other mods
 - **The game's install** is found from OCC's own place or your mod's, in Steam's library. If it isn't, give it as the
-  second folder. Without it the pictures, sounds and scenes your files name aren't looked for, and the first line says
+  second folder. Without it the pictures, sounds and scenes your files name aren't looked for, and your mod's line says
   so.
 - **If your mod needs others,** name their folders after `--with`, or what comes from them counts as missing. What is
   wrong in them isn't counted.
@@ -76,7 +79,7 @@ A field of EA's own in `Campaigns_Mod.xml` that OCC doesn't use is a note and no
 right.
 
 ## How it was verified
-Read from OCC's code at b37ce1ff, whose tests run it on whole and broken mods. For this page it was run on the example
+Read from OCC's code at 3c5e01a5f, whose tests run it on whole and broken mods. For this page it was run on the example
 mod with a DLL, which had no problems, on a file with a misspelt name, which it gave with its line and the right name,
 and on a folder that isn't there. The three ended with 0, 1 and 2. It was also run on this manual's own examples of data
 files. The lines above are the example in OCC's notes.

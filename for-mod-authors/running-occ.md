@@ -69,8 +69,8 @@ Each is an environment variable, read once as OCC starts. For OCC started throug
 | `OCC_SHROUD=0` | No shroud, and every object drawn |
 
 ## The log
-`occ_client.log` is beside `occ_client.exe`. Each start replaces it. Its first line gives OCC's version and the commit
-it was built from. After that:
+`occ_client.log` is beside `occ_client.exe`. Each start replaces it. Its first line gives OCC's version, which is the
+newest release in [its changelog](mod-changelog.md), and the commit it was built from. After that:
 - `mod:`, each mod's folder in the order they count, and whether it is there. With the menu, these lines come once the
   first match has started;
 - problems with a mod's files, each with the file's name;

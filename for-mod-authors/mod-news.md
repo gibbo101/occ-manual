@@ -2,7 +2,7 @@
 title: Tell players what's new
 description: "Show your players once what an update of your mod brought, on OCC's main menu: from the mod's changelog.txt, the easy way, or from the News element of Pages_Mod.xml, when it shows and when not, how it looks, a scene of your own for it, and how to try it."
 tags: [OCC, mod authors, news, What's New, update, release notes, changelog, News, Release, Note, Pages_Mod.xml, Workshop, News_Text, News_Back, News_Changelog, changelog.txt, occ_settings.ini, mods.loaded]
-holds_for: OCC b37ce1ff
+holds_for: OCC 3c5e01a5f
 status: working
 unproven: ["news in a scene of a mod's own seen on the screen", "the example on this page seen on the screen"]
 ---
@@ -135,8 +135,8 @@ scene that can't show the news. In the log the lines start with `mod pages:` and
 slips see [its page](mod-changelog.md#when-something-doesnt-show).
 
 ## How it was verified
-Read from OCC's code at b37ce1ff, whose tests cover who sees what, the record, the box, a mod's scene, the button to the
-changelog and every slip named here. In earlier builds small mods were seen to show nothing at their first start and
+Read from OCC's code at 3c5e01a5f, whose tests cover who sees what, the record, the box, a mod's scene, the button to
+the changelog and every slip named here. In earlier builds small mods were seen to show nothing at their first start and
 their news after an update. The list was scrolled and let go of, and was gone at the next start. The box with its rows
 as they stand now was seen at two sizes of screen, and with the Full changelog button since. A mod's news in a scene of
 its own hasn't been seen.

@@ -2,7 +2,7 @@
 title: How OCC and your mod fit together
 description: OCC is a mod of its own and yours ships nothing of it; the files in OCC's folder, what happens between Steam and OCC's menu, which mods and which game DLL OCC takes, occ_settings.txt, how a player skips OCC, and the hand-over's log.
 tags: [OCC, mods, hand-off, RedAlertI.dll, occ_client.exe, occ_game.exe, load_order, occ_settings.txt, occ_handoff.log, Workshop]
-holds_for: OCC b37ce1ff
+holds_for: OCC 3c5e01a5f
 status: working
 unproven: [a version of EA's client other than 1.153]
 ---
@@ -21,11 +21,11 @@ there, and one without plays it in EA's client as before.
 
 | File in OCC's folder | What it is |
 |---|---|
-| `ccmod.json` | The name `OCC`, version 0.1, and `load_order` 1000, so it loads after other mods |
+| `ccmod.json` | The name `OCC`, version 0.1, and `load_order` 1000, so it loads after other mods. That version stays as it is from release to release |
 | `Data/RedAlertI.dll` | The DLL that EA's client loads and that starts OCC |
 | `Data/occ_client.exe` | OCC, a 64-bit program |
 | `Data/occ_game.exe` | The 32-bit helper that [your DLL runs in](../contract/how-occ-calls-your-dll.md#where-your-dll-runs) |
-| `changelog.txt` | [OCC's changelog](mod-changelog.md), which What's New after an update comes from too |
+| `changelog.txt` | [OCC's changelog](mod-changelog.md), which What's New after an update comes from too. Its newest release is the version OCC gives on the main menu and in its log |
 | `LICENSE.txt`, `NOTICES.txt`, `licences/` | OCC's licence and those of what is built into it |
 | `source/` | In the Workshop's copy: the [source](building-occ.md#get-the-source) it was built from |
 
@@ -115,4 +115,4 @@ lay inside a mod; OCC has since been started as a mod of its own. With Shift hel
 a row there loaded all their ore and map objects. No other version of EA's client has been tried.
 
 The files, the one build and when EA's client carries on were read at 922f2634, whose tests cover each row of that
-table. The changelog was read at b37ce1ff.
+table. The changelog and the version were read at 3c5e01a5f.

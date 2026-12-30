@@ -2,7 +2,7 @@
 title: A changelog for your players
 description: "One text file, changelog.txt, that gives your mod a page under Mods Changelog on OCC's main menu and tells your players what's new after an update: how to write it, other languages, what the player sees, and what the log says of a mistake."
 tags: [OCC, mod authors, changelog, changelog.txt, changelog_de-de.txt, Mods Changelog, ModsChangelog, What's New, news, release notes, update, translation]
-holds_for: OCC b37ce1ff
+holds_for: OCC 3c5e01a5f
 status: working
 unproven: ["the example on this page seen on the screen"]
 ---
@@ -115,8 +115,8 @@ such lines start with `mod changelogs:`. The rest of the file still counts.
 **EA's client** passes over the file.
 
 ## How it was verified
-Read from OCC's code at b37ce1ff, whose tests cover each line of the tables here, the languages, a DLL's text, the list,
-the page, and the message with its button.
+Read from OCC's code at 3c5e01a5f, whose tests cover each line of the tables here, the languages, a DLL's text, the
+list, the page, and the message with its button.
 
 These were seen on the screen in runs of builds that led up to it: the button and the list, with OCC, OCC's smaller
 example and a mod with a changelog of 1,200 lines in it; two changelogs, scrolled and with the way back; and What's New

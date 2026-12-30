@@ -130,7 +130,7 @@ First let OCC [check your mod](check-your-mod.md): it finds misspelt names and m
 
 ## If your DLL crashes
 The crash ends `occ_game.exe` alone. The match ends, OCC goes back to the menu and says "The game stopped working, so
-the match has ended. Your saves are safe."
+the match has ended."
 
 1. **Read `occ_client.log`**, before you start OCC again. The line names the kind of crash, the file it was in and the
    place in that file, all in hex:
