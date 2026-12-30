@@ -52,8 +52,7 @@ window and starts and ends by itself.
 
 - **Mods need no change for it.** The helper runs a DLL as it is.
 - **There is room for big mods.** The DLL has up to 4 GB to itself, and OCC what your PC has.
-- **A crash in the game's or a mod's code ends the match and not OCC.** You are back at the menu, and your saves are
-  safe.
+- **A crash in the game's or a mod's code ends the match and not OCC.** You are back at the menu.
 
 What it means for a DLL is in [How OCC drives your DLL](../contract/how-occ-calls-your-dll.md#where-your-dll-runs).
 

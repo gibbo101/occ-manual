@@ -2,7 +2,7 @@
 title: Still open
 description: What this manual hasn't checked, what would settle each, and the example mods that are missing.
 tags: [OCC, manual, unchecked, examples, contributing]
-holds_for: OCC b37ce1ff
+holds_for: OCC 3c5e01a5f
 status: working
 unproven: []
 ---
@@ -22,7 +22,7 @@ most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also whe
 | What | What would settle it | Pages |
 |---|---|---|
 | Steam's overlay, Steam Input, a Deck's own controls | A run through Steam | [What OCC is](getting-started/what-occ-is.md) |
-| What OCC says and does when a mod's DLL crashes, seen by a player; a debugger attached to the helper; a key read by a DLL in it | A match with a DLL that does each | [When something goes wrong](playing/reporting-problems.md), [integrating a mod](for-mod-authors/integrating-a-mod.md) |
+| A match in which a mod's DLL crashes by itself, seen on the screen; a debugger attached to the helper; a key read by a DLL in it | A match with a DLL that does each | [When something goes wrong](playing/reporting-problems.md), [integrating a mod](for-mod-authors/integrating-a-mod.md) |
 | Memory with OCC as the 64-bit program it is now | The same matches measured again | [OCC and EA's client in figures](getting-started/beside-eas-client.md) |
 | Every step of building OCC | Someone new following it | [Building OCC](for-mod-authors/building-occ.md) |
 | Unsubscribing while OCC is ticked | Doing it once | [Turning OCC off](playing/turning-occ-off.md) |
@@ -40,7 +40,7 @@ most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also whe
 | The test script as written | One run | [Testing OCC](for-agents/testing-occ.md) |
 | The short examples for fades, build keys, tilesets, theatres and ambience | A small mod for each | [What OCC adds](for-mod-authors/what-occ-adds.md) |
 | Most published mods | A match with each | [What to expect](for-mod-authors/what-to-expect.md) |
-| Sound distance and lowering under speech | Listening beside EA's client | [Sound](for-mod-authors/sound.md) |
+| Sound distance | Listening beside EA's client | [Sound](for-mod-authors/sound.md) |
 | A match in any language but English | A match with the game set to German in Steam | [Languages](for-mod-authors/languages.md) |
 | A campaign played from start to end | Playing one | [Campaigns](playing/campaigns.md) |
 

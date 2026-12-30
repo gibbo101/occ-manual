@@ -89,3 +89,5 @@ report from a player has been seen.
 
 Why EA's client opens, and what OCC says when a match can't start or ends by itself, were read at 922f2634, and
 the words of the messages at 3c5e01a5f. Its tests crash, hang and remove the program that runs the game's code.
+With OCC started through Steam and that program ended from outside in a match, the match ended with its message and the
+menu came back.

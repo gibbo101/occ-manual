@@ -2,9 +2,9 @@
 title: Sound
 description: How OCC turns your DLL's sound events into sound - names and sets, where samples are found, how loud and to which side, how many at once, priorities, and why one isn't heard.
 tags: [OCC, sound, SFXEVENTSNONLOCALIZED.XML, SFXEventFiles.xml, RAR_SFX, RAC_SFX, samples, volume, priority, Max2DInstances, announcer, ADPCM]
-holds_for: OCC e3eba797
+holds_for: OCC 3c5e01a5f
 status: working
-unproven: [distance and speech lowering compared by ear with EA's client]
+unproven: [distance compared by ear with EA's client]
 ---
 
 > [!NOTE]
@@ -41,9 +41,8 @@ line and moves to its side: one view away in any direction it is at its faintest
 `AudioLand2DSaturationDistanceFactor` in your copy of `AUDIO_CONSTANTS.XML` makes it fade sooner; the game has 2. One
 width to the side, it plays from that side alone. A sound's place is taken as it starts.
 
-**While someone speaks** (the announcer, a unit's reply), effects and music are held to 5% of full volume.
-An event with `IsGUI` true isn't, nor another voice: one with `IsUnitResponseVO`, `IsHUDVO` or `IsAmbientVO`.
-`MaxSFXVolumeDuringSpeech` and `MaxMusicVolumeDuringSpeech` in `AUDIO_SYSTEM_CONSTANTS.XML` set that; 1 turns it off.
+**Speech lowers nothing.** The announcer and the units' replies are heard over the music and the effects, which keep
+their own volume. No setting changes that: OCC doesn't read `MaxSFXVolumeDuringSpeech` or `MaxMusicVolumeDuringSpeech`.
 
 ## How many at once
 - **Of one event**, as many as its `Max2DInstances`, 8 for the game's battle sounds. More are dropped. An event
@@ -51,7 +50,11 @@ An event with `IsGUI` true isn't, nor another voice: one with `IsUnitResponseVO`
 - **In all**, 64. Then the one that matters least gives way, the oldest first: `Priority` runs from 1, the most, to
   5, and is 3 without the field. In the game, clicks
   are 1, voices 2, battle 4, ambience 5. Give yours the same, or a big battle can silence a reply.
-- **Announcer lines** go one at a time. Two may wait; an older one is dropped.
+- **Announcer lines** go one at a time. Two may wait; an older one is dropped. A line that is playing or waiting isn't
+  said again when your DLL sends it again.
+- **"Silos needed"** is said at most once in two minutes of play, however often your DLL sends it. That is OCC's own
+  choice. It goes by how the line's name ends, `SILOND1` or `SILOS1`, so a voice of your own such as `MY_SILOND1` counts
+  too. A new, restarted or loaded match starts the time again.
 - A sample is loaded as it is first wanted. One that takes over a quarter of a second isn't played that time.
 
 ## The sounds of buttons and keys
@@ -78,10 +81,10 @@ silence. The others are events themselves.
 | `front end: no sound <event> …`, `front end: <event> not played, …` | The same two, in the menus |
 | `sound: <event> not played, …` | The reason follows: too many at once, still loading, for another player |
 | `no sound: …` | No sound device, or no XAudio2 2.9. OCC then runs silent |
-| Nothing | A volume is 0, or OCC is in the background with its sound off. `BUTTON` and `RAMENU1` never play, nor does `CASHTURN` under the shroud |
+| Nothing | An announcer line that was playing or waiting already, or "Silos needed" [too soon](#how-many-at-once). A volume is 0, or OCC is in the background with its sound off. `BUTTON` and `RAMENU1` never play, nor does `CASHTURN` under the shroud |
 
 Each is said once. `OCC_SOUND_LOG=1` logs every sound asked for, and how loud.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover each rule here. OCC's test notes have effects, voices and lines of
-the game and of Tiberian Factions played. The rules for distance and for speech weren't compared by ear.
+Read from OCC's code at 3c5e01a5f, whose tests cover each rule here. OCC's test notes have effects, voices and lines of
+the game and of Tiberian Factions played. The rule for distance wasn't compared by ear.
