@@ -2,7 +2,7 @@
 title: Running OCC by hand
 description: Start OCC from a command line to try a mod's DLL - the command, the few settings a mod author uses, going straight into a skirmish, the log, and every other OCC_ setting in one table.
 tags: [OCC, command line, settings, log, occ_client.log, occ_settings.ini, OCC_MODS, OCC_MENU, OCC_WINDOW]
-holds_for: OCC 3fcb3a07
+holds_for: OCC 922f2634
 status: working
 unproven: []
 ---
@@ -17,6 +17,9 @@ You make a mod or work on OCC, and want to start it without Steam and EA's clien
 
 However it is started, OCC shows the opening film and then the main menu. To go straight into a match instead, set
 `OCC_MENU=0`.
+
+**Keep `occ_game.exe` beside `occ_client.exe`,** both from the same build. It runs the game's DLL, and without it no
+match starts. OCC's own folder has the two.
 
 ## At the menu
 From a Windows command prompt, in the folder of `occ_client.exe`:
@@ -74,13 +77,18 @@ it was built from. After that:
 - `contract:`, which contract your DLL was built for, and [what was wrong in its
   answers](../contract/occ-exports.md#in-the-log);
 - orders sent to the DLL and events it sent back;
+- `games: in a program of their own`, as `occ_game.exe` runs the DLL;
 - how long starting took;
 - `first view:`, how many pictures a match's first view had to wait for, and how many it was shown without;
 - every five seconds of a match, the frame rate and the slowest frame. If that took over 50 ms, a line says what it went
   on: your DLL's ticks, sound, drawing, or art it had to wait for;
 - `the match didn't keep up`, when [ticks took too long](../contract/how-occ-calls-your-dll.md#what-it-costs) for the
   game's speed;
-- memory use before a match, once a minute, at its end and back at the menu.
+- `memory`, before a match, once a minute, at its end and back at the menu: OCC's own use, that of `the game's own
+  program` with your DLL, and what the PC and the graphics card have left;
+- `the game's own program:`, once a minute, how many messages went to `occ_game.exe` and what they cost;
+- `the match ends, as the game's own program has gone:`, when your DLL [crashed or
+  hung](integrating-a-mod.md#if-your-dll-crashes).
 
 The player's home folder shows as `~`, and their name as `<player>`. A few names can still get through:
 [What a log says about you](../playing/reporting-problems.md#what-a-log-says-about-you).
@@ -124,16 +132,21 @@ fresh.
 | `OCC_TICK_MS=n` | A game tick every n milliseconds, until the speed is changed in the pause menu. Ticks that come too late are dropped |
 | `OCC_SOUND_LOG=1` | Log every sound asked for, those at volume 0 included |
 | `OCC_MUSIC_VOLUME=n` | The music slider, 0 to 100, for this run |
-| `OCC_MEMORY_LOG=1` | Log memory use every five seconds of a match, and where your DLL lies |
-| `OCC_LOW_ROOM=n` | Count fewer than n MB of free addresses as low, in place of 384, to see a match [let go of art](../contract/how-occ-calls-your-dll.md#memory) |
-| `OCC_HIGH_MEMORY=1` | Fill the addresses below 2 GB first, to show that a DLL can live above them |
+| `OCC_MEMORY_LOG=1` | Log memory use every five seconds of a match |
+| `OCC_LOW_MEMORY=n` | Count n MB free in the PC, or less, as low, in place of 1024, to see a match [let go of art](../contract/how-occ-calls-your-dll.md#memory) |
+| `OCC_LOW_CARD=n` | The same for what is left of the graphics card's memory, in place of 256 |
+| `OCC_START_LIMIT=n` | In `occ_settings.txt`: EA's client waits n seconds for OCC to be up, in place of 90 |
 | `OCC_END_PICTURE=1` | Write a match's last frame as `occ_client.tga` when OCC closes with it |
 | `OCC_DRAWN_POINTER=0` or `1` | Use the system's mouse pointer, or draw one in the picture |
 | `OCC_HOLD_POINTER=0` | Never hold the pointer inside the window |
 | `OCC_BROWSER=0` | Buttons that open a web page only log its address: User Agreement, Privacy Policy, and Get on the Mods page |
 | `OCC_VOICE=0` | [Accessibility mode](../playing/accessibility.md) writes its lines to the log and speaks none |
 | `OCC_THEN_STOCK=0` | Turn off, on the Mods page, closes OCC without opening EA's game picker |
+| **For the 32-bit OCC [you can build](building-occ.md#3-the-two-windows-builds)** | |
+| `OCC_GAME_HELPER=1` | Run the DLL in `occ_game.exe`, as the 64-bit OCC always does |
+| `OCC_HIGH_MEMORY=1` | Without the helper: fill the addresses below 2 GB first, to show that a DLL can live above them |
+| `OCC_LOW_ROOM=n` | Count fewer than n MB of free addresses as low, in place of 384 |
 
 ## How it was verified
-Read from OCC's code at 3fcb3a07. The settings are the ones its programs look up. OCC's test notes have runs with most
+Read from OCC's code at 922f2634. The settings are the ones its programs look up. OCC's test notes have runs with most
 of them.

@@ -2,9 +2,9 @@
 title: "Integrating a mod"
 description: "The short path to OCC for each kind of mod - data only, a game DLL made for EA's client, a DLL that uses OCC's own calls, and a mod that patches EA's client - with what to change, how to test it, and how one mod serves both clients."
 tags: [OCC, mod authors, integrate, stable, rely, data mod, RedAlert.dll, extensions, ClientG patch, both clients, test]
-holds_for: OCC 4fc83142
+holds_for: OCC 922f2634
 status: working
-unproven: [most published mods, a crash report in Event Viewer]
+unproven: [most published mods, a debugger attached to the helper]
 ---
 
 > [!NOTE]
@@ -50,12 +50,18 @@ too](../contract/data-files.md#lists-of-more-files).
 [a faction's look](faction-data.md). EA's client passes over those files.
 
 ## A game DLL
-**Works unchanged:** a DLL built from EA's source. OCC loads it itself and makes the same calls as EA's match server:
-[How OCC calls your DLL](../contract/how-occ-calls-your-dll.md).
+**Works unchanged:** a 32-bit DLL built from EA's source. It runs in OCC's helper, `occ_game.exe`, which makes the same
+calls as EA's match server: [How OCC drives your DLL](../contract/how-occ-calls-your-dll.md).
 
 **Check these in your code:**
-- **It is loaded afresh for each match, restart and load of a save**, in one program with everything OCC draws and
-  plays. [Keep nothing in a global that a save doesn't hold](../contract/how-occ-calls-your-dll.md#loading-a-save).
+- **It is loaded afresh for each match, restart and load of a save.** [Keep nothing in a global that a save doesn't
+  hold](../contract/how-occ-calls-your-dll.md#loading-a-save).
+- **It is alone in its program.** The game's window, its art and its menus are in another, `occ_client.exe`. A DLL that
+  looks for EA's client's window, or searches its memory, [finds
+  nothing](../contract/how-occ-calls-your-dll.md#where-your-dll-runs), and has to go on without.
+- **Nothing tells it that it goes.** `DllMain` gets no detach after a match, so clean-up there never runs. Write and
+  close your files as you go along.
+- **No call may take over 15 seconds in a match,** or 60 as it starts, saves or loads. So open no message box.
 - **A pointer may be above 2 GB.** Don't treat one as a signed number.
 - **Drawing doesn't ask for EA's states.** Each comes once after a tick. A DLL that counts requests to tell the
   time should count ticks.
@@ -77,8 +83,9 @@ Every signature, size and rule is in [The calls OCC adds](../contract/occ-export
 line: [An example mod with a DLL](example-dll-mod.md).
 
 ## A mod that patches EA's client
-**In OCC the patch does nothing, and one that doesn't check for its target can crash the game**, as neither
-`ClientG.exe` nor `InstanceServerG.exe` is running. The rest of your mod works.
+**In OCC the patch does nothing, and one that doesn't check for its target can crash your DLL**, which ends the match.
+Neither `ClientG.exe` nor `InstanceServerG.exe` is running, and your DLL can't reach OCC's own memory: it is in another
+program. The rest of your mod works.
 
 1. **Make the patch check where it is.** Your DLL runs in OCC too, where what it looks for isn't there:
 
@@ -122,26 +129,48 @@ First let OCC [check your mod](check-your-mod.md): it finds misspelt names and m
 7. Play the same in EA's client before you report a difference.
 
 ## If your DLL crashes
-Your DLL runs inside `occ_client.exe`, so a crash in it closes OCC.
+The crash ends `occ_game.exe` alone. The match ends, OCC goes back to the menu and says "The game stopped working, so
+the match has ended. Your saves are safe."
 
-1. **Read the end of `occ_client.log`**, before you start OCC again. Its last lines say what OCC was doing. A few kinds
-   of crash, such as damaged memory, can lose the last of them.
-2. **Find the place.** Windows' Event Viewer, under Windows Logs > Application, should name the module that crashed and
-   the offset in it. If that is your DLL, add the DLL's preferred image base to the offset, and look the sum up in the
-   same build with its debugging names. The offset alone gives a wrong line or none.
-3. **Or attach a debugger** to `occ_client.exe` while it runs, and do again what crashed it.
+1. **Read `occ_client.log`**, before you start OCC again. The line names the kind of crash, the file it was in and the
+   place in that file, all in hex:
+
+   ```
+   the match ends, as the game's own program has gone: it ended by itself, exit code c0000005, fault c0000005 at RedAlert.dll+1a2b3c
+   ```
+
+   The lines before it say what OCC had asked for.
+2. **Find the place.** If the file is your DLL, add the DLL's preferred image base to the place, and look the sum up in
+   the same build with its debugging names. The place alone gives a wrong line or none. If the file is one of Windows',
+   your DLL called into it with something wrong, and a debugger shows from where.
+3. **Or attach a debugger** to `occ_game.exe`, once the match runs: each match has a new one. **Stopped for 15 seconds,
+   it counts as hung**, and OCC ends it. If you [build OCC yourself](building-occ.md#3-the-two-windows-builds), start
+   the 32-bit build's `occ_client.exe` instead: it runs your DLL in its own program and waits as long as you like.
 4. **Try the same in EA's client.** If it crashes there too, the fault is in the mod. The Field Manual has more on
    [finding a crash](https://gibbo101.github.io/remastered-modding-field-manual/troubleshooting/crash-triage).
 
+| Other words in that line | What happened |
+|---|---|
+| `it gave no answer for 15 seconds`, or `60` | A call of yours hung or took that long |
+| `it ended by itself`, with no `fault` | Your DLL ended its program, or damaged it too badly to tell |
+| `fault e0cc0003` | It called `abort`, as a C++ exception that nothing catches does |
+| `the game's own program went as it loaded the DLL` | The crash was in `DllMain`, or as your globals were made |
+
+Windows shows no box about it, and its Event Viewer should have nothing either, as `occ_game.exe` catches the crash
+itself.
+
 A crash just after a load is often [something that the save doesn't
-hold](../contract/how-occ-calls-your-dll.md#loading-a-save). One at a load, a restart or the next match can also be a
-thread, timer or hook of yours that was [still running in the old copy](../contract/how-occ-calls-your-dll.md#loading).
+hold](../contract/how-occ-calls-your-dll.md#loading-a-save).
+
+**If OCC itself closes,** the fault is most likely OCC's: please [report it](../playing/reporting-problems.md).
 
 ## How it was verified
-Read from OCC's code at e3eba797. OCC's test notes have matches with the stock DLL; [Tiberian
+Read from OCC's code at e3eba797, and what concerns the helper and a crash at 922f2634, whose tests crash and hang a DLL
+in a real helper and check what OCC says. OCC's test notes have matches with the stock DLL; [Tiberian
 Factions](https://steamcommunity.com/sharedfiles/filedetails/?id=3729834253), a large mod by OCC's own maker, which
 patches EA's client and uses each of OCC's calls made for a match; CFE Patch Redux; and one short match each, with a
-save and a load, of seven more published mods. One of those seven can crash after a load, by a fault of its own that it
-has in EA's client too. Most published mods haven't been played in OCC. The code above has been built into [Vanilla
-Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL. In OCC at d42c6b6a it said it
-wasn't in EA's client; it hasn't been run there.
+save and a load, of seven more published mods. For the first three, whole skirmishes and a save and a load were played
+both with the DLL in OCC's own program, as it used to be, and in the helper: every tick was the same. One of those seven
+can crash after a load, by a fault of its own that it has in EA's client too. Most published mods haven't been played in
+OCC. The code above has been built into [Vanilla Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit
+Red Alert DLL. In OCC at d42c6b6a it said it wasn't in EA's client; it hasn't been run there.

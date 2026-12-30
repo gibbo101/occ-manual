@@ -2,7 +2,7 @@
 title: Turning OCC off
 description: How to go back to EA's client from inside OCC or without it, what happens to your mods, saves and settings, and how to remove OCC.
 tags: [OCC, players, turn off, uninstall, Options, Mods, Shift, EA's client, saves]
-holds_for: OCC e3eba797
+holds_for: OCC 922f2634
 status: working
 unproven: [removing OCC while it is still ticked]
 ---
@@ -29,7 +29,7 @@ OCC closes and EA's game picker opens. From then on the game starts in EA's clie
 
 ## Without OCC
 If OCC won't open, or you can't see its menu:
-1. Start the game, and hold **Shift** from the moment you pick Red Alert until EA's main menu shows.
+1. Start the game, and hold the **left Shift** key from the moment you pick Red Alert until EA's main menu shows.
 2. Open **Options**, then **Mods**, untick OCC and let the game restart.
 
 ## To turn it on again
@@ -52,4 +52,4 @@ Turn OCC off first, then unsubscribe on its Workshop page. To remove what it kep
 Read from OCC's code at ff126229, whose tests cover the list it writes. OCC's test notes have it turned off many times,
 each reaching EA's client. Unsubscribing with OCC still ticked hasn't been tried.
 
-Checked against OCC's changes up to e3eba797.
+Checked against OCC's changes up to 922f2634.

@@ -2,7 +2,7 @@
 title: What isn't in OCC yet
 description: What EA's client does and OCC doesn't, what hasn't been tried, and what is planned.
 tags: [OCC, players, known gaps, multiplayer, LAN, controller, Steam overlay, achievements, Tiberian Dawn, planned]
-holds_for: OCC e3eba797
+holds_for: OCC 922f2634
 status: working
 unproven: [everything under "Not tried yet"]
 ---
@@ -47,8 +47,6 @@ It may work, or not. A report either way helps: [When something goes wrong](repo
 ## Planned
 Decided, not started or not finished, and with no dates:
 - LAN and online play, in OCC's own way.
-- A 64-bit OCC, with a small 32-bit helper that runs today's mods, so that large mods have more memory. It is being
-  worked on.
 - Tiberian Dawn.
 - A shared 64-bit game that mods add to, in place of each bringing a whole copy of its own.
 
@@ -56,4 +54,4 @@ What is being built for mods is marked in [Instead of a patch](../for-mod-author
 page describes what OCC does now.
 
 ## How it was verified
-Gathered from OCC's code and its own list of differences at e3eba797.
+Gathered from OCC's code and its own list of differences at e3eba797, and checked against its changes up to 922f2634.

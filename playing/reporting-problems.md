@@ -2,7 +2,7 @@
 title: When something goes wrong
 description: What to try first, what to send when OCC crashes or misbehaves, where its two logs are, why to copy them before the next start, and what personal details a log can hold.
 tags: [OCC, players, crash, log, occ_client.log, occ_handoff.log, report, bug, privacy, troubleshooting]
-holds_for: OCC e3eba797
+holds_for: OCC 922f2634
 status: working
 unproven: [a crash report from a player]
 ---
@@ -57,10 +57,22 @@ are asked for it.
 ## OCC doesn't start
 | What you see | Try |
 |---|---|
-| EA's client opens, without OCC | Check that OCC is ticked on EA's Mods page, above all after an update, and that Shift isn't held. Then look at `occ_handoff.log` |
+| EA's client opens, without OCC | Check that OCC is ticked on EA's Mods page, above all after an update, and that Shift isn't held. If it is ticked, OCC couldn't start: the end of `occ_handoff.log` says why. A file that is missing or damaged comes back when you install OCC again |
 | A message from EA's client that a mod doesn't fit this version | It names the mod's file. Untick the mod that file is in |
-| Nothing opens, or a black window | Hold Shift at the next start to reach EA's client, which leaves `occ_client.log` as it was, and send both logs |
+| Nothing opens, or a black window | Hold the left Shift key at the next start to reach EA's client, where you can untick OCC. That start leaves `occ_client.log` as it was: send both logs |
+| The game's loading screen stays for up to a minute, before the menu | A mod's game code takes long to load. Closing the window ends OCC. If a message then names the mod, see below |
 | OCC opens without your mods | Load them on [Options > Mods](mods.md) |
+
+## A match doesn't start, or ends by itself
+OCC runs the game's and the mods' code in a small program of its own, `occ_game.exe`. If that goes wrong, OCC itself
+goes on and says what happened:
+
+| What OCC says | What to do |
+|---|---|
+| "The game stopped working, so the match has ended. Your saves are safe." | The game's or a mod's code crashed or hung. Load your last save, or play the match without the mod. Send `occ_client.log`: it says where the crash was |
+| A mod's name, then "couldn't be loaded, so no match can start. You can turn it off on the Mods page." | Turn the mod off, or get it again |
+| "The game couldn't be loaded, so no match can start." | Have Steam check the game's files, then send the log |
+| "OCC is missing a file it needs, so the match can't start. Installing OCC again puts it back." | `occ_game.exe` is gone or from another version. Unsubscribe from OCC, subscribe again, and tick it again if need be |
 
 ## A match doesn't work
 | What you see | Try |
@@ -74,4 +86,5 @@ are asked for it.
 The logs' places and what they leave out were read from OCC's code at 7aa9f927, whose tests cover the names. No crash
 report from a player has been seen.
 
-Checked against OCC's changes up to e3eba797.
+Why EA's client opens, and what OCC says when a match can't start or ends by itself, were read at 922f2634. Its tests
+crash, hang and remove the program that runs the game's code.

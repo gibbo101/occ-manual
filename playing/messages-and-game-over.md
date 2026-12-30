@@ -2,7 +2,7 @@
 title: Messages and the match's end
 description: How OCC shows the messages the DLL sends, at the map's top left in the game's own words; what happens at victory, defeat and Quit; the score screens; and what is loaded afresh for the next match.
 tags: [OCC, messages, taunts, game over, victory, defeat, score screen, quit, ModText.csv, ScoreBarSet]
-holds_for: OCC 4fc83142
+holds_for: OCC 922f2634
 status: working
 unproven: [taunts and other players' defeats seen in a match, the result's announcer line heard on speakers, a mod's own score scene]
 ---
@@ -78,13 +78,18 @@ Continue, Escape or Enter goes back to the screen the match was started from, or
 Quit in the pause menu asks first, then goes straight back to the lobby or Mission Select, or to the main menu if the
 match was started from neither. There is no result and no score screen. Your DLL isn't told.
 
-**Every match after the first loads your DLL afresh**, and so do Restart and [the load of a
-save](../contract/how-occ-calls-your-dll.md#loading-a-save), so its variables start from their first values. A DLL that
-keeps itself in memory, by a pinned module or a thread that holds a reference to it, keeps its old state; OCC's log says
-so.
+**Every match loads your DLL afresh**, and so do Restart and [the load of a
+save](../contract/how-occ-calls-your-dll.md#loading-a-save), so its variables start from their first values. Nothing of
+the last match can stay behind.
+
+## When the game's code stops working
+If the game's or a mod's code crashes, or gives no answer for 15 seconds, the match ends without a result. OCC goes back
+to where the match was started from and says so: [When something goes
+wrong](reporting-problems.md#a-match-doesnt-start-or-ends-by-itself).
 
 ## How it was verified
 Read from OCC's code at d40584d7, whose tests cover the list, its timer, each kind of message, which game over events
 count, and the score screens' figures. OCC's test notes have skirmishes and missions ended, five matches in a row
 in one run, and the screens compared with pictures of EA's client. Taunts, defeats and leaving are covered by tests
-alone. The order of the rows and the emblem were read at 4fc83142, and tests cover both.
+alone. The order of the rows and the emblem were read at 4fc83142, and a match that ends as the game stops working at
+922f2634. Tests cover them.

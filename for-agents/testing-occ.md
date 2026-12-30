@@ -1,8 +1,8 @@
 ---
 title: Testing OCC without a person at the screen
 description: "How an agent or a script runs OCC unattended: unit tests, a silent run on a virtual screen with real keys, the map that shows everything at once, the scripted demo, the log lines that prove a step, screenshots, and the rules that keep a run honest."
-tags: [OCC, agents, testing, Wine, Xvfb, xdotool, demo, verify_map, OCC_DOCUMENTS, side by side]
-holds_for: OCC e3eba797
+tags: [OCC, agents, testing, occ_game.exe, Wine, Xvfb, xdotool, demo, verify_map, OCC_DOCUMENTS, side by side]
+holds_for: OCC 922f2634
 status: working
 unproven: [the script on this page run as written]
 ---
@@ -36,7 +36,13 @@ repeatable:
 | `OCC_WINDOW=1920x1080` | A known size, the virtual screen's own |
 | `OCC_MENU=0` | A match at once. **Without it OCC waits at the main menu.** Leave it out to test the menu |
 
-Use a Wine prefix of its own, with no Steam and no EA settings in it.
+**Use a Wine prefix of its own,** with no Steam and no EA settings in it. It has to be a 64-bit one, as Wine makes it by
+itself; one made with `WINEARCH=win32` can't run OCC.
+
+**Test one whole build.** `occ_client.exe` needs the 32-bit `occ_game.exe` of the same build beside it, or no match
+starts. A folder from [`stage_mod.sh`](../for-mod-authors/building-occ.md#5-play-your-build) has both. For a start
+through EA's client `RedAlertI.dll` has to be of that build too: change all three files together. If one is of another
+build, EA's client opens, and a script that only looks for a window takes that for OCC.
 
 ## A run with real keys
 On Linux, with Wine, Xvfb, `xdotool` and `scrot`, from the folder of `occ_client.exe`:
@@ -65,7 +71,8 @@ scrot sidebar-out.png
 
 - **Hold each key a few tenths of a second.** OCC reads keys once a frame, and a virtual screen draws slowly.
 - **Press F1 to F12 by key code**, as `ctrl+67` for Ctrl+F1 on a usual keymap. By name `xdotool` can add Alt.
-- **Put a limit on every wait**, as OCC can end before its first frame.
+- **Put a limit on every wait**, as OCC can end before its first frame. A DLL that hangs is given up after 60 seconds at
+  a start and 15 in a match, so wait longer than that before you call it OCC's fault.
 - **Keep paths in single quotes**, or `Z:\` loses its backslashes.
 - To film, use `ffmpeg -f x11grab` at 30 or 60 pictures a second.
 
@@ -84,7 +91,8 @@ goes on.
 ## Lines that prove something
 | Line in `occ_client.log` | What it shows |
 |---|---|
-| The first line | Which commit is running |
+| The first line | Which commit is running, and that it is the 64-bit program |
+| `games: in a program of their own` | `occ_game.exe` worked and has had the DLL loaded |
 | `mod:` | Which mods loaded, in order. With the menus it comes once the first match has started |
 | `match's first frame drawn at` | A match started, and how long that took |
 | `key:` | What OCC took for a key press |
@@ -94,6 +102,8 @@ goes on.
 | `load: … done` | A save was loaded from the menus, or was one of another match |
 | `menu: load done in …`, `key: quick load done in …` | A save of the match being played was loaded |
 | `game over: …` | The match ended, and how |
+| `the match ends, as the game's own program has gone: …` | The DLL [crashed or hung](../for-mod-authors/integrating-a-mod.md#if-your-dll-crashes). OCC goes on, so a script has to look for this line and not for a program that ended |
+| `the game DLL can't be loaded, and no match starts without it: …` | Why it can't |
 | `sound: nothing for …`, `art: no tileset has …` | A sound or tile a mod is missing |
 
 To reach a match's end at once, set `OCC_MENU=0`, `OCC_BASES=0` and `OCC_UNITS=0`: you own nothing and lose.
@@ -127,5 +137,5 @@ to the player's own settings and saves: copy those first and put them back.
 - Stop only the programs your script started.
 
 ## How it was verified
-Read from OCC's code and scripts at e3eba797. OCC's test notes have runs like these throughout, at 1280x800
-to 5120x1440. The script above hasn't been run in this form.
+Read from OCC's code and scripts at e3eba797, and what concerns the helper and its lines at 922f2634. OCC's test notes
+have runs like these throughout, at 1280x800 to 5120x1440. The script above hasn't been run in this form.

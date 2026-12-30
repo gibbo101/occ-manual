@@ -101,8 +101,7 @@ Flee=0
 - **A setting on its default has no line.** Read it with the same default: `GetPrivateProfileIntA("Harvester", "Flee",
   1, path)`.
 - **Read it in `CNC_Init`,** which comes before each match and before [each load of a
-  save](../contract/how-occ-calls-your-dll.md#loading-a-save), and not as the DLL is loaded. The page opens only from
-  the main menu, but the first match can use the copy of your DLL that OCC loaded before the menu opened.
+  save](../contract/how-occ-calls-your-dll.md#loading-a-save), and not as the DLL is loaded.
 - **The file is in the game's `CnCRemastered` folder**, such as `Documents\CnCRemastered\my_mod.ini`.
 - **`Folder` must be the one your DLL reads.** With `Documents`, the usual one, that is `CnCRemastered` in the documents
   folder that Windows gives (`SHGetFolderPath`, `CSIDL_PERSONAL`). With `Profile` it is

@@ -2,7 +2,7 @@
 title: What your mod can expect in OCC
 description: What a mod made for EA's client can count on unchanged in OCC, what is lost, what differs, and a short check to run on your mod.
 tags: [OCC, mod authors, compatibility, ClientG patch, shaders, GetAsyncKeyState, DLL mods, data mods, checklist]
-holds_for: OCC e3eba797
+holds_for: OCC 922f2634
 status: working
 unproven: [most published mods, DLLs that call Windows for windows or sound of their own]
 ---
@@ -34,7 +34,7 @@ doesn't, and it isn't in the lists below, please report it.
 ## Lost
 | Your mod | Why | Instead |
 |---|---|---|
-| Patches EA's client in memory | That program isn't running | [Instead of a patch](instead-of-a-patch.md) |
+| Patches EA's client in memory, or looks for its window | That program isn't running, and OCC's own is out of the DLL's reach | [Instead of a patch](instead-of-a-patch.md) |
 | Ships shaders in `Data/ART/SHADERSHDR` | OCC has its own | |
 | Colours the Iron Curtain by drawing an object twice | Not supported yet | |
 
@@ -44,14 +44,14 @@ client](integrating-a-mod.md#a-mod-that-patches-eas-client).
 ## Different on purpose
 - **Only one mod's game code plays.** A second mod with a DLL is left out whole, art and all.
 - **The DLL is loaded afresh for each match**, restart and [load of a
-  save](../contract/how-occ-calls-your-dll.md#loading-a-save). The first match uses the copy that OCC loaded as it
-  started, unless your DLL [makes add-ons](add-ons.md#an-add-on-your-dll-makes), or has [key commands](key-commands.md)
-  and the player has opened the Bindings page.
+  save](../contract/how-occ-calls-your-dll.md#loading-a-save), the first match too.
+- **The DLL runs in a small program of its own,** `occ_game.exe`, apart from [the window and what is drawn in
+  it](../contract/how-occ-calls-your-dll.md#where-your-dll-runs). If it crashes, the match ends and OCC goes on.
 - **A mission takes its own map and house**, so it needs no stock mission to stand in for it.
 
 ## Check your mod
 [Test it](integrating-a-mod.md#test-it) has the list.
 
 ## How it was verified
-Read from OCC's code at e3eba797. Which mods were played is in [Integrating a
-mod](integrating-a-mod.md#how-it-was-verified). Others were compared with OCC's code by their files alone.
+Read from OCC's code at e3eba797, and the program the DLL runs in at 922f2634. Which mods were played is in [Integrating
+a mod](integrating-a-mod.md#how-it-was-verified). Others were compared with OCC's code by their files alone.

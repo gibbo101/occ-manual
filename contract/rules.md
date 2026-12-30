@@ -2,7 +2,7 @@
 title: "What a mod can rely on"
 description: "What of OCC a mod can build on today, what may change and what never to rely on, and how to write a mod that survives a change."
 tags: [OCC, contract, stable, version, compatibility, rely]
-holds_for: OCC e3eba797
+holds_for: OCC 922f2634
 status: working
 unproven: []
 ---
@@ -44,7 +44,7 @@ there are.
   and `MissionLabel` in a mission type.
 
 ## Never rely on
-- **OCC's program or files:** its memory, its windows, `occ_settings.ini`, or the words in its log.
+- **OCC's programs or files:** their names, their memory, their windows, `occ_settings.ini`, or the words in the log.
 - **When a call comes,** beyond what the pages say. Frames differ from one PC to the next.
 - **Another mod's files being there,** unless you check with `NeedsMod`.
 - **A mistake that OCC happens to forgive.** Keep `occ_client.log` free of lines about your mod.
@@ -62,4 +62,4 @@ there are.
   version and the build; give both.
 
 ## How it was verified
-The lists are those of the pages above, read from OCC's code, its header and its design notes at e3eba797.
+The lists are those of the pages above, read from OCC's code, its header and its design notes at 922f2634.

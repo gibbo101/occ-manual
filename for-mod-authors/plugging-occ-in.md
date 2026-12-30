@@ -1,8 +1,8 @@
 ---
 title: How OCC and your mod fit together
 description: OCC is a mod of its own and yours ships nothing of it; the files in OCC's folder, what happens between Steam and OCC's menu, which mods and which game DLL OCC takes, occ_settings.txt, how a player skips OCC, and the hand-over's log.
-tags: [OCC, mods, hand-off, RedAlertI.dll, load_order, occ_settings.txt, occ_handoff.log, Workshop]
-holds_for: OCC e3eba797
+tags: [OCC, mods, hand-off, RedAlertI.dll, occ_client.exe, occ_game.exe, load_order, occ_settings.txt, occ_handoff.log, Workshop]
+holds_for: OCC 922f2634
 status: working
 unproven: [a version of EA's client other than 1.153]
 ---
@@ -23,9 +23,14 @@ there, and one without plays it in EA's client as before.
 |---|---|
 | `ccmod.json` | The name `OCC`, version 0.1, and `load_order` 1000, so it loads after other mods |
 | `Data/RedAlertI.dll` | The DLL that EA's client loads and that starts OCC |
-| `Data/occ_client.exe` | OCC |
+| `Data/occ_client.exe` | OCC, a 64-bit program |
+| `Data/occ_game.exe` | The 32-bit helper that [your DLL runs in](../contract/how-occ-calls-your-dll.md#where-your-dll-runs) |
+| `Data/XML/Pages_Mod.xml` | What's new in OCC, [shown to players](mod-news.md) after an update |
 | `LICENSE.txt`, `NOTICES.txt`, `licences/` | OCC's licence and those of what is built into it |
 | `source/` | In the Workshop's copy: the [source](building-occ.md#get-the-source) it was built from |
+
+**`RedAlertI.dll`, `occ_client.exe` and `occ_game.exe` belong together.** Each holds the commit it was built from, and
+OCC starts only if all three name the same one. Never swap one alone.
 
 ## Asking your players for OCC
 **Neither client tells a player that a mod wants OCC.** OCC isn't public on the Workshop yet. Once it is, add it to your
@@ -49,15 +54,20 @@ So a mod for OCC alone should say so in its description. One that also works in 
 2. EA's client asks each DLL that takes the place for its version, `CNC_Version`. Your DLL is asked first. **If yours
    fails that check, EA's client tries no other DLL**: OCC doesn't start, and the player sees EA's own message naming
    your DLL.
-3. OCC's DLL lets EA's client finish loading the mods, copies its list of their folders, starts `occ_client.exe` and
-   closes EA's client.
+3. OCC's DLL lets EA's client finish loading the mods, copies its list of their folders and starts `occ_client.exe`.
+   EA's client waits behind its splash picture. It is closed once OCC is up and has had an answer from `occ_game.exe`.
 4. The first time, the mods in that list become OCC's own ticks, with any ticked mod that is only a `CCDATA` folder.
    From then on OCC's own Mods page decides, and EA's list no longer matters.
 
 The list can only be read in EA's client 1.153, the version current as this was written. In any other, OCC still starts,
 but at a first start it has no mods until the player loads some on OCC's Mods page. `occ_handoff.log` says so.
 
-OCC then loads your DLL itself, straight from your mod's folder. Every export it has reaches OCC, the optional ones in
+`occ_game.exe` then loads your DLL, straight from your mod's folder. If that takes over a second, OCC shows the game's
+loading screen meanwhile. A DLL that can't be loaded, or crashes as it loads, doesn't bring EA's client back: the player
+is on OCC's menu, and [a message names your
+mod](../playing/reporting-problems.md#a-match-doesnt-start-or-ends-by-itself).
+
+Every export it has reaches OCC, the optional ones in
 [The calls OCC adds](../contract/occ-exports.md) included. Which DLL plays when several mods have one is in
 [How mods load and merge](how-mods-load.md).
 
@@ -71,10 +81,21 @@ An optional file beside `RedAlertI.dll` holds one `NAME=value` line for each set
 - `OCC_MODS`, `OCC_GAME_DLL`, `OCC_TICKS` and `OCC_PLAYER_NAME` come from the hand-over, so the file can't set them.
 
 ## Starting EA's client instead
-- **Shift**: held from the click on Red Alert until EA's menu shows, it skips OCC for that start.
+- **The left Shift key**: held from the click on Red Alert until EA's menu shows, it skips OCC for that start. OCC can
+  then be unticked in EA's Options > Mods.
 - **A file** named `occ_turned_off_once.txt` in `Documents\CnCRemastered` skips one start, and is deleted by it. It is
   for scripts.
-- **Without `occ_client.exe`** beside the DLL, nothing is handed over.
+- **By itself, when OCC can't start.** EA's client carries on as if OCC weren't ticked, and `occ_handoff.log` says why:
+
+| Why | In `occ_handoff.log` |
+|---|---|
+| A program is missing | `no occ_game.exe beside this DLL`, or the other's name |
+| One is damaged | `… doesn't say which build it is from` |
+| They are of different builds | Both builds, such as `occ_client.exe is build … and occ_game.exe …` |
+| Windows won't start OCC | `could not start occ_client.exe`, with Windows' error number |
+| OCC ends before it is up | `occ_client.exe ended before it was up`, with its code |
+| OCC can't use its helper | `occ_client.exe can't use occ_game.exe`. The rest is in `occ_client.log` |
+| OCC isn't up after 90 seconds | `occ_client.exe wasn't up after 90 s and was ended` |
 
 When OCC is skipped, your mod still plays in EA's client. OCC's DLL loads the `Data\RedAlert.dll` of the first ticked
 mod that has one, or the install's, and passes every call on to it. An export your DLL lacks answers 0. Each match gets
@@ -83,8 +104,9 @@ way hasn't been tried.
 
 ## Logs
 - `Documents\CnCRemastered\occ_handoff.log`: the hand-over. The settings it read, the mods it passed on, and why it
-  couldn't read a list or load a DLL.
-- `occ_client.log`, beside `occ_client.exe`: everything after that.
+  couldn't read a list, load a DLL or start OCC.
+- `occ_client.log`, beside `occ_client.exe`: everything after that, [your DLL's crashes
+  included](integrating-a-mod.md#if-your-dll-crashes). `occ_game.exe` has no log of its own.
 
 ## How it was verified
 Read from OCC's code at ff126229 (`tools/handoff_probe`). OCC's test notes, all with EA's client 1.153, have the stock
@@ -92,4 +114,5 @@ game, Tiberian Factions and CFE Patch Redux played after the hand-over, each fro
 lay inside a mod; OCC has since been started as a mod of its own. With Shift held EA's client stayed, and two matches in
 a row there loaded all their ore and map objects. No other version of EA's client has been tried.
 
-Checked against OCC's changes up to e3eba797.
+The files, the one build and when EA's client carries on were read at 922f2634, whose tests cover each row of that
+table.

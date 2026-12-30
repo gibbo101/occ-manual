@@ -2,7 +2,7 @@
 title: "The calls OCC adds"
 description: "Exact reference for the fifteen functions a game DLL can export for OCC and the three requests it can take - the header to copy, signatures, struct layouts, when each is called, allowed values, and what OCC does with a wrong or missing answer."
 tags: [OCC, contract, occ_mod.h, OCC_Contract, OCC_Get_Requests, OCC_Get_Pointer, OCC_Get_Marks, OCC_Get_Cell_Action, OCC_Get_Map_Tools, OCC_Get_Factions, OCC_Get_Faction_Data, OCC_Get_Data, OCC_Set_Setting, OCC_Set_AI_Levels, OCC_Get_Key_Commands, OCC_Handle_Command, OCC_Get_Add_On, OCC_Handle_Add_On_Request, CNC_Get_Extensions, exports]
-holds_for: OCC 4fc83142
+holds_for: OCC 922f2634
 status: built, only partly played
 unproven: ["OCC_Get_Factions with another house than 8 in a match", "a mark that moves with an object or has a team colour", "OCC_Get_Cell_Action answering an order on a large map", "a DLL that lists more than one map tool"]
 ---
@@ -70,8 +70,8 @@ You can also write the declarations by hand: [Without the header](#without-the-h
   own requests keep [EA's frames](#three-frames).
 - **`player_id`** is the one in EA's own calls. `DLLExportClass::Set_Player_Context(player_id)` followed by `PlayerPtr`
   works in a skirmish and in a mission.
-- **Calls never overlap, but they don't all come on one thread.** A match can start or load on another thread than it is
-  played on. So keep nothing that belongs to one thread.
+- **Calls never overlap, and one thread makes them all** in a copy of your DLL, the one that loaded it. Each has [a time
+  limit](how-occ-calls-your-dll.md#where-your-dll-runs).
 
 | | Called | May it change the match? |
 |---|---|---|
@@ -348,9 +348,8 @@ Return 0 if you couldn't start on it, else anything else.
 
 - **Return at once from both calls.** The work goes on a thread of your own that [holds a reference to your
   DLL](../for-mod-authors/add-ons.md#an-add-on-your-dll-makes), with the state at working from the first moment.
-- **Before a match** each add-on you were sent a request for gets a cancel, on the thread that loads the match. OCC
-  waits up to 11 seconds for the copy to go, else the match starts on it. A turn on or off that was stopped is asked for
-  again back at the menu.
+- **Before a match** each add-on you were sent a request for gets a cancel. OCC waits up to 10 seconds for your work to
+  stop, else it is cut off there. A turn on or off that was stopped is asked for again back at the menu.
 - **As OCC closes** it sends the same cancel and waits up to 2 seconds.
 - **An add-on that is on stays on without its source** unless you say otherwise. If yours needs the source to work,
   answer missing.
@@ -421,8 +420,8 @@ their names.
 | `mods: asked the game DLL to … its add-on` | A request was sent, and whether you could start on it. A look again isn't logged |
 
 ## What could affect these later
-OCC is a 32-bit Red Alert client without multiplayer today. If that changes:
-- **64-bit:** no struct holds a pointer, and each keeps its layout.
+OCC plays Red Alert, without multiplayer, with 32-bit game DLLs today. If that changes:
+- **64-bit game DLLs:** no struct holds a pointer, and each keeps its layout.
 - **Multiplayer in step:** every "No" in the table above becomes strict, as a match would go out of step on one player's
   PC. The orders would have to be sent to all.
 - **Tiberian Dawn:** the houses, fields and actions here are Red Alert's.
@@ -430,10 +429,11 @@ OCC is a 32-bit Red Alert client without multiplayer today. If that changes:
 None of the three is promised.
 
 ## How it was verified
-Read from OCC's code and header at 4fc83142. The header checks each struct's size as it is compiled, and OCC's tests
-cover the calls, their limits, the marks, the key commands and the lines in the log. Before the calls had these names
-and forms, deploy, camera, the map tools, the pointer, the AIs' difficulties and the add-ons were each used in OCC. For
-this manual the declarations and the sizes and places in the table were compiled against the header. In the new form
-marks, the pointer, key commands and the AIs' difficulties have been played so far, also after a restart and a load, and
-so have a faction of a DLL's own as house 8, a `Pages_Mod.xml` from the DLL and its settings. No mark that moves with an
-object or has a team colour has been seen in a match.
+Read from OCC's code and header at 4fc83142, and the thread, the time limits and the add-ons' last seconds at 922f2634.
+The header checks each struct's size as it is compiled, and OCC's tests cover the calls, their limits, the marks, the
+key commands and the lines in the log. Before the calls had these names and forms, deploy, camera, the map tools, the
+pointer, the AIs' difficulties and the add-ons were each used in OCC. For this manual the declarations and the sizes and
+places in the table were compiled against the header. In the new form marks, the pointer, key commands and the AIs'
+difficulties have been played so far, also after a restart and a load, and so have a faction of a DLL's own as house 8,
+a `Pages_Mod.xml` from the DLL and its settings. No mark that moves with an object or has a team colour has been seen in
+a match.

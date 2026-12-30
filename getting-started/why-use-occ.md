@@ -2,7 +2,7 @@
 title: "Why use OCC?"
 description: "What OCC does better than EA's client, for players and for mod authors, and what it doesn't do yet."
 tags: [OCC, EA's client, players, mod authors, comparison, features]
-holds_for: OCC 3fcb3a07
+holds_for: OCC 922f2634
 status: working
 unproven: [final figures for loading times and memory]
 ---
@@ -33,6 +33,7 @@ again](../playing/turning-occ-off.md).
   black bars.
 - **Your saves are safe.** OCC can load [campaign saves from EA's client](../playing/saves.md#saves-from-eas-client),
   and never changes any of that client's saves. It keeps its own beside them.
+- **A mod's crash doesn't close the game.** The match ends, and you are back at the menu.
 - **Less waiting and less memory.** In our early figures from a desktop PC, the opening film comes up in 7 seconds
   against 22 in EA's client, a skirmish loads in about 1 second against 5, and a quiet match uses less than half the
   memory. The figures, and how far to trust them, are in [How OCC compares with EA's client, in
@@ -41,6 +42,9 @@ again](../playing/turning-occ-off.md).
 ## For mod authors
 **An existing mod should just work,** apart from what it does by patching EA's client while that runs. [What to
 expect](../for-mod-authors/what-to-expect.md) has the few other differences.
+
+**Big mods have room.** OCC is a 64-bit program, and a mod's DLL has [a program and up to 4 GB to
+itself](../contract/how-occ-calls-your-dll.md#memory).
 
 Much of what used to need such a patch is built in, set in a data file or by your mod's DLL:
 
@@ -75,5 +79,5 @@ For any of these you can [play in EA's client](installing.md#play-once-in-eas-cl
 of is in [What isn't in OCC yet](../playing/what-doesnt-work.md).
 
 ## How it was verified
-Gathered from the pages linked here, OCC's code at 3fcb3a07 and its own list of differences from EA's client. Each
+Gathered from the pages linked here, OCC's code at 922f2634 and its own list of differences from EA's client. Each
 linked page says how it was checked.

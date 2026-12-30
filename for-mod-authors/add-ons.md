@@ -2,7 +2,7 @@
 title: "A list of your mod's add-ons"
 description: "Show your mod's own add-ons on OCC's Mods page - packs that are mods of their own, each loaded with what it needs, and ones your game DLL makes on the player's PC - with a menu button and a notice while one is off."
 tags: [OCC, mod authors, add-ons, Pages_Mod.xml, AddOns, AddOn, MenuButton, Notice, Workshop, MadeBy, OCC_Get_Add_On, OCC_Handle_Add_On_Request, my-mod]
-holds_for: OCC e3eba797
+holds_for: OCC 922f2634
 status: working
 unproven: ["a published mod using it", "a finished DLL that makes an add-on: seen with a test one", "the Get button"]
 ---
@@ -156,15 +156,15 @@ OCC_API int32_t OCC_CALL OCC_Handle_Add_On_Request(const char* name, int32_t req
 
 - **Work can stop halfway**, and the next copy of your DLL knows only what is on the disk. So `Music_State_On_Disk` must
   tell a half-made set from a whole one: write a small marker file last, and delete it first.
-- **Both calls must return at once**, as they come from the thread that draws the menu. Put longer work on a thread of
+- **Both calls must return at once**, as the menu waits for the answer. Put longer work on a thread of
   your own, as above, and say `OCC_ADD_ON_WORKING` from the moment it is asked for.
 - **They come in a copy of your DLL that never plays**, at the main menu. It has been given each mod's `CCDATA` folder
   with `CNC_Add_Mod_Path`, and nothing else: no `CNC_Init`. So work out how things stand from the files.
 - **Your thread must hold a reference to the DLL** and let it go as it ends, as the two calls above do. OCC unloads the
-  copy before a match, and a thread left in it would crash the program.
-- **A match stops the work.** OCC sends `OCC_ADD_ON_CANCEL` first and waits up to 11 seconds. Back at the menu it asks
-  again for a turn on or off that was stopped. When OCC closes it waits 2 seconds, and doesn't ask again at the next
-  start.
+  copy before a match, and a thread without one crashes there with its work half done.
+- **A match stops the work.** OCC sends `OCC_ADD_ON_CANCEL` first and waits up to 10 seconds. What still runs then is
+  cut off. Back at the menu it asks again for a turn on or off that was stopped. When OCC closes it waits 2 seconds, and
+  doesn't ask again at the next start.
 - **What you make goes in your mod's own folder**, such as `Data/AUDIO/MUSIC`. Your DLL lies in that `Data`, so find it
   with `GetModuleFileName`. OCC reads it as it starts, so it counts from the next start, and OCC offers a restart once
   the work is done.
@@ -177,7 +177,8 @@ The exact form is on [The calls OCC adds](../contract/occ-exports.md#occ_get_add
 - `mod pages:` lines in `occ_client.log` say what the file got wrong.
 - `mod pages: the main menu has no …` names a widget of your `Notice` that isn't in your scene.
 - `mods: asked the game DLL to switch on its add-on …` is a request to your DLL.
-- `the game DLL's work on an add-on didn't stop in time for the match` means that your thread went on too long.
+- `the game DLL's work on an add-on didn't stop in time for the match` means that your thread went on too long and
+  was cut off.
 - **Your DLL's add-on isn't listed** if your DLL doesn't know its name, or if another mod's DLL plays. The list leaves
   it out during a match too.
 
@@ -185,8 +186,8 @@ The exact form is on [The calls OCC adds](../contract/occ-exports.md#occ_get_add
 It passes over all this. Your add-ons are plain mods there, for the player to tick by hand.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the list, needs, the notice and the DLL's calls. At 01af5ad1, before
-the two calls had these names, the C++ above was built into [Vanilla
+Read from OCC's code at e3eba797, and how a match stops the work at 922f2634, whose tests cover the list, needs, the
+notice and the DLL's calls. At 01af5ad1, before the two calls had these names, the C++ above was built into [Vanilla
 Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for the functions
 that are yours to write, and used from OCC's main menu: switched on, its count shown as it worked, finished, switched
 off, and cancelled on a second go. With the new names it has been built with OCC's header, but not run.

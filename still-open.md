@@ -2,7 +2,7 @@
 title: Still open
 description: What this manual hasn't checked, what would settle each, and the example mods that are missing.
 tags: [OCC, manual, unchecked, examples, contributing]
-holds_for: OCC 3fcb3a07
+holds_for: OCC 922f2634
 status: working
 unproven: []
 ---
@@ -22,6 +22,8 @@ most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also whe
 | What | What would settle it | Pages |
 |---|---|---|
 | Steam's overlay, Steam Input, a Deck's own controls | A run through Steam | [What OCC is](getting-started/what-occ-is.md) |
+| What OCC says and does when a mod's DLL crashes, seen by a player; a debugger attached to the helper; a key read by a DLL in it | A match with a DLL that does each | [When something goes wrong](playing/reporting-problems.md), [integrating a mod](for-mod-authors/integrating-a-mod.md) |
+| Memory with OCC as the 64-bit program it is now | The same matches measured again | [OCC and EA's client in figures](getting-started/beside-eas-client.md) |
 | Every step of building OCC | Someone new following it | [Building OCC](for-mod-authors/building-occ.md) |
 | An update that raises OCC's version, and unsubscribing while ticked | Two versions on the Workshop | [Installing](getting-started/installing.md), [turning off](playing/turning-occ-off.md) |
 | The example campaign won, lost and saved | One match each | [Add a campaign](for-mod-authors/campaign-mod.md) |
@@ -41,10 +43,6 @@ most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also whe
 | Sound distance and lowering under speech | Listening beside EA's client | [Sound](for-mod-authors/sound.md) |
 | Any language but English | A match with the game set to German in Steam | [Languages](for-mod-authors/languages.md) |
 | A campaign played from start to end | Playing one | [Campaigns](playing/campaigns.md) |
-
-## In work
-- **A 64-bit OCC,** with a small 32-bit helper for today's mods. It isn't in use yet.
-  [What it could mean for your DLL](contract/occ-exports.md#what-could-affect-these-later).
 
 ## Examples missing
 If you make one of these, others would like to copy it.

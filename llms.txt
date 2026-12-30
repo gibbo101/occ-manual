@@ -22,7 +22,7 @@
 
 ## The contract
 - [What a mod can rely on](contract/rules.md): What of OCC a mod can build on today, what may change and what never to rely on, and how to write a mod that survives a change.
-- [How OCC drives your DLL](contract/how-occ-calls-your-dll.md): The calls OCC makes to a Red Alert game DLL, in order - loading, setting up, starting a match, each tick and its round of states, loading a save on a fresh copy - with the exports it needs and the optional ones.
+- [How OCC drives your DLL](contract/how-occ-calls-your-dll.md): The program a Red Alert game DLL runs in, and the calls OCC makes to it, in order - loading, setting up, starting a match, each tick and its round of states, loading a save on a fresh copy - with the exports it needs and the optional ones.
 - [The calls OCC adds](contract/occ-exports.md): Exact reference for the fifteen functions a game DLL can export for OCC and the three requests it can take - the header to copy, signatures, struct layouts, when each is called, allowed values, and what OCC does with a wrong or missing answer.
 - [A mod's folder](contract/mod-folder.md): Every place in a mod's folder that OCC looks in, what it takes from there, and in which order it searches.
 - [Data files](contract/data-files.md): Every data file that OCC reads from a mod, whose format it has, and an exact reference for the two short ones that only OCC reads, and GameConstants_Mod.xml.
@@ -61,7 +61,7 @@
 
 ## For mod authors: running and building
 - [Running OCC by hand](for-mod-authors/running-occ.md): Start OCC from a command line to try a mod's DLL - the command, the few settings a mod author uses, going straight into a skirmish, the log, and every other OCC_ setting in one table.
-- [Building OCC](for-mod-authors/building-occ.md): Build OCC from its source on Linux - the tools, the Windows program players run, the tests, the optional film decoder, and putting the build in the game as a mod.
+- [Building OCC](for-mod-authors/building-occ.md): Build OCC from its source on Linux - the tools, the native build and its tests, the two Windows builds players run, the optional film decoder, and putting the builds in the game as a mod.
 
 ## Playing
 - [Mouse, keys and scrolling](playing/controls.md): OCC's mouse and keys: selecting and ordering, the double click, scrolling, zoom, the radar, the keys from the game's own bindings and how a mod changes them, build keys, repair and sell, beacons and superweapons.

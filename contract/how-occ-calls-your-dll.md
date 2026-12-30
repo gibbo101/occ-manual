@@ -1,10 +1,10 @@
 ---
 title: How OCC drives your DLL
-description: The calls OCC makes to a Red Alert game DLL, in order - loading, setting up, starting a match, each tick and its round of states, loading a save on a fresh copy - with the exports it needs and the optional ones.
-tags: [OCC, game DLL, CNC_Init, CNC_Advance_Instance, CNC_Get_Game_State, InstanceServerG, state round, exports, tick, save, globals, fresh copy, memory]
-holds_for: OCC 3fcb3a07
+description: The program a Red Alert game DLL runs in, and the calls OCC makes to it, in order - loading, setting up, starting a match, each tick and its round of states, loading a save on a fresh copy - with the exports it needs and the optional ones.
+tags: [OCC, game DLL, occ_game.exe, helper, CNC_Init, CNC_Advance_Instance, CNC_Get_Game_State, InstanceServerG, state round, exports, tick, save, globals, fresh copy, memory]
+holds_for: OCC 922f2634
 status: working
-unproven: [a save loaded on a fresh copy in a match played by hand]
+unproven: [a save loaded on a fresh copy in a match played by hand, a key read by a DLL in the helper]
 ---
 
 > [!NOTE]
@@ -16,32 +16,63 @@ unproven: [a save loaded on a fresh copy in a match played by hand]
 You change the DLL's code and need to know what is called when, or your DLL works in EA's client and not in OCC.
 
 OCC makes the calls that EA's match server, `InstanceServerG.exe`, makes, in its order, and a few of its own to DLLs
-that offer them. But everything happens in **one program**: your DLL, the drawing and the sound are all in
-`occ_client.exe`.
+that offer them.
+
+## Where your DLL runs
+OCC is two programs:
+
+| | |
+|---|---|
+| `occ_client.exe`, 64-bit | Draws, plays the sound, takes the player's orders, shows the menus. It never loads a game DLL |
+| `occ_game.exe`, 32-bit, the helper | Loads one copy of your DLL, unchanged, and makes the calls it is told to. It has no window, no picture and no sound |
+
+**The same `RedAlert.dll` serves both clients.** Nothing has to be rebuilt, and it stays 32-bit.
+
+**What your DLL finds around it:**
+
+| Your code looks for | It finds |
+|---|---|
+| `ClientG.exe`, `InstanceServerG.exe` or `occ_client.exe` in its own program, with `GetModuleHandle` | None of them |
+| The program's own path, `GetModuleFileName(NULL, …)` | That of `occ_game.exe`, in OCC's folder |
+| The working folder | The game's install, as EA's DLL needs |
+| A window of its own program | None. The game's window belongs to `occ_client.exe` |
+| What the client holds in memory: its lobby, its art, what is on the screen | Nothing. It is in another program, a 64-bit one, and no address in it means anything here |
+| A key, with `GetAsyncKeyState` | The key, whichever program has it |
+
+**So a DLL that looks for EA's client's window, or searches its memory, finds nothing** and has to go on without. OCC's
+own window and memory belong to another program and are [nothing to build on](rules.md#never-rely-on). A hook or a patch
+reaches only `occ_game.exe`. What such code is for, OCC often does [in another
+way](../for-mod-authors/instead-of-a-patch.md). To know that OCC runs your DLL, export
+[`OCC_Contract`](occ-exports.md#occ_contract).
+
+**What the helper asks of your DLL:**
+- **Every call has a time limit:** 15 seconds in a match, and 60 while it starts, saves or loads. After that OCC takes
+  the DLL for hung and ends the match. So don't open a box that waits for the player, such as `MessageBox`.
+- **A text in an event has to be there.** OCC copies each at once, those of achievements and debug lines too, which it
+  has no use for. An address you never set ends the match.
+- **One thread makes all the calls** to a copy, the one that loaded it.
+
+If your DLL crashes, hangs or ends its program, the match ends and the player is back at the menu, with [a
+message](../playing/reporting-problems.md#a-match-doesnt-start-or-ends-by-itself). OCC goes on, and the next match gets
+a new helper. [Finding the crash](../for-mod-authors/integrating-a-mod.md#if-your-dll-crashes) is on another page.
 
 ## Loading
-**OCC loads your DLL as it starts, before the menu,** so `DllMain` and what your globals do as they are made run there.
-It then asks for [factions of your own](occ-exports.md#occ_get_factions) and [the text of OCC's data
-files](occ-exports.md#occ_get_data), if you offer those calls.
-The first match usually plays on that copy. Close OCC before you put a new build of the DLL in its place.
+**As OCC starts, it loads your DLL once to get to know it,** before the menu. `DllMain` runs there, and what your
+globals do as they are made. OCC asks for [factions of your own](occ-exports.md#occ_get_factions) and [the text of
+OCC's data files](occ-exports.md#occ_get_data), if you offer those calls, and lets that copy go. No match is played on
+it. Close OCC before you put a new build of the DLL in its place, as it doesn't ask again.
 
-**Each later match, each restart and each load of a save runs on a fresh copy of your DLL.** The old copy is unloaded
-first, so every global and static starts from its first value.
+**Each match, each restart and each load of a save gets a new helper, with a fresh copy of your DLL.** Every global and
+static starts from its first value. No thread, timer or hook of the last match is left.
 
-**No export tells it that it goes,** only Windows' own detach in `DllMain`. If the player holds a building, an aim or a
-mode at a restart or a load, the usual requests that give it up come first. By the detach your threads must have ended,
-and your timers and hooks be gone: what still runs in a DLL that is unloaded crashes the program.
-
-If something still holds the old copy, such as a thread of yours with its own reference to the DLL, OCC waits up to a
-second. Then the match runs on the old copy with its old state, and the log says `a copy of the game DLL was still in
-memory`.
+**Nothing tells your DLL that it goes.** OCC ends the helper without unloading the DLL, so `DllMain` gets no
+`DLL_PROCESS_DETACH`, and the destructors of your globals don't run. Write and close your files as you go along. If the
+player holds a building, an aim or a mode at a restart or a load, the usual requests that give it up come first.
 
 **At the main menu** a DLL that [makes add-ons](../for-mod-authors/add-ons.md#an-add-on-your-dll-makes) is loaded in a
-copy that never plays, in place of any other. That copy does get calls before it goes: a cancel for each add-on it was
-sent a request for, and then up to 11 seconds to stop. A DLL with [key commands](occ-exports.md#occ_get_key_commands)
-gets such a copy too, once the player opens the Bindings page there.
-
-The working folder is the game's install, as EA's DLL needs. There is no `ClientG.exe` and no match server.
+helper of the menu's own, in a copy that never plays. Before a match that copy gets a cancel for each add-on it was sent
+a request for. Then it is unloaded, with a detach, and has up to 10 seconds to stop its work. A DLL with [key
+commands](occ-exports.md#occ_get_key_commands) gets such a copy too, once the player opens the Bindings page there.
 
 **Exports it must have**, or OCC refuses it and names what is missing: `CNC_Version`, `CNC_Init`, `CNC_Config`,
 `CNC_Add_Mod_Path`, `CNC_Set_Multiplayer_Data`, `CNC_Start_Instance_Variation`, `CNC_Set_Difficulty`,
@@ -185,7 +216,7 @@ saves; after a load only `-CD` in `CNC_Init` names it.
 EA's client gives every load a new copy of the DLL too, so one that loads its saves well there should do so here.
 
 **A save of another match,** or one loaded from the menus, first starts the match it was made in, for the map's own
-ground. That copy of your DLL is then unloaded and the save goes on a fresh one. So you may see a whole start that never
+ground. That copy of your DLL then goes and the save is loaded on a fresh one. So you may see a whole start that never
 gets a tick. If that start fails, so does the load. A save of the match being played skips that start.
 
 A failed load ends the match. [Saving and loading](../playing/saves.md) has the player's side.
@@ -196,8 +227,8 @@ most three lines an object, whatever `num_lines` says.
 
 ## What it costs
 **A tick and its round have 30 ms at Normal speed and 17 at the fastest**, or what [your own speed
-steps](../playing/game-speed.md) leave. They take turns with drawing, where EA's client draws in another program, so
-stay well below that. Every millisecond more, in the tick or in filling the states, comes off the time to draw a frame.
+steps](../playing/game-speed.md) leave. OCC waits for them before it draws on, which EA's client doesn't, so stay well
+below that. Every millisecond more, in the tick or in filling the states, comes off the time to draw a frame.
 
 Try your heaviest battle at the fastest speed and read OCC's log:
 - `the match didn't keep up` comes with how many ticks were asked for in the last five seconds, how many were played,
@@ -206,20 +237,31 @@ Try your heaviest battle at the fastest speed and read OCC's log:
 - When a frame takes over 50 ms, a line says how much of it your ticks were.
 
 ## Memory
-OCC is a 32-bit program that may use up to 4 GB. Your DLL's code and data share that with all the art, where in EA's
-client the match server has an address space of its own. Your DLL can be loaded above 2 GB, so **don't treat a pointer
-as a signed number**. `OCC_HIGH_MEMORY=1` forces it, for a test.
+**Your DLL has up to 4 GB for its code and data,** less about 70 MB that it shares with OCC. None of the art, sound or
+films is in there: they are in `occ_client.exe`, whose only limit is the PC's memory. So a big mod's art no longer takes
+room from its game code.
 
-**OCC lets go of art to leave room.** Once a picture is on the graphics card, its copy in memory goes; the file is read
-again if it is needed. If fewer than 384 MB of addresses are left, or no free piece of 96 MB, a match also lets go of
-art that nothing has used for half a minute or more. Your own memory it can't free, so a DLL that takes hundreds of
-megabytes can still run out.
+Your DLL can be loaded above 2 GB, and so can what it allocates: **don't treat a pointer as a signed number**.
 
-- The log has a `memory` line once a minute: what is in use, the addresses left and the largest free piece.
-- `OCC_LOW_ROOM=n` counts fewer than n MB as low, to see a match let go of art early.
+**OCC lets go of art to leave room,** for your DLL as for other programs. Once a picture is on the graphics card, its
+copy in main memory goes; the file is read again if it is needed.
+
+| When | A match lets go of |
+|---|---|
+| It holds over 384 MB of art in main memory, or 512 MB on the graphics card | What nothing has used for 10 minutes |
+| The PC has 1 GB of memory free or less | What nothing has used for 30 seconds, then what wasn't drawn for a minute |
+| 256 MB or less are left of what the graphics card gives OCC | What wasn't drawn for a minute |
+
+Art in use stays, however much it is.
+
+- **The log's `memory` line,** once a minute, has OCC's own use, `the game's own program` with yours and both together,
+  the art held, and what the graphics card and the PC have left.
+- **`OCC_LOW_MEMORY=n` and `OCC_LOW_CARD=n`** count n MB as low, to [see a match let go of art
+  early](../for-mod-authors/running-occ.md#every-other-setting).
 - What matches take in all is on [How OCC compares with EA's client](../getting-started/beside-eas-client.md#memory).
 
 ## How it was verified
-Read from OCC's code at 4fc83142 (`src/host`), whose tests check the order of a start, a load and a round, which late
-ticks are played and dropped, and what goes when room is low. The advice for your code follows from that order.
-Where a click lands was read at 3fcb3a07, whose tests cover it.
+The helper, its limits, loading and memory were read from OCC's code at 922f2634 (`src/host`, `src/platform`). Its tests
+run a real helper with DLLs that crash, hang, end their program or leave a thread behind. The rest was read at 4fc83142,
+whose tests check the order of a start, a load and a round, and which late ticks are played and dropped. The advice for
+your code follows from that order. Where a click lands was read at 3fcb3a07, whose tests cover it.

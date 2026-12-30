@@ -4,7 +4,7 @@ description: "Starting times, loading times and memory use of OCC and EA's clien
 tags: [OCC, EA's client, comparison, start-up, loading time, memory, Steam Deck]
 holds_for: OCC as built on 23 December 2026 for the times, OCC 231df76b for the memory
 status: working
-unproven: [other PCs, more starts of the rows with one, memory with both started the same way]
+unproven: [other PCs, more starts of the rows with one, memory with both started the same way, times and memory with the 64-bit OCC]
 ---
 
 > [!NOTE]
@@ -17,7 +17,8 @@ You want to know what OCC changes for you before you install it.
 
 > [!WARNING]
 > These are early figures, from one to three starts each on our own machines. OCC is still changing, and your figures
-> will differ.
+> will differ. **They were all taken before OCC became [a 64-bit program with a
+> helper](what-occ-is.md#the-two-programs),** and haven't been taken again since.
 
 ## Starting the game
 From the click on Red Alert, in seconds. Less is better.
@@ -50,7 +51,8 @@ On a desktop PC at 1920 by 1080, in MB. Less is better.
 | Back at the main menu after the matches | 997 | **359** | 1 and 2 |
 | Video memory in the crowded match | 2,249 | **581** | 1 and 2 |
 
-EA's client is two programs, the client and its match server, and its figures are the two added together. OCC is one.
+EA's client is two programs, the client and its match server, and its figures are the two added together. OCC was one
+then; now it is two as well.
 OCC's figures are the average of its two starts. **Its video memory is a rough figure:** the two were 453 and 709.
 
 **What wasn't the same for both:**
