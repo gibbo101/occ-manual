@@ -31,7 +31,8 @@ One entry for each widget, drawn in order, so what lies behind comes first:
 ```json
 [
     {"kind": "image", "name": "Backdrop", "at": [0, 0, 1, 1], "texture": "MY_PLAIN", "tint": [0.1, 0.11, 0.13, 1]},
-    {"kind": "button", "name": "Settings_Back", "at": [0.05, 0.9, 0.18, 0.05], "set": "Option_Menu_Button", "text": "Back"}
+    {"kind": "button", "name": "Settings_Back", "at": [0.05, 0.9, 0.18, 0.05],
+     "set": "Option_Menu_TextButton", "text": "Back"}
 ]
 ```
 
@@ -41,7 +42,7 @@ One entry for each widget, drawn in order, so what lies behind comes first:
 | `name` | The names OCC looks for are on each page's guide. Any other is yours |
 | `at` | Left, top, width and height, each a share of the screen or of the group |
 | `texture`, `tint` | A picture, yours or the game's, without its ending; and red, green, blue and alpha from 0 to 1 |
-| `set` | A button's pictures: the name of a set in `GUITEXTURESETS.XML` |
+| `set` | A button's pictures: the name of a set in `GUITEXTURESETS.XML`. A `button` needs one whose `GUIType` is `Text_Button`, such as `Option_Menu_TextButton`; an `icon_button` one of `Icon_Button`, such as `Option_Menu_Button`. With one of the other kind it has no picture |
 | `text`, `style` | Words or a text ID, and a font style such as `18 Point Regular` |
 | `across` | `left`, `centre` or `right` |
 | `down` | `top`, `middle` or `bottom` |
@@ -65,4 +66,4 @@ main menu.
 
 ## How it was verified
 Read from `make_scene.py` and its test at OCC e3eba797, which makes the example's scene again and compares the two, and
-from OCC's drawing of words.
+from OCC's drawing of words. Which kind of set each button takes was read at da54e0bdc and in the game's own file.
