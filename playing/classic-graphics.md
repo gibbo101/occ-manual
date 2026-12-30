@@ -2,7 +2,7 @@
 title: Classic graphics
 description: Space swaps the map for the game's own 1990s picture, with the 1996 sidebar beside it; when it can't, what a match opens in, the option that keeps the remastered sidebar, and what a mod can change.
 tags: [OCC, classic graphics, legacy, 1996 sidebar, Space, CNCDisableLegacyGraphicsOption, DefaultToLegacyGraphics, CNC_Get_Visible_Page]
-holds_for: OCC e3eba797
+holds_for: OCC e7befa54
 status: working
 unproven: [a side by side comparison with EA's client]
 ---
@@ -29,7 +29,7 @@ remastered sidebar in classic; this is OCC's own addition.
 - **To keep the remastered sidebar**, tick **Keep Remastered Sidebar in Classic** in Options > Graphics.
 - Clicks, holding, cancelling, queueing, placing and aiming work as on the remastered one.
 - Structures are in the left column and everything else in the right. Each column scrolls by its own arrows or the
-  wheel.
+  wheel, and gives the old refusal sound at its end.
 - **Options**, at the top left, opens the pause menu.
 - **Map** goes from the close-up to the whole map and then, in a skirmish, to the list of players.
 - The help boxes are the old game's too, and in English whatever language you play in.
@@ -58,5 +58,6 @@ A mod's mission opens in classic for a new player when its instance has `Default
 ## How it was verified
 Read from OCC's code at ff126229, whose tests cover the switch, the sidebar's rules and what a match opens in. OCC's
 test notes have it played with the stock DLL. It hasn't been compared with EA's client side by side.
+The refusal with the wheel was read at e7befa54, and heard in a run through Steam.
 
 Checked against OCC's changes up to e3eba797.

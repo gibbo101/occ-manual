@@ -2,9 +2,9 @@
 title: Sound
 description: How OCC turns your DLL's sound events into sound - names and sets, where samples are found, how loud and to which side, how many at once, priorities, and why one isn't heard.
 tags: [OCC, sound, SFXEVENTSNONLOCALIZED.XML, SFXEventFiles.xml, RAR_SFX, RAC_SFX, samples, volume, priority, Max2DInstances, announcer, ADPCM]
-holds_for: OCC 3c5e01a5f
+holds_for: OCC e7befa54
 status: working
-unproven: [distance compared by ear with EA's client]
+unproven: [distance compared by ear with EA's client, the refusal at the end of the remastered sidebar's list heard]
 ---
 
 > [!NOTE]
@@ -63,12 +63,13 @@ OCC plays these itself, and a mod can change them:
 | Name | When |
 |---|---|
 | `GUI_Common_Click` | Most clicks in the menus and on the sidebar |
-| `GUI_SubMenu_Select` | A click on a cameo, and on the options' controls |
+| `GUI_SubMenu_Select` | A click on a cameo, and on the options' controls. A right click on a cameo only when it holds a build, cancels one or takes one from the queue |
 | `GUI_Game_Command_GUI`, `GUI_Negative_Feedback` | A key that did something in a match, and one that couldn't |
 | `GUI_Chat_Message_Displayed` | A new message in a match |
 | `GUI_Dialog_Box_Yes_No_Confirmation_Alert` | A question opens. Silent in the game |
 | `SFX_GUI_Repair_Mode_Activate`, `…_Deactivate`, `SFX_GUI_Sell_Mode_Activate`, `…_Deactivate` | Repair or Sell goes on or off |
 | `SFX_GUI_RA_SUPERWEAPON_READY` | A superweapon is ready |
+| `RAR_SFX_SCOLDY1`, `RAC_SFX_SCOLDY1` | The 1996 game's refusal, in the player's set: the wheel or a scroll key at either end of the sidebar's cameos, unless all of them show, and an arrow of the 1996 sidebar with nothing more its way. Once at a time |
 
 Those that start with `GUI_` are looked up first, in the `SFXMap` of the block without a name in `AUDIO_GUI.XML`, in
 `Data/XML/AUDIO`. The winning mod's copy takes the game's place. It gives each the name of an event, or nothing for
@@ -88,3 +89,5 @@ Each is said once. `OCC_SOUND_LOG=1` logs every sound asked for, and how loud.
 ## How it was verified
 Read from OCC's code at 3c5e01a5f, whose tests cover each rule here. OCC's test notes have effects, voices and lines of
 the game and of Tiberian Factions played. The rule for distance wasn't compared by ear.
+The cameo's right click and the refusal were read at e7befa54 and heard in a run through Steam, the refusal on the 1996
+sidebar only.

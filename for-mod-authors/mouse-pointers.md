@@ -110,8 +110,8 @@ OCC_API int32_t OCC_CALL OCC_Get_Pointer(const OccHeld* held, int32_t cell_x, in
   by `held` and not by this name,** as a mod's file may have changed it.
 - **It is asked every frame** with the pointer over the map, and over the radar while an order could be given there: be
   quick, and change nothing in the match.
-- **It isn't asked** while a building is being placed, while the view scrolls at the screen's edge, or while the match
-  is held, as in a pause.
+- **It isn't asked** over the radar while a selection box is dragged, while a building is being placed, while the view
+  scrolls at the screen's edge, or while the match is held, as in a pause.
 - `cell_x` and `cell_y` are the map's own cell.
 - A name is at most 127 characters.
 - A name that no file has is ignored, and OCC's own pointer shows. If the entry is there but its picture isn't, you see

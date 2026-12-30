@@ -2,7 +2,7 @@
 title: Mouse, keys and scrolling
 description: "OCC's mouse and keys: selecting and ordering, the double click, scrolling, zoom, the radar, the keys from the game's own bindings and how a mod changes them, build keys, repair and sell, beacons and superweapons."
 tags: [OCC, controls, keys, mouse, double click, bindings, INPUTTRANSLATORCONFIGURATIONS, CNCModGameCommands, superweapons, zoom, CNCZoomFactors, radar, beacon, bookmarks]
-holds_for: OCC 3fcb3a07
+holds_for: OCC e7befa54
 status: working
 unproven: [controllers and Steam Input, the drag distance and scroll speeds against EA's client side by side, a queued move keeping its target, the drag scroll on a key]
 ---
@@ -23,14 +23,14 @@ The controls are EA's client's, [the double click](#double-click) among them. Wh
 |---|---|
 | Left click on the map | The game decides: select, move, attack, enter, deploy |
 | [Double click](#double-click) on one of yours | Selects all of its kind in view |
-| Drag a box | Selects your units in it; with Shift, adds them. A box starts 50 pixels from the press |
+| Drag a box | Selects your units in it; with Shift, adds them. A box starts 50 pixels from the press. From then on it is drawn until you let go, however small it gets, and the pointer and the names go by what is under them |
 | Right click on the map | Drops the selection, or gives up a placement, an aim or a mode |
 | Hold the middle button, or drag the right one | Scrolls toward the pointer, faster the further you drag |
 | Pointer at the screen's edge | Scrolls |
 | Wheel over the map | Zooms, about the pointer |
 | Left click on a cameo | Starts a build, picks up a finished building, or aims a ready superweapon. On a held build, goes on with it. With Shift, queues five of a unit, if Unit Queueing is on |
-| Right click on a cameo | Holds the build; again, takes one from the queue, then cancels. With Shift, takes up to five from the queue. On a finished building, gives it up |
-| Wheel over the sidebar | Scrolls the cameos |
+| Right click on a cameo | Holds the build; again, takes one from the queue, then cancels. With Shift, takes up to five from the queue. On a finished building, gives it up. It clicks when it does one of these, and else is silent |
+| Wheel over the sidebar | Scrolls the cameos. [A sound](#beyond-eas-client) tells you that there are no more that way |
 | Press on the radar | Looks there, and follows a drag; gives the order there when you have units selected, or fires what is aimed |
 | Wheel over the radar | Looks there and zooms |
 
@@ -139,10 +139,16 @@ A beacon's mark on the radar is in its owner's colour.
 - **The sidebar's slide** turns round smoothly when its key is pressed again midway.
 - **Scrolling** starts 4 pixels from the screen's edge rather than on the last one, which a window needs.
 - **Letting go outside the window** gives no order.
+- **At either end of the cameos** the wheel and the scroll keys give the 1996 game's refusal, on both sidebars. Where
+  all the cameos show at once there is none.
+- **A right click that holds a build, cancels one or takes one from the queue** makes the click that a left one does.
+- Both sounds [can be changed by a mod](../for-mod-authors/sound.md#the-sounds-of-buttons-and-keys).
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the clicks, boxes, keys and modes. OCC's test notes have them
 played. Not compared with EA's client side by side: the drag distance, clicks on the black past the map, and scroll
 speeds other than the default. Steam Input is untested.
 
-Beacons and the mod commands' point were read at 3fcb3a07.
+Beacons and the mod commands' point were read at 3fcb3a07. The box's drawing and what the pointer and names show during
+it, and the two sounds of the sidebar were read at e7befa54, whose tests cover them. They were seen and heard in a run
+through Steam, the refusal on the 1996 sidebar only.
