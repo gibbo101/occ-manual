@@ -40,8 +40,7 @@ and Bonus (`RAB_`), the default. An event the set lacks plays its Remastered one
   the place of the game's of that name.
 - **Tracks:** `Data/AUDIO/MUSIC/`. A file with the name of one of the game's replaces it.
 - **The loading screen:** name an event in `MusicEventBattleLoadScreen`, in your copy of
-  `Data/XML/AUDIO/AUDIO_CONSTANTS.XML`. The game
-  leaves it empty.
+  `Data/XML/AUDIO/AUDIO_CONSTANTS.XML`. The game leaves it empty. It plays at a Restart too.
 - **By faction, picked by the player:** a [settings page](../for-mod-authors/settings-page.md) can offer it.
 - **The jukebox's list:** `<MusicJukeboxTracksList>` in your copy of `AUDIO_SYSTEM_CONSTANTS.XML`, in the
   same folder. A track with no file

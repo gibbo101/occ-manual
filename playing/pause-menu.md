@@ -25,13 +25,23 @@ Escape, or the Menu button in the top bar, opens it.
 | Load | Opens the Load screen | Greyed with no saves, or when the DLL can't save; hidden with two humans or more |
 | Options | Below | |
 | Jukebox | [The playlist editor](music.md#the-jukebox) | |
-| Restart | Asks, then starts the match again on a freshly loaded DLL | Hidden with two humans or more |
+| Restart | Asks, then [starts the match afresh](#restart) | Hidden with two humans or more |
 | Quit | Asks, then goes back to the lobby, Mission Select or the main menu | |
 
 In a campaign mission a panel beside the buttons shows its name, in smaller letters if it is long, its number and its
 briefing. In [a mission of your own](own-missions.md) it has "Custom Maps" in the number's place.
 
-If your DLL refuses to start the match again on Restart, the match ends, and OCC says at the menu that [the game stopped
+## Restart
+The match is started just as it was the first time, on a freshly loaded DLL, behind the loading screen and with [its
+music](music.md#your-own-music), if a mod has any there.
+
+- **A skirmish** has the lobby's game speed and unit queueing again, also after you changed them in the match. Random
+  factions and starting places are picked anew. Once you have loaded a save, its factions stay.
+- **A mission** keeps the difficulty it was last played at. A campaign's doesn't show its opening films and briefing
+  again, but [a mission of your own](own-missions.md#play-it) does.
+- **Your zoom and your keys** stay as you left them.
+
+If your DLL refuses to start the match again, the match ends, and OCC says at the menu that [the game stopped
 working](reporting-problems.md#a-match-doesnt-start-or-ends-by-itself). Started without the menu, OCC closes with exit
 code 3.
 
@@ -42,11 +52,11 @@ code 3.
 ## Options in a match
 | Setting | Over a match |
 |---|---|
-| Game speed, unit queueing | Act at once. Turning queueing off empties the build queues |
+| Game speed, unit queueing | Act at once. Turning queueing off empties the build queues. After Restart a skirmish has the lobby's again |
 | Volumes | Heard as they move |
 | Keys, mouse settings | Taken when the screen closes |
 | Music set | Starts the match's music again from the new set |
-| [Player Colours](options.md#player-colours) | Acts at the next match |
+| [Player Colours](options.md#player-colours) | Acts at the next match, or at Restart |
 | Monitor, resolution, window mode | Greyed. Change them from the main menu |
 | Credits, User Agreement, Privacy Policy | Hidden |
 | Mods | Can be changed, but act at the next start. **Restart Now leaves the match without saving it** |
@@ -60,6 +70,6 @@ scene holds two whole menus, `ALLIED` and `SOVIET`, and OCC shows the one for th
 
 ## How it was verified
 Read from OCC's code at d40584d7, and what follows a refused restart at 922f2634, whose tests cover which buttons show,
-the questions and what each page may change. Player Colours was read at 937c3e60. OCC's test notes have the menu, every
-Options page, Save, Restart and Quit used over skirmishes and missions of both sides. Two humans and a refused Restart
-are covered by tests alone.
+the questions and what each page may change. Player Colours was read at 937c3e60, and what Restart does at 05f7dcf7.
+OCC's test notes have the menu, every Options page, Save, Restart and Quit used over skirmishes and missions of both
+sides. Two humans and a refused Restart are covered by tests alone.

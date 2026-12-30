@@ -77,7 +77,7 @@ every list of players. It changes the colours alone and doesn't switch to [class
 
 - **Only you see it.** It isn't kept in a save either.
 - **The lobby has it at once.** During a match the title ends in "(Next Match)", as a match keeps its colours to its
-  end.
+  end, or until you restart it.
 - **Missions keep their own colours.**
 - **With a mod** that has player colours of its own, those stay, and Classic changes the others. Where the mod leaves
   none to change, the list is grey and its title ends in "(Set by a Mod)". [For mod

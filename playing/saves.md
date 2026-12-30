@@ -31,6 +31,13 @@ mission that has any. A long mission name is in smaller letters, so that it fits
 Saving needs a DLL with `CNC_Save_Load` and exactly one human in the match. With too little space left on the drive OCC
 saves nothing and says so.
 
+## The units waiting to be built
+**A save keeps the units waiting in your build queue,** in their order, and they go on being built once you load it.
+That goes for [saves from EA's client](#saves-from-eas-client) too. A save made in OCC before 0.1.9 has none.
+
+They come back only while **Unit queueing** is on in Options > Game Settings, as a loaded match goes by that and not by
+its lobby.
+
 ## When a save stops loading
 A save is the game DLL's memory, so only the DLL that wrote it can read it. The Load screen dims a save, with the reason
 as its tooltip, when:
@@ -83,8 +90,8 @@ Name a scene under `GUIFileNames` in **`Faction5`'s entry** of `Factions_Mod.xml
 is played: `RA/RA_UI_LoadGame` for Load and `RA/RA_UI_SaveGamePopup` for Save.
 
 ## How it was verified
-Read from OCC's code at 4fc83142, whose tests cover the notes, the fresh copy, damaged and cut-off saves, a full drive,
-and which map, mods and DLL a save needs. From before saves were loaded on a fresh copy, OCC's test notes have
-skirmishes and missions saved and loaded from each place, one loaded from inside another, and a mission saved by EA's
-client loaded, with EA's files unchanged afterwards. A skirmish saved in EA's client has only been tried with one made
-up from a mission's save.
+The waiting units were read at 05f7dcf7, whose tests cover both kinds of save. The rest was read at 4fc83142, whose
+tests cover the notes, the fresh copy, damaged and cut-off saves, a full drive, and which map, mods and DLL a save
+needs. From before saves were loaded on a fresh copy, OCC's test notes have skirmishes and missions saved and loaded
+from each place, one loaded from inside another, and a mission saved by EA's client loaded, with EA's files unchanged
+afterwards. A skirmish saved in EA's client has only been tried with one made up from a mission's save.

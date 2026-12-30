@@ -85,7 +85,7 @@ You can also write the declarations by hand: [Without the header](#without-the-h
 | `OCC_Get_Pointer` | Each frame, but [not during a tick](how-occ-calls-your-dll.md#while-a-tick-runs), with the pointer over the playable map, or over the radar with something selected, aimed or in a mode. Not over the radar while a selection box is dragged. Not while a building is being placed, the view scrolls at the edge or by dragging, the pointer is on a list or the message bar, or the match is held or over | No |
 | `OCC_Get_Cell_Action` | The same, where the playable area has more than 16,384 cells and something is selected, over ground or an object the shroud hides | No |
 | `OCC_Get_Marks` | After each tick, and in between when what the player holds changes | No |
-| `OCC_Get_Key_Commands` | As a match begins, from a start or a save, but not at a restart or a load into the match being played. Also as the Bindings page opens on the main menu | No |
+| `OCC_Get_Key_Commands` | As a match begins, from a start, a restart or a save, but not at a load into the match being played. Also as the Bindings page opens on the main menu | No |
 | `OCC_Handle_Command` | At a press of one of your keys, between two ticks | Yes, it is an order |
 | The three requests | When the player acts | Yes, they are orders |
 | `OCC_Get_Add_On`, `OCC_Handle_Add_On_Request` | At the main menu and its screens, never during a match | There is none |
@@ -265,7 +265,7 @@ faction of your own](#occ_get_factions). `field` is one of:
 | `DialogBox` | The same | The scene of the match's message boxes, such as `MyMod/MyBox` |
 | `SFXMap.` and a line's code, such as `SFXMap.MISNLST1` | The same, once for each of [the nine codes](factions-xml.md#the-fields) | A sound event |
 | `SmallIconName`, `ObjectNameTextID`, `Tooltip` | Each of 0 to 7 and your own, as OCC starts | What the lobby shows. A name or tooltip is a text ID, or plain words that don't start with `TEXT_` |
-| `UnitTeamColor`, `StructureTeamColor` | Each house, 0 to 11. In a skirmish the players' colours stay the lobby's | A colour's name in `CNCRATEAMCOLORS.XML`. One that isn't there leaves the game's. Asked for as a match starts, not at a restart or a load within it |
+| `UnitTeamColor`, `StructureTeamColor` | Each house, 0 to 11. In a skirmish the players' colours stay the lobby's | A colour's name in `CNCRATEAMCOLORS.XML`. One that isn't there leaves the game's. Asked for as a match starts or restarts, not at a load within it |
 | `ScoreBarSet` | Each of 0 to 7 and your own | An art set in `GUITEXTURESETS.XML` |
 
 The header has a name for each, such as `OCC_FACTION_SCENE`. Write the value to `answer`, of `room` bytes, and return 1.
@@ -432,11 +432,11 @@ None of the three is promised.
 
 ## How it was verified
 Read from OCC's code and header at 4fc83142, the thread, the time limits and the add-ons' last seconds at 922f2634, the
-text of a changelog at b37ce1ff, and the pointer's call during a selection box at e7befa54. The header checks each
-struct's size as it is compiled, and OCC's tests cover the calls, their limits, the marks, the key commands and the
-lines in the log. Before the calls had these names and forms, deploy, camera, the map tools, the pointer, the AIs'
-difficulties and the add-ons were each used in OCC. For this manual the declarations and the sizes and places in the
-table were compiled against the header. In the new form marks, the pointer, key commands and the AIs' difficulties have
-been played so far, also after a restart and a load, and so have a faction of a DLL's own as house 8, a `Pages_Mod.xml`
-and a `changelog.txt` from the DLL and its settings. No mark that moves with an object or has a team colour has been
-seen in a match.
+text of a changelog at b37ce1ff, the pointer's call during a selection box at e7befa54, and what is asked at a restart
+at 05f7dcf7. The header checks each struct's size as it is compiled, and OCC's tests cover the calls, their limits, the
+marks, the key commands and the lines in the log. Before the calls had these names and forms, deploy, camera, the map
+tools, the pointer, the AIs' difficulties and the add-ons were each used in OCC. For this manual the declarations and
+the sizes and places in the table were compiled against the header. In the new form marks, the pointer, key commands and
+the AIs' difficulties have been played so far, also after a restart and a load, and so have a faction of a DLL's own as
+house 8, a `Pages_Mod.xml` and a `changelog.txt` from the DLL and its settings. No mark that moves with an object or has
+a team colour has been seen in a match.

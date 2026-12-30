@@ -68,7 +68,8 @@ static starts from its first value. No thread, timer or hook of the last match i
 
 **Nothing tells your DLL that it goes.** OCC ends the helper without unloading the DLL, so `DllMain` gets no
 `DLL_PROCESS_DETACH`, and the destructors of your globals don't run. Write and close your files as you go along. If the
-player holds a building, an aim or a mode at a restart or a load, the usual requests that give it up come first.
+player holds a building, an aim or a mode at a load into the match being played, the usual requests that give it up come
+first. At a restart nothing more comes to the old copy.
 
 **At the main menu** a DLL that [makes add-ons](../for-mod-authors/add-ons.md#an-add-on-your-dll-makes) is loaded in a
 helper of the menu's own, in a copy that never plays. Before a match that copy gets a cancel for each add-on it was sent
@@ -129,7 +130,8 @@ development build.
 **The first picture waits for its art,** two seconds at most, at a start, a restart and a load. No tick runs meanwhile,
 and none is owed for it. At a start without a film or a briefing your first tick comes before the wait, else after it.
 
-**After a restart** step 9 comes before step 8, and the round before the static map. Rely on neither order.
+**A restart is a start like the first,** with every step above. **After a load into the match being played** step 9
+comes before step 8, and the round before the static map. Rely on neither order.
 
 ## Each tick
 `CNC_Advance_Instance`, then **one round of states, once**:
@@ -198,7 +200,7 @@ A few things are asked outside a round. They must leave the match as it was:
 | `OCC_Get_Requests`, `OCC_Get_Map_Tools` | After each start, restart and load |
 | `CNC_Get_Palette` | After each round |
 | `CNC_Get_Visible_Page` | After each round in classic graphics |
-| The static map | Twice as a match starts from the menus, and again after a load or a restart |
+| The static map | Twice as a match starts from the menus or restarts, and once after a load into the match being played |
 | The other players' info | In a skirmish as it starts, restarts, is loaded and is decided, the player's own too. Ten times a second while the list of players is open |
 | The other players' sidebars | While the 1996 sidebar shows its list of players |
 | Objects | Once for each selected unit at the deploy key, if your DLL doesn't take that request |
@@ -288,6 +290,7 @@ Art in use stays, however much it is.
 ## How it was verified
 The helper, its limits, loading and memory were read from OCC's code at 922f2634 (`src/host`, `src/platform`). Its tests
 run a real helper with DLLs that crash, hang, end their program or leave a thread behind. What happens while a tick runs
-was read at 820eb45d, whose tests cover when ticks, orders and questions go off. The rest was read at 4fc83142,
-whose tests check the order of a start, a load and a round, and which late ticks are played and dropped. The advice for
-your code follows from that order. Where a click lands was read at 3fcb3a07, whose tests cover it.
+was read at 820eb45d, whose tests cover when ticks, orders and questions go off. The rest was read at 4fc83142, whose
+tests check the order of a start, a load and a round, and which late ticks are played and dropped. The advice for your
+code follows from that order. Where a click lands was read at 3fcb3a07, whose tests cover it, and what a restart does at
+05f7dcf7.
