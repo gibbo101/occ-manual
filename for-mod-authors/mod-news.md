@@ -80,16 +80,16 @@ anything twice. If not, players see your newest release once more.
 - **A mod that is updated while OCC runs** shows its news at the next start.
 - **Several updated mods** share one message, the winning mod's news first, each under its title. There is no Workshop
   button then, and no mod's own scene. OCC's own news comes before all of them.
-- **A mod with a [changelog](mod-changelog.md)** shows its 12 newest notes at most, then "More in the full changelog",
-  and the message has a button, **Full changelog**. A click on it counts as letting go. It opens that mod's changelog,
-  or the list if several mods in the message have one.
+- **A mod with a [changelog](mod-changelog.md)** shows its 12 newest notes at most, then "More in the full changelog".
+  All of them then count as seen. The message has a button, **Full changelog**. A click on it counts as letting go. It
+  opens that mod's changelog, or the list if several mods in the message have one.
 - **Of two mods with one `Name`** only the winning one's news shows.
 - **EA's client** passes over the file and shows no news.
 
 ## How it looks
 News comes in the game's own message box, under the heading "What's New", which is in English only for now. Below it
 is a list from one left edge: your title in larger gold letters over a line, each version in gold, and the notes in
-white, each with a dash.
+a light colour, each with a dash.
 
 - **12 to 14 rows show at a time,** depending on the screen, and empty ones count. The rest scrolls with the mouse wheel
   or the bar, and the heading stays.

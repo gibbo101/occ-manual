@@ -26,10 +26,12 @@ without a game DLL of your own.
 3. In `Data/XML/Campaigns_Mod.xml` change the `ID`, and give everything called `EXAMPLE_…` a name that starts with
    something of yours. Names are shared with the game and with other mods.
 4. Put your map in `CCDATA`, and its file name in `OverrideMapName`: letters, digits and `_`, ending in `.INI`.
-5. Change the words and the pictures. Pictures are `.DDS` or `.TGA` in `Data/ART/TEXTURES/SRGB`.
+5. Change the words and the pictures. Pictures are `.DDS` or `.TGA` in `Data/ART/TEXTURES/SRGB`, and are named without
+   a path, with `.tga` or no ending.
 
 The map can come from any Red Alert map editor. It needs `Player=` in `[Basic]`, triggers that win and lose, and
-waypoint 98, where the view starts.
+waypoint 98, where the view starts. In a trigger the house that wins, loses or hunts is the action's own value, by its
+number: 0 Spain, 1 Greece, 2 the USSR. If your player has another side than the example's, change it there too.
 
 **The house** in the mission's `Instance` must be the map's `Player=`. Without a DLL of your own only `Spain`, `Greece`
 and `USSR` can be played; for any other, OCC starts the mission as Greece instead and says so in its log.
@@ -78,6 +80,23 @@ elements are EA's own, as in its campaign files and `INSTANCES.XML`.
 | `RowCrest` | The texture set of its rows |
 | `Expansion` | Lists only that expansion's missions |
 | `State`, `Notice` | `ComingSoon` or `Hidden`, and the words over an empty list |
+
+A tab's button is a `TextureSet` with four pictures, for the button as it is, picked, under the pointer and held down:
+
+```xml
+<TextureSet GUIType="Icon_Button" Name="MY_DESERT_TAB">
+    <Texture Quad="Background">MY_DESERT_TAB_OFF.tga</Texture>
+    <Texture Quad="Toggled_On">MY_DESERT_TAB_ON.tga</Texture>
+    <Texture Quad="Mouse_Over">MY_DESERT_TAB_HOVER.tga</Texture>
+    <Texture Quad="Mouse_Down">MY_DESERT_TAB_PRESSED.tga</Texture>
+</TextureSet>
+```
+
+On the game's page a button is about 94 by 38 pixels at 1920x1080, so pictures of twice that stay sharp at 3840x2160.
+More than five tabs get narrower to fit the row. A set for `RowCrest` is written the same way.
+
+**Without a [picker page](#a-picker-page) your campaigns are on Mission Select alone.** Start New Game stays the game's
+choice of side.
 
 To show your campaigns alone, hide the game's: `<Group ID="RedAlert"><State>Hidden</State></Group>`.
 
@@ -128,7 +147,12 @@ Two lines in the `Instance` put it on Mission Select. **Without the first it is 
 <IsUnlockedAtStart>true</IsUnlockedAtStart>
 ```
 
-Give the second to each campaign's first mission only; a win opens the others.
+Give the second to each campaign's first mission only; a win opens the others. A mission without the first still plays
+in its campaign and loads from a save.
+
+**Write both in the mission's own `Instance`.** They can come from the one in `Variant` too, but of the game's bases
+only `Mobius_Allied_Campaign_Base` shows its missions, and another loaded mod may bring one of that name that hides
+them.
 
 ## More than one mission
 Add a `CampaignMapSelectMapClass` with the campaign's name. Each stage is what a win leads to, and `MapStageUnlock` in a
@@ -150,7 +174,9 @@ need a copy of that scene.
 
 ## A picker page
 A mod with several campaigns can bring a page to choose from: `<Picker Scene="Art/GUI/MY_CAMPAIGNS.BUI"/>`. Start New
-Game and Mission Select then open it, with every mod's groups on it. The scene must have the buttons `Campaigns_Open`,
+Game and Mission Select then open it, with every mod's groups on it, on the group picked last. Open on the game's own
+group goes on to what the button leads to without a picker, and on any other to Mission Select with that group's tabs
+alone. The scene must have the buttons `Campaigns_Open`,
 `Campaigns_Back` and `Campaigns_Row0`, then `Campaigns_Row1` and on. The other widgets it fills are on
 [Campaigns_Mod.xml](../contract/campaigns-xml.md#picker). To make the scene, see [Make a scene file](scene-files.md).
 
@@ -162,6 +188,10 @@ your mod](check-your-mod.md) names it.
 ## If the mod must also work in EA's client
 EA's client doesn't read this file. Such a mod keeps its missions in copies of EA's files, which come whole from one
 mod, and can use `Campaigns_Mod.xml` for its tabs and looks in OCC.
+
+If its missions are also listed in the game's campaigns, so that EA's client shows them, give each `Instance` a
+`DefaultCampaignName` with your own campaign that lists it. OCC then keeps it off your tabs of the game's campaigns. The
+game's own six tabs list everything their campaigns hold.
 
 ## How it was verified
 Read from OCC's code and its example at e3eba797, whose tests read the example's own files. It hasn't been checked for

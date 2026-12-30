@@ -54,7 +54,9 @@ the game's commands and takes the backslash, which Deploy had.
 - **Never change `id` or a command's `name`,** as the player's keys are kept under them. Give the `id` from your first
   version on. Without one it is your mod's folder, so a copy from the Workshop and one from elsewhere each keep a set.
 - **Give the same list every time.** It is also asked for at the main menu, of a copy of your DLL that never had
-  `CNC_Init`.
+  `CNC_Init`. If that copy can't load, the page there shows the game's keys alone.
+- **Leave the word "hotkeys" out of the title,** as OCC adds it.
+- **A mistake costs only that command, or only its key.** The log says which.
 - **Can't be a command's key:** Escape, Shift, Ctrl and Alt by themselves, the Windows keys, the mouse buttons, and a
   keyboard's keys for sound and the browser.
 
@@ -89,7 +91,8 @@ OCC_API int32_t OCC_CALL OCC_Handle_Command(const OccCommand* command)
 | `SovietStructures`, `SovietInfantry`, `SovietVehicles`, `SovietSuperweapons` | The same for the Soviets |
 
 Without a group, or with one the page doesn't have, the command stands with your mod's own, first on the page under "My
-Mod hotkeys". The game's groups follow under "Red Alert hotkeys".
+Mod hotkeys". The game's groups follow under "Red Alert hotkeys". A group's name counts in any case, and a command has
+the colour of the group it stands in.
 
 ## Other keys for the game's commands
 An entry named after a command of the game's gives that command a key. OCC still carries it out, and you need no
@@ -104,30 +107,37 @@ An entry named after a command of the game's gives that command a key. OCC still
 
 - **The names** are those in EA's `INPUTTRANSLATORCONFIGURATIONS.XML`. It has to be one the Bindings page lists.
 - **The key is always taken** from the command that had it, which goes without unless you give it another in the same
-  list. The four above take the keys of the Structures tab (W), select all on screen (A), stop (S), and what D builds.
+  list. The four above take the keys of the Structures tab (W), select all on screen (A), stop (S), and what D builds:
+  power plants, engineers and demolition trucks.
 - **The command keeps the keys it had.** An entry with key 0 takes those away, so put one before the entry with the new
-  key to replace them.
-- **A key with something held is another key.** Shift+A still selects all on the map.
+  key to replace them. Two entries for one command give it two keys, and the page shows the first.
+- **A key with something held is another key.** Shift+A still selects all on the map, Shift+S is still sell, and
+  Ctrl+S and Ctrl+D do what they did. So with Shift already held, A and S don't move the map, while W and D do.
 
 ## Who gets a key
 **A press with exactly a command's key and what is held with it** is that command's. The one exception is the held key
 for queued moves, Q: a press of Ctrl+Q does your command and queues moves as well.
 
+**A command on Shift and a letter** takes that press from the build key: Shift+C builds five of what C builds only while
+nothing has Shift+C itself.
+
 **A key belongs to one command.** Without `OCC_KEY_TAKE`, your command starts without its key if one of the game's has
-it, or an earlier one of yours, and the log says which. With it, the game's command goes without, for as long as your
-mod plays. **A key the player set for your mod wins over everything,** also over a later version of your list.
+it, or an earlier one of yours, and the log says which. That goes for the few of the game's that the page doesn't list
+too. With it, the game's command goes without, for as long as your mod plays. Of two entries of yours that take one key
+the first has it. **A key the player set for your mod wins over everything,** also over a later version of your list.
 
 ## The player's keys for your mod
 A mod that brings a command or changes any key has a set of keys of its own. The Bindings page then names
 your mod at the top: "My Mod hotkeys" over its own commands, or "Hotkeys: My Mod" if it has none outside the game's
 groups.
+- **A key the player gives a command** replaces all it had, so a new one for scrolling up takes the arrow too.
 - **A change made there** stays in your mod. **Default** puts your mod's keys back.
 - **A change made in the game without a mod** counts in every mod, except where the mod asks for that command or key.
 - They are kept in `occ_settings.ini` while your mod is off, as `mod_keys.MyMod/…`.
 
 **Your own copy of `INPUTTRANSLATORCONFIGURATIONS.XML`** still works, for EA's client too, but replaces every key at
-once. Over a file of the same mod these calls win. With another mod's file, the lower mod on the Mods page wins where
-both ask for one command or key.
+once. If its keys differ from the game's, your mod has a set of its own too. Over a file of the same mod these calls
+win. With another mod's file, the lower mod on the Mods page wins where both ask for one command or key.
 
 ## State
 In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_get_key_commands).

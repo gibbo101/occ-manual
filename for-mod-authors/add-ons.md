@@ -50,7 +50,8 @@ In your mod's `Data/XML/Pages_Mod.xml`, beside any [settings page](settings-page
 - **`Mod`** is the add-on's folder name, with older or other names after a `;`.
 - **`Workshop`** is its item's number. A player who doesn't have the add-on then gets a **Get** button, which opens its
   Workshop page. Without a number, an add-on that isn't installed isn't listed.
-- **`Needs`** names other add-ons in the list. They are switched on with it, and it goes off with them.
+- **`Needs`** names other add-ons in the list. They are switched on with it, and it goes off with them, in the full
+  list of mods too. OCC knows this from the next start after your mod is loaded: before that each is switched alone.
 - **`Logo`** is a texture's name without its ending.
 
 Every attribute is on [Pages_Mod.xml](../contract/pages-xml.md#add-ons).
@@ -67,12 +68,15 @@ from](scene-files.md) `my_menu.json`.
 - **The button** opens the Mods page with only your add-ons on it. A `MenuButton` names it, and `Opens` is the `Name` of
   your `AddOns`.
 - **The notice** is every widget in `Notice`. It shows while the player has or can get an add-on that is off. For one
-  your DLL makes, it shows from when it can be made until it is on. Make its widgets hidden in the scene.
+  your DLL makes, it shows from when it can be made until it is on. Make its widgets hidden in the scene. OCC works it
+  out as the menu first shows and as Options closes, by the mods that load at the next start.
 - **A player can stop the notice** with the page's **Stop Reminders** button. OCC keeps that in your `File`, as `HD=0`
-  under `[AddOns]`. Without a `File` there is no such button.
+  under `[AddOns]`. Without a `File` there is no such button, nor while that file can't be written. An add-on that is
+  loaded again later is noticed again when it goes off.
 - **From a settings page:** give its scene a button named `Settings_AddOns`. It shows beside the reason why a setting
-  can't be used, when that setting is in a `OneByOne` category and its `NeedsMod` is one of your add-ons. If the
-  page was opened from the main menu, closing the add-ons leads back to that setting.
+  can't be used, when that setting is in a `OneByOne` category and its `NeedsMod` is one of your add-ons. If the page
+  was opened from the main menu, closing the add-ons leads back to that setting. If the player has the add-on in an
+  older version than the setting asks for, it has no **Get** button, as Steam updates it by itself.
 
 What a player can do on the page is on [Mods and their order](../playing/mods.md#a-mods-own-add-ons).
 
@@ -168,7 +172,7 @@ OCC_API int32_t OCC_CALL OCC_Handle_Add_On_Request(const char* name, int32_t req
   doesn't ask again at the next start.
 - **What you make goes in your mod's own folder**, such as `Data/AUDIO/MUSIC`. Your DLL lies in that `Data`, so find it
   with `GetModuleFileName`. OCC reads it as it starts, so it counts from the next start, and OCC offers a restart once
-  the work is done.
+  the work is done, on the main menu if the player has left Options.
 - **A button to find what is missing:** put its words in `find` while the state is `OCC_ADD_ON_MISSING`. A click sends
   `OCC_ADD_ON_FIND`, for example to let the player pick a folder.
 

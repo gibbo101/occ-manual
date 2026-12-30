@@ -61,7 +61,9 @@ whichever handicap a DLL gives a house. In EA's published source a computer hous
 ways: it doesn't replace a lost harvester, and its vehicles don't choose to run infantry over.
 
 **In a mission,** Easy (Casual on the slider), Normal and Hard change the values of the player's own house alone, by
-EA's `CNCRULES.XML`. OCC reads the game's own copy of that file, and not a mod's.
+EA's `CNCRULES.XML`: on Easy, say, the player hits 1.2 times as hard and pays 0.8 times the price. OCC reads the game's
+own copy of that file, and not a mod's. A mod that wants other values sets them in its DLL, which gets EA's with
+`CNC_Config`.
 
 ## State
 In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_set_ai_levels).

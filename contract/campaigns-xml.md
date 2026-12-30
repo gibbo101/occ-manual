@@ -38,7 +38,7 @@ progress is kept under it. It may hold:
 | `Description` | `Entry` elements, one a line | None |
 | `Credit`, `StateText` | Text | None |
 | `State` | `Open`, `ComingSoon`, `Hidden` | `Open` |
-| `Order` | Whole number, lowest first | 0 |
+| `Order` | Whole number, lowest first. Groups with the same one stand as they are read | 0 |
 | `Tabs` | `Tab` elements. Given to `RedAlert`, they replace the game's six, and with them [the player's own missions](../for-mod-authors/campaign-mod.md#keep-the-players-own-missions) | None; the game's six for `RedAlert` |
 
 ## Tab
@@ -46,11 +46,11 @@ progress is kept under it. It may hold:
 |---|---|---|
 | `Name` | Text over the list | None |
 | `Caption` | Text over the tab, in a scene with `CampaignTab_SampleName` | `Name` |
-| `Icon` | An `Icon_Button` set: `Background`, `Toggled_On`, `Mouse_Over`, `Mouse_Down`. Yours, or [one of the game's](#the-games-tab-buttons) | None |
+| `Icon` | An `Icon_Button` set: `Background`, `Toggled_On`, `Mouse_Over`, `Mouse_Down`. [Yours](../for-mod-authors/campaign-mod.md#group-and-tab), or [one of the game's](#the-games-tab-buttons) | None |
 | `Campaigns` | `Entry` elements: names of `ProgressiveCampaignTypeClass`es | None |
 | `Expansion` | `CounterStrike`, `Aftermath` or any other `ExpansionType`: only those missions | All |
 | `PlayerMissions` | `true`: the tab lists [the player's own missions](../playing/own-missions.md). `Campaigns` and the other keys for campaigns then do nothing, and `Name` and `Icon` are the game's if left out | `false` |
-| `MissionLabel` | Text before a mission's [number](#a-missions-label) | [The game's label](#a-missions-label) |
+| `MissionLabel` | Text before a mission's [number](#a-missions-label), here, on the Load and Save screens and in the pause menu | [The game's label](#a-missions-label) |
 | `RowCrest` | An `Icon_Button` set | The mission's side's |
 | `State` | As a group's. `ComingSoon` lists nothing | `Open` |
 | `Notice` | Text over an empty list | None |
@@ -80,11 +80,11 @@ For missions of the campaigns it names. The first look to name a campaign counts
 | `BriefingBackdrop`, `ScoreBackdrop` | Textures |
 | `FirstSideName`, `SecondSideName` | Text, on the score screen |
 | `TeamColours` | [First of a mission's colours](../for-mod-authors/drawing.md#colours). `<House Name="USSR"><Units>…</Units><Structures>…</Structures></House>`, with names from `CNCRATEAMCOLORS.XML`. The houses are `Spain`, `Greece`, `USSR`, `England`, `Ukraine`, `Germany`, `France`, `Turkey`, `Good`, `Bad`, `Neutral` and `JP`. EA's DLL calls `Good`, `Bad` and `JP` `GoodGuy`, `BadGuy` and `Special`; those names don't work here |
-| `MapBackdrop` | `Allied`, `Soviet` or `Plain`. Left out, `Allied` for a campaign of yours |
+| `MapBackdrop` | The campaign map's background and exit button: `Allied` or `Soviet`, which have their map painted in, or `Plain`, Tiberian Dawn's, which shows [a picture of yours](#eas-elements). Left out, `Allied` for a campaign of yours |
 | `MapMusic` | A music event, whole or without `RAR_` |
 | `CreditsAfter` | `true` or `false` |
 
-Everything left out is the game's.
+Everything left out is the game's. The player's own missions belong to no campaign, so no look counts for them.
 
 ## Picker
 `<Picker Scene="Art/GUI/MY_CAMPAIGNS.BUI"/>`. The first mod whose scene has what is needed gives the page. `<n>` counts
@@ -98,11 +98,13 @@ from 0.
 | `Campaigns_RowState<n>`, `Campaigns_RowWaiting<n>` | `StateText`; the same for a group coming soon |
 | `Campaigns_Name`, `Campaigns_Logo`, `Campaigns_Credit`, `Campaigns_State`, `Campaigns_Waiting` | The picked group's |
 | `Campaigns_About<n>` | A line of its `Description`; the last takes the rest |
-| `Campaigns_Up`, `Campaigns_Down` | Buttons that move the rows by one |
+| `Campaigns_Up`, `Campaigns_Down` | Buttons that move the rows by one, each shown while there are more that way. The mouse wheel moves them too |
 | `Campaigns_OpenText`, `Campaigns_BackText` | Keep the scene's words |
 
-OCC shows and hides everything that starts with `Campaigns_`. **Without a usable
-picker,** Mission Select shows the tabs of every group in one row.
+OCC shows and hides everything that starts with `Campaigns_`. A text button takes the group's name itself, and an icon
+button keeps its art. A picked row with neither an `On` nor a `Glow` is drawn with its set's `Toggled_On`. Open is
+hidden for a group coming soon that has no tabs. **Without a usable picker,** Mission Select shows the tabs of every
+group in one row.
 
 ## EA's elements
 They have EA's form, as in the game's campaign files and `INSTANCES.XML`. An element whose name the game or an earlier
@@ -125,7 +127,7 @@ name an instance instead, which then has none of a mission type's fields.
 **`CampaignMapSelectMapClass`,** the stages and the campaign map:
 
 ```xml
-<CampaignMapSelectMapClass Name="MY_CAMPAIGN" GuiLayer="Allied_Group">
+<CampaignMapSelectMapClass Name="MY_CAMPAIGN" GuiLayer="RA_ALLIES">
     <DefaultSelectedMapBackground Group="My_Maps" Image="My_Map_1"/>
     <SkipScoreScreen>false</SkipScoreScreen>
     <SkipMapSelectScreen>false</SkipMapSelectScreen>
@@ -161,7 +163,8 @@ name an instance instead, which then has none of a mission type's fields.
 - **The territories** are the widgets `Button_…` in `Stage_<n>`, in the `GuiLayer`'s group of the scene
   `CNC/CNC_MapSelect`. For a stage without any, its first mission starts.
 - **The two backgrounds** show only when the look's `MapBackdrop` is `Plain`. `Group` and `Image` are widgets of that
-  scene, inside the `GuiLayer`'s group, and not textures.
+  scene, inside the `GuiLayer`'s group, and not textures. In a stage with a film, the film's last picture is the map
+  until a territory is picked, and then the named one shows.
 - `Frame` counts a film's pictures from 0. `SFXEvent` is a sound event's whole name, with its `RAR_`.
 - `IntroMovie` is an element inside another of the same name here.
 
@@ -187,7 +190,7 @@ so on, 16 at most. An `Instance` here is for missions; official skirmish maps co
 | `ExpansionType` | For a tab's `Expansion`, and the label |
 | `OriginalPlatform` | `PSX` or `N64` puts a word before the label, where that is made of the side and the number |
 | `ExternalGameID` | `RedAlert`. Without it a `ScheduledText` never says that the timer started |
-| `DefaultCampaignName` | The campaign it belongs to. A tab of a mod's lists it under that one alone |
+| `DefaultCampaignName` | The campaign it belongs to. If that campaign lists it, a tab of a mod's shows it under that one alone |
 | `JumpToMissionOnComplete` | **The name of the mission** that a win starts at once, a mission type or instance of the same campaign. `true` does nothing |
 | `ScheduledText` | [Lines at set times](../playing/campaigns.md#lines-at-set-times) |
 

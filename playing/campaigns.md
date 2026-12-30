@@ -117,7 +117,9 @@ reason is in OCC's log.
 
 ## Where progress is kept
 `Documents\CnCRemastered\occ_campaigns.ini`. A mod's own campaigns are kept under the `ID` in its `Campaigns_Mod.xml`,
-so taking the mod out and putting it back loses nothing. Progress made in EA's client isn't read, and never changed.
+so taking the mod out and putting it back loses nothing, and another mod's campaign of the same name doesn't take it
+over. Red Alert's own campaigns keep theirs, also on a mod's tabs. Progress made in EA's client isn't read, and never
+changed.
 
 ## How it was verified
 Read from OCC's code at d40584d7, whose tests cover the stages, what each win opens, the kept file, films' order, the

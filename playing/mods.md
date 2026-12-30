@@ -77,8 +77,10 @@ Click the Mods tab to see every mod again.
 - **Get** opens the Workshop page of one you don't have. Subscribe there, wait for Steam, then press the round arrow.
 - **Some are made on your PC**, such as music from another game you own. Its arrow starts the work, and **Cancel** stops
   it. You may play meanwhile: the work stops for the match and goes on after it.
-- **Stop Reminders** puts away the main menu's notice of add-ons that are off, and **Remind Me** brings it back.
+- **Stop Reminders** puts away the main menu's notice of add-ons that are off, and **Remind Me** brings it back. One you
+  load later and take off again is noticed anew.
 - **Default** switches all of them off, and leaves your other mods alone.
+- **The order** can be changed only in the full list.
 
 ## Where mods come from
 | Place | How |

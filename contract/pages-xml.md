@@ -126,7 +126,7 @@ One `AddOns` in `ModPages`, with an `AddOn` for each:
 | | `File`, `Folder` | As a `SettingsPage`'s, for the notices the player stopped | No Stop Reminders button |
 | | `Section` | The section in that file | The same |
 | `AddOn` | `Name` | Used once, in any case, and fit for a key in an `.ini` | The add-on is left out |
-| | `Mod` | Folder names of its mod, `;` between them. Of two installed, the loaded one counts, else the first named | The add-on is left out, unless it has `MadeBy` |
+| | `Mod` | Folder names of its mod, `;` between them. Of two installed, the loaded one counts, else the first named. Switching the add-on off unloads both, and what needs it stays while either is loaded | The add-on is left out, unless it has `MadeBy` |
 | | `MadeBy` | `GameDLL`, in place of `Mod`: [your DLL makes it](../for-mod-authors/add-ons.md#an-add-on-your-dll-makes). `Workshop` and `Needs` don't go with it, and nothing can need it | It is a mod |
 | | `Workshop` | The number of its Workshop item | No Get button, and it is listed only once installed |
 | | `Text` | Its name for the player | The add-on is left out |
