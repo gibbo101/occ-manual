@@ -2,7 +2,7 @@
 title: How OCC and your mod fit together
 description: OCC is a mod of its own and yours ships nothing of it; the files in OCC's folder, what happens between Steam and OCC's menu, which mods and which game DLL OCC takes, occ_settings.txt, how a player skips OCC, and the hand-over's log.
 tags: [OCC, mods, hand-off, RedAlertI.dll, occ_client.exe, occ_game.exe, load_order, occ_settings.txt, occ_handoff.log, Workshop]
-holds_for: OCC 922f2634
+holds_for: OCC b37ce1ff
 status: working
 unproven: [a version of EA's client other than 1.153]
 ---
@@ -25,7 +25,7 @@ there, and one without plays it in EA's client as before.
 | `Data/RedAlertI.dll` | The DLL that EA's client loads and that starts OCC |
 | `Data/occ_client.exe` | OCC, a 64-bit program |
 | `Data/occ_game.exe` | The 32-bit helper that [your DLL runs in](../contract/how-occ-calls-your-dll.md#where-your-dll-runs) |
-| `Data/XML/Pages_Mod.xml` | What's new in OCC, [shown to players](mod-news.md) after an update |
+| `changelog.txt` | [OCC's changelog](mod-changelog.md), which What's New after an update comes from too |
 | `LICENSE.txt`, `NOTICES.txt`, `licences/` | OCC's licence and those of what is built into it |
 | `source/` | In the Workshop's copy: the [source](building-occ.md#get-the-source) it was built from |
 
@@ -115,4 +115,4 @@ lay inside a mod; OCC has since been started as a mod of its own. With Shift hel
 a row there loaded all their ore and map objects. No other version of EA's client has been tried.
 
 The files, the one build and when EA's client carries on were read at 922f2634, whose tests cover each row of that
-table.
+table. The changelog was read at b37ce1ff.

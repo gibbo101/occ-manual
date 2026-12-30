@@ -51,6 +51,7 @@ Give each language a column in your [`.csv`](faction-data.md#text-any-csv-under-
   there the other columns do nothing. In OCC it shows for every language you leave empty. `CHINESE_TAIWAN` falls back to
   `CHINESE` first.
 - **In your XML files and scenes use text IDs**, not plain words, which are the same for everyone.
+- **Your [changelog](mod-changelog.md#in-other-languages)** has a file for each language instead.
 
 **The game's own misspelt lines.** OCC puts some of them right, such as "Toggle Sidebar Visbility" on the Bindings page
 and the map names "Leipzip" and "Dougout Isle". It does so only where the whole line is the one the game shipped, so
@@ -157,4 +158,5 @@ of its pictures, not seconds:
 ## How it was verified
 Read from OCC's code at d40584d7, whose tests cover the choice of language, the columns, the letter sizes, the swapped
 typefaces, the announcer's files and the subtitles' times, and find the game's own text in all nine languages. Nobody
-has yet played OCC in another language than English.
+has yet played OCC in another language than English. Its menu was seen in German at 5b4d23d0. The changelog's files were
+read at b37ce1ff.

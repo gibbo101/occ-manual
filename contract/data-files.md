@@ -2,7 +2,7 @@
 title: "Data files"
 description: "Every data file that OCC reads from a mod, whose format it has, and an exact reference for the two short ones that only OCC reads, and GameConstants_Mod.xml."
 tags: [OCC, contract, XML, Tilesets_Mod.xml, MapFades_Mod.xml, WeaponPointers_Mod.xml, GameConstants_Mod.xml, GameObjectFiles.xml, SFXEventFiles.xml, data files]
-holds_for: OCC 3fcb3a07
+holds_for: OCC b37ce1ff
 status: working
 unproven: []
 ---
@@ -30,6 +30,9 @@ them](../for-mod-authors/data-from-your-dll.md) in place of its mod's file.
 | `Tilesets_Mod.xml` | [More tileset files](#tilesets_modxml) |
 | `MapFades_Mod.xml` | [Fades of the map](#mapfades_modxml) |
 | `WeaponPointers_Mod.xml` | [The pointer each superweapon is aimed with](#weaponpointers_modxml) |
+
+**[`changelog.txt`](../for-mod-authors/mod-changelog.md) is OCC's too.** It is plain text and stands beside
+`ccmod.json`, not in `Data/XML`. What follows here is for the six.
 
 **Until OCC's public release their entries [may still change](rules.md).**
 
@@ -204,4 +207,4 @@ no others:
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the limits, the merging, the lists of files and broken files. What a
-DLL can give was read at 4fc83142, and what `Pages_Mod.xml` holds at 3fcb3a07.
+DLL can give, `changelog.txt` and what `Pages_Mod.xml` holds were read at b37ce1ff.

@@ -2,7 +2,7 @@
 title: "The calls OCC adds"
 description: "Exact reference for the fifteen functions a game DLL can export for OCC and the three requests it can take - the header to copy, signatures, struct layouts, when each is called, allowed values, and what OCC does with a wrong or missing answer."
 tags: [OCC, contract, occ_mod.h, OCC_Contract, OCC_Get_Requests, OCC_Get_Pointer, OCC_Get_Marks, OCC_Get_Cell_Action, OCC_Get_Map_Tools, OCC_Get_Factions, OCC_Get_Faction_Data, OCC_Get_Data, OCC_Set_Setting, OCC_Set_AI_Levels, OCC_Get_Key_Commands, OCC_Handle_Command, OCC_Get_Add_On, OCC_Handle_Add_On_Request, CNC_Get_Extensions, exports]
-holds_for: OCC 922f2634
+holds_for: OCC b37ce1ff
 status: built, only partly played
 unproven: ["OCC_Get_Factions with another house than 8 in a match", "a mark that moves with an object or has a team colour", "OCC_Get_Cell_Action answering an order on a large map", "a DLL that lists more than one map tool"]
 ---
@@ -81,7 +81,7 @@ You can also write the declarations by hand: [Without the header](#without-the-h
 | `OCC_Set_AI_Levels` | As a skirmish starts or restarts, and right after a save of one is loaded | It sets the match up |
 | `OCC_Get_Factions` | Once as OCC starts, and again at each start, restart and load of a match with one of your own factions in it | No |
 | `OCC_Get_Faction_Data` | As a match loads, and as a skirmish ends. As OCC starts, the three fields the lobby shows. A field can be asked for more than once | No |
-| `OCC_Get_Data` | Once as OCC starts, for each of six files. Again for the next part of a long text | No |
+| `OCC_Get_Data` | Once as OCC starts, for each of seven files. Again for the next part of a long text | No |
 | `OCC_Get_Pointer` | Each frame with the pointer over the playable map, or over the radar with something selected, aimed or in a mode. Not while a building is being placed, the view scrolls at the edge or by dragging, the pointer is on a list or the message bar, or the match is held or over | No |
 | `OCC_Get_Cell_Action` | The same, where the playable area has more than 16,384 cells and something is selected, over ground or an object the shroud hides | No |
 | `OCC_Get_Marks` | After each tick, and in between when what the player holds changes | No |
@@ -278,14 +278,14 @@ your DLL](../for-mod-authors/data-from-your-dll.md).
 
 | | |
 |---|---|
-| `name` | `Pages_Mod.xml`, `Factions_Mod.xml`, `Campaigns_Mod.xml`, `Tilesets_Mod.xml`, `MapFades_Mod.xml` or `WeaponPointers_Mod.xml` |
+| `name` | `Pages_Mod.xml`, `Factions_Mod.xml`, `Campaigns_Mod.xml`, `Tilesets_Mod.xml`, `MapFades_Mod.xml`, `WeaponPointers_Mod.xml` or `changelog.txt` |
 | `from` | The first byte wanted, 0 at first |
 | `answer`, `room` | Where to write the text from that byte on, as much as fits, with no 0 after it. The room is 16 KB today |
 | Returns | The whole text's length in bytes, the same each time, or 0 to leave it to the file. 1,048,576 at most |
 
-`occ_put_data(answer, room, text, from)` in the header does all of that for a text that ends with a 0. What isn't sound
-XML, or breaks a rule above, isn't taken: the log says why, and the file counts. Return 0 for any other name, as more
-may come.
+`occ_put_data(answer, room, text, from)` in the header does all of that for a text that ends with a 0. What breaks a
+rule above, or isn't sound XML under a name that ends in `.xml`, isn't taken: the log says why, and the file counts.
+Return 0 for any other name, as more may come.
 
 ## OCC_Get_Key_Commands
 Fill `commands->entries` and `commands->count`, with room for 256 today. What each command does for the player is on
@@ -429,11 +429,11 @@ OCC plays Red Alert, without multiplayer, with 32-bit game DLLs today. If that c
 None of the three is promised.
 
 ## How it was verified
-Read from OCC's code and header at 4fc83142, and the thread, the time limits and the add-ons' last seconds at 922f2634.
-The header checks each struct's size as it is compiled, and OCC's tests cover the calls, their limits, the marks, the
-key commands and the lines in the log. Before the calls had these names and forms, deploy, camera, the map tools, the
-pointer, the AIs' difficulties and the add-ons were each used in OCC. For this manual the declarations and the sizes and
-places in the table were compiled against the header. In the new form marks, the pointer, key commands and the AIs'
-difficulties have been played so far, also after a restart and a load, and so have a faction of a DLL's own as house 8,
-a `Pages_Mod.xml` from the DLL and its settings. No mark that moves with an object or has a team colour has been seen in
-a match.
+Read from OCC's code and header at 4fc83142, the thread, the time limits and the add-ons' last seconds at 922f2634, and
+the text of a changelog at b37ce1ff. The header checks each struct's size as it is compiled, and OCC's tests cover the
+calls, their limits, the marks, the key commands and the lines in the log. Before the calls had these names and forms,
+deploy, camera, the map tools, the pointer, the AIs' difficulties and the add-ons were each used in OCC. For this manual
+the declarations and the sizes and places in the table were compiled against the header. In the new form marks, the
+pointer, key commands and the AIs' difficulties have been played so far, also after a restart and a load, and so have a
+faction of a DLL's own as house 8, a `Pages_Mod.xml` and a `changelog.txt` from the DLL and its settings. No mark that
+moves with an object or has a team colour has been seen in a match.

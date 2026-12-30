@@ -2,7 +2,7 @@
 title: "Instead of a patch"
 description: "What modders patch in EA's client today, OCC's own way to do each, and whether it is there yet."
 tags: [OCC, mod authors, ClientG patch, InstanceServerG, instead, gaps, extensions, table]
-holds_for: OCC 3fcb3a07
+holds_for: OCC b37ce1ff
 status: working
 unproven: []
 ---
@@ -48,8 +48,8 @@ OCC's public release they [may still change](../contract/rules.md).
 ## Menus and the lobby
 | Patched in EA's client | In OCC | State |
 |---|---|---|
-| A settings page of your own | [A settings page](settings-page.md) | In OCC |
-| A main menu button | It can open [your settings page](settings-page.md#the-settings) or [your add-ons](add-ons.md#the-button-and-the-notice), and nothing else | Part |
+| A settings page of your own | [A settings page](settings-page.md), with a button on the main menu | In OCC |
+| A main menu button | OCC has one for the mods' settings and one for their changelogs. [A button of your own](settings-page.md#in-a-menu-of-your-own) can open those, your settings page or your add-ons, and nothing else | Part |
 | Any other screen of your own | | Not yet |
 | Each AI's own difficulty | [AI difficulty](ai-difficulty.md) | In OCC |
 | Extra official skirmish maps | [Skirmish maps](skirmish-maps.md) | Part |
@@ -61,6 +61,7 @@ OCC's public release they [may still change](../contract/rules.md).
 | Your mod's name and version on the main menu | | Being built |
 | Your mod's logo on the main menu | [Your logo on the menu, and a window icon](menu-logo-and-icon.md) | In OCC |
 | What's new after an update | [Tell players what's new](mod-news.md) | In OCC |
+| A changelog in the game | [A changelog for your players](mod-changelog.md) | In OCC |
 
 ## Campaigns
 | Patched in EA's client | In OCC | State |
@@ -90,5 +91,5 @@ A patch that isn't here? [Tell us](../playing/reporting-problems.md) what it doe
 ## How it was verified
 The patches are those in the [Field
 Manual](https://gibbo101.github.io/remastered-modding-field-manual/engine/what-the-launcher-owns) and in Tiberian
-Factions. OCC's side was read from its code at 3fcb3a07, and each page says how it was checked. "Being built" means that
+Factions. OCC's side was read from its code at b37ce1ff, and each page says how it was checked. "Being built" means that
 work on it has begun.

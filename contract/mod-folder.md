@@ -2,7 +2,7 @@
 title: "A mod's folder"
 description: "Every place in a mod's folder that OCC looks in, what it takes from there, and in which order it searches."
 tags: [OCC, contract, mod folder, ccmod.json, CCDATA, Data, search order]
-holds_for: OCC 3fcb3a07
+holds_for: OCC b37ce1ff
 status: working
 unproven: []
 ---
@@ -36,6 +36,7 @@ Workshop's.
 ## The places
 | Place | What goes there |
 |---|---|
+| `changelog.txt`, `changelog_de-de.txt` | [The mod's changelog](../for-mod-authors/mod-changelog.md), beside `ccmod.json` |
 | `CCDATA/` | Rules, maps and `.MIX` files for the game DLL, straight inside |
 | `Data/RedAlert.dll` | The game DLL. A `Data/RedAlertReal.dll` is taken before it |
 | `Data/*.csv`, at any depth | [Texts](../for-mod-authors/faction-data.md#text-any-csv-under-data), saved as **UTF-16 LE**, each ID with `TEXT_` in it |
@@ -77,10 +78,11 @@ Which files merge instead is on [How mods load and merge](../for-mod-authors/how
 
 ## What to avoid
 - **Too large a file.** One over 512 MB is passed over for the next mod's copy, or the game's. Films, and a `.MEG` as a
-  whole, may be larger. The limit is 1 MB for `ccmod.json`, 16 MiB for a `.csv` and 256 MB for a file in a `.ZIP`.
+  whole, may be larger. The limit is 1 MB for `ccmod.json` and a changelog, 16 MiB for a `.csv` and 256 MB for a file in
+  a `.ZIP`.
 - **The name of one of the game's archives** for a `.MEG` of yours: OCC doesn't open it.
 - **A name that another mod may have**, for scenes, textures and text IDs. Start yours with something of your own.
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the search order, the reading of `ccmod.json` and the copies.
-The window's icon and the logo were read at 3fcb3a07.
+The window's icon, the logo and the changelog were read at b37ce1ff.

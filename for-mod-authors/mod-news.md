@@ -1,8 +1,8 @@
 ---
 title: Tell players what's new
-description: "Show your players once what an update of your mod brought, on OCC's main menu: the News element of Pages_Mod.xml, when it shows and when not, how it looks, a scene of your own for it, and how to try it."
-tags: [OCC, mod authors, news, What's New, update, release notes, changelog, News, Release, Note, Pages_Mod.xml, Workshop, News_Text, News_Back, occ_settings.ini, mods.loaded]
-holds_for: OCC 3fcb3a07
+description: "Show your players once what an update of your mod brought, on OCC's main menu: from the mod's changelog.txt, the easy way, or from the News element of Pages_Mod.xml, when it shows and when not, how it looks, a scene of your own for it, and how to try it."
+tags: [OCC, mod authors, news, What's New, update, release notes, changelog, News, Release, Note, Pages_Mod.xml, Workshop, News_Text, News_Back, News_Changelog, changelog.txt, occ_settings.ini, mods.loaded]
+holds_for: OCC b37ce1ff
 status: working
 unproven: ["news in a scene of a mod's own seen on the screen", "the example on this page seen on the screen"]
 ---
@@ -15,10 +15,20 @@ unproven: ["news in a scene of a mod's own seen on the screen", "the example on 
 ## When you need this
 You update your mod and want its players to know what changed. OCC shows it to them once, on the main menu.
 
-You write the news in your mod's `Data/XML/Pages_Mod.xml`. It needs no DLL, so a pack of art can have news too. A DLL
-can [give the same text](data-from-your-dll.md) itself.
+## Two ways
+| | Write | Good for |
+|---|---|---|
+| **The easy way** | [`changelog.txt`](mod-changelog.md), a text file beside your `ccmod.json` | Nearly every mod. You write each release once: What's New comes from it, and the player can read all of it under Mods Changelog |
+| **The other** | `News` in your mod's `Data/XML/Pages_Mod.xml` | News in other words than the changelog's, under another title, or in a scene of your own |
 
-## Write it
+Neither needs a DLL, so a pack of art can have news too. A DLL can [give the same text](data-from-your-dll.md) itself.
+
+**With both,** the news is what `News` says, and it has a button to the changelog.
+
+What the changelog's lines give is on [its own page](mod-changelog.md#whats-new). The next part is for `News`, and the
+rest for both.
+
+## Write News
 ```xml
 <?xml version="1.0"?>
 <ModPages>
@@ -45,8 +55,12 @@ can [give the same text](data-from-your-dll.md) itself.
 Every attribute is on [Pages_Mod.xml](../contract/pages-xml.md#news). If your mod has that file already, put `News` in
 its `ModPages`.
 
-**The name `OCC` is taken.** OCC tells its own news under it. News of a mod with that name, in any case, never shows,
-and nothing tells you so.
+**The name `OCC` is taken.** OCC tells its own news under it. News with that `Name`, in any case, is left out, and the
+log and the check say so.
+
+**To go over to a changelog later,** take `News` out. What a player has seen is then kept under your mod's `name` in
+`ccmod.json`, with a `-` for each space. If your `Name` was the same, such as `My-Mod` for My Mod, nobody is told
+anything twice. If not, players see your newest release once more.
 
 ## Who sees what
 **News is for updates only.**
@@ -66,6 +80,9 @@ and nothing tells you so.
 - **A mod that is updated while OCC runs** shows its news at the next start.
 - **Several updated mods** share one message, the winning mod's news first, each under its title. There is no Workshop
   button then, and no mod's own scene. OCC's own news comes before all of them.
+- **A mod with a [changelog](mod-changelog.md)** shows its 12 newest notes at most, then "More in the full changelog",
+  and the message has a button, **Full changelog**. A click on it counts as letting go. It opens that mod's changelog,
+  or the list if several mods in the message have one.
 - **Of two mods with one `Name`** only the winning one's news shows.
 - **EA's client** passes over the file and shows no news.
 
@@ -94,31 +111,35 @@ Name [a scene](scene-files.md) in `News`: `Scene="Art/GUI/My_News.bui"`. OCC fil
 | `News_Title` | A text that gets your title |
 | `News_Workshop` | The button to your Workshop page, hidden without a number |
 | `News_WorkshopText` | A text that goes with that button |
+| `News_Changelog` | The button to your [changelog](mod-changelog.md), hidden without one |
+| `News_ChangelogText` | A text that goes with that button |
 
 - **It shows only when no other mod and not OCC has news** at that start. Else yours is in the shared message.
-- **`News_Text` doesn't scroll.** Someone who was away for long gets every release since, so give it room, and take old
-  releases out of the file in time.
+- **`News_Text` doesn't scroll.** Someone who was away for long gets every release since, or the 12 newest notes if you
+  have a changelog. So give it room, and take old releases out of the file in time.
 - **OCC adds no heading there.** Put your own in the scene.
 - A scene that can't be read or lacks a needed widget gives way to the message box, and the log says so.
 
 ## Try it
 News shows once, so to see it again you have to make OCC forget:
 1. Start OCC with your mod loaded, and close it. That makes the mod one you had before.
-2. Open `occ_settings.ini` in `Documents\CnCRemastered`. It has a line such as `news.MY-MOD=1.2.0`: your `Name` in
-   capitals and the last release seen.
+2. Open `occ_settings.ini` in `Documents\CnCRemastered`. It has a line such as `news.MY-MOD=1.2.0`: your `Name`,
+   or your mod's name for a changelog, in capitals and with the last release seen.
 3. Put an older version there, such as `1.0.0`, and save the file.
 4. Start OCC. The menu opens with every release newer than that.
 
 The lines that start with `mods.loaded` are the mods this player has ever loaded.
 
 [Check your mod](check-your-mod.md) finds a version that isn't one, a release without notes, a thirteenth note and a
-scene that can't show the news. In the log the lines start with `mod pages:` and `mod news:`.
+scene that can't show the news. In the log the lines start with `mod pages:` and `mod news:`. For a changelog's own
+slips see [its page](mod-changelog.md#when-something-doesnt-show).
 
 ## How it was verified
-Read from OCC's code at 3fcb3a07, whose tests cover who sees what, the record, the box, a mod's scene and every slip
-named here. In builds from shortly before, small mods were seen to show nothing at their first start and their news
-after an update. The list was scrolled and let go of, and was gone at the next start. The box with its rows as they
-stand now was seen at two sizes of screen. A mod's news in a scene of its own hasn't been seen.
+Read from OCC's code at b37ce1ff, whose tests cover who sees what, the record, the box, a mod's scene, the button to the
+changelog and every slip named here. In earlier builds small mods were seen to show nothing at their first start and
+their news after an update. The list was scrolled and let go of, and was gone at the next start. The box with its rows
+as they stand now was seen at two sizes of screen, and with the Full changelog button since. A mod's news in a scene of
+its own hasn't been seen.
 
 OCC's own news was seen in a run of cb792d2f: after an update, not again at the next start, and not at a first start.
 

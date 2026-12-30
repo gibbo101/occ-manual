@@ -2,7 +2,7 @@
 title: "Integrating a mod"
 description: "The short path to OCC for each kind of mod - data only, a game DLL made for EA's client, a DLL that uses OCC's own calls, and a mod that patches EA's client - with what to change, how to test it, and how one mod serves both clients."
 tags: [OCC, mod authors, integrate, stable, rely, data mod, RedAlert.dll, extensions, ClientG patch, both clients, test]
-holds_for: OCC 922f2634
+holds_for: OCC b37ce1ff
 status: working
 unproven: [most published mods, a debugger attached to the helper]
 ---
@@ -107,7 +107,7 @@ What has no way in OCC yet is marked there. Please [tell us](../playing/reportin
 You need one mod, not two:
 - **EA's client never calls OCC's exports**, and never sends a request numbered `0x100` or higher.
 - **EA's client doesn't read OCC's files:** `Factions_Mod.xml`, `Campaigns_Mod.xml`, `Pages_Mod.xml`,
-  `Tilesets_Mod.xml`, `MapFades_Mod.xml` and `WeaponPointers_Mod.xml`.
+  `Tilesets_Mod.xml`, `MapFades_Mod.xml`, `WeaponPointers_Mod.xml` and `changelog.txt`.
 - **What EA's client needs, keep.** Art that only `Tilesets_Mod.xml` names isn't there in EA's client, so a unit that
   must show in both has its tiles in your copies of the game's tilesets as well.
 - **Files that OCC lays over the game's, EA's client takes whole**, such as `MOUSEPOINTERS.XML`. For both, ship full

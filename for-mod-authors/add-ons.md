@@ -2,7 +2,7 @@
 title: "A list of your mod's add-ons"
 description: "Show your mod's own add-ons on OCC's Mods page - packs that are mods of their own, each loaded with what it needs, and ones your game DLL makes on the player's PC - with a menu button and a notice while one is off."
 tags: [OCC, mod authors, add-ons, Pages_Mod.xml, AddOns, AddOn, MenuButton, Notice, Workshop, MadeBy, OCC_Get_Add_On, OCC_Handle_Add_On_Request, my-mod]
-holds_for: OCC 922f2634
+holds_for: OCC b37ce1ff
 status: working
 unproven: ["a published mod using it", "a finished DLL that makes an add-on: seen with a test one", "the Get button"]
 ---
@@ -71,7 +71,8 @@ from](scene-files.md) `my_menu.json`.
 - **A player can stop the notice** with the page's **Stop Reminders** button. OCC keeps that in your `File`, as `HD=0`
   under `[AddOns]`. Without a `File` there is no such button.
 - **From a settings page:** give its scene a button named `Settings_AddOns`. It shows beside the reason why a setting
-  can't be used, when that setting is in a `OneByOne` category and its `NeedsMod` is one of your add-ons.
+  can't be used, when that setting is in a `OneByOne` category and its `NeedsMod` is one of your add-ons. If the
+  page was opened from the main menu, closing the add-ons leads back to that setting.
 
 What a player can do on the page is on [Mods and their order](../playing/mods.md#a-mods-own-add-ons).
 
@@ -186,8 +187,9 @@ The exact form is on [The calls OCC adds](../contract/occ-exports.md#occ_get_add
 It passes over all this. Your add-ons are plain mods there, for the player to tick by hand.
 
 ## How it was verified
-Read from OCC's code at e3eba797, and how a match stops the work at 922f2634, whose tests cover the list, needs, the
-notice and the DLL's calls. At 01af5ad1, before the two calls had these names, the C++ above was built into [Vanilla
-Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL, with stand-ins for the functions
-that are yours to write, and used from OCC's main menu: switched on, its count shown as it worked, finished, switched
-off, and cancelled on a second go. With the new names it has been built with OCC's header, but not run.
+Read from OCC's code at e3eba797, and how a match stops the work at 922f2634 and the way back to the settings at
+b37ce1ff, whose tests cover the list, needs, the notice and the DLL's calls. At 01af5ad1, before the two calls had these
+names, the C++ above was built into [Vanilla Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red
+Alert DLL, with stand-ins for the functions that are yours to write, and used from OCC's main menu: switched on, its
+count shown as it worked, finished, switched off, and cancelled on a second go. With the new names it has been built
+with OCC's header, but not run.

@@ -1,10 +1,10 @@
 ---
 title: A settings page
-description: Let players change your mod's settings on a page of its own - Pages_Mod.xml, the scene and its widget names, how your DLL is told the choices or reads them, and the settings OCC carries out itself.
-tags: [OCC, mod authors, settings, OCC_Set_Setting, Pages_Mod.xml, ModPages, SettingsPage, ini, SidebarScene, PowerMeter, Music, my-mod]
-holds_for: OCC 3fcb3a07
+description: "Let players change your mod's settings under Mods Settings on OCC's main menu: one file, Pages_Mod.xml, for a page OCC draws itself, or a scene of your own, a button in your own menu, how your DLL is told the choices or reads them, and the settings OCC carries out itself."
+tags: [OCC, mod authors, settings, OCC_Set_Setting, Pages_Mod.xml, ModPages, SettingsPage, ini, SidebarScene, PowerMeter, Music, Mods Settings, MenuButton, ModsSettings, ModsChangelog, my-settings, my-mod]
+holds_for: OCC b37ce1ff
 status: working
-unproven: [a DLL outside OCC's tests reading the file, a mod other than Tiberian Factions using it]
+unproven: ["a DLL outside OCC's tests reading the file", "the page of the example my-mod on the screen", "a mod with several pages on the screen"]
 ---
 
 > [!NOTE]
@@ -15,29 +15,30 @@ unproven: [a DLL outside OCC's tests reading the file, a mod other than Tiberian
 ## When you need this
 Your mod has rules or looks that players should be able to change, without editing a file.
 
-You list the settings in one file and bring the page as a scene. OCC runs the page and writes the choices to an `.ini`
-file. Your DLL is told them, or reads that file.
+You list the settings in one file. OCC then has a **Mods Settings** button on the main menu, shows your settings on a
+page of its own, and writes the choices to an `.ini` file. Your DLL is told them, or reads that file. If you want the
+page to have your own look, you bring it as a scene.
 
-## Start from the example
-[OCC's source](building-occ.md#get-the-source) has a whole mod: `docs/examples/my-mod`. Copy it to
-`Documents\CnCRemastered\Mods\Red_Alert`, load it, restart, and press **Settings** on its row on the Mods page, or **My
-settings** in its main menu. It has no DLL, so its choices are kept and change nothing.
+## Start from an example
+[OCC's source](building-occ.md#get-the-source) has two whole mods. Copy one to
+`Documents\CnCRemastered\Mods\Red_Alert`, load it on the Mods page and restart. Neither has a DLL, so the choices are
+kept and change nothing.
 
-| File | What it is |
-|---|---|
-| `Data/XML/Pages_Mod.xml` | The settings |
-| `Data/ART/GUI/MY_SETTINGS.BUI` | The page |
-| `Data/ART/GUI/RA_MAIN_MENU.BUI` | A plain main menu with a button to the page |
-| `my_settings.json`, `my_menu.json` | What the two were [made from](scene-files.md) |
-| `OCC_MENU_CREST.TGA`, `OCC_Icon.ico`, `my_pictures.py` | [A logo for the menu and a window icon](menu-logo-and-icon.md), and what draws them |
-
-It also has [an add-on](add-ons.md) and [the lobby's lists](lobby-lists.md).
+| | `docs/examples/my-settings` | `docs/examples/my-mod` |
+|---|---|---|
+| What it shows | The least that settings need | A page in a scene of its own |
+| To open it | **Mods Settings** in the main menu | **My settings** in its own main menu, or **Settings** on its row on the Mods page |
+| The settings | `Data/XML/Pages_Mod.xml` | `Data/XML/Pages_Mod.xml` |
+| Its scenes | None | `Data/ART/GUI/MY_SETTINGS.BUI`, the page, and `RA_MAIN_MENU.BUI`, a plain main menu with a button to it. `my_settings.json` and `my_menu.json` are what the two were [made from](scene-files.md) |
+| What else is in it | [A changelog](mod-changelog.md) | [A logo for the menu and a window icon](menu-logo-and-icon.md), with `my_pictures.py` that draws them, [an add-on](add-ons.md) and [the lobby's lists](lobby-lists.md) |
 
 ## The settings
+This is a whole `Data/XML/Pages_Mod.xml`, and all a mod needs beside its `ccmod.json`:
+
 ```xml
 <?xml version="1.0"?>
 <ModPages>
-    <SettingsPage Name="Settings" Title="My Mod" File="my_mod.ini" Scene="Art/GUI/My_Settings.bui">
+    <SettingsPage Name="Settings" Title="My Mod" File="my_mod.ini">
         <Tab Text="Gameplay">
             <Category Text="Units" About="What units do by themselves" For="Match">
                 <Setting Section="Harvester" Key="Flee" Text="Harvesters flee">
@@ -52,7 +53,7 @@ It also has [an add-on](add-ons.md) and [the lobby's lists](lobby-lists.md).
 
 | Element | What to know |
 |---|---|
-| `SettingsPage` | `File` ends in `.ini` and doesn't start with `occ_`. Without a `Scene` the page isn't shown. `Folder` is explained below |
+| `SettingsPage` | `File` ends in `.ini` and doesn't start with `occ_`. `Scene` names [a scene of your own](#a-scene-of-your-own). `Folder` is explained [below](#the-file-your-dll-reads) |
 | `Tab` | Five at most. `Empty="Coming soon"` shows a tab with nothing in it |
 | `Category` | `For="Match"` for what must be the same for every player, such as rules; `For="Player"` for looks. `Show="OneByOne"` picks one setting at a time |
 | `Note` | A line under a category |
@@ -61,12 +62,63 @@ It also has [an add-on](add-ons.md) and [the lobby's lists](lobby-lists.md).
 
 Set `For` right even though OCC has no multiplayer yet: it will decide what every player must share.
 
-A main menu scene of your own can open the page too: `<MenuButton Widget="My_Settings_Button" Opens="Settings"/>`,
-beside the `SettingsPage`. A button of your own that no `MenuButton` names is grey, and its tooltip says "Not in OCC
-yet". Without a scene of your own you can take [the game's Help button](../contract/pages-xml.md#the-help-button). A
-setting that needs [an add-on of yours](add-ons.md#the-button-and-the-notice) can have a button to it.
+## Where players find it
+**Mods Settings** is on the main menu, over Exit Game, while a loaded mod has settings.
 
-## The scene
+- **With one such mod** it opens that mod's page, and Back leads to the menu.
+- **With several** it opens a list of them, each with its number of settings. Back leads from a page to the list, and
+  from there to the menu.
+- **Your mod's row on the [Mods page](../playing/mods.md)** has a **Settings** button too, which leads back there.
+- **If your mod has several pages,** each with a `Scene` has a row of its own in the list, with its `Title` under the
+  mod's name. Those without one share a row and a page. The list then shows even if yours is the only mod.
+
+The list has the `name` from your `ccmod.json`, and the page its `Title`. Best give both the same words.
+
+**It opens only from the main menu,** not during a match.
+
+## On OCC's own page
+Without a `Scene` your settings are on a page that OCC makes in the look of the Options screen. If your mod has an
+Options screen of its own, it takes that look.
+
+- **Your tabs** are across the top. A single one isn't shown.
+- **All of the open tab** is one list that scrolls: each category under its name, with its `About` and notes, then its
+  settings.
+- **A setting** has its choices beside its name, two to a line, with a round mark at each, and under it what the
+  picked one does. A click is kept at once. One that can't be used now is faint and says why.
+- **`Show="OneByOne"`** makes no difference: all of the category's settings are there.
+- **Default** puts the open tab back on its defaults, and asks first.
+- **Several pages without a `Scene`** are one page here, with all their tabs.
+- It has no button to your [add-ons](add-ons.md). Those are on the Mods page.
+
+Your mod's players see a page of your own wherever you have one. If its scene can't show the settings, they get OCC's.
+
+## In a menu of your own
+OCC can add its **Mods Settings** and **Mods Changelog** buttons only to a menu laid out as the game's: one column of
+buttons in the game's panel, with Exit Game last. If your mod has [another main menu](scene-files.md), give it buttons
+of its own and name them in `Pages_Mod.xml`:
+
+```xml
+<MenuButton Widget="My_Settings_Button" Opens="ModsSettings"/>
+<MenuButton Widget="My_Changelog_Button" Opens="ModsChangelog"/>
+```
+
+| `Opens` | Leads to |
+|---|---|
+| `ModsSettings` | The settings of every loaded mod, as OCC's button does |
+| `ModsChangelog` | [The changelogs](mod-changelog.md) of OCC and every loaded mod |
+| A `SettingsPage`'s `Name`, such as `Settings` | That page alone |
+| Your `AddOns`' `Name` | [Your add-ons](add-ons.md#the-button-and-the-notice) |
+
+- **Where your menu has a button for one of the first two, OCC adds none for it.** Without either, players still reach
+  the settings from the Mods page. The changelog they can then open only from What's New, and the log says so.
+- **A button with nothing to open is hidden,** such as `ModsSettings` while no loaded mod has settings. Put its label in
+  the button or inside it, so that it goes too.
+- **A button of your own that no `MenuButton` names** is grey, and its tooltip says "Not in OCC yet".
+- **In the game's own menu** you can take [the Help button](../contract/pages-xml.md#the-help-button).
+
+## A scene of your own
+Name it in the `SettingsPage`: `Scene="Art/GUI/My_Settings.bui"`. The page then always opens in it.
+
 Lay it out as you like, with these names on what OCC fills. Numbers count from 0.
 
 | Widget | |
@@ -78,6 +130,7 @@ Lay it out as you like, with these names on what OCC fills. Numbers count from 0
 | `Settings_Title`, `Settings_Heading`, `Settings_Note<n>` | Words |
 | `Settings_Need` | Why there is nothing to change |
 
+- A setting that needs [an add-on of yours](add-ons.md#the-button-and-the-notice) can have a button to it.
 - It must have `Settings_Back`, `Settings_Need`, and enough of the buttons and `Settings_RowText` for your longest tab,
   none of them inside something hidden, or inside another `Settings_` widget. `Settings_Plate` alone may hold others.
 - For each button, `Settings_TabText<n>`, `Settings_TabOn<n>` and `Settings_TabGlow<n>` are its words, its words while
@@ -105,8 +158,8 @@ Flee=0
 - **The file is in the game's `CnCRemastered` folder**, such as `Documents\CnCRemastered\my_mod.ini`.
 - **`Folder` must be the one your DLL reads.** With `Documents`, the usual one, that is `CnCRemastered` in the documents
   folder that Windows gives (`SHGetFolderPath`, `CSIDL_PERSONAL`). With `Profile` it is
-  `%USERPROFILE%\Documents\CnCRemastered`. On most PCs they are the
-  same, but not with OneDrive or moved documents, so a mistake doesn't show on yours.
+  `%USERPROFILE%\Documents\CnCRemastered`. On most PCs they are the same, but not with OneDrive or moved documents, so a
+  mistake doesn't show on yours.
 - Other lines and comments in the file stay as they are.
 - In EA's client there is no page. The player edits the file by hand there.
 
@@ -124,10 +177,15 @@ England and Turkey. [All eight](faction-data.md), and [your DLL's own](own-facti
 
 ## When something doesn't show
 `mod pages:` lines in the log say what the file got wrong, by its line, and what the scene lacks. [Check your
-mod](check-your-mod.md) says it without a start. A page that
-lacks something has no Settings button.
+mod](check-your-mod.md) says it without a start. If your scene lacks something, the settings are on OCC's own page. A
+slip in a setting leaves out that setting, and a mod with none left has no settings button.
 
 ## How it was verified
-Read from OCC's code and its example at 3fcb3a07, whose tests read the example's own files. OCC's test notes have a page
-of Tiberian Factions' used, and the example's main menu. The example's settings page hasn't been run for this page. A
-DLL was told its settings [in another run](data-from-your-dll.md#how-it-was-verified).
+Read from OCC's code and its examples at b37ce1ff, whose tests read the examples' own files.
+
+These were seen on the screen in builds that led up to it: the Mods Settings button, with one mod and with two, the
+list, OCC's own page with `my-settings` and with a mod whose DLL gave the file, a choice changed, and the question
+before Default. Tiberian Factions' page was used in its own scene. `my-mod`'s main menu was seen, but not its settings
+page. A DLL was told its settings [in another run](data-from-your-dll.md#how-it-was-verified).
+
+The file above was read with OCC's own code, without a slip.

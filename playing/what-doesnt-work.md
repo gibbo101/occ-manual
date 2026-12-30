@@ -2,7 +2,7 @@
 title: What isn't in OCC yet
 description: What EA's client does and OCC doesn't, what hasn't been tried, and what is planned.
 tags: [OCC, players, known gaps, multiplayer, LAN, controller, Steam overlay, achievements, Tiberian Dawn, planned]
-holds_for: OCC 922f2634
+holds_for: OCC b37ce1ff
 status: working
 unproven: [everything under "Not tried yet"]
 ---
@@ -26,7 +26,7 @@ You want to know whether OCC can do what you play the game for, or whether somet
 | Steam's achievements | Play in EA's client to earn them |
 | Saves and settings on another PC | They stay on the machine they were made on |
 | Bonus tracks that a won mission unlocks | The jukebox lists them all from the start |
-| A mod's own buttons on the main menu | They can open the mod's settings page or its add-ons. Any other is grey, with the same tooltip |
+| A mod's own buttons on the main menu | They can open the mods' settings and changelogs or the mod's add-ons. Any other is grey, with the same tooltip |
 | The Mods page's Workshop button | Subscribe on Steam, for maps too. A mod's [own add-ons](mods.md#a-mods-own-add-ons) have a Get button |
 | Your campaign progress from EA's client | OCC starts its own, and the bonus gallery's with it. [The Ant missions](campaigns.md#the-ant-missions) are found again too. Its Load screen does open [EA's client's saves](saves.md#saves-from-eas-client) |
 | What you still need to build, in a tooltip | |
@@ -54,4 +54,4 @@ What is being built for mods is marked in [Instead of a patch](../for-mod-author
 page describes what OCC does now.
 
 ## How it was verified
-Gathered from OCC's code and its own list of differences at e3eba797, and checked against its changes up to 922f2634.
+Gathered from OCC's code and its own list of differences at e3eba797, and checked against its changes up to b37ce1ff.

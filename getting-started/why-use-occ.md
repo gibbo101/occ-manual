@@ -2,7 +2,7 @@
 title: "Why use OCC?"
 description: "What OCC does better than EA's client, for players and for mod authors, and what it doesn't do yet."
 tags: [OCC, EA's client, players, mod authors, comparison, features]
-holds_for: OCC 922f2634
+holds_for: OCC b37ce1ff
 status: working
 unproven: [final figures for loading times and memory]
 ---
@@ -26,6 +26,8 @@ again](../playing/turning-occ-off.md).
 
 - **Mods in the order you choose.** The [Mods page](../playing/mods.md) shows which mod wins where two change the same
   thing. A mod that can't run beside another turns orange and says why.
+- **Your mods' settings and changelogs** are [on the main menu](../playing/mods.md#a-mods-own-settings), where a mod has
+  them. After an update OCC tells you what's new.
 - **Missions of your own**, and the Workshop's, [on Mission Select](../playing/own-missions.md). One that can't be
   played says why.
 - **The 1996 sidebar** with [classic graphics](../playing/classic-graphics.md). You can keep the remastered one instead.
@@ -51,10 +53,10 @@ Much of what used to need such a patch is built in, set in a data file or by you
 | You want | Set in |
 |---|---|
 | [Campaigns of your own](../for-mod-authors/campaign-mod.md) on Mission Select, with their own look | Data files |
-| [A settings page](../for-mod-authors/settings-page.md) for your mod, whose choices [your DLL is told](../for-mod-authors/data-from-your-dll.md) | Data files |
+| [A settings page](../for-mod-authors/settings-page.md) for your mod, whose choices [your DLL is told](../for-mod-authors/data-from-your-dll.md) | A data file |
 | [A list of its add-ons](../for-mod-authors/add-ons.md), with a notice in the menu | Data files, and the DLL for one it makes |
 | [Your mod's logo](../for-mod-authors/menu-logo-and-icon.md) on the main menu, and its icon in the taskbar | Files with the right names |
-| [What's new in an update](../for-mod-authors/mod-news.md), told to your players once | A data file |
+| [A changelog](../for-mod-authors/mod-changelog.md) your players can read in the game, and [what's new](../for-mod-authors/mod-news.md) told once after an update | A text file |
 | [A faction's crest, name, sidebar and announcer](../for-mod-authors/faction-data.md) | Data files, or the DLL |
 | [Factions of your own](../for-mod-authors/own-factions.md) beside the eight countries | The DLL |
 | [Factions and colours](../for-mod-authors/lobby-lists.md) the lobby offers, and [tabs](../for-mod-authors/skirmish-maps.md#tabs-and-headings) for its maps | A data file |
@@ -79,5 +81,5 @@ For any of these you can [play in EA's client](installing.md#play-once-in-eas-cl
 of is in [What isn't in OCC yet](../playing/what-doesnt-work.md).
 
 ## How it was verified
-Gathered from the pages linked here, OCC's code at 922f2634 and its own list of differences from EA's client. Each
+Gathered from the pages linked here, OCC's code at b37ce1ff and its own list of differences from EA's client. Each
 linked page says how it was checked.

@@ -2,7 +2,7 @@
 title: "What a mod can rely on"
 description: "What of OCC a mod can build on today, what may change and what never to rely on, and how to write a mod that survives a change."
 tags: [OCC, contract, stable, version, compatibility, rely]
-holds_for: OCC 922f2634
+holds_for: OCC b37ce1ff
 status: working
 unproven: []
 ---
@@ -38,7 +38,8 @@ there are.
 ## May still change: what is OCC's
 
 - [the calls in the header `occ_mod.h`](occ-exports.md), their structs, bits and numbers;
-- [the six files that only OCC reads](data-files.md#the-files-only-occ-reads);
+- [the six files that only OCC reads](data-files.md#the-files-only-occ-reads), and the lines of
+  [`changelog.txt`](../for-mod-authors/mod-changelog.md);
 - the names of the widgets that OCC looks for in your scenes;
 - [`~` before an asset name](../for-mod-authors/more-art.md#see-through-objects), `AmbientSFXEnvironmentName` in a map,
   and `MissionLabel` in a mission type.

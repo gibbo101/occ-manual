@@ -2,7 +2,7 @@
 title: What OCC adds for mods
 description: Every way OCC gives a mod to add something, with its page and whether there is an example to copy; and what a mod had to patch in EA's client before.
 tags: [OCC, mod authors, index, extensions, examples, campaigns, settings page, factions, tilesets, patches]
-holds_for: OCC 3fcb3a07
+holds_for: OCC b37ce1ff
 status: working
 unproven: []
 ---
@@ -22,11 +22,12 @@ that is different.
 | You want | Page | Example to copy |
 |---|---|---|
 | Campaigns of your own on Mission Select | [Add a campaign](campaign-mod.md) | Whole mod, in OCC's source |
-| A page of settings for the player | [A settings page](settings-page.md) | Whole mod, in OCC's source |
+| Settings for the player, with a button on the main menu | [A settings page](settings-page.md) | Two whole mods, in OCC's source |
+| A changelog the player can read in the game | [A changelog for your players](mod-changelog.md) | File on the page; in OCC's source |
 | A DLL that is told the player's settings, or holds OCC's data files itself | [Data and settings from your DLL](data-from-your-dll.md) | Code on the page |
 | A list of your mod's add-ons, with a notice in the menu | [A list of your mod's add-ons](add-ons.md) | In the settings page's mod; code on the page |
 | Your mod's logo on the main menu, and its icon in the taskbar | [Your logo on the menu, and a window icon](menu-logo-and-icon.md) | In the settings page's mod |
-| A word to your players about what an update brought | [Tell players what's new](mod-news.md) | File on the page |
+| A word to your players about what an update brought | [The changelog](mod-changelog.md#whats-new) does it; or [News](mod-news.md) | File on the page |
 | A faction's crest, name, sidebar, radar and announcer | [Your factions, text and art in data](faction-data.md) | Whole mod, on the page |
 | Factions beside the eight countries | [Factions of your own](own-factions.md) | Whole mod, on the page |
 | A look the player picks, or your DLL decides | [The same page](faction-data.md#a-look-the-player-picks) | Code on the page |
@@ -59,4 +60,4 @@ mod](check-your-mod.md). If something is missing or unclear, that is worth [repo
 as much as a fault.
 
 ## How it was verified
-The list was gathered from OCC's code and design notes at 3fcb3a07.
+The list was gathered from OCC's code and design notes at b37ce1ff.

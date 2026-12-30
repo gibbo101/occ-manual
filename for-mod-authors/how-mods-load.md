@@ -2,7 +2,7 @@
 title: How mods load and merge
 description: Which of the loaded mods supplies the game DLL, the order OCC searches mods in, which files merge entry by entry and which come whole from one mod, and where art and sound are looked for.
 tags: [OCC, mod authors, load order, load_order, merge, override, CCDATA, Factions_Mod.xml, ModText.csv, MEG, winning mod]
-holds_for: OCC 3fcb3a07
+holds_for: OCC b37ce1ff
 status: working
 unproven: [every kind of file with two mods in a run]
 ---
@@ -39,7 +39,8 @@ Your DLL gets each remaining mod's `CCDATA` through `CNC_Add_Mod_Path`, the winn
 | `Data/XML/Campaigns_Mod.xml` | All are read, and each mod's groups are added. [More on two mods](#two-mods-with-campaigns) |
 | `Data/XML/Tilesets_Mod.xml` | The lists are joined, the winning mod's first |
 | `Data/XML/MapFades_Mod.xml`, `WeaponPointers_Mod.xml` | The lists are joined, the winning mod's first |
-| `Data/XML/Pages_Mod.xml` | Each mod has its own settings page and [add-ons](add-ons.md). The lobby's [factions, colours](lobby-lists.md#several-mods-with-lists) and [tabs of maps](skirmish-maps.md#tabs-and-headings) are joined by name. Each mod's [news](mod-news.md) shows. The winning mod's `MenuSlot` counts |
+| `Data/XML/Pages_Mod.xml` | Each mod has its own [settings](settings-page.md) and [add-ons](add-ons.md). The lobby's [factions, colours](lobby-lists.md#several-mods-with-lists) and [tabs of maps](skirmish-maps.md#tabs-and-headings) are joined by name. Each mod's [news](mod-news.md) shows. The winning mod's `MenuSlot` counts |
+| `changelog.txt` | Each mod's [changelog](mod-changelog.md) is read, and stays its own |
 | Files of objects and sound events named in a mod's own [lists](../contract/data-files.md#lists-of-more-files) | Every mod's are read, entry by entry. Where two have one entry, the winning mod's counts |
 | `MOUSEPOINTERS.XML`, `MOUSEPOINTERSX2.XML` | Pointer by pointer |
 | `TEXTURELIBRARY.GTL` | Picture by picture |
@@ -85,5 +86,5 @@ started. On the Mods page, a mod's tooltip says with which others it shares file
 through a list aren't counted.
 
 ## How it was verified
-Read from OCC's code at 3fcb3a07, whose tests cover the order, the rule for the DLL, and each merged file with two mods
+Read from OCC's code at b37ce1ff, whose tests cover the order, the rule for the DLL, and each merged file with two mods
 or more. OCC's test notes have Tiberian Factions run with an art mod over it.

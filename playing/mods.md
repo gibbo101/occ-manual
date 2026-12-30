@@ -1,8 +1,8 @@
 ---
 title: Mods and their order
-description: Loading, unloading and ordering mods on OCC's Mods page, which mod wins when two change the same thing, why only one mod's game code can play, a mod's Settings button, and a mod's own add-ons.
+description: Loading, unloading and ordering mods on OCC's Mods page, which mod wins when two change the same thing, why only one mod's game code can play, the mods' settings and changelogs on the main menu, what's new after an update, and a mod's own add-ons.
 tags: [OCC, players, mods, load order, Options, Mods, Authors' Order, Workshop, game DLL, Settings, add-ons, Get, Stop Reminders]
-holds_for: OCC 3fcb3a07
+holds_for: OCC b37ce1ff
 status: working
 unproven: []
 ---
@@ -47,12 +47,24 @@ alone work together with any of them.
 ## What's new after an update
 A mod can tell you what an update brought. The next time you start OCC, a box called **What's New** opens over the main
 menu, with the news of every mod that was updated. A mod can have a screen of its own for it. OK, Enter or Escape closes
-it, and it doesn't come back. A mod you load for the first time shows nothing. OCC tells you about its own updates there
-too.
+it, and it doesn't come back. **Full changelog** closes it too, and opens the whole list of changes. A mod you load for
+the first time shows nothing. OCC tells you about its own updates there too.
+
+## What each release changed
+**Mods Changelog** on the main menu lists OCC and each of your mods that has a changelog. Click one to read it: its
+releases are on the left, and a click on one goes to it. Mods that have none aren't in the list, so with none at all the
+button opens OCC's own.
 
 ## A mod's own settings
-Some mods have a page of settings. A **Settings** button then shows on the mod's row, once the mod has been loaded and
-OCC restarted.
+Some mods have settings. Once such a mod has been loaded and OCC restarted, **Mods Settings** is on the main menu. With
+one such mod it opens its settings, with more a list of them. The mod's row on the Mods page has a **Settings** button
+too.
+
+- **A click on a choice** is kept at once.
+- **Default** or **Defaults** puts the settings back, after a question.
+- **Between matches only.** Mods Settings isn't in the pause menu.
+
+A few mods have a main menu of their own, which may lack these buttons. The Mods page still has the settings.
 
 ## A mod's own add-ons
 A mod can have a list of the add-ons made for it. A button in its main menu then opens this page with **those alone**.
@@ -83,4 +95,5 @@ Most should, unchanged. One that reaches into EA's client while it runs may lose
 Read from OCC's code at e3eba797, whose tests cover the order, the game code rule, the kept list and the add-ons. OCC's
 test notes have the page used by mouse and by touch, and add-ons switched on and off. The Get button hasn't been tried.
 
-What's new after an update was read at 3fcb3a07, and seen on the main menu.
+What's new after an update, the changelogs and the settings were read at b37ce1ff, and seen from the main menu in builds
+that led up to it.

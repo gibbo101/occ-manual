@@ -1,8 +1,8 @@
 ---
 title: "Pages_Mod.xml"
 description: "Every element and attribute of Pages_Mod.xml, for a settings page, a list of add-ons, a mod's news, the main menu's slot, and the lobby's factions, colours and tabs of maps, every widget of the page's scene, and the rules of the file the choices are kept in."
-tags: [OCC, contract, Pages_Mod.xml, SettingsPage, OneByOne, MenuButton, widgets, ini, AddOns, AddOn, Lobby, Factions, Colours, MapTabs, MapTab, MapGroup, News, Release, Note, MenuSlot]
-holds_for: OCC 3fcb3a07
+tags: [OCC, contract, Pages_Mod.xml, SettingsPage, OneByOne, MenuButton, widgets, ini, AddOns, AddOn, Lobby, Factions, Colours, MapTabs, MapTab, MapGroup, News, Release, Note, MenuSlot, ModsSettings, ModsChangelog, News_Changelog]
+holds_for: OCC b37ce1ff
 status: working
 unproven: []
 ---
@@ -26,10 +26,10 @@ and [`MenuSlot`](#the-menus-slot).
 | Element | Attribute | Type | Left out |
 |---|---|---|---|
 | `MenuButton` | `Widget` | A button in your own main menu scene, not one of the game's own. Only `Button_Help` [may be named too](#the-help-button) | It does nothing |
-| | `Opens` | The `Name` of a `SettingsPage` or of `AddOns` | It does nothing, and is hidden |
-| `SettingsPage` | `Name` | Its name in this file, once only | Empty |
+| | `Opens` | The `Name` of a `SettingsPage` or of `AddOns` in this file. Or `ModsSettings`, every loaded mod's settings, or `ModsChangelog`, [OCC's changelog and theirs](../for-mod-authors/mod-changelog.md) | It does nothing, and is hidden |
+| `SettingsPage` | `Name` | Its name in this file, once only. Not `ModsSettings` or `ModsChangelog` | Empty |
 | | `Title` | Text | None, and the log says so |
-| | `Scene` | Such as `Art/GUI/MyMod/Page.bui`, [written so](data-files.md#rules-for-every-xml-file) | The page isn't shown |
+| | `Scene` | Such as `Art/GUI/MyMod/Page.bui`, [written so](data-files.md#rules-for-every-xml-file) | The page is [OCC's own](../for-mod-authors/settings-page.md#on-occs-own-page) |
 | | `File` | An `.ini` name: letters, digits, spaces, `.`, `_`, `-`, not starting with `occ_`, a dot or a space | Each category needs its own |
 | | `Folder` | `Documents`, which is `Documents\CnCRemastered`, or `Profile`, the player's own Windows folder | `Documents` |
 | `Tab` | `Text` | Text | None, and the log says so |
@@ -64,17 +64,22 @@ and [`MenuSlot`](#the-menus-slot).
 **A need is dropped,** with a line in the log, if the page has no such setting or value, or if needs go round in a ring.
 It is met only while the setting it names can itself be used.
 
-**A mod's first page** gets the Settings button on its row in the list of mods. Any other page needs a `MenuButton`.
+**Every page is behind Mods Settings** on the main menu, and behind the Settings button on the mod's row in the list of
+mods: [where players find it](../for-mod-authors/settings-page.md#where-players-find-it). A `MenuButton` is only for a
+button of your own.
 
 **A button that opens nothing is grey,** with the tooltip "Not in OCC yet": one in your main menu scene that no
-`MenuButton` names, and the game's own for what OCC hasn't got.
+`MenuButton` names, and the game's own for what OCC hasn't got. One whose page was left out is hidden, as is one for
+`ModsSettings` while no loaded mod has settings. In a menu laid out as the game's, the rows under it move up.
 
 ### The Help button
 OCC hides the game's Help button, `Button_Help`, as EA's page behind it is out of date, and closes the gap. Name it in a
-`MenuButton` and it stays, and opens your page. It is in the game's own main menu, so you need no scene for it. A
-[notice](#add-ons) can't name it.
+`MenuButton` and it stays, and opens what `Opens` says. It is in the game's own main menu, so you need no scene for it.
+A [notice](#add-ons) can't name it.
 
 ## The widgets
+These are for a page in a scene of your own.
+
 `<n>` counts from 0 down the list.
 
 | Widget | |
@@ -96,7 +101,8 @@ OCC hides the game's Help button, `Button_Help`, as EA's page behind it is out o
 Each button may have three more, with a word before the number: `Settings_TabText<n>` for its label, `Settings_TabOn<n>`
 for the label while picked, `Settings_TabGlow<n>` for art while picked.
 
-**A page is shown only with** all of these, over all its tabs. All but the texts are buttons or icon buttons:
+**Your scene is used only with** all of these, over all the page's tabs. Else the page is OCC's own. All but the texts
+are buttons or icon buttons:
 - `Settings_Back`, and the text `Settings_Need`;
 - `Settings_Tab<n>` for each tab, and `Settings_Category<n>` for each category of the longest tab;
 - for a category that shows all: the text `Settings_RowText<n>` for each setting, and a `Settings_Choice<row>_<n>` for
@@ -173,16 +179,16 @@ In the same `Lobby`, one `MapTabs`:
 
 ## News
 One `News` in `ModPages`, with a `Release` for each version. When it shows is on [Tell players what's
-new](../for-mod-authors/mod-news.md).
+new](../for-mod-authors/mod-news.md). A mod with a [changelog](../for-mod-authors/mod-changelog.md) needs none.
 
 | Element | Attribute | Type | Left out |
 |---|---|---|---|
-| `News` | `Name` | What the player's record is kept under: letters, digits, `_` and `-`, in any case. Not `OCC`, which is OCC's own: such news never shows, and nothing says so | The news is left out |
+| `News` | `Name` | What the player's record is kept under: letters, digits, `_` and `-`, in any case. Not `OCC`, which is OCC's own | The news is left out |
 | | `Title` | Text over the news | One mod's news has no title, and the log says so. In a message for several mods it is the `Name` |
 | | `Workshop` | The number of the mod's Workshop item | No button to its page |
 | | `Scene` | The mod's own scene, with [these widgets](../for-mod-authors/mod-news.md#in-a-scene-of-your-own) | The game's message box |
 | `Release` | `Version` | Two or three whole numbers up to 9999, with points between them. `1.2` is `1.2.0` | The release is left out |
-| `Note` | `Text` | Text on a line of its own. The first 12 of a release are kept | The note is left out |
+| `Note` | `Text` | Text on a line of its own. The first 12 of a release are kept. If the mod has a changelog too, its 12 newest show | The note is left out |
 
 A release without notes is left out. Of two with one version the first is kept. Their order in the file doesn't matter.
 
@@ -217,8 +223,8 @@ Each mod's news shows, in one message. Of two with one `Name` the winning mod's 
 `MenuSlot`.
 
 ## In the log
-- `mod pages:` names what the file got wrong, with its line, and the widgets a page's scene lacks. The smallest part
-  that is wrong is left out, down to one setting.
+- `mod pages:` names what the file got wrong, with its line, and why a page is on OCC's own and not in its scene. The
+  smallest part that is wrong is left out, down to one setting.
 - Of two `AddOns`, `Lobby`, `News` or `MenuSlot` elements, two pages with one name or two settings with one key, the
   first is kept.
 - `front end: a mod's map tab names` a map that the lobby doesn't have.
@@ -226,6 +232,7 @@ Each mod's news shows, in one message. Of two with one `Name` the winning mod's 
 - `mod settings:` names what each match took.
 
 ## How it was verified
-Read from OCC's code at 3fcb3a07, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
+Read from OCC's code at b37ce1ff, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
 lobby's lists, the tabs of maps, the news and the menu's slot. OCC's test notes have each used or seen with small mods,
-`MenuSlot` with `Nothing` alone. The Help button opened a small mod's add-ons from the game's own main menu.
+`MenuSlot` with `Nothing` alone. The Help button opened a small mod's add-ons from the game's own main menu. `Opens`
+with `ModsChangelog` was seen with Tiberian Factions' menu, and with `ModsSettings` not yet.

@@ -2,7 +2,7 @@
 title: Your logo on the menu, and a window icon
 description: Put your mod's logo in the slot under Westwood's on OCC's main menu, show only its plate or nothing there, place the slot in a menu of your own, and give the window and the taskbar your mod's icon. None of it needs a DLL.
 tags: [OCC, mod authors, logo, crest, main menu, MenuSlot, OCC_MENU_CREST, OCC_MENU_PLATE, OCC_MENU_METAL, OCC_Icon.ico, icon, taskbar, RA_MAIN_MENU, RA_MAINMENUBG_02]
-holds_for: OCC 3fcb3a07
+holds_for: OCC b37ce1ff
 status: working
 unproven: ["a mod's own plate or metal seen on the screen", "MenuSlot with Plate seen on the screen", "a mod's icon seen in the taskbar"]
 ---
@@ -41,7 +41,7 @@ change the plate too if it doesn't suit your logo.
   pixels wide.
 - **The logo lies on the plate** 38 pixels from its left edge and 52 from its top, measured in the plate's picture.
 - **A picture of another shape** is stretched to fit.
-- **One that can't be read** leaves OCC's own, and `art: trouble with …` in the log names it.
+- **One that can't be read** gives way to the next mod's, or else OCC's, and `art: trouble with …` in the log names it.
 - **Of several mods the winning one's picture shows,** file by file: [how mods load](how-mods-load.md#art-and-sound).
 
 ## Show less of it
@@ -79,6 +79,9 @@ on top. In [the list a scene is made from](scene-files.md):
 This is the size the slot has on the game's menu, on a 16:9 screen. The names are yours to choose. The pictures are your
 mod's where it has them, and OCC's where it doesn't.
 
+**Your own menu needs its own buttons** for the mods' settings and changelogs:
+[how](settings-page.md#in-a-menu-of-your-own).
+
 **EA's client doesn't have these pictures.** If your menu shows there too, bring both files in your mod.
 
 ## The window's icon
@@ -95,8 +98,8 @@ it.
   program pinned, until OCC is started.
 
 ## An example to copy
-[OCC's source](building-occ.md#get-the-source) has all of it in `docs/examples/my-mod`, [the settings page's
-mod](settings-page.md#start-from-the-example): a logo, a menu of its own with the slot in it, and an icon.
+[OCC's source](building-occ.md#get-the-source) has all of it in `docs/examples/my-mod`, [one of the settings
+page's mods](settings-page.md#start-from-an-example): a logo, a menu of its own with the slot in it, and an icon.
 `my_pictures.py` beside them draws the logo and the icon. It needs Python 3 and Pillow. Change the words and colours in
 it, or draw your own.
 
@@ -107,7 +110,7 @@ To see your logo in the game's own menu, leave out the example's `RA_MAIN_MENU.B
 isn't one of the three. If nothing is wrong there, look whether a loaded mod has a menu of its own.
 
 ## How it was verified
-Read from OCC's code at 3fcb3a07, whose tests cover the slot's places, the three choices, a mod's own menu and
+Read from OCC's code at b37ce1ff, whose tests cover the slot's places, the three choices, a mod's own menu and
 picture, and good and broken icons.
 
 These were seen in runs of cb792d2f. In 3fcb3a07 only one pixel of the metal's edge is different:

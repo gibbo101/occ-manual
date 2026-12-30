@@ -34,6 +34,7 @@ too: the volumes in Options don't change it.
 | The lobby's map list | Maps, folders, and what the list is sorted by |
 | Starts on the map preview | Whose start it is. After a click, whose was set or taken back |
 | A message box that opens | Its question |
+| The mods' settings on OCC's own page, and the mods' changelogs | A setting with the choice under the pointer. A changelog's whole release |
 | The pause menu when it opens | How to go back to the game |
 
 - **Moving on drops what still waits,** except a message box's question. The line being read is finished.
@@ -72,3 +73,4 @@ With `OCC_VOICE=0` nothing is spoken, and each line goes to the log after `voice
 Read from OCC's code at e3eba797, whose tests cover the spoken lines, their order, the filter's matching and the white
 list. In a run with `OCC_VOICE=0` the log had the lines for the lobby, its lists, a start picked and the pause menu, and
 none for the greyed buttons. The voice hasn't been heard on a computer that has one.
+The mods' settings and changelogs were read at b37ce1ff.
