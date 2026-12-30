@@ -101,7 +101,8 @@ These are for a page in a scene of your own.
 
 Each button may have three more, with a word before the number: `Settings_TabText<n>` for its label, `Settings_TabOn<n>`
 for the label while picked, `Settings_TabGlow<n>` for art while picked. A text button takes its words itself, so only an
-icon button needs the label. With neither of the last two, a picked button is drawn with its set's `Toggled_On`.
+icon button needs the label. With neither of the last two, a picked button is drawn with its set's `Toggled_On`, which
+has to differ from its `Background`, or nothing shows that it is picked.
 
 **Your scene is used only with** all of these, over all the page's tabs. Else the page is OCC's own. All but the texts
 are buttons or icon buttons:

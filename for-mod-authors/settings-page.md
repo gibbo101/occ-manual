@@ -85,7 +85,8 @@ Options screen of its own, it takes that look.
 - **All of the open tab** is one list that scrolls: each category under its name, with its `About` and notes, then its
   settings.
 - **A setting** has its choices beside its name, two to a line, with a round mark at each, and under it what the
-  picked one does. A click is kept at once. One that can't be used now is faint and says why.
+  picked one does. There is always room for the longest of these lines, so what is below stays in place whichever is
+  picked. A click is kept at once. One that can't be used now is faint and says why.
 - **`Show="OneByOne"`** makes no difference: all of the category's settings are there.
 - **Default** puts the open tab back on its defaults, and asks first.
 - **Several pages without a `Scene`** are one page here, with all their tabs. A page with a single tab gives it the
@@ -138,7 +139,9 @@ Lay it out as you like, with these names on what OCC fills. Numbers count from 0
   none of them inside something hidden, or inside another `Settings_` widget. `Settings_Plate` alone may hold others.
 - For each button, `Settings_TabText<n>`, `Settings_TabOn<n>` and `Settings_TabGlow<n>` are its words, its words while
   picked and art shown while picked. The others follow the same pattern.
-- **A picked button** with neither `On` nor `Glow` is drawn with its set's `Toggled_On` picture.
+- **A picked button** with neither `On` nor `Glow` is drawn with its set's `Toggled_On` picture. That shows only if the
+  set has a `Background` too and the two differ, as the game's `Option_Menu_TextButton` does for a `button`. [The
+  check](check-your-mod.md) names the buttons that look the same picked or not.
 - **`Settings_Defaults`** puts the open category alone back on its defaults, and doesn't ask first.
 - **A setting that can't be used** has its name and the reason. Its choices are hidden.
 - **With `OneByOne`** a row of buttons picks the setting, and its choices are rows with check boxes. The heading has the
@@ -200,7 +203,8 @@ slip in a setting leaves out that setting, and a mod with none left has no setti
 
 ## How it was verified
 Read from OCC's code and its examples at 3c5e01a5f, whose tests read the examples' own files. What a scene shows by
-itself, and what happens to music that isn't there, was read at da54e0bdc.
+itself, and what happens to music that isn't there, was read at da54e0bdc. The room under a setting, and
+when a button looks picked, were read with their tests at 820eb45d.
 
 These were seen on the screen in builds that led up to it: the Mods Settings button, with one mod and with two, the
 list, OCC's own page with `my-settings` and with a mod whose DLL gave the file, a choice changed, and the question

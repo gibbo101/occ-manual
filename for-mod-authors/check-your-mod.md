@@ -67,6 +67,9 @@ occ_client.exe --check "C:\MyMods\My-Mod" "D:\Games\CnCRemastered" --with "C:\My
   starts.
 - **A settings page's scene,** against [the widgets the page needs](../contract/pages-xml.md#the-widgets), and [a news
   scene](mod-news.md#in-a-scene-of-your-own) against its own.
+- **The buttons of a settings page's scene:** it names those that [look the same picked or
+  not](settings-page.md#a-scene-of-your-own), such as `nothing shows that Settings_Choice0_0 is picked, nor 5 more`, and
+  their texture set. A menu's buttons aren't checked for it.
 - **Each [changelog](mod-changelog.md):** a version or date that isn't one, a release without a word, and a file for a
   language that is never read. A `changelog.txt` in another form is a note and no problem.
 - **[The menu's pictures and the window's icon](menu-logo-and-icon.md):** whether they can be read.
@@ -85,4 +88,5 @@ right.
 Read from OCC's code at 3c5e01a5f, whose tests run it on whole and broken mods. For this page it was run on the example
 mod with a DLL, which had no problems, on a file with a misspelt name, which it gave with its line and the right name,
 and on a folder that isn't there. The three ended with 0, 1 and 2. It was also run on this manual's own examples of data
-files. The lines above are the example in OCC's notes.
+files. The lines above are the example in OCC's notes. The check of a settings page's buttons was
+read with its test at 820eb45d.
