@@ -61,9 +61,10 @@ occ_client.exe --check "C:\MyMods\My-Mod" "D:\Games\CnCRemastered" --with "C:\My
 - **`ccmod.json`,** OCC's own six data files, and all else in the mod that OCC loads: texts, tilesets, sounds, music,
   pointers, and copies of the game's files.
 - **Names in the six files** that OCC doesn't know, with their line and the name you may have meant.
-- **What the six files name:** pictures, scenes, sounds, music, films, maps, texture sets, houses, team colours,
-  superweapons' pointers, [files of player colours](player-colours.md) and what is in them, and text IDs. In a match a
-  missing one shows only when it is wanted.
+- **What the six files name:** pictures, scenes, sounds, ambience, music, films, maps, texture sets, houses, team
+  colours, superweapons' pointers, [files of player colours](player-colours.md) and what is in them, and text IDs. In a
+  match a missing one shows only when it is wanted, but for a superweapon's pointer, which the log names as the match
+  starts.
 - **A settings page's scene,** against [the widgets the page needs](../contract/pages-xml.md#the-widgets), and [a news
   scene](mod-news.md#in-a-scene-of-your-own) against its own.
 - **Each [changelog](mod-changelog.md):** a version or date that isn't one, a release without a word, and a file for a
@@ -72,7 +73,8 @@ occ_client.exe --check "C:\MyMods\My-Mod" "D:\Games\CnCRemastered" --with "C:\My
 - **The DLL,** read as a file: whether it is 32-bit, which of [OCC's calls](../contract/occ-exports.md) it has, any
   under an old name, and which of EA's it lacks. With [`OCC_Get_Factions`](own-factions.md) among them, any name that
   could be one of its factions' passes, as only running the DLL would tell. What it gives with
-  [`OCC_Get_Data`](data-from-your-dll.md) isn't checked either, and a note says so.
+  [`OCC_Get_Data`](data-from-your-dll.md) isn't checked either, and a note says so. Nor is the number that
+  `OCC_Contract` returns.
 
 A field of EA's own in `Campaigns_Mod.xml` that OCC doesn't use is a note and no problem, as EA's client may use it.
 

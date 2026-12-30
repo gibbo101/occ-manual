@@ -31,10 +31,19 @@ a DLL is left out whole, as its files were made for its own.
 
 Your DLL gets each remaining mod's `CCDATA` through `CNC_Add_Mod_Path`, the winning mod's first.
 
+## Who has the last word
+Where several say the same thing, the first of these counts:
+1. what the player picked, on the Bindings page or a mod's settings page;
+2. the DLL that plays, through [a call of OCC's](../contract/occ-exports.md);
+3. the data files, the winning mod's first.
+
+One thing goes the other way: the [`TeamColours`](campaign-mod.md#look) of a campaign's look come before the DLL's, as
+they are for that campaign's missions alone.
+
 ## What merges
 | File | How |
 |---|---|
-| Any `.csv` under `Data` | Row by row. For one text ID the winning mod's row counts |
+| Any `.csv` under `Data` | Row by row. For one text ID the winning mod's row counts, unless EA's client [would lose it](faction-data.md#text-any-csv-under-data) and another mod's is good |
 | `Data/XML/Factions_Mod.xml` | Field by field, by faction; sounds and scenes entry by entry |
 | `Data/XML/Campaigns_Mod.xml` | All are read, and each mod's groups are added. [More on two mods](#two-mods-with-campaigns) |
 | `Data/XML/Tilesets_Mod.xml` | The lists are joined, the winning mod's first |

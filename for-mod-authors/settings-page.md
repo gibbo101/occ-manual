@@ -181,7 +181,7 @@ A choice can name one of these, and your DLL has nothing to do:
 |---|---|
 | `SidebarScene="Art/GUI/My_Dark_Tactical.bui"` | Draws the sidebar from that scene |
 | `PowerMeter="Share"` or `"Fixed"` | A full meter is the power you make, or use if that is more; or 1500 as in EA's client |
-| `Music="MY_MARCHES"` | Plays the event `RAR_MY_MARCHES` in skirmishes. The whole name works too. `NeedsTrack` names files it needs |
+| `Music="MY_MARCHES"` | Plays the event `RAR_MY_MARCHES` in skirmishes, or `RAC_…` or `RAB_…` if there is one for the player's Classic or Bonus music. The whole name works too. `NeedsTrack` names files it needs |
 | `PlayerColours="My_Colours.xml"` | Puts your file's colours on top of the game's: [Player colours the player picks](player-colours.md) |
 
 **OCC reads them as each match loads.** Of several loaded mods with the same look or music the [winning

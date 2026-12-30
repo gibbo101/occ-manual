@@ -27,15 +27,17 @@ starts it, whether or not it is heard. In EA's client that is fixed. In OCC, `Da
 
 | Attribute | |
 |---|---|
-| `Sound` | The sound's name as your DLL sends it, without the `RAR_SFX_` that OCC [puts before it](sound.md). It has to be the whole name: a unit's reply has an ending such as `.V00` |
-| `Number` | Or its number. With both, both must fit |
+| `Sound` | The sound's name as your DLL sends it, without the `RAR_SFX_` that OCC [puts before it](sound.md). It has to be the whole name: a unit's reply ends in `.V00` to `.V03`, or `.R00` to `.R03` for a Soviet house, so give each an entry |
+| `Number` | Or its number. With both, both must fit. The name is surer, as each DLL can number its own sounds |
 | `Out`, `Hold`, `Back` | Seconds to go grey, stay and come back, 0 to 60. Usually 1, 0 and 1 |
-| `Tint` | The grey's colour, as red, green and blue from 0 to 255 |
+| `Tint` | The grey's colour, as red, green and blue from 0 to 255. Usually `255,255,255`, a plain grey |
 | `Off="true"` | No fade at that sound |
 
 - The first entry that fits counts. The game's own rule comes last.
 - The sidebar, the radar and all words keep their colour.
-- A pause cuts a fade short.
+- It takes the same time at every game speed. A pause holds it, and just after one the colour is back.
+- Another sound that starts one starts it anew. A load ends it.
+- In classic graphics EA's code fades its own colours at a teleport too, so there the map goes through both.
 
 The log has a line for each fade that starts, and names an entry it can't use.
 

@@ -69,7 +69,7 @@ You can also write the declarations by hand: [Without the header](#without-the-h
 - **Cells count from the whole map's corner,** in all of OCC's own calls: `XY_Cell(cell_x, cell_y)` is the cell. EA's
   own requests keep [EA's frames](#three-frames).
 - **`player_id`** is the one in EA's own calls. `DLLExportClass::Set_Player_Context(player_id)` followed by `PlayerPtr`
-  works in a skirmish and in a mission.
+  works in a skirmish and in a mission. Switching to that player so is fine in a call that may not change the match.
 - **Calls never overlap, and one thread makes them all** in a copy of your DLL, the one that loaded it. Each has [a time
   limit](how-occ-calls-your-dll.md#where-your-dll-runs).
 
@@ -124,7 +124,8 @@ Returns the sum of the bits for the requests you answer. Without the call, OCC s
 | `0x4` | `OCC_REQUEST_SPECIAL_CLICKS` | `CNC_Handle_Sidebar_Request(0x200, player_id, buildable_type, buildable_id, cell_x, cell_y)`, at a left click on a superweapon's cameo |
 
 The numbers are `OCC_UNIT_DEPLOY_SELECTED`, `OCC_UNIT_CAMERA_TO_CONSTRUCTION_YARD` and `OCC_SIDEBAR_CLICK_SPECIAL` in
-the header.
+the header. OCC keeps `0x100` to `0x1FF` for unit requests and `0x200` to `0x2FF` for sidebar requests, so give a number
+of your own a place outside those.
 
 **Deploy:** without the bit, OCC asks for each selected unit's action on itself and clicks those that answer `self`.
 
@@ -264,13 +265,14 @@ faction of your own](#occ_get_factions). `field` is one of:
 | `DialogBox` | The same | The scene of the match's message boxes, such as `MyMod/MyBox` |
 | `SFXMap.` and a line's code, such as `SFXMap.MISNLST1` | The same, once for each of [the nine codes](factions-xml.md#the-fields) | A sound event |
 | `SmallIconName`, `ObjectNameTextID`, `Tooltip` | Each of 0 to 7 and your own, as OCC starts | What the lobby shows. A name or tooltip is a text ID, or plain words that don't start with `TEXT_` |
-| `UnitTeamColor`, `StructureTeamColor` | Each house, 0 to 11. In a skirmish the players' colours stay the lobby's | A colour's name in `CNCRATEAMCOLORS.XML` |
+| `UnitTeamColor`, `StructureTeamColor` | Each house, 0 to 11. In a skirmish the players' colours stay the lobby's | A colour's name in `CNCRATEAMCOLORS.XML`. One that isn't there leaves the game's. Asked for as a match starts, not at a restart or a load within it |
 | `ScoreBarSet` | Each of 0 to 7 and your own | An art set in `GUITEXTURESETS.XML` |
 
 The header has a name for each, such as `OCC_FACTION_SCENE`. Write the value to `answer`, of `room` bytes, and return 1.
-Return 0 for any other field, as more may come. Your answer comes before every `Factions_Mod.xml`. Two things come
-before yours: a scene picked on a [settings page](../for-mod-authors/settings-page.md), and the team colours that a
-[campaign's look](../for-mod-authors/campaign-mod.md#look) gives. One it leaves out is still yours.
+The room is 260 bytes today, and a longer text is cut. Return 0 for any other field, as more may come. Your answer comes
+before every `Factions_Mod.xml`. Two things come before yours: a scene picked on a [settings
+page](../for-mod-authors/settings-page.md), and the team colours that a [campaign's
+look](../for-mod-authors/campaign-mod.md#look) gives. One it leaves out is still yours.
 
 ## OCC_Get_Data
 The text of one of OCC's own data files, in place of the one in your DLL's mod. An example is on [Data and settings from

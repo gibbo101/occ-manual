@@ -41,6 +41,7 @@ Then copy `Example_DLL_Mod` to `Documents\CnCRemastered\Mods\Red_Alert` and tick
 | `pass_on.c` | Makes it a whole game DLL without EA's source: it hands each of EA's calls to the game's own `RedAlert.dll`. A DLL of your own needs none of it |
 | `MOUSEPOINTERS.XML` | [The pointer](mouse-pointers.md) |
 | `Tilesets_Mod.xml` | Names a tileset with [the ring's dot](aiming-and-placing.md) |
+| `make_files.py` | Drew the two pictures. A mod doesn't need it |
 
 **With `pass_on.c` you can use OCC's calls and leave the game's rules alone.** To change the rules you need a DLL built
 from EA's source.

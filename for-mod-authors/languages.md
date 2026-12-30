@@ -48,7 +48,8 @@ Give each language a column in your [`.csv`](faction-data.md#text-any-csv-under-
   `CHINESE_TAIWAN`.
 - **Save it as UTF-16 LE** with a byte order mark. OCC leaves out a file in UTF-8 whole.
 - **Keep `ENGLISH` the first language, and always fill it.** EA's client shows the first text in the row to everyone, so
-  there the other columns do nothing. In OCC it shows for every language you leave empty. `CHINESE_TAIWAN` falls back to
+  there the other columns do nothing. In OCC it shows for every language you leave empty. A row with
+  neither shows the first text in quotes, unless EA's client would drop that row. `CHINESE_TAIWAN` falls back to
   `CHINESE` first.
 - **In your XML files and scenes use text IDs**, not plain words, which are the same for everyone.
 - **Your [changelog](mod-changelog.md#in-other-languages)** has a file for each language instead.
@@ -76,11 +77,12 @@ language's letters:
 |---|---|
 | `TEXT_MOD_FROM_FONT_A_NAME` | The typeface to replace, as the font library names it, such as `RussellSquare` |
 | `TEXT_MOD_TO_FONT_A_NAME` | The one to draw instead, by the name Windows knows it by |
-| `TEXT_MOD_TO_FONT_A_BOLD` | `BOLD` for bold letters; anything else is plain |
+| `TEXT_MOD_TO_FONT_A_BOLD` | `BOLD` for bold letters; anything else is plain, also for a style that is bold itself |
 
-The other two have `B` and `C` for `A`. **Use `C`.** The game's `A` and `B` give Spanish, Polish, Russian and Chinese
-their letters, and your row takes the place of the game's in every language, those you leave empty included. This swaps
-`My Font` for the game's own in Russian alone:
+The other two have `B` and `C` for `A`. The first that names a style's typeface counts, and a style is swapped once.
+**Use `C`.** The game's `A` and `B` give Spanish, Polish, Russian and Chinese their letters, and your row takes the
+place of the game's in every language, those you leave empty included. This swaps `My Font` for the game's own in
+Russian alone:
 
 ```csv
 "TEXT ID","AUDIO TAG","CHARACTER","ENGLISH","RUSSIAN","CHINESE"

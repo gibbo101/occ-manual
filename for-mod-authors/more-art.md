@@ -50,8 +50,10 @@ Put textures in a MEG archive straight in your `Data`, with their full paths ins
 `DATA\ART\TEXTURES\SRGB\RED_ALERT\UNITS\…`. OCC opens every one there; you declare nothing.
 
 - Only textures and ground patches are looked for in it. Sounds, films, screens and XML stay loose.
-- A loose file of yours wins over your archive. Between mods the usual [order](how-mods-load.md) counts.
+- A loose file of yours wins over your archives, the first archive by name over the next, and of two files with one path
+  in the same archive the later. Between mods the usual [order](how-mods-load.md) counts.
 - Don't give it the name of one of the game's archives.
+- An archive replaced while OCC runs gives no more files until the next start, and the log says so.
 - **EA's client doesn't open it by itself**, so a mod for both needs the files loose, or a DLL that adds the archive
   there.
 
@@ -65,15 +67,17 @@ of the game's, it gets those pictures too. Ship an empty `Data/XML/TILEPATCHES/M
 that, or a list of your own.
 
 **Your own list** paints any cell of a map of yours with a picture of its own. The Field Manual has [the two files and
-their pictures](https://gibbo101.github.io/remastered-modding-field-manual/maps-and-lobby/per-map-art-with-tile-patches).
-In OCC:
+their
+pictures](https://gibbo101.github.io/remastered-modding-field-manual/maps-and-lobby/per-map-art-with-tile-patches). In
+OCC:
 - **The map's name** is the one your DLL gives for it, `ScenarioName`, without path or ending. In EA's code that is the
   file being played, so a map from the Custom list can have a list too.
 - **The files and pictures may be [in your own MEG](#pack-your-art)**, with no code for it.
 - **A cell's pictures** are `<TextureName>-00`, `-01` and on, up to the first number that is missing, at most 100. A
   cell without any keeps its tile. Where two patches cover a cell, the later in the list counts.
 - **A list paints 65,536 cells at most.**
-- **When a bridge breaks**, its cells lose their patch for the new tiles.
+- **When a bridge breaks**, its cells lose their patch for the new tiles. After a restart or a load into the match a
+  patch lies only where the ground is still the map file's, while EA's client lays it over the broken bridge again.
 - `ground patches:` in the log names a file that isn't there or can't be read, and cells without pictures.
 
 ## When art is missing

@@ -164,7 +164,7 @@ is `<Entry><Key>DialogBox</Key><Value>MyMod/MyBox</Value></Entry>`, for `Data/AR
 A mission has one faction's look from its first screen to its last: the scene, crest, pause menu, briefing, score screen
 and announcer. That is the one your DLL names, below, or else `Faction6`, England, for a mission played as an Allied
 country and `Faction5`, Russia, for the USSR or Ukraine. The country's name isn't shown. Its loading screen is always
-`Faction5`'s.
+`Faction5`'s. A player who is no country, such as `GoodGuy`, takes the look of the side their campaign is on.
 
 **[A mission of the player's own](../playing/own-missions.md)** looks like the country its map names in `Player`: that
 country's own entry for Spain, Greece, USSR, England, Ukraine and France, and England's for Germany. A name that starts
@@ -301,6 +301,15 @@ line. Read them before you publish:
 | `stock shows another column's text` | No quotes in the columns before the English one |
 | `stock ends its text at the first quote inside it`, `its text opens with a quote` | No double quote inside a text |
 | `nothing follows its last quote, where stock needs a comma or a Windows line end` | A comma at the end of each row |
+
+**A line break** in a text is written `\n`. **To leave a row out,** delete it: in OCC a line that starts with `//` or
+`;` is a comment, but EA's client still reads one whose ID is in quotes.
+
+**Two rows with one ID** in your mod: the first counts, your files taken from A to Z. A row that EA's client would lose
+gives way to any good one, another mod's too.
+
+**A file isn't read** if it is over 16 MB, isn't UTF-16, or has a letter in its name that the player's Windows has no
+code for, so name it in plain English letters.
 
 "Stock" is EA's client. A file with more than 200 such rows has the first 200 named, then how many more there are.
 

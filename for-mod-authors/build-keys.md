@@ -28,6 +28,10 @@ units. OCC knows the game's own items. For yours, two files:
 </CNCModGameCommands></CNCModGameCommandManager></ModGameCommands>
 ```
 
+   Your file is searched before OCC's own list, so it can move one of the game's items to another command too. An item
+   of the other side, as in a captured factory, has a command of its own: `COMMAND_RA_CAPTURED_SOVIET_…` for a player
+   who looks Allied.
+
    There are 50 free commands, `GAME_COMMAND_RA_MOD_CUSTOM_BUILD1` to `50`. You can also give your item one of the
    game's commands, and with it that item's key.
 
