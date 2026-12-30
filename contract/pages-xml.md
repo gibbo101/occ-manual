@@ -2,7 +2,7 @@
 title: "Pages_Mod.xml"
 description: "Every element and attribute of Pages_Mod.xml, for a settings page, a list of add-ons, a mod's news, the main menu's slot, and the lobby's factions, colours and tabs of maps, every widget of the page's scene, and the rules of the file the choices are kept in."
 tags: [OCC, contract, Pages_Mod.xml, SettingsPage, OneByOne, MenuButton, widgets, ini, AddOns, AddOn, Lobby, Factions, Colours, MapTabs, MapTab, MapGroup, News, Release, Note, MenuSlot]
-holds_for: OCC cb792d2f
+holds_for: OCC a891d694
 status: working
 unproven: []
 ---
@@ -226,7 +226,6 @@ Each mod's news shows, in one message. Of two with one `Name` the winning mod's 
 - `mod settings:` names what each match took.
 
 ## How it was verified
-Read from OCC's code at cb792d2f, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
+Read from OCC's code at a891d694, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
 lobby's lists, the tabs of maps, the news and the menu's slot. OCC's test notes have each used or seen with small mods,
-but for `MenuSlot`. The Help button opened a
-small mod's add-ons from the game's own main menu.
+`MenuSlot` with `Nothing` alone. The Help button opened a small mod's add-ons from the game's own main menu.

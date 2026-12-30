@@ -2,7 +2,7 @@
 title: Still open
 description: What this manual hasn't checked, what would settle each, and the example mods that are missing.
 tags: [OCC, manual, unchecked, examples, contributing]
-holds_for: OCC cb792d2f
+holds_for: OCC a891d694
 status: working
 unproven: []
 ---
@@ -29,7 +29,7 @@ most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also whe
 | A match started from a mod's own faction list, or from its tab of maps | One match each | [Factions and colours](for-mod-authors/lobby-lists.md), [skirmish maps](for-mod-authors/skirmish-maps.md) |
 | A mod's own faction with another number than 8, with its own scene, crest or voice, or played by an AI | A match with a DLL that has one | [Factions of your own](for-mod-authors/own-factions.md) |
 | A settings page on the screen from a DLL's text, and another data file than `Pages_Mod.xml` from one | A start with a DLL that gives them | [Data and settings from your DLL](for-mod-authors/data-from-your-dll.md) |
-| A mod's own logo in the menu's slot, `MenuSlot`, a mod's window icon, and news in a mod's own scene | A start with a mod that has them | [Your logo on the menu](for-mod-authors/menu-logo-and-icon.md), [what's new](for-mod-authors/mod-news.md) |
+| A mod's own plate in the menu's slot, `MenuSlot` with `Plate`, a mod's icon in the taskbar, and news in a mod's own scene | A start with a mod that has them | [Your logo on the menu](for-mod-authors/menu-logo-and-icon.md), [what's new](for-mod-authors/mod-news.md) |
 | A mark that moves with a unit, one in a team colour, and the code on these pages as it stands | A match with a DLL that has them | [Aiming and placing](for-mod-authors/aiming-and-placing.md), [the calls OCC adds](contract/occ-exports.md) |
 | An add-on's Get button, and a real DLL that makes an add-on | A click with a Workshop item; a DLL with real work | [Add-ons](for-mod-authors/add-ons.md) |
 | A save loaded on a fresh copy of the DLL, in a match played by hand | Save, load and play on, from each place | [Saving and loading](playing/saves.md), [how OCC drives your DLL](contract/how-occ-calls-your-dll.md) |

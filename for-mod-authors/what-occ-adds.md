@@ -2,7 +2,7 @@
 title: What OCC adds for mods
 description: Every way OCC gives a mod to add something, with its page and whether there is an example to copy; and what a mod had to patch in EA's client before.
 tags: [OCC, mod authors, index, extensions, examples, campaigns, settings page, factions, tilesets, patches]
-holds_for: OCC cb792d2f
+holds_for: OCC a891d694
 status: working
 unproven: []
 ---
@@ -59,4 +59,4 @@ mod](check-your-mod.md). If something is missing or unclear, that is worth [repo
 as much as a fault.
 
 ## How it was verified
-The list was gathered from OCC's code and design notes at cb792d2f.
+The list was gathered from OCC's code and design notes at a891d694.

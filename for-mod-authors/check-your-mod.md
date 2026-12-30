@@ -2,7 +2,7 @@
 title: "Check your mod"
 description: "Have OCC read your mod without starting the game and list what is wrong - misspelt names with their line, pictures, scenes, sounds and texts that aren't there, and what your DLL lacks."
 tags: [OCC, mod authors, agents, --check, occ_check.log, validate, misspelt, missing texture, exit code]
-holds_for: OCC cb792d2f
+holds_for: OCC a891d694
 status: working
 unproven: ["`--with` in a run"]
 ---
@@ -74,7 +74,7 @@ A field of EA's own in `Campaigns_Mod.xml` that OCC doesn't use is a note and no
 right.
 
 ## How it was verified
-Read from OCC's code at cb792d2f, whose tests run it on whole and broken mods. For this page it was run on the example
+Read from OCC's code at a891d694, whose tests run it on whole and broken mods. For this page it was run on the example
 mod with a DLL, which had no problems, on a file with a misspelt name, which it gave with its line and the right name,
 and on a folder that isn't there. The three ended with 0, 1 and 2. It was also run on this manual's own examples of data
 files. The lines above are the example in OCC's notes.

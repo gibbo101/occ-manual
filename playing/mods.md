@@ -2,7 +2,7 @@
 title: Mods and their order
 description: Loading, unloading and ordering mods on OCC's Mods page, which mod wins when two change the same thing, why only one mod's game code can play, a mod's Settings button, and a mod's own add-ons.
 tags: [OCC, players, mods, load order, Options, Mods, Authors' Order, Workshop, game DLL, Settings, add-ons, Get, Stop Reminders]
-holds_for: OCC cb792d2f
+holds_for: OCC a891d694
 status: working
 unproven: []
 ---
@@ -83,4 +83,4 @@ Most should, unchanged. One that reaches into EA's client while it runs may lose
 Read from OCC's code at e3eba797, whose tests cover the order, the game code rule, the kept list and the add-ons. OCC's
 test notes have the page used by mouse and by touch, and add-ons switched on and off. The Get button hasn't been tried.
 
-What's new after an update was read at cb792d2f, and seen on the main menu in builds from shortly before.
+What's new after an update was read at a891d694, and seen on the main menu.

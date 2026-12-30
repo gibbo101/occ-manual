@@ -2,7 +2,7 @@
 title: Tell players what's new
 description: "Show your players once what an update of your mod brought, on OCC's main menu: the News element of Pages_Mod.xml, when it shows and when not, how it looks, a scene of your own for it, and how to try it."
 tags: [OCC, mod authors, news, What's New, update, release notes, changelog, News, Release, Note, Pages_Mod.xml, Workshop, News_Text, News_Back, occ_settings.ini, mods.loaded]
-holds_for: OCC cb792d2f
+holds_for: OCC a891d694
 status: working
 unproven: ["news in a scene of a mod's own seen on the screen", "the example on this page seen on the screen"]
 ---
@@ -113,10 +113,12 @@ The lines that start with `mods.loaded` are the mods this player has ever loaded
 scene that can't show the news. In the log the lines start with `mod pages:` and `mod news:`.
 
 ## How it was verified
-Read from OCC's code at cb792d2f, whose tests cover who sees what, the record, the box, a mod's scene and every slip
+Read from OCC's code at a891d694, whose tests cover who sees what, the record, the box, a mod's scene and every slip
 named here. In builds from shortly before, small mods were seen to show nothing at their first start and their news
 after an update. The list was scrolled and let go of, and was gone at the next start. A mod's news in a scene of its own
 hasn't been seen.
+
+OCC's own news was seen in a run of cb792d2f: after an update, not again at the next start, and not at a first start.
 
 The example's file was tried with OCC's own code for reading it and for who sees what: a first load, the next start, an
 update, an older version, and the steps under [Try it](#try-it). It hasn't been seen on the screen.
