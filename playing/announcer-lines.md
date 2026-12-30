@@ -45,6 +45,10 @@ If you replace one of the game's samples in English only, a German or French pla
 The log names a line once: `sound: nothing for <name>` when the sound tables or the samples lack it. `OCC_SOUND_LOG=1`
 logs every line asked for.
 
+OCC leaves out a line that is playing or waiting already, and says "Silos needed" at most once in two minutes of play:
+[how](../for-mod-authors/sound.md#how-many-at-once).
+
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover each rule and the clicks left silent. OCC's test notes have select
-target and battle control terminated recorded, and cannot deploy here found in the log.
+target and battle control terminated recorded, and cannot deploy here found in the log. The lines left out were read at
+3c5e01a5f.

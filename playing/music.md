@@ -2,7 +2,7 @@
 title: Music
 description: Which music event OCC plays where, in the Remastered, Classic or Bonus set; where tracks are found; the volumes; the jukebox; and a mod's own loading-screen and faction music.
 tags: [OCC, music, MUSICEVENTS.XML, music set, RAR_, RAC_, RAB_, jukebox, MusicEventBattleLoadScreen, AmbientMusicEventName, volume]
-holds_for: OCC e3eba797
+holds_for: OCC 3c5e01a5f
 status: working
 unproven: [a jukebox playlist heard rather than read from the log, a mod's loading-screen music heard]
 ---
@@ -51,7 +51,7 @@ An event's `FadeOutPrevSeconds` is how long the music before it takes to fade ou
 is missing or can't be decoded is skipped.
 
 ## Volume
-A track plays at its event's volume, times the music slider, the master slider and 1.5.
+A track plays at its event's volume, times the music slider, the master slider and 1.5. Speech doesn't lower it.
 
 ## The jukebox
 In the pause menu, and on Options > Audio from the main menu. Tracks on the left, your playlist on the right.
@@ -64,6 +64,6 @@ In the pause menu, and on Options > Audio from the main menu. Tracks on the left
 - `=` and `-` go a track on or back in the playlist, during a match.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the events, sets, fallbacks, fades, volumes and the jukebox. OCC's
+Read from OCC's code at 3c5e01a5f, whose tests cover the events, sets, fallbacks, fades, volumes and the jukebox. OCC's
 test notes have the menu's, a match's and the credits' music read from the log, and a playlist built, applied and
 kept.
