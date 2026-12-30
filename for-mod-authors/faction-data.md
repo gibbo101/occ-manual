@@ -1,10 +1,10 @@
 ---
 title: Your factions, text and art in data
 description: A small example mod for OCC in four data files, then what each can hold - a faction's crest, name, match scene, radar pictures and announcer lines in Factions_Mod.xml, a look the player picks through OCC_Get_Faction_Data, text in any .csv, and more tileset files, Tiberian Dawn's among them, in Tilesets_Mod.xml.
-tags: [OCC, mod authors, example mod, Factions_Mod.xml, FACTIONS.XML, crest, EVA, SFXMap, ScoreBarSet, score screen, RadarOnSheet, RadarStaticSheet, radar, ANIM_RADARON, mission timer, OCC_Get_Faction_Data, ModText.csv, Tilesets_Mod.xml]
+tags: [OCC, mod authors, example mod, Factions_Mod.xml, FACTIONS.XML, crest, EVA, SFXMap, ScoreBarSet, score screen, RadarOnSheet, RadarStaticSheet, radar, ANIM_RADARON, OCC_Get_Faction_Data, ModText.csv, Tilesets_Mod.xml]
 holds_for: OCC 4fc83142
 status: working
-unproven: [a DLL's own answer for ScoreBarSet or the radar's sheets, a mod's own TEXTURELIBRARY.GTL entry, a faction's radar film as the radar comes up, the example in EA's client, the example's quit line by ear (the log only), listed effects and overlays on screen, a mod's own timer art in a match]
+unproven: [a DLL's own answer for ScoreBarSet or the radar's sheets, a mod's own TEXTURELIBRARY.GTL entry, a faction's radar film as the radar comes up, the example in EA's client, the example's quit line by ear (the log only), listed effects and overlays on screen]
 ---
 
 > [!NOTE]
@@ -171,12 +171,9 @@ country's own entry for Spain, Greece, USSR, England, Ukraine and France, and En
 with `Good` has Greece's look. One that starts with `Bad`, and any other, has the USSR's. A `Faction` from your DLL
 comes before that here too.
 
-### The mission timer in your scene
-If your match scene moves or restyles the mission timer, keep two names
-inside the top bar's `SidebarButtonGroup`: `MissionTimerGroup`, for the frame and pictures, and in it
-`Mission_Timer_Text`, whose place, font and tint the time takes. The text must not be hidden. A scene without them, such
-as Tiberian Dawn's own, shows no timer. The time is your DLL's `mission_timer`, and it shows for as long as that is 0 or
-more.
+### The names in your scene
+OCC finds the parts of a match scene by their widgets' names: the radar, tabs, cameos, mission timer and the rest. Which
+to keep is on [Your own match scene](match-scene.md).
 
 ### The announcer's own lines
 Most announcer lines come from your DLL, which already picks their voice. These nine are the client's, and `SFXMap`
@@ -293,8 +290,19 @@ line silent; an empty value in the file can.
 OCC reads the same files as EA's client, merged by text ID across every mod, in the [player's
 language](languages.md#your-text). The Field Manual has the format: [New text
 strings](https://gibbo101.github.io/remastered-modding-field-manual/launcher-data/new-text-strings). OCC is more
-forgiving, and its log names each row that EA's client would lose or cut, with the line, so read the log's `text:` lines
-before you publish.
+forgiving: it shows rows that EA's client would lose or cut, and names each in its log's `text:` lines, by file and
+line. Read them before you publish:
+
+| The log says | Write |
+|---|---|
+| `its ID has no quotes`, `its text has no quotes` | Quotes round both |
+| `its ID isn't in capitals` | `TEXT_MY_TANK`. OCC finds an ID in any case |
+| `an empty column in quotes comes before its text` | `"TEXT_X",,,"Tank",`, with nothing at all for an empty column |
+| `stock shows another column's text` | No quotes in the columns before the English one |
+| `stock ends its text at the first quote inside it`, `its text opens with a quote` | No double quote inside a text |
+| `nothing follows its last quote, where stock needs a comma or a Windows line end` | A comma at the end of each row |
+
+"Stock" is EA's client. A file with more than 200 such rows has the first 200 named, then how many more there are.
 
 ## Art: `Data/XML/Tilesets_Mod.xml`
 A tileset file ties a name and frame number to a texture. EA's client finds an object's art only in the files it
@@ -339,9 +347,9 @@ A tileset file that isn't there, or won't read, has a line with its name.
 
 ## How it was verified
 Checked against OCC's code at 4fc83142, whose tests cover the entries by country, which mod's value wins, the DLL's
-answers, the path rules and the rows of text. OCC's test notes have the example above built from this page's own blocks
-and run with the stock DLL, both ways it describes: the vehicle, crest and name showed, and the log named the quit line.
-The radar's example and a `RadarStaticSheet` were run the same way. Those runs were on earlier builds. Tiberian
-Factions' own file gave the score bars. The C++ above has been built into [Vanilla
-Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL and played in OCC at d42c6b6a:
-Spain's sidebar was drawn from the scene it named.
+answers, the path rules and the rows of text. The log's words for a row were read at da54e0bdc. OCC's test notes have
+the example above built from this page's own blocks and run with the stock DLL, both ways it describes: the vehicle,
+crest and name showed, and the log named the quit line. The radar's example and a `RadarStaticSheet` were run the same
+way. Those runs were on earlier builds. Tiberian Factions' own file gave the score bars. The C++ above has been built
+into [Vanilla Conquer](https://github.com/TheAssemblyArmada/Vanilla-Conquer)'s 32-bit Red Alert DLL and played in OCC at
+d42c6b6a: Spain's sidebar was drawn from the scene it named.

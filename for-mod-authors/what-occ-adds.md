@@ -36,6 +36,7 @@ that is different.
 | Mouse pointers of your own | [Mouse pointers](mouse-pointers.md) | [Whole mod](example-dll-mod.md), in OCC's source; code on the page |
 | Range rings while placing or aiming, and other marks for one player | [Aiming and placing](aiming-and-placing.md) | [Whole mod](example-dll-mod.md), in OCC's source |
 | Buttons beside Repair and Sell | [Sidebar buttons](sidebar-buttons.md) | Code on the page |
+| A sidebar of your own, and the names to keep in its scene | [Your own match scene](match-scene.md) | Names on the page |
 | Each AI's own difficulty | [AI difficulty](ai-difficulty.md) | Code on the page |
 | Maps over 128 cells a side, skirmish maps | [Large maps](large-maps.md), [skirmish maps](skirmish-maps.md) | Code on the page |
 | Which factions and colours the lobby offers | [Factions and colours in the lobby](lobby-lists.md) | In the settings page's mod |

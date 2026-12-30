@@ -72,7 +72,7 @@ elements are EA's own, as in its campaign files and `INSTANCES.XML`.
 | Tab | |
 |---|---|
 | `Name` | Heads the list |
-| `Icon` | Its button: a `TextureSet` of yours with four pictures, or one of the game's |
+| `Icon` | Its button: a `TextureSet` of yours with four pictures, or [one of the game's](../contract/campaigns-xml.md#the-games-tab-buttons) |
 | `Campaigns` | The campaigns it lists |
 | `MissionLabel` | The word before a mission's number |
 | `RowCrest` | The texture set of its rows |

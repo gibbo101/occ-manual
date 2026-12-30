@@ -46,7 +46,7 @@ progress is kept under it. It may hold:
 |---|---|---|
 | `Name` | Text over the list | None |
 | `Caption` | Text over the tab, in a scene with `CampaignTab_SampleName` | `Name` |
-| `Icon` | An `Icon_Button` set: `Background`, `Toggled_On`, `Mouse_Over`, `Mouse_Down` | None |
+| `Icon` | An `Icon_Button` set: `Background`, `Toggled_On`, `Mouse_Over`, `Mouse_Down`. Yours, or [one of the game's](#the-games-tab-buttons) | None |
 | `Campaigns` | `Entry` elements: names of `ProgressiveCampaignTypeClass`es | None |
 | `Expansion` | `CounterStrike`, `Aftermath` or any other `ExpansionType`: only those missions | All |
 | `PlayerMissions` | `true`: the tab lists [the player's own missions](../playing/own-missions.md). `Campaigns` and the other keys for campaigns then do nothing, and `Name` and `Icon` are the game's if left out | `false` |
@@ -54,6 +54,13 @@ progress is kept under it. It may hold:
 | `RowCrest` | An `Icon_Button` set | The mission's side's |
 | `State` | As a group's. `ComingSoon` lists nothing | `Open` |
 | `Notice` | Text over an empty list | None |
+
+### The game's tab buttons
+Red Alert's six are `RA_Mission_Select_Allied_Button`, `RA_Mission_Select_Soviet_Button`,
+`RA_Mission_Select_CS_Button` for Counterstrike, `RA_Mission_Select_Aftermath_Button`, `RA_Mission_Select_Ant_Button`
+and `RA_Mission_Select_Custom_Button`. Tiberian Dawn's are there too: `Mission_Select_GDI_Button`,
+`Mission_Select_NOD_Button`, `Mission_Select_Covert_Button`, `Mission_Select_Dino_Button` and
+`Mission_Select_Custom_Button`.
 
 ### A mission's label
 The first of these that fits:
@@ -204,4 +211,5 @@ isn't in the scene.
 
 ## How it was verified
 Read from OCC's code at d40584d7, whose tests cover the groups, tabs, looks, the picker's widgets and two mods' files.
-`PlayerMissions` and the group's `ID` were read with their tests.
+`PlayerMissions` and the group's `ID` were read with their tests. The names of the game's tab buttons are from its own
+`GUITEXTURESETS.XML`.

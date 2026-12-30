@@ -46,6 +46,7 @@
 - [Mouse pointers](for-mod-authors/mouse-pointers.md): Add mouse pointers of your own, name one for each superweapon in a file, or let your DLL choose which one shows over each cell, in place of patching EA's client.
 - [Aiming and placing](for-mod-authors/aiming-and-placing.md): Draw range rings and other marks on the map for one player alone, by what that player is placing or aiming, with OCC_Get_Marks.
 - [Sidebar buttons](for-mod-authors/sidebar-buttons.md): Add a button beside Repair and Sell that turns on a mode of your own, with its own art, tooltip and pointer, in place of patching EA's client.
+- [Your own match scene](for-mod-authors/match-scene.md): The widget names OCC looks for in a match's scene - the sidebar, its tabs, cameos and power meter, the top bar, the mission timer, the player list and the messages - and what happens when one is missing.
 - [AI difficulty](for-mod-authors/ai-difficulty.md): Receive the difficulty the player picked for each computer player, in place of reading EA's lobby from memory.
 - [Large maps](for-mod-authors/large-maps.md): What OCC does with maps over 128 by 128 cells, what your DLL has to send, and where it still falls short.
 - [Skirmish maps](for-mod-authors/skirmish-maps.md): Two ways to bring skirmish maps with a mod - as custom maps, which merge, or on the lobby's Official list, which takes a whole INSTANCES.XML - and how to sort the list into tabs with headings.

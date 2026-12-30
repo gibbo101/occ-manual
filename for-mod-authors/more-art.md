@@ -4,7 +4,7 @@ description: Add tileset files of your own or Tiberian Dawn's in Tilesets_Mod.xm
 tags: [OCC, mod authors, art, Tilesets_Mod.xml, Prefix, CNCRATheaterTilesets, theatre, MEG, archive, see-through, missing art, TILEPATCHES]
 holds_for: OCC e3eba797
 status: working
-unproven: [the parts on this page run as written, a mod's own MEG in a published mod]
+unproven: [the parts on this page run as written, a mod's own MEG in a published mod, a patched map from the Custom list]
 ---
 
 > [!NOTE]
@@ -64,6 +64,18 @@ Some of the game's maps have cells painted by hand, listed by the map's file nam
 of the game's, it gets those pictures too. Ship an empty `Data/XML/TILEPATCHES/MAPS/RA/<map>_MAPPATCHES.XML` to stop
 that, or a list of your own.
 
+**Your own list** paints any cell of a map of yours with a picture of its own. The Field Manual has [the two files and
+their pictures](https://gibbo101.github.io/remastered-modding-field-manual/maps-and-lobby/per-map-art-with-tile-patches).
+In OCC:
+- **The map's name** is the one your DLL gives for it, `ScenarioName`, without path or ending. In EA's code that is the
+  file being played, so a map from the Custom list can have a list too.
+- **The files and pictures may be [in your own MEG](#pack-your-art)**, with no code for it.
+- **A cell's pictures** are `<TextureName>-00`, `-01` and on, up to the first number that is missing, at most 100. A
+  cell without any keeps its tile. Where two patches cover a cell, the later in the list counts.
+- **A list paints 65,536 cells at most.**
+- **When a bridge breaks**, its cells lose their patch for the new tiles.
+- `ground patches:` in the log names a file that isn't there or can't be read, and cells without pictures.
+
 ## When art is missing
 | On screen | In the log | Cause |
 |---|---|---|
@@ -76,4 +88,5 @@ that, or a list of your own.
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the search order, the prefix, both kinds of archive and the
-theatres. OCC's test notes have Tiberian Dawn's units and a theatre of its terrain drawn.
+theatres. OCC's test notes have Tiberian Dawn's units and a theatre of its terrain drawn. The repainted ground was read
+at da54e0bdc with its tests, and the map's name in EA's published code.

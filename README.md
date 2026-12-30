@@ -94,6 +94,7 @@ What a mod may code against.
 - [Mouse pointers](for-mod-authors/mouse-pointers.md)
 - [Aiming and placing](for-mod-authors/aiming-and-placing.md)
 - [Sidebar buttons](for-mod-authors/sidebar-buttons.md)
+- [Your own match scene](for-mod-authors/match-scene.md)
 - [AI difficulty](for-mod-authors/ai-difficulty.md)
 - [Large maps](for-mod-authors/large-maps.md)
 - [Skirmish maps](for-mod-authors/skirmish-maps.md)

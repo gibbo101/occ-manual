@@ -117,9 +117,13 @@ While the player info's `screen_shake` is above 0, the map jumps up or down by u
 ## Beams
 A beam, such as an Obelisk's, is a line on an object: `lines` and `num_lines` in the object state, up to three.
 - **The ends** are in map pixels, 24 to a cell.
-- **`color`** is a number in your DLL's palette. It shows lighter than the palette has it. A line in the team's green
-  takes the owner's colour.
-- **`frame`** picks the picture of the star at each end, and doesn't fade the line.
+- **It is a sixth of a cell wide**, solid in the middle and fading to both edges.
+- **`color`** is a number in the palette your DLL gives with `CNC_Get_Palette`; without that call no line is drawn. It
+  shows lighter than the palette has it, as each channel is taken as an amount of light: a red of 168 comes out as 212.
+  A line in the team's green takes the owner's colour.
+- **A star at each end**, two cells across, in the line's colour. It is `TWINKLE1`, `TWINKLE2` or `TWINKLE3` in the
+  tileset `RA_VFX`, by the object's ID, and `frame` picks its picture: 0 to 5 for the first, 0 to 4 for the others. A
+  number past those leaves the star out. `frame` doesn't fade the line.
 - It shows for as long as you send it, and only while the object that carries it can be seen.
 
 ## The ground
@@ -139,6 +143,7 @@ show static; when it says the whole radar is jammed, the map goes. The film and 
 
 ## How it was verified
 Read from OCC's code at d40584d7, whose tests cover the search, the sizes, the order, the colours, beams and the radar.
+A beam's width, colour and stars were read at da54e0bdc.
 OCC's test notes have them compared with pictures and films of EA's client, a mod's ring of pieces sent at 288 among
 them. The colours in a mission were read with their tests; the notes have them seen the same in EA's client
 for a Greek and a Soviet player.
