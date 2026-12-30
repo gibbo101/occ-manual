@@ -58,6 +58,6 @@ A mod's mission opens in classic for a new player when its instance has `Default
 ## How it was verified
 Read from OCC's code at ff126229, whose tests cover the switch, the sidebar's rules and what a match opens in. OCC's
 test notes have it played with the stock DLL. It hasn't been compared with EA's client side by side.
-The refusal with the wheel was read at e7befa54, and heard in a run through Steam.
+The refusal with the wheel was read at e7befa54, and found in the log of a run through Steam.
 
 Checked against OCC's changes up to e3eba797.

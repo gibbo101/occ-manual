@@ -4,7 +4,7 @@ description: How OCC turns your DLL's sound events into sound - names and sets, 
 tags: [OCC, sound, SFXEVENTSNONLOCALIZED.XML, SFXEventFiles.xml, RAR_SFX, RAC_SFX, samples, volume, priority, Max2DInstances, announcer, ADPCM]
 holds_for: OCC e7befa54
 status: working
-unproven: [distance compared by ear with EA's client, the refusal at the end of the remastered sidebar's list heard]
+unproven: [distance compared by ear with EA's client, the click of a right click on a cameo and the refusal at the end of the sidebar's list heard]
 ---
 
 > [!NOTE]
@@ -89,5 +89,5 @@ Each is said once. `OCC_SOUND_LOG=1` logs every sound asked for, and how loud.
 ## How it was verified
 Read from OCC's code at 3c5e01a5f, whose tests cover each rule here. OCC's test notes have effects, voices and lines of
 the game and of Tiberian Factions played. The rule for distance wasn't compared by ear.
-The cameo's right click and the refusal were read at e7befa54 and heard in a run through Steam, the refusal on the 1996
-sidebar only.
+The cameo's right click and the refusal were read at e7befa54 and found in the log of a run through Steam, the refusal on
+the 1996 sidebar only. Nobody has listened to them yet.

@@ -150,5 +150,5 @@ played. Not compared with EA's client side by side: the drag distance, clicks on
 speeds other than the default. Steam Input is untested.
 
 Beacons and the mod commands' point were read at 3fcb3a07. The box's drawing and what the pointer and names show during
-it, and the two sounds of the sidebar were read at e7befa54, whose tests cover them. They were seen and heard in a run
-through Steam, the refusal on the 1996 sidebar only.
+it, and the two sounds of the sidebar were read at e7befa54, whose tests cover them. The box was seen in a run through
+Steam, and the sounds were in its log, the refusal on the 1996 sidebar only.
