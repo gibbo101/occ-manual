@@ -4,7 +4,7 @@ description: How OCC turns your DLL's sound events into sound - names and sets, 
 tags: [OCC, sound, SFXEVENTSNONLOCALIZED.XML, SFXEventFiles.xml, RAR_SFX, RAC_SFX, samples, volume, priority, Max2DInstances, announcer, ADPCM]
 holds_for: OCC e3eba797
 status: working
-unproven: [distance and speech lowering compared by ear with EA's client]
+unproven: [distance compared by ear with EA's client]
 ---
 
 > [!NOTE]
@@ -40,10 +40,6 @@ slider.
 line and moves to its side: one view away in any direction it is at its faintest, 3%. A higher
 `AudioLand2DSaturationDistanceFactor` in your copy of `AUDIO_CONSTANTS.XML` makes it fade sooner; the game has 2. One
 width to the side, it plays from that side alone. A sound's place is taken as it starts.
-
-**While someone speaks** (the announcer, a unit's reply), effects and music are held to 5% of full volume.
-An event with `IsGUI` true isn't, nor another voice: one with `IsUnitResponseVO`, `IsHUDVO` or `IsAmbientVO`.
-`MaxSFXVolumeDuringSpeech` and `MaxMusicVolumeDuringSpeech` in `AUDIO_SYSTEM_CONSTANTS.XML` set that; 1 turns it off.
 
 ## How many at once
 - **Of one event**, as many as its `Max2DInstances`, 8 for the game's battle sounds. More are dropped. An event
@@ -84,4 +80,4 @@ Each is said once. `OCC_SOUND_LOG=1` logs every sound asked for, and how loud.
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover each rule here. OCC's test notes have effects, voices and lines of
-the game and of Tiberian Factions played. The rules for distance and for speech weren't compared by ear.
+the game and of Tiberian Factions played. The rule for distance wasn't compared by ear.

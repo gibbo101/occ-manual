@@ -4,7 +4,7 @@ description: Which music event OCC plays where, in the Remastered, Classic or Bo
 tags: [OCC, music, MUSICEVENTS.XML, music set, RAR_, RAC_, RAB_, jukebox, MusicEventBattleLoadScreen, AmbientMusicEventName, volume]
 holds_for: OCC e3eba797
 status: working
-unproven: [a jukebox playlist and the drop under speech heard rather than read from the log, a mod's loading-screen music heard]
+unproven: [a jukebox playlist heard rather than read from the log, a mod's loading-screen music heard]
 ---
 
 > [!NOTE]
@@ -51,8 +51,7 @@ An event's `FadeOutPrevSeconds` is how long the music before it takes to fade ou
 is missing or can't be decoded is skipped.
 
 ## Volume
-A track plays at its event's volume, times the music slider, the master slider and 1.5. While the announcer or a unit
-speaks, its event's volume is held to 5%: `MaxMusicVolumeDuringSpeech` in `AUDIO_SYSTEM_CONSTANTS.XML`, 1 for no drop.
+A track plays at its event's volume, times the music slider, the master slider and 1.5.
 
 ## The jukebox
 In the pause menu, and on Options > Audio from the main menu. Tracks on the left, your playlist on the right.
