@@ -4,7 +4,7 @@ description: Every setting on OCC's Options screen - Game Settings, Graphics, Au
 tags: [OCC, players, Options, settings, graphics, resolution, VSync, audio, music, bindings, health bars, scroll speed, classic sidebar, player colours]
 holds_for: OCC e3eba797
 status: working
-unproven: [gamma seen on a screen, Player Colours seen in a match, exclusive full screen, more than one monitor]
+unproven: [gamma seen on a screen, "Classic player colours on other players' units and on the radar", "Player Colours set by a mod", exclusive full screen, more than one monitor]
 ---
 
 > [!NOTE]
@@ -112,5 +112,9 @@ The keys themselves are on [Mouse, keys and scrolling](controls.md).
 
 ## How it was verified
 Each setting was read from OCC's code at e3eba797 and its settings file. OCC's test notes have the pages used and
-compared with EA's client. Gamma, exclusive full screen and a second monitor haven't been seen. Player Colours was read
-at 937c3e60 with its tests.
+compared with EA's client. Gamma, exclusive full screen and a second monitor haven't been seen.
+
+Player Colours was read at 937c3e60 with its tests. At 2dff3e2a Classic was picked and seen in the lobby with six
+players and in a skirmish, on the player's own units and buildings: before and after loading a save, and in classic
+graphics. The title said "(Next Match)" during the match. Other players' units, the radar and "(Set by a Mod)" haven't
+been looked at.
