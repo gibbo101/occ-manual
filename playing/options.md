@@ -1,10 +1,10 @@
 ---
 title: The options, page by page
 description: Every setting on OCC's Options screen - Game Settings, Graphics, Audio, Bindings and Mods - with what it does and its usual value, when it takes effect, and what Escape puts back.
-tags: [OCC, players, Options, settings, graphics, resolution, VSync, audio, music, bindings, health bars, scroll speed, classic sidebar]
+tags: [OCC, players, Options, settings, graphics, resolution, VSync, audio, music, bindings, health bars, scroll speed, classic sidebar, player colours]
 holds_for: OCC e3eba797
 status: working
-unproven: [gamma seen on a screen, exclusive full screen, more than one monitor]
+unproven: [gamma seen on a screen, Player Colours seen in a match, exclusive full screen, more than one monitor]
 ---
 
 > [!NOTE]
@@ -60,6 +60,7 @@ language. All three are hidden during a match.
 | Gamma | Brightness, in Full Screen only |
 | Hardware mouse | On, your system draws the pointer; off, OCC does. On at first. **Always off and grey on Linux and the Steam Deck** |
 | Smoothing | Units glide between the game's steps instead of jumping. On at first |
+| Player Colours | **Remastered**, the usual ones, or **Classic**: [below](#player-colours) |
 | Keep Remastered Sidebar in Classic | Keeps the new sidebar when you switch to [classic graphics](classic-graphics.md). There only when the game or mod has them. Off at first |
 
 After a change of monitor, resolution, window mode or gamma, OCC asks whether to keep it. **Without a yes in 15 seconds
@@ -69,6 +70,18 @@ it goes back**, so a setting your screen can't show puts itself right.
 gamma.
 
 There is no Default button. Monitor, resolution and window mode are grey during a match; change them from the main menu.
+
+### Player Colours
+**Classic** gives the eight players colours after those of the 1996 game: on the map, on the radar, in the lobby and in
+every list of players. It changes the colours alone and doesn't switch to [classic graphics](classic-graphics.md).
+
+- **Only you see it.** It isn't kept in a save either.
+- **The lobby has it at once.** During a match the title ends in "(Next Match)", as a match keeps its colours to its
+  end.
+- **Missions keep their own colours.**
+- **With a mod** that has player colours of its own, those stay, and Classic changes the others. Where the mod leaves
+  none to change, the list is grey and its title ends in "(Set by a Mod)". [For mod
+  authors](../for-mod-authors/player-colours.md#occs-own-choice-remastered-or-classic).
 
 ## Audio
 | Setting | What it does |
@@ -99,4 +112,5 @@ The keys themselves are on [Mouse, keys and scrolling](controls.md).
 
 ## How it was verified
 Each setting was read from OCC's code at e3eba797 and its settings file. OCC's test notes have the pages used and
-compared with EA's client. Gamma, exclusive full screen and a second monitor haven't been seen.
+compared with EA's client. Gamma, exclusive full screen and a second monitor haven't been seen. Player Colours was read
+at 937c3e60 with its tests.

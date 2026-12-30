@@ -29,7 +29,8 @@ The lobby opens with you and one Medium computer player.
 | Pick a start | Click it on the map's picture. A free one goes to the next player down the list without a start, you first. A taken one becomes free again, and the turn is yours again |
 
 - **A player's colour** is the same in the lobby, on the loading screen, in the match's list of players and messages,
-  and on the score screen: the one on the radar.
+  and on the score screen: the one on the radar. [Player Colours](options.md#player-colours) in Options > Graphics
+  changes all eight, for you alone.
 - **The map sets how many can play.** Picking a smaller one drops the computer players that don't fit. Every new map
   puts all starts back to random, and the first click is for you again.
 - **What a difficulty does** is up to the mod: [with the game alone,

@@ -46,6 +46,7 @@ code 3.
 | Volumes | Heard as they move |
 | Keys, mouse settings | Taken when the screen closes |
 | Music set | Starts the match's music again from the new set |
+| [Player Colours](options.md#player-colours) | Acts at the next match |
 | Monitor, resolution, window mode | Greyed. Change them from the main menu |
 | Credits, User Agreement, Privacy Policy | Hidden |
 | Mods | Can be changed, but act at the next start. **Restart Now leaves the match without saving it** |
@@ -59,5 +60,6 @@ scene holds two whole menus, `ALLIED` and `SOVIET`, and OCC shows the one for th
 
 ## How it was verified
 Read from OCC's code at d40584d7, and what follows a refused restart at 922f2634, whose tests cover which buttons show,
-the questions and what each page may change. OCC's test notes have the menu, every Options page, Save, Restart and Quit
-used over skirmishes and missions of both sides. Two humans and a refused Restart are covered by tests alone.
+the questions and what each page may change. Player Colours was read at 937c3e60. OCC's test notes have the menu, every
+Options page, Save, Restart and Quit used over skirmishes and missions of both sides. Two humans and a refused Restart
+are covered by tests alone.

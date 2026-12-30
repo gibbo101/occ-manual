@@ -36,6 +36,13 @@ remastered sidebar in classic; this is OCC's own addition.
 - A mod whose DLL adds buttons beside Repair and Sell keeps the remastered sidebar, as the old one has no place for
   them. So does an install whose old files are missing; the log says which.
 
+## The players' colours
+The old picture has the 1996 game's colours. To have the same with the HD map, pick **Classic** under [Player
+Colours](options.md#player-colours) in Options > Graphics. Then everyone keeps their colour when you press Space.
+
+**After you load a save** the second and the sixth colour of the lobby are the other way round in the old picture, until
+you restart the match. The game itself swaps the two only as it starts a skirmish.
+
 ## What a match opens in
 | Match | Until you first use the switch | After |
 |---|---|---|
@@ -60,4 +67,4 @@ Read from OCC's code at ff126229, whose tests cover the switch, the sidebar's ru
 test notes have it played with the stock DLL. It hasn't been compared with EA's client side by side.
 The refusal with the wheel was read at e7befa54, and found in the log of a run through Steam.
 
-Checked against OCC's changes up to e3eba797.
+Checked against OCC's changes up to e3eba797. The players' colours were read at 937c3e60.
