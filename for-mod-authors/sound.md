@@ -1,10 +1,10 @@
 ---
 title: Sound
-description: How OCC turns your DLL's sound events into sound - names and sets, where samples are found, how loud and to which side, at what pitch, how many at once, priorities, the order of the announcer's lines, and why one isn't heard.
-tags: [OCC, sound, SFXEVENTSNONLOCALIZED.XML, SFXEventFiles.xml, RAR_SFX, RAC_SFX, samples, volume, priority, Max2DInstances, MinPitch, MaxPitch, announcer, MinPredelay, MaxPredelay, SFXEventsLifetimeInQueueSeconds, ADPCM]
+description: How OCC turns your DLL's sound events into sound - names and sets, where samples are found, how loud and to which side, at what pitch, how many at once, priorities, the order of the announcer's lines, sounds that are never heard together, and why one isn't heard.
+tags: [OCC, sound, SFXEVENTSNONLOCALIZED.XML, SFXEventFiles.xml, RAR_SFX, RAC_SFX, samples, volume, priority, Max2DInstances, MinPitch, MaxPitch, announcer, MinPredelay, MaxPredelay, SFXEventsLifetimeInQueueSeconds, OverlapTestName, QueueIfCantPlay, ADPCM]
 holds_for: OCC da54e0bdc
 status: working
-unproven: [distance compared by ear with EA's client, the announcer's order and the change of pitch heard in a match, the click of a right click on a cameo and the refusal at the end of the sidebar's list heard]
+unproven: [distance compared by ear with EA's client, the announcer's order and the change of pitch heard in a match, the click of a right click on a cameo and the refusal at the end of the sidebar's list heard, a mod's replies dropped while the announcer speaks]
 ---
 
 > [!NOTE]
@@ -77,7 +77,40 @@ announcer lines and clicks have 100, which is unchanged. A sound at a higher pit
   choice. It goes by how the line's name ends, `SILOND1` or `SILOS1`, so a voice of your own such as `MY_SILOND1` counts
   too. A new, restarted or loaded match starts the time again.
 
-**Units' replies don't wait for the announcer,** nor the announcer for them. Both are heard together.
+**Units' replies don't wait for the announcer,** nor the announcer for them. Both are heard together, unless your mod
+says otherwise:
+
+## Sounds that are never heard together
+Two sounds whose events have the same `OverlapTestName`, their own or else their preset's, are never heard together.
+That is how announcer lines take turns: in the game all have `Preset_UR`, but for "Mission accomplished" and "Mission
+failed", which have none.
+
+What the later of the two does is up to its `QueueIfCantPlay`:
+
+| `QueueIfCantPlay` | The later sound |
+|---|---|
+| `True`, as announcer lines have | Waits its turn, by [the announcer's rules](#whose-turn-it-is-to-speak): pause, `Priority`, 15 seconds at most |
+| `False`, or left out | Is dropped |
+
+**To keep your units quiet while the announcer speaks,** give the events of their replies the announcer's name:
+
+```xml
+<LocalizedSFXEvent Name="RAR_SFX_MYREPLY1" Preset="_PRESET_UR">
+    <SampleNamesList><entry> MY_REPLY1.WAV </entry></SampleNamesList>
+    <OverlapTestName> Preset_UR </OverlapTestName>
+</LocalizedSFXEvent>
+```
+
+`_PRESET_UR` is the preset of the game's own replies, which has no `OverlapTestName`. To change one of the game's
+replies, give your copy of its event all it had, as [the whole event](#from-name-to-file) is replaced.
+
+- **It works both ways:** a line that comes during such a reply waits until the reply is over. And one such reply isn't
+  heard over another.
+- **The pause before a line counts as speaking,** so a reply is dropped in it too.
+- **For two sounds that have nothing to do with the announcer** make up a name of your own. Its upper and lower case
+  count.
+- **An empty `OverlapTestName`** takes the sound out, whatever its preset says.
+- **The clicks and samples that OCC plays itself** start all the same.
 
 ## The sounds of buttons and keys
 OCC plays these itself, and a mod can change them:
@@ -102,7 +135,7 @@ silence. The others are events themselves.
 |---|---|
 | `sound: nothing for <event>` | No such event, or the sample it picked is missing or in a format OCC can't read |
 | `front end: no sound <event> …`, `front end: <event> not played, …` | The same two, in the menus |
-| `sound: <event> not played, …` | The reason follows: too many at once, still loading, for another player, or a line that waited too long for its turn |
+| `sound: <event> not played, …` | The reason follows: too many at once, one it mustn't overlap, still loading, for another player, or a line that waited too long for its turn |
 | `no sound: …` | No sound device, or no XAudio2 2.9. OCC then runs silent |
 | Nothing | An announcer line that was playing or waiting already, or "Silos needed" [too soon](#whose-turn-it-is-to-speak). A volume is 0, or OCC is in the background with its sound off. `BUTTON` and `RAMENU1` never play, nor does `CASHTURN` under the shroud |
 
@@ -113,4 +146,5 @@ Read from OCC's code at 3c5e01a5f, whose tests cover each rule here. OCC's test 
 the game and of Tiberian Factions played. The rule for distance wasn't compared by ear. The cameo's right click and the
 refusal were read at e7befa54 and found in the log of a run through Steam, the refusal on the 1996 sidebar only. Nobody
 has listened to them yet. Pitch, the announcer's turns and what the music lowers were read at da54e0bdc, whose tests
-cover them, and the pauses, pitches and priorities in the game's own files.
+cover them, and the pauses, pitches and priorities in the game's own files. `OverlapTestName` was read at 820eb45d with
+its tests, and the names in the game's own files. The example hasn't been tried in a mod.

@@ -50,7 +50,8 @@ way](../for-mod-authors/instead-of-a-patch.md). To know that OCC runs your DLL, 
   the DLL for hung and ends the match. So don't open a box that waits for the player, such as `MessageBox`.
 - **A text in an event has to be there.** OCC copies each at once, those of achievements and debug lines too, which it
   has no use for. An address you never set ends the match.
-- **One thread makes all the calls** to a copy, the one that loaded it.
+- **One thread makes all the calls** to a copy, the one that loaded it, and one at a time. The picture goes on beside
+  them: [while a tick runs](#while-a-tick-runs).
 
 If your DLL crashes, hangs or ends its program, the match ends and the player is back at the menu, with [a
 message](../playing/reporting-problems.md#a-match-doesnt-start-or-ends-by-itself). OCC goes on, and the next match gets
@@ -146,11 +147,35 @@ and no rounds. The tick that ends the match has none.
   through five seconds at most.
 - **A pause, a film or a briefing** drops what is owed, and so do a restart and a load.
 
-The time a save keeps and the score shows is that of the ticks played. While it is late OCC still draws, a frame between
-two ticks where they are long. In [a scripted or timed run](../for-mod-authors/running-occ.md) every tick that is due
-comes before a frame. [What it costs](#what-it-costs) says how long a tick may take.
+The time a save keeps and the score shows is that of the ticks played. In [a scripted or timed
+run](../for-mod-authors/running-occ.md) every tick that is due comes before a frame. [What it costs](#what-it-costs)
+says how long a tick may take.
 
 In classic graphics `CNC_Handle_Input` tells your DLL where the pointer is as often as each frame.
+
+### While a tick runs
+OCC goes on drawing while your DLL works on a tick, from the last round it has. The new round, with all its events,
+shows once the tick is over. For your DLL nothing runs at the same time.
+
+**You can count on this:**
+- **No call comes during another.** All of them, OCC's own too, come one after another on one thread, so what the calls
+  share needs no lock.
+- **Nothing comes between a tick and its round,** and never a second tick before OCC has taken in the events of the
+  last. So none comes right after one that ended the match or asked for a film.
+- **An order given during a tick comes after its round** and before the next tick, in the order the player gave them.
+- **A save, a load, a restart and the pause menu** wait until the tick is over.
+
+**Don't count on this:**
+- **A set number of calls between two ticks.** `OCC_Get_Pointer` and `OCC_Get_Cell_Action` aren't asked during a tick.
+  The last answer stays until it is over, and then only the newest cell is asked about. Where an order goes by the
+  cell's action, OCC waits for a new answer.
+- **The player seeing the newest state.** The picture can be a tick behind what your DLL knows, so an order can name a
+  unit that has just died. Check what an order names, as in EA's client.
+- **The address of the buffer a state goes into,** or what is in it. OCC gives one of two in turn. Fill it anew each
+  time, and keep no pointer to it.
+
+**A thread of your own** is your own affair: OCC doesn't know of it, and it needs a lock for whatever it shares with the
+calls. Send your events from within a call. One sent in between arrives only with the answer to the next call.
 
 ### Where a click lands
 A click, each corner of a dragged box and a [mod command's
@@ -161,13 +186,13 @@ pixels, 24 to a cell, from the playable area's corner:
 
 An aimed superweapon and a beacon get theirs in the same way.
 
-So an order shows after the next tick, within 30 ms at Normal speed.
+So an order shows after the next tick, within 30 ms at Normal speed unless your ticks take longer.
 
 A few things are asked outside a round. They must leave the match as it was:
 
 | Asked | When |
 |---|---|
-| `OCC_Get_Pointer` | Every frame with the pointer over the map, and over the radar at times: [when exactly](occ-exports.md#rules-for-all-of-them) |
+| `OCC_Get_Pointer` | Every frame with the pointer over the map, but not during a tick, and over the radar at times: [when exactly](occ-exports.md#rules-for-all-of-them) |
 | `OCC_Get_Cell_Action` | The same, but only on a large map with something selected, and at a click on the radar |
 | `OCC_Get_Marks` | After each round, and when what the player holds changes |
 | `OCC_Get_Requests`, `OCC_Get_Map_Tools` | After each start, restart and load |
@@ -227,14 +252,14 @@ most three lines an object, whatever `num_lines` says.
 
 ## What it costs
 **A tick and its round have 30 ms at Normal speed and 17 at the fastest**, or what [your own speed
-steps](../playing/game-speed.md) leave. OCC waits for them before it draws on, which EA's client doesn't, so stay well
-below that. Every millisecond more, in the tick or in filling the states, comes off the time to draw a frame.
+steps](../playing/game-speed.md) leave. Beyond that the match runs slower than the speed chosen. OCC [draws on
+meanwhile](#while-a-tick-runs), but orders wait for the tick under way. So stay well below it.
 
 Try your heaviest battle at the fastest speed and read OCC's log:
 - `the match didn't keep up` comes with how many ticks were asked for in the last five seconds, how many were played,
   and the most objects there were, their parts counted too. It is there when over a tenth of the ticks were missed, and
   more than five.
-- When a frame takes over 50 ms, a line says how much of it your ticks were.
+- When a frame takes over 50 ms, a line says how much of it went by in waiting for your ticks.
 
 ## Memory
 **Your DLL has up to 4 GB for its code and data,** less about 70 MB that it shares with OCC. None of the art, sound or
@@ -262,6 +287,7 @@ Art in use stays, however much it is.
 
 ## How it was verified
 The helper, its limits, loading and memory were read from OCC's code at 922f2634 (`src/host`, `src/platform`). Its tests
-run a real helper with DLLs that crash, hang, end their program or leave a thread behind. The rest was read at 4fc83142,
+run a real helper with DLLs that crash, hang, end their program or leave a thread behind. What happens while a tick runs
+was read at 820eb45d, whose tests cover when ticks, orders and questions go off. The rest was read at 4fc83142,
 whose tests check the order of a start, a load and a round, and which late ticks are played and dropped. The advice for
 your code follows from that order. Where a click lands was read at 3fcb3a07, whose tests cover it.

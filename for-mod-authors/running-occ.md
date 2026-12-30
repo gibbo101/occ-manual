@@ -81,7 +81,7 @@ newest release in [its changelog](mod-changelog.md), and the commit it was built
 - how long starting took;
 - `first view:`, how many pictures a match's first view had to wait for, and how many it was shown without;
 - every five seconds of a match, the frame rate and the slowest frame. If that took over 50 ms, a line says what it went
-  on: your DLL's ticks, sound, drawing, or art it had to wait for;
+  on: waiting for your DLL's ticks, sound, drawing, or art it had to wait for;
 - `the match didn't keep up`, when [ticks took too long](../contract/how-occ-calls-your-dll.md#what-it-costs) for the
   game's speed;
 - `memory`, before a match, once a minute, at its end and back at the menu: OCC's own use, that of `the game's own

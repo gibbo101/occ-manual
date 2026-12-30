@@ -82,7 +82,7 @@ You can also write the declarations by hand: [Without the header](#without-the-h
 | `OCC_Get_Factions` | Once as OCC starts, and again at each start, restart and load of a match with one of your own factions in it | No |
 | `OCC_Get_Faction_Data` | As a match loads, and as a skirmish ends. As OCC starts, the three fields the lobby shows. A field can be asked for more than once | No |
 | `OCC_Get_Data` | Once as OCC starts, for each of seven files. Again for the next part of a long text | No |
-| `OCC_Get_Pointer` | Each frame with the pointer over the playable map, or over the radar with something selected, aimed or in a mode. Not over the radar while a selection box is dragged. Not while a building is being placed, the view scrolls at the edge or by dragging, the pointer is on a list or the message bar, or the match is held or over | No |
+| `OCC_Get_Pointer` | Each frame, but [not during a tick](how-occ-calls-your-dll.md#while-a-tick-runs), with the pointer over the playable map, or over the radar with something selected, aimed or in a mode. Not over the radar while a selection box is dragged. Not while a building is being placed, the view scrolls at the edge or by dragging, the pointer is on a list or the message bar, or the match is held or over | No |
 | `OCC_Get_Cell_Action` | The same, where the playable area has more than 16,384 cells and something is selected, over ground or an object the shroud hides | No |
 | `OCC_Get_Marks` | After each tick, and in between when what the player holds changes | No |
 | `OCC_Get_Key_Commands` | As a match begins, from a start or a save, but not at a restart or a load into the match being played. Also as the Bindings page opens on the main menu | No |
