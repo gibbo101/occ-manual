@@ -2,7 +2,7 @@
 title: Running OCC by hand
 description: Start OCC from a command line to try a mod's DLL - the command, the few settings a mod author uses, going straight into a skirmish, the log, and every other OCC_ setting in one table.
 tags: [OCC, command line, settings, log, occ_client.log, occ_settings.ini, OCC_MODS, OCC_MENU, OCC_WINDOW]
-holds_for: OCC a891d694
+holds_for: OCC 3fcb3a07
 status: working
 unproven: []
 ---
@@ -112,6 +112,7 @@ fresh.
 | `OCC_UNITS=n` | Starting units beside the construction vehicle; none by default |
 | `OCC_BASES=0` | No bases. With no units either, you own nothing and lose at once |
 | `OCC_AI=0` | The opponent is a second human who never acts. There is then no classic graphics, saving, speed change or test cheats |
+| `OCC_AI_TEAM=n` | The opponent's team, 0 to 7. You are on 0. With `OCC_AI=0` and 0 here it is the human teammate that [beacons](../playing/controls.md#beacons) need |
 | `OCC_GAME_SPEED=n` | A step of the speed list, 0 the slowest: [Game speed](../playing/game-speed.md) |
 | `OCC_MAP=map` | In `occ_settings.txt` alone, where there is no command line: the map to play |
 | **Where it looks** | |
@@ -134,5 +135,5 @@ fresh.
 | `OCC_THEN_STOCK=0` | Turn off, on the Mods page, closes OCC without opening EA's game picker |
 
 ## How it was verified
-Read from OCC's code at a891d694. The settings are the ones its programs look up. OCC's test notes have runs with most
+Read from OCC's code at 3fcb3a07. The settings are the ones its programs look up. OCC's test notes have runs with most
 of them.

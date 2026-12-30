@@ -2,7 +2,7 @@
 title: How OCC drives your DLL
 description: The calls OCC makes to a Red Alert game DLL, in order - loading, setting up, starting a match, each tick and its round of states, loading a save on a fresh copy - with the exports it needs and the optional ones.
 tags: [OCC, game DLL, CNC_Init, CNC_Advance_Instance, CNC_Get_Game_State, InstanceServerG, state round, exports, tick, save, globals, fresh copy, memory]
-holds_for: OCC 4fc83142
+holds_for: OCC 3fcb3a07
 status: working
 unproven: [a save loaded on a fresh copy in a match played by hand]
 ---
@@ -121,6 +121,15 @@ comes before a frame. [What it costs](#what-it-costs) says how long a tick may t
 
 In classic graphics `CNC_Handle_Input` tells your DLL where the pointer is as often as each frame.
 
+### Where a click lands
+A click, each corner of a dragged box and a [mod command's
+key](../for-mod-authors/build-keys.md#a-key-for-a-command-of-your-own) come through `CNC_Handle_Input` as a point in
+pixels, 24 to a cell, from the playable area's corner:
+- **It is the whole pixel that the pointer lies in,** rounded down. The pointer's own picture goes by the same one.
+- **It is always on the played cells.** Past their edge it is the nearest point on them.
+
+An aimed superweapon and a beacon get theirs in the same way.
+
 So an order shows after the next tick, within 30 ms at Normal speed.
 
 A few things are asked outside a round. They must leave the match as it was:
@@ -213,3 +222,4 @@ megabytes can still run out.
 ## How it was verified
 Read from OCC's code at 4fc83142 (`src/host`), whose tests check the order of a start, a load and a round, which late
 ticks are played and dropped, and what goes when room is low. The advice for your code follows from that order.
+Where a click lands was read at 3fcb3a07, whose tests cover it.

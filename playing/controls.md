@@ -2,7 +2,7 @@
 title: Mouse, keys and scrolling
 description: "OCC's mouse and keys: selecting and ordering, the double click, scrolling, zoom, the radar, the keys from the game's own bindings and how a mod changes them, build keys, repair and sell, beacons and superweapons."
 tags: [OCC, controls, keys, mouse, double click, bindings, INPUTTRANSLATORCONFIGURATIONS, CNCModGameCommands, superweapons, zoom, CNCZoomFactors, radar, beacon, bookmarks]
-holds_for: OCC e3eba797
+holds_for: OCC 3fcb3a07
 status: working
 unproven: [controllers and Steam Input, the drag distance and scroll speeds against EA's client side by side, a queued move keeping its target, the drag scroll on a key]
 ---
@@ -78,7 +78,7 @@ These are the game's defaults. Options > Bindings changes them.
 | Ctrl+Page Up, Ctrl+Page Down | Scroll the cameos |
 | `=` and `-` | [The jukebox's](music.md#the-jukebox) next and last track |
 | Shift+R, Shift+S | Repair, sell |
-| Shift+X | Place a beacon |
+| Shift+X | Place a [beacon](#beacons) |
 | W, E, R, T | The sidebar's tabs |
 | A letter for each cameo of the open tab | Build it. The cameo's tooltip names the key |
 | Ctrl+S | Slide the sidebar in or out |
@@ -109,8 +109,11 @@ A click on a ready one starts its aim, with its own pointer. A left click on the
 up. A DLL can take these clicks over, so that a weapon with nothing to aim fires at once.
 
 ## Beacons
-The stock DLL takes a beacon only in a match with two humans, which OCC can't start yet. A mod's DLL may take one
-alone. Its mark on the radar is in its owner's colour.
+**Beacons work only with another human on your team,** and OCC can't start a match with two people yet. Until then
+Shift+X does nothing, and the next click is an ordinary one. A computer player on your team doesn't count. A mod's game
+DLL has to take beacons too.
+
+A beacon's mark on the radar is in its owner's colour.
 
 ## For your mod
 - **Bindings:** OCC reads `INPUTTRANSLATORCONFIGURATIONS.XML`, the first mod's copy in `Data/XML` in place of the
@@ -118,9 +121,9 @@ alone. Its mark on the radar is in its owner's colour.
 - **The drag scroll** is a binding too, `COMMAND_CAMERA_ACCELERATED_SCROLL` in the context `TACTICAL_CAMERA`. Your copy
   can put it on a key: the scroll then starts where the pointer is and ends when the key comes up. If the middle button
   isn't among its keys, it no longer scrolls.
-- **Your own commands:** `GAME_COMMAND_CNC_MOD_COMMAND_1` to `_4` reach the DLL with the map point under the pointer,
-  while `CNCEnableModHotKeyGameCommands` is true in `GameConstants_Mod.xml`. They have no key until your bindings give
-  them one.
+- **Your own commands:** `GAME_COMMAND_CNC_MOD_COMMAND_1` to `_4` reach the DLL with [the point a click there would
+  send](../contract/how-occ-calls-your-dll.md#where-a-click-lands), while `CNCEnableModHotKeyGameCommands` is true in
+  `GameConstants_Mod.xml`. They have no key until your bindings give them one.
 - **Commands with names of their own, and other keys for the game's:** [Key
   commands](../for-mod-authors/key-commands.md).
 - **A key for a new cameo:** [Build keys](../for-mod-authors/build-keys.md).
@@ -131,8 +134,8 @@ alone. Its mark on the radar is in its owner's colour.
   way otherwise.
 
 ## Beyond EA's client
-- **The mouse's side buttons:** forward places a beacon, where the DLL takes one; back goes to the newest beacon, then
-  older ones.
+- **The mouse's side buttons:** forward places a [beacon](#beacons), where Shift+X would; back goes to the newest
+  beacon, then older ones.
 - **The sidebar's slide** turns round smoothly when its key is pressed again midway.
 - **Scrolling** starts 4 pixels from the screen's edge rather than on the last one, which a window needs.
 - **Letting go outside the window** gives no order.
@@ -141,3 +144,5 @@ alone. Its mark on the radar is in its owner's colour.
 Read from OCC's code at e3eba797, whose tests cover the clicks, boxes, keys and modes. OCC's test notes have them
 played. Not compared with EA's client side by side: the drag distance, clicks on the black past the map, and scroll
 speeds other than the default. Steam Input is untested.
+
+Beacons and the mod commands' point were read at 3fcb3a07.

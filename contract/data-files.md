@@ -2,7 +2,7 @@
 title: "Data files"
 description: "Every data file that OCC reads from a mod, whose format it has, and an exact reference for the two short ones that only OCC reads, and GameConstants_Mod.xml."
 tags: [OCC, contract, XML, Tilesets_Mod.xml, MapFades_Mod.xml, WeaponPointers_Mod.xml, GameConstants_Mod.xml, GameObjectFiles.xml, SFXEventFiles.xml, data files]
-holds_for: OCC a891d694
+holds_for: OCC 3fcb3a07
 status: working
 unproven: []
 ---
@@ -204,4 +204,4 @@ no others:
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the limits, the merging, the lists of files and broken files. What a
-DLL can give was read at 4fc83142, and what `Pages_Mod.xml` holds at a891d694.
+DLL can give was read at 4fc83142, and what `Pages_Mod.xml` holds at 3fcb3a07.

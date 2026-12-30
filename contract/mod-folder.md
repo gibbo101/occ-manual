@@ -2,7 +2,7 @@
 title: "A mod's folder"
 description: "Every place in a mod's folder that OCC looks in, what it takes from there, and in which order it searches."
 tags: [OCC, contract, mod folder, ccmod.json, CCDATA, Data, search order]
-holds_for: OCC a891d694
+holds_for: OCC 3fcb3a07
 status: working
 unproven: []
 ---
@@ -83,4 +83,4 @@ Which files merge instead is on [How mods load and merge](../for-mod-authors/how
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the search order, the reading of `ccmod.json` and the copies.
-The window's icon and the logo were read at a891d694.
+The window's icon and the logo were read at 3fcb3a07.

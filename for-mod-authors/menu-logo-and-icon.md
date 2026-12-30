@@ -2,7 +2,7 @@
 title: Your logo on the menu, and a window icon
 description: Put your mod's logo in the slot under Westwood's on OCC's main menu, show only its plate or nothing there, place the slot in a menu of your own, and give the window and the taskbar your mod's icon. None of it needs a DLL.
 tags: [OCC, mod authors, logo, crest, main menu, MenuSlot, OCC_MENU_CREST, OCC_MENU_PLATE, OCC_MENU_METAL, OCC_Icon.ico, icon, taskbar, RA_MAIN_MENU, RA_MAINMENUBG_02]
-holds_for: OCC a891d694
+holds_for: OCC 3fcb3a07
 status: working
 unproven: ["a mod's own plate or metal seen on the screen", "MenuSlot with Plate seen on the screen", "a mod's icon seen in the taskbar"]
 ---
@@ -107,10 +107,10 @@ To see your logo in the game's own menu, leave out the example's `RA_MAIN_MENU.B
 isn't one of the three. If nothing is wrong there, look whether a loaded mod has a menu of its own.
 
 ## How it was verified
-Read from OCC's code at a891d694, whose tests cover the slot's places, the three choices, a mod's own menu and
+Read from OCC's code at 3fcb3a07, whose tests cover the slot's places, the three choices, a mod's own menu and
 picture, and good and broken icons.
 
-These were seen in runs of cb792d2f, from which a891d694 differs only in one pixel of the metal's edge:
+These were seen in runs of cb792d2f. In 3fcb3a07 only one pixel of the metal's edge is different:
 - OCC's logo in the slot, at four sizes of screen;
 - a mod's logo there on the game's menu, with OCC's plate, as the mod's couldn't be read and the log said so;
 - the menu without the slot, with `Shows="Nothing"`;

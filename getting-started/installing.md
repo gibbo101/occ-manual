@@ -2,7 +2,7 @@
 title: Installing OCC
 description: Get OCC from the Steam Workshop, tick it in EA's Mods list, check that it is running, what Steam's updates do, what to do if one breaks something, and starting EA's client once.
 tags: [OCC, players, install, Workshop, Options, Mods, requirements, Steam Deck, update]
-holds_for: OCC a891d694
+holds_for: OCC 3fcb3a07
 status: working
 unproven: [an update that raises OCC's version number]
 ---

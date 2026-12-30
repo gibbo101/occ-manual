@@ -2,7 +2,7 @@
 title: Tell players what's new
 description: "Show your players once what an update of your mod brought, on OCC's main menu: the News element of Pages_Mod.xml, when it shows and when not, how it looks, a scene of your own for it, and how to try it."
 tags: [OCC, mod authors, news, What's New, update, release notes, changelog, News, Release, Note, Pages_Mod.xml, Workshop, News_Text, News_Back, occ_settings.ini, mods.loaded]
-holds_for: OCC a891d694
+holds_for: OCC 3fcb3a07
 status: working
 unproven: ["news in a scene of a mod's own seen on the screen", "the example on this page seen on the screen"]
 ---
@@ -74,7 +74,9 @@ News comes in the game's own message box, under the heading "What's New", which 
 is a list from one left edge: your title in larger gold letters over a line, each version in gold, and the notes in
 white, each with a dash.
 
-- **About 14 lines show at a time.** The rest scrolls with the mouse wheel or the bar, and the heading stays.
+- **12 to 14 rows show at a time,** depending on the screen, and empty ones count. The rest scrolls with the mouse wheel
+  or the bar, and the heading stays.
+- **The rows stand a quarter of a line apart,** and there is more room above the next mod's title.
 - **On a small screen the letters are larger** than the box's usual ones: by a third at 1280 by 800 and at 1280 by 720.
   The box grows for them. From 1920 by 1080 on they are the game's own size.
 - **In [accessibility mode](../playing/accessibility.md)** the voice reads the heading, then each mod's title and its
@@ -113,10 +115,10 @@ The lines that start with `mods.loaded` are the mods this player has ever loaded
 scene that can't show the news. In the log the lines start with `mod pages:` and `mod news:`.
 
 ## How it was verified
-Read from OCC's code at a891d694, whose tests cover who sees what, the record, the box, a mod's scene and every slip
+Read from OCC's code at 3fcb3a07, whose tests cover who sees what, the record, the box, a mod's scene and every slip
 named here. In builds from shortly before, small mods were seen to show nothing at their first start and their news
-after an update. The list was scrolled and let go of, and was gone at the next start. A mod's news in a scene of its own
-hasn't been seen.
+after an update. The list was scrolled and let go of, and was gone at the next start. The box with its rows as they
+stand now was seen at two sizes of screen. A mod's news in a scene of its own hasn't been seen.
 
 OCC's own news was seen in a run of cb792d2f: after an update, not again at the next start, and not at a first start.
 

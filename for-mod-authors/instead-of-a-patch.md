@@ -2,7 +2,7 @@
 title: "Instead of a patch"
 description: "What modders patch in EA's client today, OCC's own way to do each, and whether it is there yet."
 tags: [OCC, mod authors, ClientG patch, InstanceServerG, instead, gaps, extensions, table]
-holds_for: OCC a891d694
+holds_for: OCC 3fcb3a07
 status: working
 unproven: []
 ---
@@ -90,5 +90,5 @@ A patch that isn't here? [Tell us](../playing/reporting-problems.md) what it doe
 ## How it was verified
 The patches are those in the [Field
 Manual](https://gibbo101.github.io/remastered-modding-field-manual/engine/what-the-launcher-owns) and in Tiberian
-Factions. OCC's side was read from its code at a891d694, and each page says how it was checked. "Being built" means that
+Factions. OCC's side was read from its code at 3fcb3a07, and each page says how it was checked. "Being built" means that
 work on it has begun.
