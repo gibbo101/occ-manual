@@ -61,7 +61,9 @@ one such mod it opens its settings, with more a list of them. The mod's row on t
 too.
 
 - **A click on a choice** is kept at once.
-- **Default** or **Defaults** puts the settings back, after a question.
+- **Default** puts the open tab back as the mod has it, after a question. A mod's page of its own look has its own
+  button for that, such as **Defaults**, which is for the open group of settings and doesn't ask.
+- **Escape** and **Enter** close the page.
 - **Between matches only.** Mods Settings isn't in the pause menu.
 
 A few mods have a main menu of their own, which may lack these buttons. The Mods page still has the settings.

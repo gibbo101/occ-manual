@@ -52,12 +52,14 @@ In your mod's `Data/XML/Pages_Mod.xml`:
   [`Factions_Mod.xml`](faction-data.md#a-factions-look-dataxmlfactions_modxml). The words of a `Heading` and a `Tooltip`
   are yours.
 - **`Width`** makes the open list wider, up to 8 times. The game's is only as wide as an icon, so headings need it.
+  One too long is written smaller.
 - **`Rows`** makes it longer: how many rows it shows before it scrolls, up to 40. The game's shows nine. A list too tall
   for its place starts higher up, and is never taller than the window.
 - **A faction from an add-on:** `NeedsMod` names the mod it comes with, by its folder or its name in `ccmod.json`. While
   that isn't loaded, the faction has no row.
 - **`Instead`** is the faction it plays as meanwhile, for a player who had picked it before. Their pick comes back with
-  its row. Without an `Instead` it is the first country in your list.
+  its row. If that faction has no row either, its own `Instead` counts. Without any that has one, it is the first
+  country in your list.
 - **`Unlisted`** never has a row. A country you leave out needs no `Unlisted`, but a faction your DLL adds does: without
   it, it stands after the last faction of the list.
 
@@ -77,9 +79,11 @@ lists too.
 The lists of all loaded mods are one:
 - A faction stands where [the winning mod](how-mods-load.md#the-order) has it. Another mod's go under the heading of the
   same words, or under a new one at the end. Those without a heading go above the first one.
+  Of two headings with the same words the first goes with the other mod's first, the second with its second.
 - Its tooltip and `Instead`, and the list's `Width` and `Rows`, come from the first mod that gives them, from the
   winning one on.
-- A faction with `NeedsMod` in one mod and none in another has a row.
+- A faction with `NeedsMod` in one mod and none in another has a row. The first mod's tooltip then counts only if what
+  it needs is there.
 - `Unlisted` in the winning mod holds for all the others. In another mod it doesn't hide a faction that a mod before it
   lists.
 - The colours are the winning mod's, then those that others add.

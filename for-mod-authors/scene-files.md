@@ -44,8 +44,8 @@ One entry for each widget, drawn in order, so what lies behind comes first:
 | `texture`, `tint` | A picture, yours or the game's, without its ending; and red, green, blue and alpha from 0 to 1 |
 | `set` | A button's pictures: the name of a set in `GUITEXTURESETS.XML`. A `button` needs one whose `GUIType` is `Text_Button`, such as `Option_Menu_TextButton`; an `icon_button` one of `Icon_Button`, such as `Option_Menu_Button`. With one of the other kind it has no picture |
 | `text`, `style` | Words or a text ID, and a font style such as `18 Point Regular` |
-| `across` | `left`, `centre` or `right` |
-| `down` | `top`, `middle` or `bottom` |
+| `across` | Where a text sits in its box: `left`, as without it, `centre` or `right` |
+| `down` | The same up and down: `top`, `middle`, as without it, or `bottom` |
 | `wrap` | `true` breaks the text into lines |
 | `hidden` | `true` starts it hidden |
 

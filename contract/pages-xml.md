@@ -31,11 +31,11 @@ and [`MenuSlot`](#the-menus-slot).
 | | `Title` | Text | None, and the log says so |
 | | `Scene` | Such as `Art/GUI/MyMod/Page.bui`, [written so](data-files.md#rules-for-every-xml-file) | The page is [OCC's own](../for-mod-authors/settings-page.md#on-occs-own-page) |
 | | `File` | An `.ini` name: letters, digits, spaces, `.`, `_`, `-`, not starting with `occ_`, a dot or a space | Each category needs its own |
-| | `Folder` | `Documents`, which is `Documents\CnCRemastered`, or `Profile`, the player's own Windows folder | `Documents` |
+| | `Folder` | `Documents`, which is `Documents\CnCRemastered`, or `Profile`, which is `%USERPROFILE%\Documents\CnCRemastered`: [which one](../for-mod-authors/settings-page.md#the-file-your-dll-reads). It holds for the categories' files too | `Documents` |
 | `Tab` | `Text` | Text | None, and the log says so |
 | | `Empty` | Text for a tab with no categories | Such a tab is left out |
 | `Category` | `Text`, `About` | Text | None |
-| | `Heading` | Title over its settings | `Text` |
+| | `Heading` | Title over its settings. With `OneByOne` the picked setting's name follows it | `Text` |
 | | `For` | `Match` or `Player` | `Match` |
 | | `Show` | `All` or `OneByOne` | `All` |
 | | `File` | An `.ini` name | The page's |
@@ -56,7 +56,7 @@ and [`MenuSlot`](#the-menus-slot).
 | | `PlayerColours` | [A file of player colours](../for-mod-authors/player-colours.md#the-file) in the mod's `Data/XML`, such as `My_Colours.xml` | The colours stay as they are |
 | | `NeedsMod` | As a setting's. A choice whose need isn't met isn't shown. The default can always be picked | No need |
 | | `NeedsText` | With `OneByOne`: the choice is shown with these words, and can't be picked | It isn't shown |
-| | `NeedsTrack` | Music files, `;` between them; one is enough | No need |
+| | `NeedsTrack` | Music files with their ending, such as `MY_MARCH.WAV`, `;` between them; one is enough. In a loaded mod's `Data/AUDIO/MUSIC` or in the game | No need |
 
 **Limits:** 5 tabs, 200 settings a page, two choices or more in a setting.
 
@@ -85,7 +85,7 @@ These are for a page in a scene of your own.
 
 | Widget | |
 |---|---|
-| `Settings_Back`, `Settings_Defaults` | Buttons |
+| `Settings_Back`, `Settings_Defaults` | Buttons. Defaults is for the open category alone, and doesn't ask |
 | `Settings_Tab<n>`, `Settings_Category<n>` | Their buttons |
 | `Settings_Choice<row>_<n>` | A choice of the setting in that row |
 | `Settings_Setting<n>` | `OneByOne`: the button that picks a setting |
@@ -94,13 +94,14 @@ These are for a page in a scene of your own.
 | `Settings_RowWarning<n>` | Why the row can't be used. Without it, `Settings_RowAbout<n>` says so |
 | `Settings_CategoryAbout<n>`, `Settings_Note<n>` | A category's line; its notes, the last taking the rest |
 | `Settings_Title`, `Settings_Heading` | The page's title, the open category's |
-| `Settings_Need`, `Settings_Empty` | Why there are no rows; an empty tab's words |
+| `Settings_Need`, `Settings_Empty` | Why there are no rows, or that the file can't be read; an empty tab's words |
 | `Settings_Plate` | Shown while a category is open. It may hold others |
 | `Settings_AddOns` | The button to your [add-ons](#add-ons), shown beside `Settings_Need` while the setting picked in a `OneByOne` category needs one of them that is installed or has a `Workshop` number |
 | `Settings_BackText`, `Settings_DefaultsText`, `Settings_AddOnsText` | Keep the scene's words |
 
 Each button may have three more, with a word before the number: `Settings_TabText<n>` for its label, `Settings_TabOn<n>`
-for the label while picked, `Settings_TabGlow<n>` for art while picked.
+for the label while picked, `Settings_TabGlow<n>` for art while picked. A text button takes its words itself, so only an
+icon button needs the label. With neither of the last two, a picked button is drawn with its set's `Toggled_On`.
 
 **Your scene is used only with** all of these, over all the page's tabs. Else the page is OCC's own. All but the texts
 are buttons or icon buttons:
@@ -146,7 +147,7 @@ One `Lobby` in `ModPages`, with one `Factions` and one `Colours` in it:
 | `Faction` | `Name` | `Faction3` to `Faction10`, one of [your DLL's own](../for-mod-authors/own-factions.md), or `Random`, each once | The row is left out |
 | | `Tooltip` | Text | The one that the DLL or [`Factions_Mod.xml`](factions-xml.md) gives, or else the country's own, `TEXT_FACTION_BONUS_…` |
 | | `NeedsMod` | As a setting's. Without the mod there is no row | No need |
-| | `Instead` | The faction it plays as while it has no row, which another mod may list | The first faction listed |
+| | `Instead` | The faction it plays as while it has no row, which another mod may list. If that has no row either, its own `Instead` counts | The first country listed |
 | `Unlisted` | `Name`, `Instead` | A faction that has no row, unless a mod before yours lists it, and what it plays as | As above |
 | `Colour` | `Name` | `MULTI1` to `MULTI8`, each once | The colour is left out |
 
@@ -161,9 +162,9 @@ In the same `Lobby`, one `MapTabs`:
 |---|---|---|---|
 | `MapTab` | `Name` | Its name. `Official` adds groups to the end of the game's own tab; `Custom` can't be used, nor a name twice in one file | The tab is left out |
 | | `Text` | Text on its button | The words your own `Button` has, or else the `Name` |
-| | `After` | The tab to its left: `Official`, `Custom` or another `MapTab` | `Official` |
+| | `After` | The tab to its left: `Official`, `Custom` or another `MapTab` | `Official`, as with a tab that isn't shown |
 | | `Lobbies` | `Skirmish`, `Lan` or both, `;` between them. Where the tab isn't in the lobby, its maps are at the end of Official. Not for `Official` itself | Both |
-| | `Button` | A button of your own lobby scene, in the row of the game's tabs, such as `My_Button` | OCC adds one, and divides the row evenly |
+| | `Button` | A button of your own lobby scene, in the row of the game's tabs, such as `My_Button` | As with one that your scene lacks or another tab has: OCC adds one, and divides the row evenly |
 | `MapGroup` | `Header` | Text in a row over its maps | No heading |
 | | `Name` | The group's name, for two mods to share it | Its `Header` |
 | `Map` | `Name` | The map's entry in `INSTANCES.XML`, in any case | The map is left out |

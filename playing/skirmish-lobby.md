@@ -40,8 +40,8 @@ The lobby opens with you and one Medium computer player.
 
 ## The maps
 Official has the game's maps and those that mods add to them, sorted by name, climate, size or players with a click on
-the heading. Custom has [your own, the mods' and the Workshop's](custom-maps.md). A mod can add
-[tabs](../for-mod-authors/skirmish-maps.md#tabs-and-headings).
+the heading. The list opens where the map you played last is. Custom has [your own, the mods' and the
+Workshop's](custom-maps.md). A mod can add [tabs](../for-mod-authors/skirmish-maps.md#tabs-and-headings).
 
 ## The rules
 | Game mode | |

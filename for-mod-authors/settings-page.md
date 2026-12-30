@@ -68,7 +68,8 @@ Set `For` right even though OCC has no multiplayer yet: it will decide what ever
 - **With one such mod** it opens that mod's page, and Back leads to the menu.
 - **With several** it opens a list of them, each with its number of settings. Back leads from a page to the list, and
   from there to the menu.
-- **Your mod's row on the [Mods page](../playing/mods.md)** has a **Settings** button too, which leads back there.
+- **Your mod's row on the [Mods page](../playing/mods.md)** has a **Settings** button too, which leads back there. If
+  yours has several rows in the list, that button opens a list of those alone.
 - **If your mod has several pages,** each with a `Scene` has a row of its own in the list, with its `Title` under the
   mod's name. Those without one share a row and a page. The list then shows even if yours is the only mod.
 
@@ -87,7 +88,9 @@ Options screen of its own, it takes that look.
   picked one does. A click is kept at once. One that can't be used now is faint and says why.
 - **`Show="OneByOne"`** makes no difference: all of the category's settings are there.
 - **Default** puts the open tab back on its defaults, and asks first.
-- **Several pages without a `Scene`** are one page here, with all their tabs.
+- **Several pages without a `Scene`** are one page here, with all their tabs. A page with a single tab gives it the
+  page's title.
+- **A name or choice too long** for its place is written smaller. A note that several categories have shows once.
 - It has no button to your [add-ons](add-ons.md). Those are on the Mods page.
 
 Your mod's players see a page of your own wherever you have one. If its scene can't show the settings, they get OCC's.
@@ -135,6 +138,12 @@ Lay it out as you like, with these names on what OCC fills. Numbers count from 0
   none of them inside something hidden, or inside another `Settings_` widget. `Settings_Plate` alone may hold others.
 - For each button, `Settings_TabText<n>`, `Settings_TabOn<n>` and `Settings_TabGlow<n>` are its words, its words while
   picked and art shown while picked. The others follow the same pattern.
+- **A picked button** with neither `On` nor `Glow` is drawn with its set's `Toggled_On` picture.
+- **`Settings_Defaults`** puts the open category alone back on its defaults, and doesn't ask first.
+- **A setting that can't be used** has its name and the reason. Its choices are hidden.
+- **With `OneByOne`** a row of buttons picks the setting, and its choices are rows with check boxes. The heading has the
+  picked setting's name after its own, such as `Fog: Allies`. In the next such category the same place in the row stays
+  picked.
 - Give no widget of your own a name that starts with `Settings_`.
 
 The full list, with those for `OneByOne`, is on [Pages_Mod.xml](../contract/pages-xml.md#the-widgets).
@@ -152,7 +161,9 @@ Flee=0
 ```
 
 - **A setting on its default has no line.** Read it with the same default: `GetPrivateProfileIntA("Harvester", "Flee",
-  1, path)`.
+  1, path)`. A later version of your mod can then change the default for everyone who never chose.
+- **Only settings that can be used count.** The file keeps a choice whose mod or music is gone, and OCC's page shows the
+  default meanwhile. So should your DLL play it.
 - **Read it in `CNC_Init`,** which comes before each match and before [each load of a
   save](../contract/how-occ-calls-your-dll.md#loading-a-save), and not as the DLL is loaded.
 - **The file is in the game's `CnCRemastered` folder**, such as `Documents\CnCRemastered\my_mod.ini`.
@@ -172,6 +183,12 @@ A choice can name one of these, and your DLL has nothing to do:
 | `PowerMeter="Share"` or `"Fixed"` | A full meter is the power you make, or use if that is more; or 1500 as in EA's client |
 | `Music="MY_MARCHES"` | Plays the event `RAR_MY_MARCHES` in skirmishes. The whole name works too. `NeedsTrack` names files it needs |
 | `PlayerColours="My_Colours.xml"` | Puts your file's colours on top of the game's: [Player colours the player picks](player-colours.md) |
+
+**OCC reads them as each match loads.** Of several loaded mods with the same look or music the [winning
+mod](how-mods-load.md#the-order) decides, and in one mod the first such setting.
+
+**Music that isn't there** gives the game's skirmish music: an event with no such name, or without a track whose file
+the player has.
 
 For `SidebarScene` and `Music`, the setting says for whom: `Factions="Faction6; Faction10"`, which is
 England and Turkey. [All eight](faction-data.md), and [your DLL's own](own-factions.md) by their names.
