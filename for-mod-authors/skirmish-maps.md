@@ -95,7 +95,7 @@ Your mod can sort the list into tabs of its own beside Official and Custom, with
 
 The same `Lobby` can hold [the factions and colours](lobby-lists.md).
 
-OCC's example mod, `docs/examples/my-mod`, has this tab. Every attribute, such as the tab's place or a button of your
+OCC's example mod, `examples/my-mod`, has this tab. Every attribute, such as the tab's place or a button of your
 own: [Pages_Mod.xml](../contract/pages-xml.md#tabs-of-maps). EA's client passes over the file, and lists the maps as
 usual.
 

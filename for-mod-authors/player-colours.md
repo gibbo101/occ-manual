@@ -22,7 +22,7 @@ If your mod should always have its own colours, you need no setting: put them in
 [`CNCRATEAMCOLORS.XML`](../contract/data-files.md#the-games-files-that-occ-reads-from-a-mod).
 
 ## An example
-It is in [OCC's source](building-occ.md#get-the-source), in `docs/examples/my-settings`. In a page of its
+It is in [OCC's source](building-occ.md#get-the-source), in `examples/my-settings`. In a page of its
 `Data/XML/Pages_Mod.xml`:
 
 ```xml

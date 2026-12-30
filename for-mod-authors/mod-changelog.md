@@ -51,7 +51,7 @@ The first release with a campaign.
 - **The newest release comes first on the screen,** whatever the order in the file.
 - **The version needn't be the one in `ccmod.json`,** but give each release a higher one than the last.
 
-A smaller one to copy is in [OCC's source](building-occ.md#get-the-source), in `docs/examples/my-settings`.
+A smaller one to copy is in [OCC's source](building-occ.md#get-the-source), in `examples/my-settings`.
 
 **A `changelog.txt` you have already, in another form,** does no harm. Without a line that starts with `@`, OCC leaves
 it alone, and the log says so.

@@ -107,7 +107,7 @@ Here is a [settings page](settings-page.md#a-scene-of-your-own) from beginning t
 category of up to six settings, two choices each. From the top it has the title, a button each for the tab and the
 category, the settings on a dark panel with their choices beside them, and Back and Defaults. `MY_PLAIN` is a small
 white picture of your own, `Data/ART/TEXTURES/SRGB/MY_PLAIN.TGA`. [OCC's source](building-occ.md#get-the-source) has
-the list as a file, `docs/examples/settings_page.json`.
+the list as a file, `examples/settings_page.json`.
 
 ```json
 [
@@ -156,7 +156,7 @@ the list as a file, `docs/examples/settings_page.json`.
 - **For more settings or choices** raise the numbers in the two `repeat`s, and make the rows less tall or the buttons
   less wide. The tool tells you when they no longer fit.
 
-The example mod has a larger one in `docs/examples/my-mod`: `my_settings.json` has three tabs, and a category whose
+The example mod has a larger one in `examples/my-mod`: `my_settings.json` has three tabs, and a category whose
 settings show one at a time. Its `my_menu.json` is a main menu.
 
 ## A page's backdrop

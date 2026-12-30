@@ -24,7 +24,7 @@ page to have your own look, you bring it as a scene.
 `Documents\CnCRemastered\Mods\Red_Alert`, load it on the Mods page and restart. Neither has a DLL, so the choices are
 kept and change nothing, but for the player colours of `my-settings`, which OCC changes itself.
 
-| | `docs/examples/my-settings` | `docs/examples/my-mod` |
+| | `examples/my-settings` | `examples/my-mod` |
 |---|---|---|
 | What it shows | The least that settings need | A page in a scene of its own |
 | To open it | **Mods Settings** in the main menu | **My settings** in its own main menu, or **Settings** on its row on the Mods page |

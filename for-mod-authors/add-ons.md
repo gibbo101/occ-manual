@@ -24,8 +24,8 @@ screen of its own](https://gibbo101.github.io/remastered-modding-field-manual/fr
 *Two add-ons: a mod that is off, and music that a game DLL is bringing in.*
 
 ## Start from the example
-[OCC's source](building-occ.md#get-the-source) has a mod and its add-on: `docs/examples/my-mod` and
-`docs/examples/My-Fog-Art`. Copy both folders to `Documents\CnCRemastered\Mods\Red_Alert`, load only the first, and
+[OCC's source](building-occ.md#get-the-source) has a mod and its add-on: `examples/my-mod` and
+`examples/My-Fog-Art`. Copy both folders to `Documents\CnCRemastered\Mods\Red_Alert`, load only the first, and
 restart. Its main menu then gives notice of the add-on. The fog itself is only for show, as neither mod has a DLL.
 
 ## List them

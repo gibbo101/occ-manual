@@ -64,7 +64,7 @@ In your mod's `Data/XML/Pages_Mod.xml`:
   it, it stands after the last faction of the list.
 
 The same `Lobby` can [sort the maps into tabs](skirmish-maps.md#tabs-and-headings). Every attribute is on
-[Pages_Mod.xml](../contract/pages-xml.md#factions-and-colours). OCC's example mod, `docs/examples/my-mod`, has such
+[Pages_Mod.xml](../contract/pages-xml.md#factions-and-colours). OCC's example mod, `examples/my-mod`, has such
 lists too.
 
 ## What follows from your lists

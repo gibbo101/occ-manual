@@ -98,7 +98,7 @@ it.
   program pinned, until OCC is started.
 
 ## An example to copy
-[OCC's source](building-occ.md#get-the-source) has all of it in `docs/examples/my-mod`, [one of the settings
+[OCC's source](building-occ.md#get-the-source) has all of it in `examples/my-mod`, [one of the settings
 page's mods](settings-page.md#start-from-an-example): a logo, a menu of its own with the slot in it, and an icon.
 `my_pictures.py` beside them draws the logo and the icon. It needs Python 3 and Pillow. Change the words and colours in
 it, or draw your own.
