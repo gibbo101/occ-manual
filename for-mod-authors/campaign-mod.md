@@ -194,6 +194,7 @@ If its missions are also listed in the game's campaigns, so that EA's client sho
 game's own six tabs list everything their campaigns hold.
 
 ## How it was verified
-Read from OCC's code and its example at e3eba797, whose tests read the example's own files. It hasn't been checked for
+Read from OCC's code and its example at e3eba797, whose tests read the example's own files. Where the
+picker leads and `DefaultCampaignName` were read at da54e0bdc. It hasn't been checked for
 this page that the example mission can be won and lost. The tab for the player's own missions was read with
 its tests, and hasn't been tried in a mod.

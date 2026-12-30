@@ -98,6 +98,6 @@ offered` names a mod whose DLL doesn't play. A list without any faction left giv
 It passes over the file and offers its eight countries.
 
 ## How it was verified
-Read from OCC's code at 4fc83142, whose tests cover the lists, their merging, needs and what plays instead. OCC's test
-notes have the lists of small mods seen in the lobby, with their tooltips. Until OCC's public release the format may
-still change.
+Read from OCC's code at 4fc83142, whose tests cover the lists, their merging, needs and what plays instead, and the
+finer points again at da54e0bdc. OCC's test notes have the lists of small mods seen in the lobby, with their tooltips.
+Until OCC's public release the format may still change.

@@ -199,7 +199,8 @@ mod](check-your-mod.md) says it without a start. If your scene lacks something, 
 slip in a setting leaves out that setting, and a mod with none left has no settings button.
 
 ## How it was verified
-Read from OCC's code and its examples at 3c5e01a5f, whose tests read the examples' own files.
+Read from OCC's code and its examples at 3c5e01a5f, whose tests read the examples' own files. What a scene shows by
+itself, and what happens to music that isn't there, was read at da54e0bdc.
 
 These were seen on the screen in builds that led up to it: the Mods Settings button, with one mod and with two, the
 list, OCC's own page with `my-settings` and with a mod whose DLL gave the file, a choice changed, and the question
