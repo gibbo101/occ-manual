@@ -1,10 +1,10 @@
 ---
 title: Ambience
-description: Choose the background sound of a map - in the map file itself in OCC, in INSTANCES.XML as in EA's client, or with an environment of your own in AMBIENTSFXAUDIO.XML.
+description: Choose the background sound of a map - in the map file itself in OCC, in INSTANCES.XML as in EA's client, or with an environment of your own in AMBIENTSFXAUDIO.XML - and how far it steps back while music plays.
 tags: [OCC, mod authors, ambience, AmbientSFXEnvironmentName, AMBIENTSFXAUDIO.XML, INSTANCES.XML, wind, birds]
-holds_for: OCC e3eba797
+holds_for: OCC da54e0bdc
 status: working
-unproven: [a map's own line heard, the entries on this page run as written]
+unproven: [a map's own line heard, the ambience heard stepping back for music, the entries on this page run as written]
 ---
 
 > [!NOTE]
@@ -56,8 +56,18 @@ are two entries with the same environment name. The delays are the shortest and 
 
 Both events must be in your `SFXEVENTSNONLOCALIZED.XML`: [Sound](sound.md).
 
-**If you hear nothing:** the ambience is silent while Effects is on Classic in Options > Audio. The log's `ambience:`
+## While music plays
+The ambience steps back for the music, as in EA's client: to 68% of its volume at the usual volumes. A louder track, or
+a higher Music slider, lowers it more: a track's event volume times that slider is the share it loses. The jukebox's
+playlist does the same with its own volume.
+
+In the silence between two tracks, and with the music off, it is back at its full volume. It moves there and back over a
+second or so. This goes for every sound on the `Ambient` slider.
+
+## If you hear nothing
+The ambience is silent while Effects is on Classic in Options > Audio. The log's `ambience:`
 line names the environment of each match, and says so if the game's data lacks it.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the three places and a mod's own entry.
+Read from OCC's code at e3eba797, whose tests cover the three places and a mod's own entry. How it steps back
+was read at da54e0bdc, whose tests cover it too.

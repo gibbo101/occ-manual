@@ -30,7 +30,6 @@ You want to know whether OCC can do what you play the game for, or whether somet
 | The Mods page's Workshop button | Subscribe on Steam, for maps too. A mod's [own add-ons](mods.md#a-mods-own-add-ons) have a Get button |
 | Your campaign progress from EA's client | OCC starts its own, and the bonus gallery's with it. [The Ant missions](campaigns.md#the-ant-missions) are found again too. Its Load screen does open [EA's client's saves](saves.md#saves-from-eas-client) |
 | What you still need to build, in a tooltip | |
-| Map ambience that drops while music plays, and effects that vary a little in pitch | Both play as they are |
 | In the 1996 sidebar: the report on a house you spied on, and the sonar pulse's rings on the radar | The remastered sidebar |
 
 ## Mods

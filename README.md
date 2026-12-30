@@ -98,6 +98,7 @@ What a mod may code against.
 - [Large maps](for-mod-authors/large-maps.md)
 - [Skirmish maps](for-mod-authors/skirmish-maps.md)
 - [Factions and colours in the lobby](for-mod-authors/lobby-lists.md)
+- [Player colours the player picks](for-mod-authors/player-colours.md)
 - [More art](for-mod-authors/more-art.md)
 - [Fades of the map](for-mod-authors/map-fades.md)
 - [Build keys](for-mod-authors/build-keys.md)

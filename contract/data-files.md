@@ -69,6 +69,7 @@ you add or change.
 |---|---|
 | `GameConstants_Mod.xml` | [Laid over the game's](#gameconstants_modxml) |
 | `OBJECTS/UNITS/RABUILDABLES.XML`, `CNCRATEAMCOLORS.XML` | Laid over the game's |
+| A file of player colours, under a name of your own | Laid over the colours above it while the player has [picked it](../for-mod-authors/player-colours.md) |
 | `TILESETS/`: `RA_UNITS`, `RA_STRUCTURES`, `RA_VFX`, `RA_TERRAIN_TEMPERATE`, `RA_TERRAIN_SNOW`, `RA_TERRAIN_INTERIOR`, `RA_TERRAIN_SHROUD`, `RA_RADARMAP`, `COMMON_UI`, `COMMON_VFX`, `COMMON_MISC`, all `.XML` | Laid over the game's. A file of any other name needs [`Tilesets_Mod.xml`](#tilesets_modxml), except a theatre's of your own, which has its tileset's name |
 | `AUDIO/SFXEVENTSLOCALIZED.XML`, `AUDIO/SFXEVENTSNONLOCALIZED.XML`, `AUDIO/MUSICEVENTS.XML`, `AUDIO/AMBIENTSFXAUDIO.XML` | Laid over the game's |
 | `GameObjectFiles.xml`, `AUDIO/SFXEventFiles.xml` | [Lists of more files](#lists-of-more-files) for the two rows above: every mod's |

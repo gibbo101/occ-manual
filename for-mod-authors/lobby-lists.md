@@ -68,7 +68,8 @@ lists too.
 ## What follows from your lists
 - **Random** picks only among the factions with a row, those your DLL adds too.
 - **The first colour** is the player's as the lobby opens.
-- **How a colour looks** in the lobby comes from its [`RadarMapColor`](drawing.md#colours).
+- **How a colour looks** in the lobby comes from its [`RadarMapColor`](drawing.md#colours). A setting can let
+  the player [change the colours](player-colours.md).
 - **As many can play as you list colours**, since no two share one.
 - **A computer player** starts as Russia, or as what Russia plays as in your list.
 

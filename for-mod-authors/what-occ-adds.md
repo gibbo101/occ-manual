@@ -39,6 +39,7 @@ that is different.
 | Each AI's own difficulty | [AI difficulty](ai-difficulty.md) | Code on the page |
 | Maps over 128 cells a side, skirmish maps | [Large maps](large-maps.md), [skirmish maps](skirmish-maps.md) | Code on the page |
 | Which factions and colours the lobby offers | [Factions and colours in the lobby](lobby-lists.md) | In the settings page's mod |
+| Player colours the player can change | [Player colours the player picks](player-colours.md) | In the settings page's mod; whole file on the page |
 | Tabs and headings for maps in the lobby | [Tabs and headings](skirmish-maps.md#tabs-and-headings) | In the settings page's mod |
 | Tileset files of your own, Tiberian Dawn's art, art larger than 255 pixels, new theatres, packed art, see-through units | [More art](more-art.md) | Parts on the page |
 | Another fade, or none, when a sound plays | [Fades of the map](map-fades.md) | One file, on the page |

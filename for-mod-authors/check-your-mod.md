@@ -62,7 +62,8 @@ occ_client.exe --check "C:\MyMods\My-Mod" "D:\Games\CnCRemastered" --with "C:\My
   pointers, and copies of the game's files.
 - **Names in the six files** that OCC doesn't know, with their line and the name you may have meant.
 - **What the six files name:** pictures, scenes, sounds, music, films, maps, texture sets, houses, team colours,
-  superweapons' pointers and text IDs. In a match a missing one shows only when it is wanted.
+  superweapons' pointers, [files of player colours](player-colours.md) and what is in them, and text IDs. In a match a
+  missing one shows only when it is wanted.
 - **A settings page's scene,** against [the widgets the page needs](../contract/pages-xml.md#the-widgets), and [a news
   scene](mod-news.md#in-a-scene-of-your-own) against its own.
 - **Each [changelog](mod-changelog.md):** a version or date that isn't one, a release without a word, and a file for a

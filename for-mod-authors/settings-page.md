@@ -1,7 +1,7 @@
 ---
 title: A settings page
 description: "Let players change your mod's settings under Mods Settings on OCC's main menu: one file, Pages_Mod.xml, for a page OCC draws itself, or a scene of your own, a button in your own menu, how your DLL is told the choices or reads them, and the settings OCC carries out itself."
-tags: [OCC, mod authors, settings, OCC_Set_Setting, Pages_Mod.xml, ModPages, SettingsPage, ini, SidebarScene, PowerMeter, Music, Mods Settings, MenuButton, ModsSettings, ModsChangelog, my-settings, my-mod]
+tags: [OCC, mod authors, settings, OCC_Set_Setting, Pages_Mod.xml, ModPages, SettingsPage, ini, SidebarScene, PowerMeter, Music, PlayerColours, Mods Settings, MenuButton, ModsSettings, ModsChangelog, my-settings, my-mod]
 holds_for: OCC 3c5e01a5f
 status: working
 unproven: ["a DLL outside OCC's tests reading the file", "the page of the example my-mod on the screen", "a mod with several pages on the screen"]
@@ -22,7 +22,7 @@ page to have your own look, you bring it as a scene.
 ## Start from an example
 [OCC's source](building-occ.md#get-the-source) has two whole mods. Copy one to
 `Documents\CnCRemastered\Mods\Red_Alert`, load it on the Mods page and restart. Neither has a DLL, so the choices are
-kept and change nothing.
+kept and change nothing, but for the player colours of `my-settings`, which OCC changes itself.
 
 | | `docs/examples/my-settings` | `docs/examples/my-mod` |
 |---|---|---|
@@ -30,7 +30,7 @@ kept and change nothing.
 | To open it | **Mods Settings** in the main menu | **My settings** in its own main menu, or **Settings** on its row on the Mods page |
 | The settings | `Data/XML/Pages_Mod.xml` | `Data/XML/Pages_Mod.xml` |
 | Its scenes | None | `Data/ART/GUI/MY_SETTINGS.BUI`, the page, and `RA_MAIN_MENU.BUI`, a plain main menu with a button to it. `my_settings.json` and `my_menu.json` are what the two were [made from](scene-files.md) |
-| What else is in it | [A changelog](mod-changelog.md) | [A logo for the menu and a window icon](menu-logo-and-icon.md), with `my_pictures.py` that draws them, [an add-on](add-ons.md) and [the lobby's lists](lobby-lists.md) |
+| What else is in it | [A changelog](mod-changelog.md), and [a file of player colours](player-colours.md) | [A logo for the menu and a window icon](menu-logo-and-icon.md), with `my_pictures.py` that draws them, [an add-on](add-ons.md) and [the lobby's lists](lobby-lists.md) |
 
 ## The settings
 This is a whole `Data/XML/Pages_Mod.xml`, and all a mod needs beside its `ccmod.json`:
@@ -171,8 +171,9 @@ A choice can name one of these, and your DLL has nothing to do:
 | `SidebarScene="Art/GUI/My_Dark_Tactical.bui"` | Draws the sidebar from that scene |
 | `PowerMeter="Share"` or `"Fixed"` | A full meter is the power you make, or use if that is more; or 1500 as in EA's client |
 | `Music="MY_MARCHES"` | Plays the event `RAR_MY_MARCHES` in skirmishes. The whole name works too. `NeedsTrack` names files it needs |
+| `PlayerColours="My_Colours.xml"` | Puts your file's colours on top of the game's: [Player colours the player picks](player-colours.md) |
 
-For the first and the last, the setting says for whom: `Factions="Faction6; Faction10"`, which is
+For `SidebarScene` and `Music`, the setting says for whom: `Factions="Faction6; Faction10"`, which is
 England and Turkey. [All eight](faction-data.md), and [your DLL's own](own-factions.md) by their names.
 
 ## When something doesn't show
@@ -188,4 +189,4 @@ list, OCC's own page with `my-settings` and with a mod whose DLL gave the file, 
 before Default. Tiberian Factions' page was used in its own scene. `my-mod`'s main menu was seen, but not its settings
 page. A DLL was told its settings [in another run](data-from-your-dll.md#how-it-was-verified).
 
-The file above was read with OCC's own code, without a slip.
+The file above was read with OCC's own code, without a slip. The player colours were read from OCC's code at da54e0bdc.

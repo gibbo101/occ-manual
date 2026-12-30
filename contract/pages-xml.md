@@ -53,6 +53,7 @@ and [`MenuSlot`](#the-menus-slot).
 | | `SidebarScene` | A match scene, written as `Scene` is | The faction's |
 | | `PowerMeter` | `Share` or `Fixed` | `Fixed` |
 | | `Music` | A music event, whole or without `RAR_` | The game's |
+| | `PlayerColours` | [A file of player colours](../for-mod-authors/player-colours.md#the-file) in the mod's `Data/XML`, such as `My_Colours.xml` | The colours stay as they are |
 | | `NeedsMod` | As a setting's. A choice whose need isn't met isn't shown. The default can always be picked | No need |
 | | `NeedsText` | With `OneByOne`: the choice is shown with these words, and can't be picked | It isn't shown |
 | | `NeedsTrack` | Music files, `;` between them; one is enough | No need |
@@ -211,7 +212,8 @@ Each mod has its own pages and its own list of add-ons. A `Widget` that several 
 mod's, and the log names the pages that don't open for it. Where two name one widget in their `Notice`, it shows while
 either has something, and a button for add-ons then opens the list of the first mod that has. For a `SidebarScene`,
 `PowerMeter` or `Music` that two mods set, the one [lower in the player's
-list](../for-mod-authors/how-mods-load.md#the-order) counts.
+list](../for-mod-authors/how-mods-load.md#the-order) counts. `PlayerColours` are joined [colour by
+colour](../for-mod-authors/player-colours.md#good-to-know).
 
 Tabs of maps with one `Name` are one tab, and so are groups with one `Name` in it. All their maps are listed. Where two
 mods differ in the words or the button, the winning mod's count. For `After` and `Lobbies`, the first one counts that

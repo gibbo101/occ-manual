@@ -51,7 +51,8 @@ An event's `FadeOutPrevSeconds` is how long the music before it takes to fade ou
 is missing or can't be decoded is skipped.
 
 ## Volume
-A track plays at its event's volume, times the music slider, the master slider and 1.5. Speech doesn't lower it.
+A track plays at its event's volume, times the music slider, the master slider and 1.5. Speech doesn't lower it. The
+map's ambience [steps back for it](../for-mod-authors/ambience.md#while-music-plays).
 
 ## The jukebox
 In the pause menu, and on Options > Audio from the main menu. Tracks on the left, your playlist on the right.

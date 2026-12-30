@@ -40,7 +40,8 @@ most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also whe
 | The test script as written | One run | [Testing OCC](for-agents/testing-occ.md) |
 | The short examples for fades, build keys, tilesets, theatres and ambience | A small mod for each | [What OCC adds](for-mod-authors/what-occ-adds.md) |
 | Most published mods | A match with each | [What to expect](for-mod-authors/what-to-expect.md) |
-| Sound distance | Listening beside EA's client | [Sound](for-mod-authors/sound.md) |
+| Sound distance, the order of the announcer's lines, the ambience under music | Listening beside EA's client | [Sound](for-mod-authors/sound.md), [ambience](for-mod-authors/ambience.md) |
+| Player colours picked on a settings page | A match with the example `my-settings`, in violet | [Player colours the player picks](for-mod-authors/player-colours.md) |
 | A match in any language but English | A match with the game set to German in Steam | [Languages](for-mod-authors/languages.md) |
 | A campaign played from start to end | Playing one | [Campaigns](playing/campaigns.md) |
 

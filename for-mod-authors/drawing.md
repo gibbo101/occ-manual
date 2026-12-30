@@ -81,7 +81,8 @@ From back to front:
 `OREMINE`, `LITNING` and `BEACON` have their places by name. Your own art for such things is drawn with the objects.
 
 ## Colours
-Team colours come from `CNCRATEAMCOLORS.XML`: the green in the art becomes the owner's colour. In a skirmish that is the
+Team colours come from `CNCRATEAMCOLORS.XML`, and from [a file the player
+picked](player-colours.md) on top of it: the green in the art becomes the owner's colour. In a skirmish that is the
 player's colour for whatever their house owns, whichever colour number your DLL sends with it. So an effect needs only
 its owner set: EA's code sends no colour number for an animation.
 

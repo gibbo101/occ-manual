@@ -1,10 +1,10 @@
 ---
 title: Sound
-description: How OCC turns your DLL's sound events into sound - names and sets, where samples are found, how loud and to which side, how many at once, priorities, and why one isn't heard.
-tags: [OCC, sound, SFXEVENTSNONLOCALIZED.XML, SFXEventFiles.xml, RAR_SFX, RAC_SFX, samples, volume, priority, Max2DInstances, announcer, ADPCM]
-holds_for: OCC e7befa54
+description: How OCC turns your DLL's sound events into sound - names and sets, where samples are found, how loud and to which side, at what pitch, how many at once, priorities, the order of the announcer's lines, and why one isn't heard.
+tags: [OCC, sound, SFXEVENTSNONLOCALIZED.XML, SFXEventFiles.xml, RAR_SFX, RAC_SFX, samples, volume, priority, Max2DInstances, MinPitch, MaxPitch, announcer, MinPredelay, MaxPredelay, SFXEventsLifetimeInQueueSeconds, ADPCM]
+holds_for: OCC da54e0bdc
 status: working
-unproven: [distance compared by ear with EA's client, the click of a right click on a cameo and the refusal at the end of the sidebar's list heard]
+unproven: [distance compared by ear with EA's client, the announcer's order and the change of pitch heard in a match, the click of a right click on a cameo and the refusal at the end of the sidebar's list heard]
 ---
 
 > [!NOTE]
@@ -44,18 +44,40 @@ width to the side, it plays from that side alone. A sound's place is taken as it
 **Speech lowers nothing.** The announcer and the units' replies are heard over the music and the effects, which keep
 their own volume. No setting changes that: OCC doesn't read `MaxSFXVolumeDuringSpeech` or `MaxMusicVolumeDuringSpeech`.
 
+**Music lowers the ambience,** and any sound of yours on the `Ambient` slider with it: [how
+much](ambience.md#while-music-plays).
+
+## Pitch
+Each time a sound starts, OCC picks its pitch at random between its event's `MinPitch` and `MaxPitch`, in percent. The
+game has 95 to 105 for nearly all its battle effects, so that several of the same gun don't sound like one. Voices,
+announcer lines and clicks have 100, which is unchanged. A sound at a higher pitch is over a little sooner.
+
 ## How many at once
 - **Of one event**, as many as its `Max2DInstances`, 8 for the game's battle sounds. More are dropped. An event
   without the field has no limit.
 - **In all**, 64. Then the one that matters least gives way, the oldest first: `Priority` runs from 1, the most, to
   5, and is 3 without the field. In the game, clicks
   are 1, voices 2, battle 4, ambience 5. Give yours the same, or a big battle can silence a reply.
-- **Announcer lines** go one at a time. Two may wait; an older one is dropped. A line that is playing or waiting isn't
-  said again when your DLL sends it again.
+- An effect's sample is loaded as it is first wanted. One that takes over a quarter of a second isn't played that time.
+
+## Whose turn it is to speak
+**Announcer lines go one at a time.** Your DLL can send several at once, and none is skipped for that:
+- **The most urgent is next:** the one with the lowest `Priority`, and of equals the one sent first. In the game "Our
+  base is under attack" and the enemy's launches have 1, most others 2. None cuts off a line being said.
+- **There is a pause before each,** between its event's `MinPredelay` and `MaxPredelay`, in thousandths of a second. The
+  game has 300.
+- **A line waits 15 seconds at most,** then it is dropped. `SFXEventsLifetimeInQueueSeconds` in your copy of
+  `AUDIO_SYSTEM_CONSTANTS.XML` changes that. The time stands still while the match is paused or a film plays.
+- **The same line isn't queued twice.** One that is being said or waits already isn't taken again.
+- **"Mission accomplished" and "Mission failed" don't wait their turn.** They start over a line being said, which goes
+  on.
+- **"Battle control terminated", "Mission saved" and "Mission loaded"** cut off the line being said, and drop those that
+  wait.
 - **"Silos needed"** is said at most once in two minutes of play, however often your DLL sends it. That is OCC's own
   choice. It goes by how the line's name ends, `SILOND1` or `SILOS1`, so a voice of your own such as `MY_SILOND1` counts
   too. A new, restarted or loaded match starts the time again.
-- A sample is loaded as it is first wanted. One that takes over a quarter of a second isn't played that time.
+
+**Units' replies don't wait for the announcer,** nor the announcer for them. Both are heard together.
 
 ## The sounds of buttons and keys
 OCC plays these itself, and a mod can change them:
@@ -80,14 +102,15 @@ silence. The others are events themselves.
 |---|---|
 | `sound: nothing for <event>` | No such event, or the sample it picked is missing or in a format OCC can't read |
 | `front end: no sound <event> …`, `front end: <event> not played, …` | The same two, in the menus |
-| `sound: <event> not played, …` | The reason follows: too many at once, still loading, for another player |
+| `sound: <event> not played, …` | The reason follows: too many at once, still loading, for another player, or a line that waited too long for its turn |
 | `no sound: …` | No sound device, or no XAudio2 2.9. OCC then runs silent |
-| Nothing | An announcer line that was playing or waiting already, or "Silos needed" [too soon](#how-many-at-once). A volume is 0, or OCC is in the background with its sound off. `BUTTON` and `RAMENU1` never play, nor does `CASHTURN` under the shroud |
+| Nothing | An announcer line that was playing or waiting already, or "Silos needed" [too soon](#whose-turn-it-is-to-speak). A volume is 0, or OCC is in the background with its sound off. `BUTTON` and `RAMENU1` never play, nor does `CASHTURN` under the shroud |
 
 Each is said once. `OCC_SOUND_LOG=1` logs every sound asked for, and how loud.
 
 ## How it was verified
 Read from OCC's code at 3c5e01a5f, whose tests cover each rule here. OCC's test notes have effects, voices and lines of
-the game and of Tiberian Factions played. The rule for distance wasn't compared by ear.
-The cameo's right click and the refusal were read at e7befa54 and found in the log of a run through Steam, the refusal on
-the 1996 sidebar only. Nobody has listened to them yet.
+the game and of Tiberian Factions played. The rule for distance wasn't compared by ear. The cameo's right click and the
+refusal were read at e7befa54 and found in the log of a run through Steam, the refusal on the 1996 sidebar only. Nobody
+has listened to them yet. Pitch, the announcer's turns and what the music lowers were read at da54e0bdc, whose tests
+cover them, and the pauses, pitches and priorities in the game's own files.
