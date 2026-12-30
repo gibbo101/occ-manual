@@ -123,7 +123,8 @@ of its own and name them in `Pages_Mod.xml`:
 ## A scene of your own
 Name it in the `SettingsPage`: `Scene="Art/GUI/My_Settings.bui"`. The page then always opens in it.
 
-Lay it out as you like, with these names on what OCC fills. Numbers count from 0.
+Lay it out as you like, with these names on what OCC fills. Numbers count from 0. [A whole page to
+copy](scene-files.md#a-whole-page) shows how.
 
 | Widget | |
 |---|---|
