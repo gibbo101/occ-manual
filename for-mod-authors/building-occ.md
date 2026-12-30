@@ -53,7 +53,7 @@ Unpack the zip on Linux and run every command below from the folder in it. All t
 On Ubuntu or Debian:
 
 ```bash
-sudo apt install git cmake ninja-build nasm g++ g++-mingw-w64-i686 g++-mingw-w64-x86-64 python3 xvfb
+sudo apt install git cmake ninja-build nasm make g++ g++-mingw-w64-i686 g++-mingw-w64-x86-64 python3 xvfb
 ```
 
 For the Windows builds' tests alone, Wine with its 32-bit part:
@@ -74,7 +74,7 @@ sudo apt install wine wine32:i386
 - The mingw compilers need `std::thread`. Versions before 13 have it only in their `posix` variant: pick that one
   with `sudo update-alternatives --config i686-w64-mingw32-g++`, and again for `i686-w64-mingw32-gcc`,
   `x86_64-w64-mingw32-g++` and `x86_64-w64-mingw32-gcc`.
-- `nasm` is for the films alone. Xvfb is a screen for the tests that nobody sees.
+- `nasm` and `make` are for the films alone. Xvfb is a screen for the tests that nobody sees.
 
 Everything else is in the source: EA's interface headers and zlib.
 
