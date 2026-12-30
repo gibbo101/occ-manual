@@ -2,7 +2,7 @@
 title: Mods and their order
 description: Loading, unloading and ordering mods on OCC's Mods page, which mod wins when two change the same thing, why only one mod's game code can play, a mod's Settings button, and a mod's own add-ons.
 tags: [OCC, players, mods, load order, Options, Mods, Authors' Order, Workshop, game DLL, Settings, add-ons, Get, Stop Reminders]
-holds_for: OCC e3eba797
+holds_for: OCC cb792d2f
 status: working
 unproven: []
 ---
@@ -44,6 +44,12 @@ Every other mod with game code is orange and says "Will not work: its game code 
 used**, not its art or sound either. Move it to the bottom to play it instead, or unload it. Mods of art, sound or maps
 alone work together with any of them.
 
+## What's new after an update
+A mod can tell you what an update brought. The next time you start OCC, a box called **What's New** opens over the main
+menu, with the news of every mod that was updated. A mod can have a screen of its own for it. OK, Enter or Escape closes
+it, and it doesn't come back. A mod you load for the first time shows nothing. OCC tells you about its own updates there
+too.
+
 ## A mod's own settings
 Some mods have a page of settings. A **Settings** button then shows on the mod's row, once the mod has been loaded and
 OCC restarted.
@@ -76,3 +82,5 @@ Most should, unchanged. One that reaches into EA's client while it runs may lose
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the order, the game code rule, the kept list and the add-ons. OCC's
 test notes have the page used by mouse and by touch, and add-ons switched on and off. The Get button hasn't been tried.
+
+What's new after an update was read at cb792d2f, and seen on the main menu in builds from shortly before.

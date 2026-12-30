@@ -1,0 +1,115 @@
+---
+title: Your logo on the menu, and a window icon
+description: Put your mod's logo in the slot under Westwood's on OCC's main menu, show only its plate or nothing there, place the slot in a menu of your own, and give the window and the taskbar your mod's icon. None of it needs a DLL.
+tags: [OCC, mod authors, logo, crest, main menu, MenuSlot, OCC_MENU_CREST, OCC_MENU_PLATE, OCC_MENU_METAL, OCC_Icon.ico, icon, taskbar, RA_MAIN_MENU, RA_MAINMENUBG_02]
+holds_for: OCC cb792d2f
+status: working
+unproven: ["a mod's own logo, plate and icon seen on the screen", "MenuSlot seen on the screen", "the slot in a menu of a mod's own seen on the screen"]
+---
+
+> [!NOTE]
+> EA has not endorsed and does not support this product.
+
+# Your logo on the menu, and a window icon
+
+## When you need this
+Your mod should be known by its own logo on the main menu, or by its own icon in the taskbar. Or your mod has a menu of
+its own and you want to know what happens to OCC's logo there.
+
+## The slot
+On the game's main menu OCC has a plate of its own under Westwood's, in place of the first four vents. On it stand
+"Powered by" and OCC's crest. This manual calls the place **the slot**. It belongs to the menu's background, so it
+grows and moves with that, and stays when another screen opens over the menu.
+
+A mod can put its own pictures there, show less of it, or build it into a menu of its own.
+
+## Put your logo there
+1. Draw your logo 654 pixels wide and 191 high, clear round its shape.
+2. Save it as `Data/ART/TEXTURES/SRGB/OCC_MENU_CREST.TGA` in your mod, 32 bits with alpha. A `.DDS` works too.
+3. Load the mod and start OCC again.
+
+That is all: OCC takes a picture with that name before its own. "Powered by" is on the plate, not on the crest, so
+change the plate too if it doesn't suit your logo.
+
+| File | What it is | Shape |
+|---|---|---|
+| `OCC_MENU_CREST` | The logo | 654 by 191 |
+| `OCC_MENU_PLATE` | The plate behind it, with "Powered by" and its gold lines | 848 by 272 |
+| `OCC_MENU_METAL` | Bare metal over the vents that the plate stands in place of. OCC makes it from the game's own picture, so you seldom need one | 430 by 152 |
+
+- **The logo and the plate are twice as large as they are drawn** on a screen of 1920 by 1080. There the logo is 327
+  pixels wide.
+- **The logo lies on the plate** 38 pixels from its left edge and 52 from its top, measured in the plate's picture.
+- **A picture of another shape** is stretched to fit.
+- **One that can't be read** leaves OCC's own, and `art: trouble with …` in the log names it.
+- **Of several mods the winning one's picture shows,** file by file: [how mods load](how-mods-load.md#art-and-sound).
+
+## Show less of it
+One line in [`Data/XML/Pages_Mod.xml`](../contract/pages-xml.md#the-menus-slot):
+
+```xml
+<?xml version="1.0"?>
+<ModPages>
+    <MenuSlot Shows="Plate"/>
+</ModPages>
+```
+
+| `Shows` | On the menu |
+|---|---|
+| `All` | The logo on its plate, as without the line |
+| `Plate` | The plate alone |
+| `Nothing` | No slot. The vents are there, as the game has them |
+
+Of several mods the winning one that has the line decides. A DLL can [give the same text](data-from-your-dll.md), but
+the pictures are always files.
+
+## With a menu of your own
+**The slot is only for the game's own menu over the game's own picture.** If a loaded mod has its own
+`RA_MAIN_MENU.BUI`, or its own `RA_MAINMENUBG_02` for the background, there is no slot, whatever `Shows` says. Your menu
+stays as you made it. A copy of the game's scene with nothing changed counts as the game's.
+
+To have the slot in your own menu, place it yourself: two images in your scene, the plate first, as the later one lies
+on top. In [the list a scene is made from](scene-files.md):
+
+```json
+{"kind": "image", "name": "My_Crest_Plate", "at": [0.03, 0.04, 0.22, 0.126], "texture": "OCC_MENU_PLATE"},
+{"kind": "image", "name": "My_Crest", "at": [0.04, 0.064, 0.17, 0.088], "texture": "OCC_MENU_CREST"}
+```
+
+This is the size the slot has on the game's menu, on a 16:9 screen. The names are yours to choose. The pictures are your
+mod's where it has them, and OCC's where it doesn't.
+
+**EA's client doesn't have these pictures.** If your menu shows there too, bring both files in your mod.
+
+## The window's icon
+Put an icon at `Data/OCC_Icon.ico` in your mod. While the mod is loaded, OCC's window and its place in the taskbar have
+it.
+
+- **A usual `.ico` file,** 8 MB at most, lying loose at that place. Each picture in it is square, and a PNG or a plain
+  bitmap.
+- **Have 16, 24, 32, 48 and 256 pixels in it,** so that it is sharp at every size. For a size it lacks, the next larger
+  picture is made smaller.
+- **If one picture in it is wrong, the whole file is left out.** The next mod's icon shows, or else OCC's. A line that
+  starts with `icon:` in the log says why.
+- **The program file keeps OCC's icon.** `occ_client.exe` shows it in its folder, and so may a taskbar that has the
+  program pinned, until OCC is started.
+
+## An example to copy
+[OCC's source](building-occ.md#get-the-source) has all of it in `docs/examples/my-mod`, [the settings page's
+mod](settings-page.md#start-from-the-example): a logo, a menu of its own with the slot in it, and an icon.
+`my_pictures.py` beside them draws the logo and the icon. It needs Python 3 and Pillow. Change the words and colours in
+it, or draw your own.
+
+To see your logo in the game's own menu, leave out the example's `RA_MAIN_MENU.BUI`.
+
+## When it doesn't show
+[Check your mod](check-your-mod.md) says it without a start: a picture or an icon that can't be read, or a `Shows` that
+isn't one of the three. If nothing is wrong there, look whether a loaded mod has a menu of its own.
+
+## How it was verified
+Read from OCC's code at cb792d2f, whose tests cover the slot's places, the three choices, a mod's own menu and
+picture, and good and broken icons. OCC's own logo in the slot was seen on the game's menu at four sizes of screen, in
+a build from shortly before. A mod's logo, plate or icon and `MenuSlot` haven't been seen on the screen yet, nor has the
+example's menu with the slot in it.
+
+OCC's own code read the line above from a file, and an icon with the five sizes. The two images are the example's own.

@@ -2,7 +2,7 @@
 title: "A mod's folder"
 description: "Every place in a mod's folder that OCC looks in, what it takes from there, and in which order it searches."
 tags: [OCC, contract, mod folder, ccmod.json, CCDATA, Data, search order]
-holds_for: OCC e3eba797
+holds_for: OCC cb792d2f
 status: working
 unproven: []
 ---
@@ -41,7 +41,8 @@ Workshop's.
 | `Data/*.csv`, at any depth | [Texts](../for-mod-authors/faction-data.md#text-any-csv-under-data), saved as **UTF-16 LE**, each ID with `TEXT_` in it |
 | `Data/XML/` | Data files: [the list](data-files.md) |
 | `Data/XML/TILESETS/`, `AUDIO/`, `OBJECTS/`, `TILEPATCHES/` | Tilesets, sound events, objects, repainted ground |
-| `Data/ART/TEXTURES/SRGB/` | [Textures](#textures) |
+| `Data/OCC_Icon.ico` | [The window's icon](../for-mod-authors/menu-logo-and-icon.md#the-windows-icon) while the mod is loaded |
+| `Data/ART/TEXTURES/SRGB/` | [Textures](#textures). `OCC_MENU_CREST` there is [the mod's logo on the menu](../for-mod-authors/menu-logo-and-icon.md) |
 | `Data/ART/GUI/` | Scenes (`.BUI`), `GUITEXTURESETS.XML`, `FONTLIBRARY.BFD`, `TEXTURELIBRARY.GTL` |
 | `Data/ART/FONTS/` | Fonts, `.ttf` or `.otf`, straight inside |
 | `Data/ART/MOVIES/` | Films |
@@ -82,3 +83,4 @@ Which files merge instead is on [How mods load and merge](../for-mod-authors/how
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the search order, the reading of `ccmod.json` and the copies.
+The window's icon and the logo were read at cb792d2f.

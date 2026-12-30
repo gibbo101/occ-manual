@@ -1,8 +1,8 @@
 ---
 title: "Pages_Mod.xml"
-description: "Every element and attribute of Pages_Mod.xml, for a settings page, a list of add-ons, and the lobby's factions, colours and tabs of maps, every widget of the page's scene, and the rules of the file the choices are kept in."
-tags: [OCC, contract, Pages_Mod.xml, SettingsPage, OneByOne, MenuButton, widgets, ini, AddOns, AddOn, Lobby, Factions, Colours, MapTabs, MapTab, MapGroup]
-holds_for: OCC 4fc83142
+description: "Every element and attribute of Pages_Mod.xml, for a settings page, a list of add-ons, a mod's news, the main menu's slot, and the lobby's factions, colours and tabs of maps, every widget of the page's scene, and the rules of the file the choices are kept in."
+tags: [OCC, contract, Pages_Mod.xml, SettingsPage, OneByOne, MenuButton, widgets, ini, AddOns, AddOn, Lobby, Factions, Colours, MapTabs, MapTab, MapGroup, News, Release, Note, MenuSlot]
+holds_for: OCC cb792d2f
 status: working
 unproven: []
 ---
@@ -15,11 +15,13 @@ unproven: []
 ## When you need this
 You make a [settings page](../for-mod-authors/settings-page.md), a [list of add-ons](../for-mod-authors/add-ons.md),
 [the lobby's factions and colours](../for-mod-authors/lobby-lists.md) or [tabs of maps
-there](../for-mod-authors/skirmish-maps.md#tabs-and-headings), and need every attribute or widget.
+there](../for-mod-authors/skirmish-maps.md#tabs-and-headings), or write your mod's
+[news](../for-mod-authors/mod-news.md), and need every attribute or widget.
 
 ## The elements
 The outer element is `ModPages`. Texts are text IDs or plain words. [`AddOns`](#add-ons) and `Lobby`, with its
-[factions and colours](#factions-and-colours) and [tabs of maps](#tabs-of-maps), are below.
+[factions and colours](#factions-and-colours) and [tabs of maps](#tabs-of-maps), are below, and so are [`News`](#news)
+and [`MenuSlot`](#the-menus-slot).
 
 | Element | Attribute | Type | Left out |
 |---|---|---|---|
@@ -169,6 +171,29 @@ In the same `Lobby`, one `MapTabs`:
   `My_Button`. While each tab shown has its own button, all stand where your scene has them, whatever `After` says.
 - OCC has no LAN games yet, so a tab with `Lobbies="Lan"` isn't seen today.
 
+## News
+One `News` in `ModPages`, with a `Release` for each version. When it shows is on [Tell players what's
+new](../for-mod-authors/mod-news.md).
+
+| Element | Attribute | Type | Left out |
+|---|---|---|---|
+| `News` | `Name` | What the player's record is kept under: letters, digits, `_` and `-`, in any case. Not `OCC`, which is OCC's own: such news never shows, and nothing says so | The news is left out |
+| | `Title` | Text over the news | One mod's news has no title, and the log says so. In a message for several mods it is the `Name` |
+| | `Workshop` | The number of the mod's Workshop item | No button to its page |
+| | `Scene` | The mod's own scene, with [these widgets](../for-mod-authors/mod-news.md#in-a-scene-of-your-own) | The game's message box |
+| `Release` | `Version` | Two or three whole numbers up to 9999, with points between them. `1.2` is `1.2.0` | The release is left out |
+| `Note` | `Text` | Text on a line of its own. The first 12 of a release are kept | The note is left out |
+
+A release without notes is left out. Of two with one version the first is kept. Their order in the file doesn't matter.
+
+## The menu's slot
+One `MenuSlot` in `ModPages`, for [the plate under Westwood's](../for-mod-authors/menu-logo-and-icon.md) on the game's
+main menu:
+
+| Element | Attribute | Type | Left out |
+|---|---|---|---|
+| `MenuSlot` | `Shows` | `All`, `Plate` or `Nothing`, in any case | It stays as it is, and the log says so |
+
 ## The `.ini` file
 - OCC writes only the keys the page lists, and never one on its default. Other lines stay.
 - A value matches a choice in any case. If every choice is a whole number, a value counts as the number it starts with.
@@ -188,15 +213,20 @@ isn't the usual.
 
 Factions and colours are one list too: [how they are joined](../for-mod-authors/lobby-lists.md#several-mods-with-lists).
 
+Each mod's news shows, in one message. Of two with one `Name` the winning mod's counts, and so does the winning mod's
+`MenuSlot`.
+
 ## In the log
 - `mod pages:` names what the file got wrong, with its line, and the widgets a page's scene lacks. The smallest part
   that is wrong is left out, down to one setting.
-- Of two `AddOns` or `Lobby` elements, two pages with one name or two settings with one key, the first is kept.
+- Of two `AddOns`, `Lobby`, `News` or `MenuSlot` elements, two pages with one name or two settings with one key, the
+  first is kept.
 - `front end: a mod's map tab names` a map that the lobby doesn't have.
 - `lobby: the factions and colours of … aren't offered` names a mod whose own game DLL doesn't play.
 - `mod settings:` names what each match took.
 
 ## How it was verified
-Read from OCC's code at 4fc83142, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
-lobby's lists and the tabs of maps. OCC's test notes have each used or seen with small mods. The Help button opened a
+Read from OCC's code at cb792d2f, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
+lobby's lists, the tabs of maps, the news and the menu's slot. OCC's test notes have each used or seen with small mods,
+but for `MenuSlot`. The Help button opened a
 small mod's add-ons from the game's own main menu.

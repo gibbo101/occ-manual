@@ -2,7 +2,7 @@
 title: "Data files"
 description: "Every data file that OCC reads from a mod, whose format it has, and an exact reference for the two short ones that only OCC reads, and GameConstants_Mod.xml."
 tags: [OCC, contract, XML, Tilesets_Mod.xml, MapFades_Mod.xml, WeaponPointers_Mod.xml, GameConstants_Mod.xml, GameObjectFiles.xml, SFXEventFiles.xml, data files]
-holds_for: OCC 4fc83142
+holds_for: OCC cb792d2f
 status: working
 unproven: []
 ---
@@ -26,7 +26,7 @@ them](../for-mod-authors/data-from-your-dll.md) in place of its mod's file.
 |---|---|
 | `Campaigns_Mod.xml` | [Campaigns](campaigns-xml.md) |
 | `Factions_Mod.xml` | [A faction's look and sound](factions-xml.md) |
-| `Pages_Mod.xml` | [A settings page, a list of add-ons, and the lobby's factions, colours and tabs of maps](pages-xml.md) |
+| `Pages_Mod.xml` | [A settings page, a list of add-ons, a mod's news, the main menu's slot, and the lobby's factions, colours and tabs of maps](pages-xml.md) |
 | `Tilesets_Mod.xml` | [More tileset files](#tilesets_modxml) |
 | `MapFades_Mod.xml` | [Fades of the map](#mapfades_modxml) |
 | `WeaponPointers_Mod.xml` | [The pointer each superweapon is aimed with](#weaponpointers_modxml) |
@@ -204,4 +204,4 @@ no others:
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the limits, the merging, the lists of files and broken files. What a
-DLL can give was read at 4fc83142.
+DLL can give was read at 4fc83142, and what `Pages_Mod.xml` holds at cb792d2f.

@@ -2,7 +2,7 @@
 title: How mods load and merge
 description: Which of the loaded mods supplies the game DLL, the order OCC searches mods in, which files merge entry by entry and which come whole from one mod, and where art and sound are looked for.
 tags: [OCC, mod authors, load order, load_order, merge, override, CCDATA, Factions_Mod.xml, ModText.csv, MEG, winning mod]
-holds_for: OCC 4fc83142
+holds_for: OCC cb792d2f
 status: working
 unproven: [every kind of file with two mods in a run]
 ---
@@ -39,7 +39,7 @@ Your DLL gets each remaining mod's `CCDATA` through `CNC_Add_Mod_Path`, the winn
 | `Data/XML/Campaigns_Mod.xml` | All are read, and each mod's groups are added. [More on two mods](#two-mods-with-campaigns) |
 | `Data/XML/Tilesets_Mod.xml` | The lists are joined, the winning mod's first |
 | `Data/XML/MapFades_Mod.xml`, `WeaponPointers_Mod.xml` | The lists are joined, the winning mod's first |
-| `Data/XML/Pages_Mod.xml` | Each mod has its own settings page and [add-ons](add-ons.md). The lobby's [factions, colours](lobby-lists.md#several-mods-with-lists) and [tabs of maps](skirmish-maps.md#tabs-and-headings) are joined by name |
+| `Data/XML/Pages_Mod.xml` | Each mod has its own settings page and [add-ons](add-ons.md). The lobby's [factions, colours](lobby-lists.md#several-mods-with-lists) and [tabs of maps](skirmish-maps.md#tabs-and-headings) are joined by name. Each mod's [news](mod-news.md) shows. The winning mod's `MenuSlot` counts |
 | Files of objects and sound events named in a mod's own [lists](../contract/data-files.md#lists-of-more-files) | Every mod's are read, entry by entry. Where two have one entry, the winning mod's counts |
 | `MOUSEPOINTERS.XML`, `MOUSEPOINTERSX2.XML` | Pointer by pointer |
 | `TEXTURELIBRARY.GTL` | Picture by picture |
@@ -77,11 +77,13 @@ each replace some units.
 - Loose textures: `Data/ART/TEXTURES/SRGB`. A mod can also pack them: [More art](more-art.md#pack-your-art).
 - Samples: `Data/AUDIO`. Music: `Data/AUDIO/MUSIC`. Films: `Data/ART/MOVIES`.
 
+The window has the icon of the winning mod that has [one](menu-logo-and-icon.md#the-windows-icon).
+
 ## See what happened
 `occ_client.log` says at the start which mod was left out for its DLL, and names the others in order once a match has
 started. On the Mods page, a mod's tooltip says with which others it shares files and whose are used. Files that merge
 through a list aren't counted.
 
 ## How it was verified
-Read from OCC's code at 4fc83142, whose tests cover the order, the rule for the DLL, and each merged file with two mods
+Read from OCC's code at cb792d2f, whose tests cover the order, the rule for the DLL, and each merged file with two mods
 or more. OCC's test notes have Tiberian Factions run with an art mod over it.

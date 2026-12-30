@@ -2,7 +2,7 @@
 title: "Instead of a patch"
 description: "What modders patch in EA's client today, OCC's own way to do each, and whether it is there yet."
 tags: [OCC, mod authors, ClientG patch, InstanceServerG, instead, gaps, extensions, table]
-holds_for: OCC 4fc83142
+holds_for: OCC cb792d2f
 status: working
 unproven: []
 ---
@@ -59,6 +59,8 @@ OCC's public release they [may still change](../contract/rules.md).
 | A list of add-ons to switch on and off, and a notice in the menu | [A list of your mod's add-ons](add-ons.md) | In OCC |
 | A faction encyclopedia | | Being built |
 | Your mod's name and version on the main menu | | Being built |
+| Your mod's logo on the main menu | [Your logo on the menu, and a window icon](menu-logo-and-icon.md) | In OCC |
+| What's new after an update | [Tell players what's new](mod-news.md) | In OCC |
 
 ## Campaigns
 | Patched in EA's client | In OCC | State |
@@ -88,5 +90,5 @@ A patch that isn't here? [Tell us](../playing/reporting-problems.md) what it doe
 ## How it was verified
 The patches are those in the [Field
 Manual](https://gibbo101.github.io/remastered-modding-field-manual/engine/what-the-launcher-owns) and in Tiberian
-Factions. OCC's side was read from its code at 4fc83142, and each page says how it was checked. "Being built" means that
+Factions. OCC's side was read from its code at cb792d2f, and each page says how it was checked. "Being built" means that
 work on it has begun.

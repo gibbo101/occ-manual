@@ -2,7 +2,7 @@
 title: What OCC adds for mods
 description: Every way OCC gives a mod to add something, with its page and whether there is an example to copy; and what a mod had to patch in EA's client before.
 tags: [OCC, mod authors, index, extensions, examples, campaigns, settings page, factions, tilesets, patches]
-holds_for: OCC 4fc83142
+holds_for: OCC cb792d2f
 status: working
 unproven: []
 ---
@@ -25,6 +25,8 @@ that is different.
 | A page of settings for the player | [A settings page](settings-page.md) | Whole mod, in OCC's source |
 | A DLL that is told the player's settings, or holds OCC's data files itself | [Data and settings from your DLL](data-from-your-dll.md) | Code on the page |
 | A list of your mod's add-ons, with a notice in the menu | [A list of your mod's add-ons](add-ons.md) | In the settings page's mod; code on the page |
+| Your mod's logo on the main menu, and its icon in the taskbar | [Your logo on the menu, and a window icon](menu-logo-and-icon.md) | In the settings page's mod |
+| A word to your players about what an update brought | [Tell players what's new](mod-news.md) | File on the page |
 | A faction's crest, name, sidebar, radar and announcer | [Your factions, text and art in data](faction-data.md) | Whole mod, on the page |
 | Factions beside the eight countries | [Factions of your own](own-factions.md) | Whole mod, on the page |
 | A look the player picks, or your DLL decides | [The same page](faction-data.md#a-look-the-player-picks) | Code on the page |
@@ -57,4 +59,4 @@ mod](check-your-mod.md). If something is missing or unclear, that is worth [repo
 as much as a fault.
 
 ## How it was verified
-The list was gathered from OCC's code and design notes at 4fc83142.
+The list was gathered from OCC's code and design notes at cb792d2f.

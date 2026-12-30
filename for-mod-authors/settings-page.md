@@ -2,7 +2,7 @@
 title: A settings page
 description: Let players change your mod's settings on a page of its own - Pages_Mod.xml, the scene and its widget names, how your DLL is told the choices or reads them, and the settings OCC carries out itself.
 tags: [OCC, mod authors, settings, OCC_Set_Setting, Pages_Mod.xml, ModPages, SettingsPage, ini, SidebarScene, PowerMeter, Music, my-mod]
-holds_for: OCC 4fc83142
+holds_for: OCC cb792d2f
 status: working
 unproven: [a DLL outside OCC's tests reading the file, a mod other than Tiberian Factions using it]
 ---
@@ -29,6 +29,7 @@ settings** in its main menu. It has no DLL, so its choices are kept and change n
 | `Data/ART/GUI/MY_SETTINGS.BUI` | The page |
 | `Data/ART/GUI/RA_MAIN_MENU.BUI` | A plain main menu with a button to the page |
 | `my_settings.json`, `my_menu.json` | What the two were [made from](scene-files.md) |
+| `OCC_MENU_CREST.TGA`, `OCC_Icon.ico`, `my_pictures.py` | [A logo for the menu and a window icon](menu-logo-and-icon.md), and what draws them |
 
 It also has [an add-on](add-ons.md) and [the lobby's lists](lobby-lists.md).
 
@@ -128,6 +129,6 @@ mod](check-your-mod.md) says it without a start. A page that
 lacks something has no Settings button.
 
 ## How it was verified
-Read from OCC's code and its example at 4fc83142, whose tests read the example's own files. OCC's test notes have a page
+Read from OCC's code and its example at cb792d2f, whose tests read the example's own files. OCC's test notes have a page
 of Tiberian Factions' used, and the example's main menu. The example's settings page hasn't been run for this page. A
 DLL was told its settings [in another run](data-from-your-dll.md#how-it-was-verified).

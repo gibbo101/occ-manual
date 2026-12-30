@@ -2,7 +2,7 @@
 title: Installing OCC
 description: Get OCC from the Steam Workshop, tick it in EA's Mods list, check that it is running, what Steam's updates do, what to do if one breaks something, and starting EA's client once.
 tags: [OCC, players, install, Workshop, Options, Mods, requirements, Steam Deck, update]
-holds_for: OCC e3eba797
+holds_for: OCC cb792d2f
 status: working
 unproven: [an update that raises OCC's version number]
 ---
@@ -41,7 +41,8 @@ that is on Linux](../playing/reporting-problems.md#the-logs)) and go on from ste
 5. Let the game restart, and pick Red Alert again.
 
 EA's start picture shows for a few seconds. Then come the opening film, which Escape skips, and OCC's
-main menu. **The version on the main menu starts with "OCC"**: that is how you know which client you are in.
+main menu. **The version on the main menu starts with "OCC"**: that is how you know which client you are in. Under
+Westwood's logo there is a plate with "Powered by" and OCC's own, unless a mod has a menu or a logo of its own.
 
 The first time, OCC loads the mods that were ticked in EA's client. After that you choose them in OCC, on
 [Options > Mods](../playing/mods.md).
@@ -70,4 +71,5 @@ The hand-over, the first start's mods, the Shift key and what the needs are were
 test notes have it installed as a Workshop item, started through EA's client, and updated by Steam. An update that
 raises the version number hasn't been seen.
 
-Checked against OCC's changes up to e3eba797.
+Checked against OCC's changes up to e3eba797. The plate on the main menu was seen in a build from shortly before
+cb792d2f.

@@ -2,7 +2,7 @@
 title: "Why use OCC?"
 description: "What OCC does better than EA's client, for players and for mod authors, and what it doesn't do yet."
 tags: [OCC, EA's client, players, mod authors, comparison, features]
-holds_for: OCC 4fc83142
+holds_for: OCC cb792d2f
 status: working
 unproven: [final figures for loading times and memory]
 ---
@@ -49,6 +49,8 @@ Much of what used to need such a patch is built in, set in a data file or by you
 | [Campaigns of your own](../for-mod-authors/campaign-mod.md) on Mission Select, with their own look | Data files |
 | [A settings page](../for-mod-authors/settings-page.md) for your mod, whose choices [your DLL is told](../for-mod-authors/data-from-your-dll.md) | Data files |
 | [A list of its add-ons](../for-mod-authors/add-ons.md), with a notice in the menu | Data files, and the DLL for one it makes |
+| [Your mod's logo](../for-mod-authors/menu-logo-and-icon.md) on the main menu, and its icon in the taskbar | Files with the right names |
+| [What's new in an update](../for-mod-authors/mod-news.md), told to your players once | A data file |
 | [A faction's crest, name, sidebar and announcer](../for-mod-authors/faction-data.md) | Data files, or the DLL |
 | [Factions of your own](../for-mod-authors/own-factions.md) beside the eight countries | The DLL |
 | [Factions and colours](../for-mod-authors/lobby-lists.md) the lobby offers, and [tabs](../for-mod-authors/skirmish-maps.md#tabs-and-headings) for its maps | A data file |
@@ -73,5 +75,5 @@ For any of these you can [play in EA's client](installing.md#play-once-in-eas-cl
 of is in [What isn't in OCC yet](../playing/what-doesnt-work.md).
 
 ## How it was verified
-Gathered from the pages linked here, OCC's code at 4fc83142 and its own list of differences from EA's client. Each
+Gathered from the pages linked here, OCC's code at cb792d2f and its own list of differences from EA's client. Each
 linked page says how it was checked.
