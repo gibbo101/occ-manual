@@ -45,7 +45,8 @@ On Linux and the Steam Deck the `Documents` folder is inside Steam's own:
 
 ## What a log says about you
 OCC writes your home folder, and your Steam account's number in a path, as `~`, and your name as `<player>`. It sends
-nothing anywhere: a log goes only where you send it. **Look through it first.** A name can still show:
+nothing anywhere: a log goes only where you send it. Two of its lines say what your PC is: its Windows,
+processor, memory and graphics card, without the PC's name. **Look through it first.** A name can still show:
 - when a path runs through somebody else's home folder, or a company login's;
 - when Windows shortens a name, as in `PATSMI~1`;
 - when a mod's own game code writes one;
@@ -84,8 +85,8 @@ goes on and says what happened:
 | A mod seems to do nothing | Look at its row on the Mods page. [Only one mod's game code can play](mods.md#only-one-mods-game-code-can-play) |
 
 ## How it was verified
-The logs' places and what they leave out were read from OCC's code at 7aa9f927, whose tests cover the names. No crash
-report from a player has been seen.
+The logs' places and what they leave out were read from OCC's code at 7aa9f927, whose tests cover the names. What it
+says of the PC was read at aca9cce0 with its tests. No crash report from a player has been seen.
 
 Why EA's client opens, and what OCC says when a match can't start or ends by itself, were read at 922f2634, and
 the words of the messages at 3c5e01a5f. Its tests crash, hang and remove the program that runs the game's code.

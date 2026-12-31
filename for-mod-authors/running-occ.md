@@ -71,6 +71,8 @@ Each is an environment variable, read once as OCC starts. For OCC started throug
 ## The log
 `occ_client.log` is beside `occ_client.exe`. Each start replaces it. Its first line gives OCC's version, which is the
 newest release in [its changelog](mod-changelog.md), and the commit it was built from. After that:
+- `runs on:`, the version of Windows, or of Wine and the system under it, the processor, and the PC's main memory with
+  what is free of it. Once the window is open, `graphics card:` has the card, its own memory and how much OCC may use;
 - `mod:`, each mod's folder in the order they count, and whether it is there. With the menu, these lines come once the
   first match has started;
 - problems with a mod's files, each with the file's name;
@@ -149,4 +151,4 @@ fresh.
 
 ## How it was verified
 Read from OCC's code at 922f2634. The settings are the ones its programs look up. OCC's test notes have runs with most
-of them.
+of them. The log's `runs on:` and `graphics card:` lines were read at aca9cce0 with their tests.
