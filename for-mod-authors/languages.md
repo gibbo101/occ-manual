@@ -32,8 +32,9 @@ Polish and hears English. With Steam set to Italian both are English, whatever W
 
 - **To try your mod in one**, start OCC [by hand](running-occ.md) with `LANGUAGE=DE-DE` at the end of the line.
 - The `language:` line in `occ_client.log` says which text and voices were chosen, and what was asked for.
-- OCC's own words, such as **Turn off** on the Mods page and "Not in OCC yet", are English for everyone. So are the help
-  boxes of [the 1996 sidebar](../playing/classic-graphics.md).
+- **OCC's own words,** such as **Turn off** on the Mods page and "Not in OCC yet", are in all nine too. No native
+  speaker has read the translations yet, so [corrections are welcome](../playing/reporting-problems.md). The help boxes
+  of [the 1996 sidebar](../playing/classic-graphics.md) are English for everyone, and so is the log.
 - **The letters, dates and times follow the text's language**: [Letters](#letters).
 
 ## Your text
@@ -58,7 +59,21 @@ Give each language a column in your [`.csv`](faction-data.md#text-any-csv-under-
 and the map names "Leipzip" and "Dougout Isle". It does so only where the whole line is the one the game shipped, so
 your own text for the same ID stays as you wrote it, and so do translated lines.
 
+**OCC's own words can be yours too.** A row for one of their IDs in your `.csv` takes the place of OCC's, as with the
+game's:
+
+```csv
+"TEXT ID","AUDIO TAG","CHARACTER","ENGLISH","GERMAN"
+"TEXT_OCC_WHATS_NEW",,,"News from the front","Neues von der Front",
+```
+
+- **Fill all nine columns,** or the languages you leave empty show your English in place of OCC's translation.
+- **Keep `##0` and `##1`** where OCC's text has them. They stand for a name or a number.
+- **The IDs** start with `TEXT_OCC_`. All are in [OCC's source](building-occ.md#get-the-source), in
+  `src/assets/game_data/own_text.csv`.
+
 ## Letters
+
 As in EA's client, some languages have smaller letters, so that longer words fit. The points come off every font style,
 yours too, and no file sets them:
 
@@ -161,4 +176,5 @@ of its pictures, not seconds:
 Read from OCC's code at d40584d7, whose tests cover the choice of language, the columns, the letter sizes, the swapped
 typefaces, the announcer's files and the subtitles' times, and find the game's own text in all nine languages. Nobody
 has yet played OCC in another language than English. Its menu was seen in German at 5b4d23d0. The changelog's files were
-read at b37ce1ff.
+read at b37ce1ff, and OCC's own words at 558a0dab, whose tests check that each is there in all nine languages and that a
+mod's row comes first.

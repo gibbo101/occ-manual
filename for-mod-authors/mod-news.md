@@ -87,7 +87,7 @@ anything twice. If not, players see your newest release once more.
 - **EA's client** passes over the file and shows no news.
 
 ## How it looks
-News comes in the game's own message box, under the heading "What's New", which is in English only for now. Below it
+News comes in the game's own message box, under the heading "What's New", in the player's language. Below it
 is a list from one left edge: your title in larger gold letters over a line, each version in gold, and the notes in
 a light colour, each with a dash.
 
@@ -139,7 +139,7 @@ Read from OCC's code at 3c5e01a5f, whose tests cover who sees what, the record, 
 the changelog and every slip named here. In earlier builds small mods were seen to show nothing at their first start and
 their news after an update. The list was scrolled and let go of, and was gone at the next start. The box with its rows
 as they stand now was seen at two sizes of screen, and with the Full changelog button since. A mod's news in a scene of
-its own hasn't been seen.
+its own hasn't been seen. The heading in other languages was read at 558a0dab.
 
 OCC's own news was seen in a run of cb792d2f: after an update, not again at the next start, and not at a first start.
 
