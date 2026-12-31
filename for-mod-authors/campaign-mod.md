@@ -215,4 +215,4 @@ Read from OCC's code and its example at e3eba797, whose tests read the example's
 `DefaultCampaignName` were read at da54e0bdc. It hasn't been checked for this page that the example mission can be won
 and lost. The tab for the player's own missions was read with its tests, and hasn't been tried in a mod. `CreditsMusic`
 was read at 6fc7c0f5 with its tests, and hasn't been heard. `UnitsInStructureColour` was read at 81415aa7 with its
-tests; the example's colours are made up.
+tests, and in a Nod mission a red harvester and MCV were seen beside grey buggies. The example's colours are made up.
