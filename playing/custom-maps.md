@@ -55,4 +55,5 @@ in OCC's log.
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the folders, the reasons a map is red, gaps in the starts, both cell
 widths and the Workshop's archive. OCC's test notes have a map in a folder and a Workshop map played with the stock DLL,
-a broken map shown in red, and the message over the lobby for a map whose mod was off. The climate's words were read at 5259c2a9 with their test.
+a broken map shown in red, and the message over the lobby for a map whose mod was off. The climate's words were read at
+5259c2a9 with their test.
