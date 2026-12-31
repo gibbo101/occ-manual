@@ -4,7 +4,7 @@ description: "How OCC draws a cloaked object for its owner: a shadow and a movin
 tags: [OCC, stealth, cloak, distortion, shadow, see-through, SHAPE_PREDATOR, SHAPE_FADING, cloak sound, VOC_IRON1, IRONCUR9]
 holds_for: OCC e3eba797
 status: working
-unproven: [an ally's view of a cloaked object, two kinds of cloak with their own sounds in one match]
+unproven: [an ally's view of a cloaked object, two kinds' sounds heard in one match]
 ---
 
 > [!NOTE]
@@ -57,5 +57,7 @@ Read from OCC's code at e3eba797, whose tests check the shadow, the bend and wha
 graphics card alike. OCC's test notes have the usual look compared with a recording and a capture of EA's client, with
 Tiberian Factions' Stealth Tank. An ally's view hasn't been seen.
 
-The sounds were read at f7bc9250, in EA's source and in Tiberian Factions' code, which chooses among four. Two kinds
-together in one match haven't been seen or heard yet.
+The sounds were read at f7bc9250, in EA's source and in Tiberian Factions' code, which chooses among four. With a DLL of
+Tiberian Factions' that gives two kinds of tank a look and a sound each, both were in one match: one kind as a shadow,
+the other see-through, side by side. By the log each kind played its own sound as the match began, and again as one of
+them uncloaked and cloaked later. The sound was off in that match, so nobody has heard the two.
