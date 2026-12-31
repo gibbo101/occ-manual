@@ -21,9 +21,13 @@ at [Instead of a patch](../for-mod-authors/instead-of-a-patch.md).
 **You used one of these before under a name that starts with `CNC_`?** Go to [The old names](#the-old-names).
 
 ## The header
-Everything is declared in one file, `include/occ_mod.h` in [OCC's
-source](../for-mod-authors/building-occ.md#get-the-source). Copy it into your project. It alone is under the MIT
-licence, so any mod may take it; leave the licence's text in it. It compiles as C and C++ and needs only `<stdint.h>`.
+Everything is declared in one file, `occ_mod.h`, and you need nothing else of OCC's source. **To get it:**
+1. Open the folder [where OCC is](../playing/reporting-problems.md#the-logs), and in it `source`. OCC's Workshop copy
+   has its source there as a zip, such as `occ-d42c6b6a.zip`. A copy that someone built has none.
+2. In the zip open the one folder, then `include`, and copy `occ_mod.h` beside your DLL's own source files.
+
+It alone is under the MIT licence, so any mod may take it; leave the licence's text in it. It compiles as C and C++ and
+needs only `<stdint.h>`.
 
 ```cpp
 #include "occ_mod.h"
@@ -34,7 +38,16 @@ OCC_API uint32_t OCC_CALL OCC_Contract(uint32_t client_version)
 }
 ```
 
-**`OCC_Contract` comes first. Without it OCC makes none of the other calls.** Then export the ones you want:
+**`OCC_Contract` comes first. Without it OCC makes none of the other calls.** A DLL has it once.
+
+**In EA's source or Vanilla Conquer put the functions at the end of `DLLInterface.cpp`.** `DLLExportClass`, which finds
+the player for you, is declared only there. `OCC_API` exports each under its plain name, so there is nothing to add to a
+`.def` file.
+
+**Your first call?** [Key commands](../for-mod-authors/key-commands.md#from-nothing-to-a-working-shiftc) goes from here
+to a key that works, step by step, and says what to look for when it doesn't.
+
+Then export the ones you want:
 
 ```cpp
 OCC_API uint32_t OCC_CALL OCC_Get_Requests(void);
@@ -432,11 +445,11 @@ None of the three is promised.
 
 ## How it was verified
 Read from OCC's code and header at 4fc83142, the thread, the time limits and the add-ons' last seconds at 922f2634, the
-text of a changelog at b37ce1ff, the pointer's call during a selection box at e7befa54, and what is asked at a restart
-at 05f7dcf7. The header checks each struct's size as it is compiled, and OCC's tests cover the calls, their limits, the
-marks, the key commands and the lines in the log. Before the calls had these names and forms, deploy, camera, the map
-tools, the pointer, the AIs' difficulties and the add-ons were each used in OCC. For this manual the declarations and
-the sizes and places in the table were compiled against the header. In the new form marks, the pointer, key commands and
-the AIs' difficulties have been played so far, also after a restart and a load, and so have a faction of a DLL's own as
-house 8, a `Pages_Mod.xml` and a `changelog.txt` from the DLL and its settings. No mark that moves with an object or has
-a team colour has been seen in a match.
+text of a changelog at b37ce1ff, the pointer's call during a selection box at e7befa54, what is asked at a restart at
+05f7dcf7, and where the header lies in the zip at f7bc9250. The header checks each struct's size as it is compiled, and
+OCC's tests cover the calls, their limits, the marks, the key commands and the lines in the log. Before the calls had
+these names and forms, deploy, camera, the map tools, the pointer, the AIs' difficulties and the add-ons were each used
+in OCC. For this manual the declarations and the sizes and places in the table were compiled against the header. In the
+new form marks, the pointer, key commands and the AIs' difficulties have been played so far, also after a restart and a
+load, and so have a faction of a DLL's own as house 8, a `Pages_Mod.xml` and a `changelog.txt` from the DLL and its
+settings. No mark that moves with an object or has a team colour has been seen in a match.

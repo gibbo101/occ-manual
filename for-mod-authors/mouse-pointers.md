@@ -47,8 +47,11 @@ pointers to a full copy.
 ```
 
 The art goes beside your other textures, in `Data/ART/TEXTURES/SRGB`: one picture of that name, or for a moving one
-`MY_OUT_OF_RANGE_00.tga`, `MY_OUT_OF_RANGE_01.tga` and on. `HotX` and `HotY` are the point that clicks, in pixels.
-Larger pointers for the player who wants them go in `MOUSEPOINTERSX2.XML`; without an entry there the usual one shows.
+`MY_OUT_OF_RANGE_00.tga`, `MY_OUT_OF_RANGE_01.tga` and on. A `.dds` of that name works too, and the entry says `.tga`
+all the same. **The pointer is as large as its picture:** OCC doesn't scale it. Make it 32 bits with alpha. The game's
+target pointers have their point at 24, 24, and their larger ones at 48, 48. `HotX` and `HotY` are the point that
+clicks, in pixels. Larger pointers for the player who wants them go in `MOUSEPOINTERSX2.XML`; without an entry there the
+usual one shows.
 
 ## A pointer for each superweapon
 This needs no DLL. In `Data/XML/WeaponPointers_Mod.xml`, which EA's client passes over, name the pointer a superweapon
@@ -88,14 +91,37 @@ For a pointer that changes with the cell, such as one for out of range, your DLL
 
 ## Choose one by cell
 **Your DLL needs [`OCC_Contract`](../contract/occ-exports.md#the-header) first,** or OCC makes none of its calls. Copy
-the header `occ_mod.h` from there.
+the header `occ_mod.h` from there, and put the functions at the end of `DLLInterface.cpp`.
+
+**First see that the call comes,** with a pointer of the game's and no art of your own. These two functions show the
+atom bomb's pointer all over the map:
 
 ```cpp
 #include "occ_mod.h"
 
+OCC_API uint32_t OCC_CALL OCC_Contract(uint32_t client_version)
+{
+    return OCC_CONTRACT;
+}
+
 OCC_API int32_t OCC_CALL OCC_Get_Pointer(const OccHeld* held, int32_t cell_x, int32_t cell_y,
                                          const char* client_pointer, char* answer, int32_t room)
 {
+    return occ_put_text(answer, room, "POINTER_PLAYER_SUPERWEAPON_NUKE");
+}
+```
+
+In a match, `occ_client.log` then says `pointer from the DLL: POINTER_PLAYER_SUPERWEAPON_NUKE`. If it doesn't, see [if
+it doesn't work](key-commands.md#if-it-doesnt-work): the lines about the contract are the same. A DLL has one
+`OCC_Contract`, however many of the calls it uses.
+
+**Then decide by the cell.** This one shows [a pointer you added](#add-pointers) where a weapon can't reach:
+
+```cpp
+OCC_API int32_t OCC_CALL OCC_Get_Pointer(const OccHeld* held, int32_t cell_x, int32_t cell_y,
+                                         const char* client_pointer, char* answer, int32_t room)
+{
+    // My_Cell_In_Range is a function of your own.
     if (held->kind == OCC_HOLDS_SUPERWEAPON
         && !My_Cell_In_Range(held->player_id, held->buildable_id, cell_x, cell_y)) {
         return occ_put_text(answer, room, "MY_OUT_OF_RANGE");
@@ -107,15 +133,17 @@ OCC_API int32_t OCC_CALL OCC_Get_Pointer(const OccHeld* held, int32_t cell_x, in
 - **`held`** says what the player has on the pointer: a superweapon, [your sidebar button](sidebar-buttons.md) or
   nothing.
 - `client_pointer` is the name OCC would show, so you can change one pointer and leave the rest. **For a superweapon go
-  by `held` and not by this name,** as a mod's file may have changed it.
+  by `held` and not by this name,** as a mod's file may have changed it. Those you will meet most are `POINTER_NORMAL`,
+  `POINTER_SELECT`, `POINTER_MOVE`, `POINTER_CANT_MOVE`, `POINTER_ATTACK` and `POINTER_ATTACK_OUT_OF_RANGE`; all are in
+  the game's `MOUSEPOINTERS.XML`.
 - **It is asked every frame,** but not during a tick, with the pointer over the map, and over the radar while an order
   could be given there: be quick, and change nothing in the match.
 - **It isn't asked** over the radar while a selection box is dragged, while a building is being placed, while the view
   scrolls at the screen's edge, or while the match is held, as in a pause.
-- `cell_x` and `cell_y` are the map's own cell.
+- `cell_x` and `cell_y` are the map's own cell: `XY_Cell(cell_x, cell_y)` in EA's code.
 - A name is at most 127 characters.
-- A name that no file has is ignored, and OCC's own pointer shows. If the entry is there but its picture isn't, you see
-  the system's arrow or no pointer at all, and the log doesn't say so.
+- **Capitals count** in a name. One that no file has is ignored, and OCC's own pointer shows. If the entry is there but
+  its picture isn't, you see the system's arrow or no pointer at all, and the log doesn't say so.
 
 ## State
 In OCC. Exact rules: [The calls OCC adds](../contract/occ-exports.md#occ_get_pointer).
@@ -126,4 +154,5 @@ through Steam, and in another run gave the atom bomb its pointer, over open map 
 OCC's example showed its own pointer over the map, also after a restart and a quick load. [The check](check-your-mod.md)
 read the file above. Before the call had this name and form, OCC's test notes have Tiberian Factions' DLL naming
 pointers of its own in and out of a weapon's range, and over a vehicle to be picked up. The code above has been built
-with OCC's header, but not run in this form.
+with OCC's header, at f7bc9250 also at the end of Vanilla Conquer's `dllinterface.cpp`, but not run in this form. How
+large a pointer is was read at the same commit.
