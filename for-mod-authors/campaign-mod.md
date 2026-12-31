@@ -137,7 +137,7 @@ What a campaign's missions wear. Leave out what should stay the game's.
 | `FirstSideName`, `SecondSideName` | The two sides on the score screen |
 | `TeamColours` | Each `House`, with colours for its `Units` and `Structures` |
 | `MapBackdrop`, `MapMusic` | The campaign map: `Allied`, `Soviet` or `Plain`, and its music |
-| `CreditsAfter` | `true` rolls the credits after the last win |
+| `CreditsAfter`, `CreditsMusic` | `true` rolls the credits after the last win; the music they play, such as the game's own `TIBERIAN_DAWN_CREDITS_MUSIC` |
 
 ### The mission
 Two lines in the `Instance` put it on Mission Select. **Without the first it is never listed.**
@@ -197,4 +197,4 @@ game's own six tabs list everything their campaigns hold.
 Read from OCC's code and its example at e3eba797, whose tests read the example's own files. Where the
 picker leads and `DefaultCampaignName` were read at da54e0bdc. It hasn't been checked for
 this page that the example mission can be won and lost. The tab for the player's own missions was read with
-its tests, and hasn't been tried in a mod.
+its tests, and hasn't been tried in a mod. `CreditsMusic` was read at aa411947 with its tests, and hasn't been heard.

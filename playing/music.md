@@ -22,7 +22,7 @@ see [Sound](../for-mod-authors/sound.md).
 | Main menu and skirmish lobby | `MUS_RA_MAIN_MENU`, on from one to the other |
 | Campaign map | `MUS_RA_MAP_THEME`, or a mod's [`MapMusic`](../for-mod-authors/campaign-mod.md#look) |
 | Options, Mission Select, the side select | What was playing goes on |
-| Credits | `RED_ALERT_CREDITS_MUSIC` |
+| Credits | `RED_ALERT_CREDITS_MUSIC`. After a campaign's last win, a mod's [`CreditsMusic`](../for-mod-authors/campaign-mod.md#look) if it has one |
 | Loading screen | None, or a mod's own, below |
 | A skirmish | `MUS_RA_MULTIPLAYER_MODE`, or what a mod's settings page has for the faction |
 | A campaign mission | Its instance's `AmbientMusicEventName` |

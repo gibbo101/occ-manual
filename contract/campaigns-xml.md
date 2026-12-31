@@ -83,6 +83,7 @@ For missions of the campaigns it names. The first look to name a campaign counts
 | `MapBackdrop` | The campaign map's background and exit button: `Allied` or `Soviet`, which have their map painted in, or `Plain`, Tiberian Dawn's, which shows [a picture of yours](#eas-elements). Left out, `Allied` for a campaign of yours |
 | `MapMusic` | A music event, whole or without `RAR_` |
 | `CreditsAfter` | `true` or `false` |
+| `CreditsMusic` | A music event, whole or without `RAR_`, for the credits after the last win. Left out, or with no event of that name, the game's `RED_ALERT_CREDITS_MUSIC` |
 
 Everything left out is the game's. The player's own missions belong to no campaign, so no look counts for them.
 
@@ -209,10 +210,10 @@ can't have, with its line, a state that isn't one, a campaign or a button's art 
 **They don't name a wrong spelling inside `TextureSet` or EA's elements;**
 [`--check`](../for-mod-authors/check-your-mod.md) does. **A mod that leaves no way to the player's own missions** gets
 "takes the game's Custom Maps tab away, so nothing lists the player's own missions", with the tab that would. Two more:
-`team colours:` for a house that isn't one, and `front end:` for a territory without a mission or a map picture that
-isn't in the scene.
+`team colours:` for a house that isn't one, and `front end:` for a territory without a mission, a map picture that isn't
+in the scene, or a `CreditsMusic` that no event is named.
 
 ## How it was verified
 Read from OCC's code at d40584d7, whose tests cover the groups, tabs, looks, the picker's widgets and two mods' files.
-`PlayerMissions` and the group's `ID` were read with their tests. The names of the game's tab buttons are from its own
-`GUITEXTURESETS.XML`.
+`PlayerMissions` and the group's `ID` were read with their tests, and `CreditsMusic` at aa411947 with its own. The names
+of the game's tab buttons are from its own `GUITEXTURESETS.XML`.
