@@ -30,6 +30,7 @@ Every mark comes from the object list and player state that the DLL gives.
 | Healer's cross | The type name | Any selected medic or mechanic |
 | Spied power | `spied_power_flags`, `spied_info` | A selected power plant of an ally or a house you spied on: five pips up its left side |
 | Spied credits | `spied_money_flags`, `spied_info`, `spied_by_flags` | A refinery or silo you spied on, where its pips show |
+| Spied factory | `is_factory`, `production_asset_name`, `spied_by_flags` | A selected factory you spied on: the icon of what it is building, about 65% as wide as its box, in the game's own frame |
 | FAKE | `is_fake` | A selected fake of your own, or one you spied on |
 | Repair wrench | `is_repairing` | The building's middle, for everyone who can see it |
 | Flash | `flashing_flags` | The target of your order, grey for a thirtieth of a second, then off for another, and again |
@@ -43,6 +44,12 @@ Every mark comes from the object list and player state that the DLL gives.
 - **Mines**, `MINP` and `MINV`, show a health bar only while selected.
 - **Three marks go by type name**, as the DLL has no field for them: the cross on `MEDI` and `MECH`, spied power on
   `POWR` and `APWR`, spied credits on `PROC` and `SILO`. A mod's own healer, power plant or silo gets none of them.
+- **What a spied factory builds goes by the type your DLL names,** so a mod's own factories and units work too. The icon
+  is the sidebar's: `BuildIcon` of the object `RA_<type name>` in [an object
+  file](../contract/data-files.md#lists-of-more-files). For a type without one, `<Missing>` and the type's name stand
+  there in white. Your DLL has to mark the building with `is_factory`, as EA's does, which fills `production_asset_name`
+  in skirmish and multiplayer, not in missions. The icon lies over the shroud and the other marks, but for FAKE and
+  spied credits.
 - **Each object is marked once.** The DLL numbers objects within each kind, so a unit and a building can share a number.
   OCC goes by kind and number together. An attached part (`sub_object`) has no marks of its own.
 - **Bars and pips lie under the shroud**, and so does the wrench, as the DLL also lists buildings the player can't see.
@@ -53,7 +60,7 @@ All of it is the game's `Common_UI` tileset, `DATA\XML\TILESETS\COMMON_UI.XML`: 
 over the game's, so it needs only your own shapes.
 
 ## How it was verified
-Read from OCC's code at 4fc83142, whose tests cover each mark's art, place, size and who sees it. OCC's test notes have
-brackets, bars, pips, digits, the star, the cross, the formation mark, the wrench, FAKE and the flash seen with Tiberian
-Factions' DLL. What a spy reads is covered by tests alone. It isn't known whether EA's client picks healers and spied
-buildings by name too.
+What a spied factory shows was read at 9d65393a, whose tests cover it. The rest was read at 4fc83142, whose tests cover
+each mark's art, place, size and who sees it. OCC's test notes have brackets, bars, pips, digits, the star, the cross,
+the formation mark, the wrench, FAKE and the flash seen with Tiberian Factions' DLL. What a spy reads is covered by
+tests alone. It isn't known whether EA's client picks healers and spied buildings by name too.
