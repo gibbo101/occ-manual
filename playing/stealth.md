@@ -4,7 +4,7 @@ description: "How OCC draws a cloaked object for its owner and their allies: a s
 tags: [OCC, stealth, cloak, distortion, shadow, see-through, SHAPE_PREDATOR, SHAPE_FADING, cloak sound, VOC_IRON1, IRONCUR9]
 holds_for: OCC e3eba797
 status: working
-unproven: [an ally's view of a cloaked object, two kinds' sounds heard in one match]
+unproven: [an ally's cloaked object on the radar and in the classic graphics, two kinds' sounds heard in one match]
 ---
 
 > [!NOTE]
@@ -61,7 +61,8 @@ lists](../for-mod-authors/sound.md#from-name-to-file).
 Read from OCC's code at e3eba797, whose tests check the shadow, the bend and what stays sharp, on the processor and the
 graphics card alike. OCC's test notes have the usual look compared with a recording and a capture of EA's client, with
 Tiberian Factions' Stealth Tank. Who sees it was read at a801ee31, whose tests cover the owner, an ally, an ally who
-turns enemy, and an enemy. An ally's view hasn't been seen on a screen.
+turns enemy, and an enemy. By OCC's test notes an ally's cloaked transport and submarine look the same in both clients,
+with their name, brackets, health bar and pips. Their dots on the radar and the classic graphics haven't been compared.
 
 The sounds were read at f7bc9250, in EA's source and in Tiberian Factions' code, which chooses among four. With a DLL of
 Tiberian Factions' that gives two kinds of tank a look and a sound each, both were in one match: one kind as a shadow,
