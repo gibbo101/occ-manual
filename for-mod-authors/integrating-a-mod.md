@@ -132,17 +132,44 @@ First let OCC [check your mod](check-your-mod.md): it finds misspelt names and m
 The crash ends `occ_game.exe` alone. The match ends, OCC goes back to the menu and says "The game stopped working, so
 the match has ended."
 
-1. **Read `occ_client.log`**, before you start OCC again. The line names the kind of crash, the file it was in and the
-   place in that file, all in hex:
+1. **Read `occ_client.log`**, before you start OCC again. Nothing has to be turned on for this. Numbers are in hex:
 
    ```
-   the match ends, as the game's own program has gone: it ended by itself, exit code c0000005, fault c0000005 at RedAlert.dll+1a2b3c
+   the match ends, as the game's own program has gone: it ended by itself, exit code c0000005, fault c0000005 at RedAlert.dll+169c3
+     it read address 00000010
+     registers: eax 00000000, ebx 0a3c51f0, ...
+     called from, the nearest first; one with a ? may be left over from an earlier call:
+       RedAlert.dll+161db
+       RedAlert.dll+1623d
+       ntdll.dll+285fb ?
    ```
 
-   The lines before it say what OCC had asked for.
-2. **Find the place.** If the file is your DLL, add the DLL's preferred image base to the place, and look the sum up in
-   the same build with its debugging names. The place alone gives a wrong line or none. If the file is one of Windows',
-   your DLL called into it with something wrong, and a debugger shows from where.
+   - **The first line** names the kind of crash, the file it was in and the place in that file.
+   - **What it touched:** `it read`, `it wrote to` or `it ran code at`, with the address. A small one, such as
+     `00000010`, is most often a null pointer, and the number is the field's place in the object.
+   - **`called from`** has the calls that led there, 32 at most. Pass over those with a `?` that make no sense between
+     their neighbours.
+
+   The lines before all this say what OCC had asked for.
+2. **Find the places in your code,** with the debugging names of exactly that build: the `.pdb`, or with MinGW a DLL
+   that wasn't stripped. If the file is one of Windows', your DLL called into it with something wrong: start from the
+   first place in `RedAlert.dll` under it.
+   - **Visual Studio:** the usual way is WinDbg, with the DLL opened as if it were a dump and its `.pdb` beside it:
+     `windbg -z RedAlert.dll`. Then `ln RedAlert+169c3`, without the `.dll`, names the function.
+   - **MinGW:** add the DLL's image base to the place, and look the sum up. The place alone gives nothing. With a base
+     of 62400000:
+
+     ```bash
+     i686-w64-mingw32-objdump -p RedAlert.dll | grep ImageBase
+     ```
+
+     ```bash
+     i686-w64-mingw32-addr2line -f -e RedAlert.dll 0x624169c3
+     ```
+
+   - **A place under `called from` is just behind its call.** Take 1 off it, or you may get the next line.
+   - **For the next crash,** keep the `.pdb` or the unstripped DLL of every build you give out. And build with frame
+     pointers, `/Oy-` in Visual Studio or `-fno-omit-frame-pointer` in GCC: fewer places then have a `?`.
 3. **Or attach a debugger** to `occ_game.exe`, once the match runs: each match has a new one. **Stopped for 15 seconds,
    it counts as hung**, and OCC ends it. If you [build OCC yourself](building-occ.md#3-the-two-windows-builds), start
    the 32-bit build's `occ_client.exe` instead: it runs your DLL in its own program and waits as long as you like.
@@ -153,7 +180,7 @@ the match has ended."
 |---|---|
 | `it gave no answer for 15 seconds`, or `60` | A call of yours hung or took that long |
 | `it ended by itself`, with no `fault` | Your DLL ended its program, or damaged it too badly to tell |
-| `fault e0cc0003` | It called `abort`, as a C++ exception that nothing catches does |
+| `fault e0cc0003` | It called `abort`, as a C++ exception that nothing catches does. Of the lines below it there are only the calls |
 | `the game's own program went as it loaded the DLL` | The crash was in `DllMain`, or as your globals were made |
 
 Windows shows no box about it, and its Event Viewer should have nothing either, as `occ_game.exe` catches the crash
@@ -166,7 +193,9 @@ hold](../contract/how-occ-calls-your-dll.md#loading-a-save).
 
 ## How it was verified
 Read from OCC's code at e3eba797, and what concerns the helper and a crash at 922f2634, whose tests crash and hang a DLL
-in a real helper and check what OCC says. OCC's test notes have matches with the stock DLL; [Tiberian
+in a real helper and check what OCC says. The lines under a crash were read at 2a5e0a23, whose tests cover them. The two
+MinGW commands were tried on a small DLL, and named the right line. The ones for WinDbg haven't been tried. OCC's test
+notes have matches with the stock DLL; [Tiberian
 Factions](https://steamcommunity.com/sharedfiles/filedetails/?id=3729834253), a large mod by OCC's own maker, which
 patches EA's client and uses each of OCC's calls made for a match; CFE Patch Redux; and one short match each, with a
 save and a load, of seven more published mods. For the first three, whole skirmishes and a save and a load were played
