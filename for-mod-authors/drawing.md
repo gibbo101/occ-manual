@@ -89,7 +89,8 @@ its owner set: EA's code sends no colour number for an animation.
 
 **In a mission** the first of these that gives a colour counts:
 1. The one the campaign's [`TeamColours`](campaign-mod.md#look) name for the house, then your DLL's. Units and buildings
-   can have different ones.
+   can have different ones, and a campaign can [put some vehicles in the
+   buildings'](campaign-mod.md#vehicles-in-the-structures-colour).
 2. In a campaign's mission without an `ExpansionType`, yours included, and in [the player's own
    missions](../playing/own-missions.md): `GOOD`'s for Greece, England and France, and `BAD`'s for USSR and Ukraine.
    Those on the player's own side are left out of this. A player of any other house, such as Spain or `GoodGuy`, has

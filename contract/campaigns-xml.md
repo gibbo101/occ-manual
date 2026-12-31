@@ -80,6 +80,7 @@ For missions of the campaigns it names. The first look to name a campaign counts
 | `BriefingBackdrop`, `ScoreBackdrop` | Textures |
 | `FirstSideName`, `SecondSideName` | Text, on the score screen |
 | `TeamColours` | [First of a mission's colours](../for-mod-authors/drawing.md#colours). `<House Name="USSR"><Units>…</Units><Structures>…</Structures></House>`, with names from `CNCRATEAMCOLORS.XML`. The houses are `Spain`, `Greece`, `USSR`, `England`, `Ukraine`, `Germany`, `France`, `Turkey`, `Good`, `Bad`, `Neutral` and `JP`. EA's DLL calls `Good`, `Bad` and `JP` `GoodGuy`, `BadGuy` and `Special`; those names don't work here |
+| `UnitsInStructureColour`, inside `TeamColours` | `Entry` elements, each a vehicle's type name in any case, such as `<Entry>HARV</Entry>`. These vehicles take the colour of their house's structures, on the map and the radar. Aircraft, ships and infantry don't |
 | `MapBackdrop` | The campaign map's background and exit button: `Allied` or `Soviet`, which have their map painted in, or `Plain`, Tiberian Dawn's, which shows [a picture of yours](#eas-elements). Left out, `Allied` for a campaign of yours |
 | `MapMusic` | A music event, whole or without `RAR_` |
 | `CreditsAfter` | `true` or `false` |
@@ -215,5 +216,6 @@ in the scene, or a `CreditsMusic` that no event is named.
 
 ## How it was verified
 Read from OCC's code at d40584d7, whose tests cover the groups, tabs, looks, the picker's widgets and two mods' files.
-`PlayerMissions` and the group's `ID` were read with their tests, and `CreditsMusic` at 6fc7c0f5 with its own. The names
-of the game's tab buttons are from its own `GUITEXTURESETS.XML`.
+`PlayerMissions` and the group's `ID` were read with their tests, `CreditsMusic` at 6fc7c0f5 and
+`UnitsInStructureColour` at 81415aa7, each with its own. The names of the game's tab buttons are from its own
+`GUITEXTURESETS.XML`.

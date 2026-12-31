@@ -135,9 +135,26 @@ What a campaign's missions wear. Leave out what should stay the game's.
 | `Campaigns` | The campaigns it is for |
 | `BriefingBackdrop`, `ScoreBackdrop` | Pictures behind the two screens |
 | `FirstSideName`, `SecondSideName` | The two sides on the score screen |
-| `TeamColours` | Each `House`, with colours for its `Units` and `Structures` |
+| `TeamColours` | Each `House`, with colours for its `Units` and `Structures`; and [the vehicles that take the structures' colour](#vehicles-in-the-structures-colour) |
 | `MapBackdrop`, `MapMusic` | The campaign map: `Allied`, `Soviet` or `Plain`, and its music |
 | `CreditsAfter`, `CreditsMusic` | `true` rolls the credits after the last win; the music they play, such as the game's own `TIBERIAN_DAWN_CREDITS_MUSIC` |
+
+#### Vehicles in the structures' colour
+In Tiberian Dawn a house can have one colour for its units and another for its buildings, and the harvester and the MCV
+wear the buildings'. List such vehicles inside the look's `TeamColours`, by the type names your DLL gives them:
+
+```xml
+<TeamColours>
+    <House Name="Bad"><Units>MY_GREY</Units><Structures>MY_RED</Structures></House>
+    <UnitsInStructureColour>
+        <Entry>HARV</Entry>
+        <Entry>MCV</Entry>
+    </UnitsInStructureColour>
+</TeamColours>
+```
+
+The list goes for every house in the campaign's missions, and for vehicles alone. A name that no vehicle has does
+nothing, and no line in the log says so.
 
 ### The mission
 Two lines in the `Instance` put it on Mission Select. **Without the first it is never listed.**
@@ -194,7 +211,8 @@ If its missions are also listed in the game's campaigns, so that EA's client sho
 game's own six tabs list everything their campaigns hold.
 
 ## How it was verified
-Read from OCC's code and its example at e3eba797, whose tests read the example's own files. Where the
-picker leads and `DefaultCampaignName` were read at da54e0bdc. It hasn't been checked for
-this page that the example mission can be won and lost. The tab for the player's own missions was read with
-its tests, and hasn't been tried in a mod. `CreditsMusic` was read at 6fc7c0f5 with its tests, and hasn't been heard.
+Read from OCC's code and its example at e3eba797, whose tests read the example's own files. Where the picker leads and
+`DefaultCampaignName` were read at da54e0bdc. It hasn't been checked for this page that the example mission can be won
+and lost. The tab for the player's own missions was read with its tests, and hasn't been tried in a mod. `CreditsMusic`
+was read at 6fc7c0f5 with its tests, and hasn't been heard. `UnitsInStructureColour` was read at 81415aa7 with its
+tests; the example's colours are made up.
