@@ -86,7 +86,7 @@
 - [Messages and the match's end](playing/messages-and-game-over.md): How OCC shows the messages the DLL sends, at the map's top left in the game's own words; what happens at victory, defeat and Quit; the score screens; and what is loaded afresh for the next match.
 - [Announcer lines OCC says itself](playing/announcer-lines.md): The announcer lines that the client says rather than the DLL, when OCC says each, and how a mod gives them its own voice.
 - [Marks on objects](playing/marks-on-objects.md): What OCC draws over units and buildings from the DLL's object state: brackets, health bars, pips, group digits, the primary factory's star, the healer's cross, what a spy reads, FAKE, the repair wrench, the flash and the Iron Curtain; and which go by type name.
-- [Cloaked objects](playing/stealth.md): How OCC draws a cloaked object for its owner: a shadow and a moving distortion as in EA's client, or see-through as in Tiberian Sun, chosen by the mod's DLL draw by draw.
+- [Cloaked objects](playing/stealth.md): How OCC draws a cloaked object for its owner: a shadow and a moving distortion as in EA's client, or see-through as in Tiberian Sun, chosen by the mod's DLL draw by draw; and a cloak sound for each kind.
 - [Linux and the Steam Deck](playing/linux-and-steam-deck.md): What is different when you play OCC on Linux or a Steam Deck - where its files are, the pointer, and touch.
 - [Turning OCC off](playing/turning-occ-off.md): How to go back to EA's client from inside OCC or without it, what happens to your mods, saves and settings, and how to remove OCC.
 - [What isn't in OCC yet](playing/what-doesnt-work.md): What EA's client does and OCC doesn't, what hasn't been tried, and what is planned.

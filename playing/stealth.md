@@ -1,10 +1,10 @@
 ---
 title: Cloaked objects
-description: "How OCC draws a cloaked object for its owner: a shadow and a moving distortion as in EA's client, or see-through as in Tiberian Sun, chosen by the mod's DLL draw by draw."
-tags: [OCC, stealth, cloak, distortion, shadow, see-through, SHAPE_PREDATOR, SHAPE_FADING]
+description: "How OCC draws a cloaked object for its owner: a shadow and a moving distortion as in EA's client, or see-through as in Tiberian Sun, chosen by the mod's DLL draw by draw; and a cloak sound for each kind."
+tags: [OCC, stealth, cloak, distortion, shadow, see-through, SHAPE_PREDATOR, SHAPE_FADING, cloak sound, VOC_IRON1, IRONCUR9]
 holds_for: OCC e3eba797
 status: working
-unproven: [an ally's view of a cloaked object]
+unproven: [an ally's view of a cloaked object, two kinds of cloak with their own sounds in one match]
 ---
 
 > [!NOTE]
@@ -42,7 +42,20 @@ house or each unit, so one faction can cloak one way and another the other way i
 EA's client has no such draw; there a mod has to patch it:
 [Stealth generator](https://gibbo101.github.io/remastered-modding-field-manual/behaviours/stealth-generator).
 
+## A sound for each kind
+The sound of cloaking and uncloaking is your DLL's choice too, and needs no patch: OCC plays whatever sound the DLL
+names. EA's code names it in `Do_Cloak` and `Do_Uncloak`: `VOC_SUBSHOW` for ships and submarines and `VOC_IRON1` for all
+else, whose events are `RAR_SFX_SUBSHOW1` and `RAR_SFX_IRONCUR9`. Choose the sound there, by unit type or by faction,
+and each kind can have its own look and its own sound in one match.
+
+A new sound needs its name in your DLL's list of sounds, `SoundEffectName` in EA's code, of at most 15 characters. It
+also needs its two events, `RAR_SFX_<name>` and `RAC_SFX_<name>`, in [an event file that your mod
+lists](../for-mod-authors/sound.md#from-name-to-file).
+
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests check the shadow, the bend and what stays sharp, on the processor and the
 graphics card alike. OCC's test notes have the usual look compared with a recording and a capture of EA's client, with
 Tiberian Factions' Stealth Tank. An ally's view hasn't been seen.
+
+The sounds were read at f7bc9250, in EA's source and in Tiberian Factions' code, which chooses among four. Two kinds
+together in one match haven't been seen or heard yet.
