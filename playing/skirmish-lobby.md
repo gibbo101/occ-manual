@@ -24,13 +24,16 @@ The lobby opens with you and one Medium computer player.
 | Add a computer player | Add AI, or pick a difficulty in the name list of an open row |
 | Change its difficulty, or remove it | Its name list: Easy, Medium, Hard, or kick |
 | Pick a faction | The faction's list. Random picks one of those listed as the match starts |
-| Pick a colour | One that nobody else has |
+| Pick a colour | Any in the list. If another player has it, the two of you swap colours. Each keeps their start, whose mark takes the new colour |
 | Make a team | Give the players the same number, 1 to 8. Random gives a number that nobody else has |
 | Pick a start | Click it on the map's picture. A free one goes to the next player down the list without a start, you first. A taken one becomes free again, and the turn is yours again |
 
 - **A player's colour** is the same in the lobby, on the loading screen, in the match's list of players and messages,
   and on the score screen: the one on the radar. [Player Colours](options.md#player-colours) in Options > Graphics
   changes all eight, for you alone.
+- **The loading screen** shows each player's name, team number and the ring round their flag in their colour. If you
+  left your start on random, it marks on the map where you begin, as soon as the game has picked the place. It never
+  shows where a computer player on random begins.
 - **The map sets how many can play.** Picking a smaller one drops the computer players that don't fit. Every new map
   puts all starts back to random, and the first click is for you again.
 - **What a difficulty does** is up to the mod: [with the game alone,
@@ -65,4 +68,5 @@ The first time, OCC takes the kept ones from EA's client. Quickmatch, Join, Host
 OCC yet](what-doesnt-work.md).
 
 ## How it was verified
-Read from OCC's code at 4fc83142, whose tests cover the rows, the lists, the starts, the modes and what is kept.
+Read from OCC's code at 4fc83142, whose tests cover the rows, the lists, the starts, the modes and what is kept. The
+swap of colours and the loading screen were read at 526b560f, whose tests cover both.
