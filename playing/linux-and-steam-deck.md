@@ -32,6 +32,8 @@ The saves of EA's client are elsewhere, in Steam's `userdata`.
 
 ## What differs from Windows
 - **OCC draws the pointer itself.** Hardware mouse is off and grey in Options.
+- **The screen may go off during a long match or film,** as your system has it set. On Windows [OCC keeps it
+  on](screens.md#the-screen-stays-on).
 - **Full Screen** is offered only where the system allows it. Window Frame, the usual mode, fills the screen.
 - **A Steam Deck's own sticks and buttons** haven't been tried. OCC has no controller support, so they can only act as
   the mouse and keyboard that Steam makes of them.
@@ -43,4 +45,4 @@ A tap works as a click. On the Mods page a swipe scrolls, and a row held for a m
 Read from OCC's code at 7aa9f927. OCC's test notes have menus and skirmishes played, the hand-over from EA's client, OCC
 turned off, and rows on the Mods page dragged by touch.
 
-Checked against OCC's changes up to e3eba797.
+Checked against OCC's changes up to e3eba797. When the screen goes off was read at 59966566.

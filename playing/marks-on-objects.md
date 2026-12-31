@@ -60,7 +60,7 @@ All of it is the game's `Common_UI` tileset, `DATA\XML\TILESETS\COMMON_UI.XML`: 
 over the game's, so it needs only your own shapes.
 
 ## How it was verified
-What a spied factory shows was read at 9d65393a, whose tests cover it. The rest was read at 4fc83142, whose tests cover
+What a spied factory shows was read at 4b0880f8, whose tests cover it. The rest was read at 4fc83142, whose tests cover
 each mark's art, place, size and who sees it. OCC's test notes have brackets, bars, pips, digits, the star, the cross,
 the formation mark, the wrench, FAKE and the flash seen with Tiberian Factions' DLL. What a spy reads is covered by
 tests alone. It isn't known whether EA's client picks healers and spied buildings by name too.

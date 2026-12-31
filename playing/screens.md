@@ -1,10 +1,10 @@
 ---
 title: Screens and windows
-description: How OCC fills any screen or window, ultrawide included; the three window modes; how the sidebar and map share the width; and how much map a zoom step shows.
-tags: [OCC, ultrawide, window, resolution, full screen, borderless, sidebar, zoom, CNCZoomFactors]
+description: How OCC fills any screen or window, ultrawide included; the three window modes; when the screen stays on; how the sidebar and map share the width; and how much map a zoom step shows.
+tags: [OCC, ultrawide, window, resolution, screen saver, sleep, full screen, borderless, sidebar, zoom, CNCZoomFactors]
 holds_for: OCC 4fc83142
 status: working
-unproven: [frame rate and the mouse on an ultrawide monitor, exclusive full screen]
+unproven: [frame rate and the mouse on an ultrawide monitor, exclusive full screen, the screen staying on in a long match]
 ---
 
 > [!NOTE]
@@ -13,7 +13,8 @@ unproven: [frame rate and the mouse on an ultrawide monitor, exclusive full scre
 # Screens and windows
 
 ## When you need this
-You play on an ultrawide or an unusual screen, choose a window mode, or place things in a match scene of your own.
+You play on an ultrawide or an unusual screen, choose a window mode, wonder when your screen goes off, or place things
+in a match scene of your own.
 
 ## Window modes
 Options > Graphics sets the display. OCC opens as it was last kept. The first time
@@ -29,7 +30,15 @@ it copies EA's client's display, or opens as a window frame when it can't read t
 - A monitor or size that is gone at the next start gives way to one that shows, and is kept for its return.
 - The display can't be changed during a match, only from the main menu.
 
+## The screen stays on
+There is no setting for this:
+- **On Windows the screen doesn't go off by itself** while a match runs or a film plays, as long as OCC is in front. In
+  the menus, in a paused match and on the score screen it goes off as you have set it in Windows. On Linux and the Steam
+  Deck it always goes off as the system has it.
+- **No screen saver starts** while OCC is in front, in a match or not.
+
 ## The map takes the whole width
+
 - **No bars.** The map is drawn across the whole screen, with the sidebar at the right. EA's client puts black bars on
   an ultrawide screen:
   [What the launcher owns](https://gibbo101.github.io/remastered-modding-field-manual/engine/what-the-launcher-owns).
@@ -55,4 +64,6 @@ Read from OCC's code at 7aa9f927. OCC's tests check the sidebar's width from 800
 where the view stops. OCC's test notes have matches at 1280x800, 1920x1080, 2560x1080, 3440x1440 and 5120x1440.
 Unproven: frame rate and the mouse on an ultrawide monitor, and exclusive full screen.
 
-Checked against OCC's changes up to e3eba797. The zoom on a small map was read at 4fc83142, and tests cover it.
+Checked against OCC's changes up to e3eba797. The zoom on a small map was read at 4fc83142, and tests cover it. The
+screen that stays on was read at 59966566. A test covers when OCC asks for it. It hasn't been watched through a long
+match.
