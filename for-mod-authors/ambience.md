@@ -31,7 +31,8 @@ The game has `Ambient_Temperate_Day`, `Ambient_Arctic_Day`, `Ambient_Desert_Day`
 silent.
 
 For your own, ship a `Data/XML/AUDIO/AMBIENTSFXAUDIO.XML` with only your entries. The looping sound and the single one
-are two entries with the same environment name. The delays are the shortest and longest wait between two:
+are two entries with the same environment name. The delays are the shortest and longest wait between two. The first wait
+begins once a mission's briefing is closed:
 
 ```xml
 <AmbientSFXAudio>
@@ -69,5 +70,5 @@ The ambience is silent while Effects is on Classic in Options > Audio. The log's
 line names the environment of each match, and says so if the game's data lacks it.
 
 ## How it was verified
-Read from OCC's code at e3eba797, whose tests cover the three places and a mod's own entry. How it steps back
-was read at da54e0bdc, whose tests cover it too.
+Read from OCC's code at e3eba797, whose tests cover the three places and a mod's own entry. How it steps back was read
+at da54e0bdc and the first wait at a801ee31, whose tests cover them too.

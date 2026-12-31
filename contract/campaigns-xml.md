@@ -215,5 +215,5 @@ in the scene, or a `CreditsMusic` that no event is named.
 
 ## How it was verified
 Read from OCC's code at d40584d7, whose tests cover the groups, tabs, looks, the picker's widgets and two mods' files.
-`PlayerMissions` and the group's `ID` were read with their tests, and `CreditsMusic` at aa411947 with its own. The names
+`PlayerMissions` and the group's `ID` were read with their tests, and `CreditsMusic` at 6fc7c0f5 with its own. The names
 of the game's tab buttons are from its own `GUITEXTURESETS.XML`.

@@ -254,6 +254,6 @@ Each mod's news shows, in one message. Of two with one `Name` the winning mod's 
 ## How it was verified
 Read from OCC's code at b37ce1ff, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
 lobby's lists, the tabs of maps, the news and the menu's slot. OCC's test notes have each used or seen with small mods,
-`MenuSlot` with `Nothing` alone. `MenuText` was read at 1f535fd1, whose tests cover it. The Help button opened a small
+`MenuSlot` with `Nothing` alone. `MenuText` was read at 50df3698, whose tests cover it. The Help button opened a small
 mod's add-ons from the game's own main menu. `Opens` with `ModsChangelog` was seen with Tiberian Factions' menu, and
 with `ModsSettings` not yet.

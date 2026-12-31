@@ -150,10 +150,29 @@ the match has ended."
    - **`called from`** has the calls that led there, 32 at most. Pass over those with a `?` that make no sense between
      their neighbours.
 
-   The lines before all this say what OCC had asked for.
+   Under these come lines that start with `crash:`, on what the match was about:
+
+   ```
+     crash: the game DLL is RedAlert.dll, 3145728 bytes, CRC-32 5d0c11a7, time stamp 6b008b99, 2026-11-20 18:04:09 UTC
+     crash: it was at tick 5210 of SCMX0EA.INI, difficulty 2, player 1 (human), player 2 (computer)
+     crash: it was in CNC_Advance_Instance
+     crash: ebx: 3TNK, id 4, of player 2 (computer), at cell 51,30, strength 12 of 400, first seen at tick 912, gone: last seen 3 ticks before the crash
+     crash: the player's last orders: tick 5188 units: stop; tick 5201 sidebar: place type 6 id 9 at cell 10,12
+   ```
+
+   - **Which build of the DLL it was:** its size, CRC-32 and time stamp. 7-Zip shows a file's CRC-32.
+   - **The match and the call:** the tick, the map, the players by number, or by house in a match you loaded, and never
+     by name; and which of your DLL's calls it was in.
+   - **The units, buildings and shots involved:** those that the address it touched, the registers or the top of the
+     stack point to, each as OCC was last shown it. `near` means that the address lies inside the object. `gone` means
+     destroyed or out of sight, as in a transport.
+   - **The player's last ten orders,** with their ticks. `(not sent yet)` marks one your DLL never got.
+   - **What there was** of each kind, and what had gone in the last 167 ticks, 5 seconds at Normal speed.
+
+   After a hang these lines are there too, but without the call and the units involved.
 2. **Find the places in your code,** with the debugging names of exactly that build: the `.pdb`, or with MinGW a DLL
-   that wasn't stripped. If the file is one of Windows', your DLL called into it with something wrong: start from the
-   first place in `RedAlert.dll` under it.
+   that wasn't stripped. The first `crash:` line tells you which build. If the file is one of Windows', your DLL called
+   into it with something wrong: start from the first place in `RedAlert.dll` under it.
    - **Visual Studio:** the usual way is WinDbg, with the DLL opened as if it were a dump and its `.pdb` beside it:
      `windbg -z RedAlert.dll`. Then `ln RedAlert+169c3`, without the `.dll`, names the function.
    - **MinGW:** add the DLL's image base to the place, and look the sum up. The place alone gives nothing. With a base
@@ -193,7 +212,8 @@ hold](../contract/how-occ-calls-your-dll.md#loading-a-save).
 
 ## How it was verified
 Read from OCC's code at e3eba797, and what concerns the helper and a crash at 922f2634, whose tests crash and hang a DLL
-in a real helper and check what OCC says. The lines under a crash were read at 2a5e0a23, whose tests cover them. The two
+in a real helper and check what OCC says. The lines under a crash were read at 2a5e0a23, and those that start with
+`crash:` at a801ee31, whose tests cover them; the example is put together from their words, not from a crash. The two
 MinGW commands were tried on a small DLL, and named the right line. The ones for WinDbg haven't been tried. OCC's test
 notes have matches with the stock DLL; [Tiberian
 Factions](https://steamcommunity.com/sharedfiles/filedetails/?id=3729834253), a large mod by OCC's own maker, which

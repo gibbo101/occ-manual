@@ -26,16 +26,19 @@ The lobby opens with you and one Medium computer player.
 | Pick a faction | The faction's list. Random picks one of those listed as the match starts |
 | Pick a colour | Any in the list. If another player has it, the two of you swap colours. Each keeps their start, whose mark takes the new colour |
 | Make a team | Give the players the same number, 1 to 8. Random gives a number that nobody else has |
-| Pick a start | Click it on the map's picture. A free one goes to the next player down the list without a start, you first. A taken one becomes free again, and the turn is yours again |
+| Pick a start | The Start list in anyone's row: Any, or a number on the map's picture. If another player has it, the two of you swap |
+| Pick a start on the map | Click its number. It goes to the first player in the list who has none, you first. Click a taken one, which shows its player's flag, and it is free again |
 
 - **A player's colour** is the same in the lobby, on the loading screen, in the match's list of players and messages,
   and on the score screen: the one on the radar. [Player Colours](options.md#player-colours) in Options > Graphics
   changes all eight, for you alone.
 - **The loading screen** shows each player's name, team number and the ring round their flag in their colour. If you
-  left your start on random, it marks on the map where you begin, as soon as the game has picked the place. It never
-  shows where a computer player on random begins.
+  left your start on Any, it marks on the map where you begin, as soon as the game has picked the place. It never shows
+  where a computer player on Any begins.
+- **All of a map's starts** are there, also when it has more of them than players.
+- **A name too long for its place** shows whole when you point at it.
 - **The map sets how many can play.** Picking a smaller one drops the computer players that don't fit. Every new map
-  puts all starts back to random, and the first click is for you again.
+  puts all starts back to Any, which is random.
 - **What a difficulty does** is up to the mod: [with the game alone,
   nothing](../for-mod-authors/ai-difficulty.md#what-ai-difficulty-does-by-itself).
 - **A mod can change** [which factions and colours are there](../for-mod-authors/lobby-lists.md), and [add factions of
@@ -69,4 +72,5 @@ OCC yet](what-doesnt-work.md).
 
 ## How it was verified
 Read from OCC's code at 4fc83142, whose tests cover the rows, the lists, the starts, the modes and what is kept. The
-swap of colours and the loading screen were read at 526b560f, whose tests cover both.
+swap of colours and the loading screen were read at 526b560f, whose tests cover both, and the Start lists, the numbers
+on the map and the long names at a801ee31, with their tests.

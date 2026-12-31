@@ -152,7 +152,7 @@ These were seen in runs of cb792d2f. In 3fcb3a07 only one pixel of the metal's e
 
 A mod's own plate, `Shows="Plate"` and an icon in the taskbar itself haven't been seen.
 
-`MenuText` was read at 1f535fd1, whose tests cover the names, the version and what is left out. `make_scene.py` made a
+`MenuText` was read at 50df3698, whose tests cover the names, the version and what is left out. `make_scene.py` made a
 scene with the text above in it. The two together haven't been seen on the screen.
 
 OCC's own code read the `MenuSlot` line above from a file, and an icon with the five sizes. The two images are the
