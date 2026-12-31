@@ -193,7 +193,7 @@ no others:
 | `CNCZoomFactors` | Items are `ZoomFactor`: 0.05 to 16, 64 of them, in any order |
 | `CNCStartingUnits`, `CNCRATechLevels`, `CNCStartingCredits`, `CNCOreRegrowth`, with `CNCUnitCountDefault`, `CNCRATechLevelDefault`, `CNCCreditsDefault`, `CNCTiberiumRegrowth2Default` | Whole numbers; a default is a place in its list, from 0 |
 | `CNCCratesDefault`, `CNCBasesDefault`, `CNCDestroyStructuresDefault`, `CNCProductionQueueDefault` | `true` or `false` |
-| `CNCRATheaterTilesets` | Items are `Tileset`: one for each theatre, from 0; up to 64 beyond the game's |
+| `CNCRATheaterTilesets` | Items are `Tileset`: one for each theatre, from 0, by [its name, not a path](../for-mod-authors/more-art.md#theatres); up to 64 besides Red Alert's own |
 | `CNCDisableLegacyGraphicsOption` | `true` or `false` |
 | `CNCEnableModHotKeyGameCommands` | `true` turns on the [four commands of your DLL's own](../for-mod-authors/build-keys.md#a-key-for-a-command-of-your-own) |
 | `CNCPingHistorySize`, `CNCPingTimeoutSeconds`, `ChatFadeTime` | Numbers |
@@ -208,4 +208,5 @@ no others:
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the limits, the merging, the lists of files and broken files. What a
-DLL can give, `changelog.txt` and what `Pages_Mod.xml` holds were read at b37ce1ff.
+DLL can give, `changelog.txt` and what `Pages_Mod.xml` holds were read at b37ce1ff, and the rules of
+`CNCRATheaterTilesets` at 752602dc with their tests.

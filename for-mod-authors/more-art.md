@@ -45,6 +45,18 @@ terrain tileset, from 0: add to the end of the list, or replace it with an `over
 name `RA_Terrain_Snow` and `RA_Terrain_Interior` again. The game has `TD_Terrain_Desert`, `TD_Terrain_Temperate` and
 `TD_Terrain_Winter` ready to name.
 
+- **A name of your own**, such as `My_Moon`, is read from `Data/XML/TILESETS/MY_MOON.XML`.
+- **A name can't be a path.** One with `/`, `\` or `:` in it is left out, even if it stays inside the folder.
+- **At most 64 tilesets** are read besides Red Alert's own.
+
+The log has one line for the names that are paths and one for those past the 64, each with the first name and how many
+more there are:
+
+```
+CNCRATheaterTilesets: a tileset's name can't be a path; left out: ../Outside and 3 more
+CNCRATheaterTilesets: only 64 files beyond the usual ones are read; left out: Moon64 and 2 more
+```
+
 ## Pack your art
 Put textures in a MEG archive straight in your `Data`, with their full paths inside, such as
 `DATA\ART\TEXTURES\SRGB\RED_ALERT\UNITS\…`. OCC opens every one there; you declare nothing.
@@ -93,4 +105,5 @@ OCC:
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the search order, the prefix, both kinds of archive and the
 theatres. OCC's test notes have Tiberian Dawn's units and a theatre of its terrain drawn. The repainted ground was read
-at da54e0bdc with its tests, and the map's name in EA's published code.
+at da54e0bdc with its tests, and the map's name in EA's published code. The rules for a theatre's tileset names and
+their two log lines were read at 752602dc with their tests.

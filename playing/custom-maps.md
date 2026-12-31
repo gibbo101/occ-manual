@@ -31,6 +31,8 @@ client: the lobby's User Maps button is grey.
 - **In red, with the reason as its tooltip:** a file that is empty, unreadable or over 8 MB; a path that is too long or
   has letters the game can't open; no playable area; fewer than two starts; or too much in it. The most is 100 aircraft,
   100 ships, 500 each of buildings, infantry, vehicles and terrain objects, 60 teams and 200 triggers.
+- **The climate** is the `Theater` of the map's `[Map]` section: the game's own word for `TEMPERATE`, `SNOW`, `DESERT`
+  and `WINTER`, in any case. Any other shows just as the file has it, such as `TDTemperate`.
 
 An **official** map that a mod adds to the game's list, but whose file isn't in the `CCDATA` of any loaded mod, is left
 out of the lobby. The log counts those.
@@ -52,5 +54,5 @@ in OCC's log.
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the folders, the reasons a map is red, gaps in the starts, both cell
-widths and the Workshop's archive. OCC's test notes have a map in a folder and a Workshop map played with the
-stock DLL, a broken map shown in red, and the message over the lobby for a map whose mod was off.
+widths and the Workshop's archive. OCC's test notes have a map in a folder and a Workshop map played with the stock DLL,
+a broken map shown in red, and the message over the lobby for a map whose mod was off. The climate's words were read at 5259c2a9 with their test.
