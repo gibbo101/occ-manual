@@ -15,7 +15,7 @@ unproven: [controllers and Steam Input, the drag distance and scroll speeds agai
 ## When you need this
 You play a match in OCC, or your mod rebinds keys or adds things to build and you want to know what OCC does with them.
 
-The controls are EA's client's, [the double click](#double-click) among them. What OCC adds or does differently is in
+The controls are EA's client's. What OCC adds or does differently is in
 [Beyond EA's client](#beyond-eas-client).
 
 ## The mouse
@@ -47,12 +47,16 @@ a right click gives the order instead of dropping the selection. It still gives 
 | On | What the second click does |
 |---|---|
 | Something of yours | Selects everything of its kind in view, and nothing else. With Shift, adds it to the selection |
-| Your only MCV or construction yard in view | Deploys it, or packs it up. The first click selects it, if it wasn't selected |
-| A building that makes units | Makes it the primary one. If it was already selected, it ends as it was |
+| Your only unit of its type in view, if the game says that it can deploy | Does what a click on the selected unit does: an MCV deploys, a transport unloads, a minelayer lays its mine, a Chrono Tank asks where to go. A MAD Tank is only selected, as deploying destroys it |
+| Your only construction yard in view | Packs it up, if the match lets MCVs redeploy. The MCV drives to the nearest free cell beside it. With no such cell the yard stays |
+| A building that makes units, but no construction yard | Makes it the primary one. If it was already selected, it ends as it was |
 | Anything else | The same as any click |
 
-If the second click on an MCV or a yard comes before the game's next tick, it only selects, like the
-first. Click once more.
+The first click selects the unit or the yard, if it wasn't selected. If the second comes before the game's next tick, it
+counts as an ordinary click: a unit still deploys, but a yard is only selected, so double-click it again.
+
+A transport or minelayer with nothing left, or a Chrono Tank just after its jump, is only selected. Another unit that
+can't deploy where it stands gets the order all the same, so that the game says so.
 
 A quick second click on a cameo, a tab or a button that is let go over the map does nothing there, so what the first
 click took up stays in hand.
@@ -127,13 +131,18 @@ A beacon's mark on the radar is in its owner's colour.
 - **Commands with names of their own, and other keys for the game's:** [Key
   commands](../for-mod-authors/key-commands.md).
 - **A key for a new cameo:** [Build keys](../for-mod-authors/build-keys.md).
-- **A double click** takes two things to be of one kind when your DLL gives them the same type and asset name. It
-  deploys only what is named `MCV` or `FACT`, and makes primary what has `is_factory`.
+- **A double click** takes two things to be of one kind when your DLL gives them the same type and asset name. Which of
+  your units and yards it deploys goes by [what your DLL says of
+  them](../for-mod-authors/keys-and-superweapons.md#the-double-click), and it makes primary what has `is_factory`, but
+  for a yard.
 - **Select all** goes by what your DLL exports, not by names: it leaves out units with `can_harvest` or `is_deployable`.
 - **Deploy** uses your DLL's own request where it [offers one](../for-mod-authors/keys-and-superweapons.md), and OCC's
   way otherwise.
 
 ## Beyond EA's client
+- **The [double click](#double-click)** deploys every unit that can, and packs up a construction yard. EA's client goes
+  by two names, `MCV` and `FACT`, so of the units it deploys only the game's own MCV. An enemy's MCV in view doesn't
+  stop yours from deploying.
 - **The mouse's side buttons:** forward places a [beacon](#beacons), where Shift+X would; back goes to the newest
   beacon, then older ones.
 - **The sidebar's slide** turns round smoothly when its key is pressed again midway.
@@ -151,4 +160,5 @@ speeds other than the default. Steam Input is untested.
 
 Beacons and the mod commands' point were read at 3fcb3a07. The box's drawing and what the pointer and names show during
 it, and the two sounds of the sidebar were read at e7befa54, whose tests cover them. The box was seen in a run through
-Steam, and the sounds were in its log, the refusal on the 1996 sidebar only.
+Steam, and the sounds were in its log, the refusal on the 1996 sidebar only. The double click was read at 22167d0f with
+its tests, and OCC's test notes have it seen with the game's own DLL and with Tiberian Factions'.

@@ -195,7 +195,7 @@ A few things are asked outside a round. They must leave the match as it was:
 | Asked | When |
 |---|---|
 | `OCC_Get_Pointer` | Every frame with the pointer over the map, but not during a tick, and over the radar at times: [when exactly](occ-exports.md#rules-for-all-of-them) |
-| `OCC_Get_Cell_Action` | The same, but only on a large map with something selected, and at a click on the radar |
+| `OCC_Get_Cell_Action` | The same, but only on a large map with something selected, and at a click on the radar. There too for the free cells round a lone yard, at a [double click](../for-mod-authors/keys-and-superweapons.md#the-double-click) on it |
 | `OCC_Get_Marks` | After each round, and when what the player holds changes |
 | `OCC_Get_Requests`, `OCC_Get_Map_Tools` | After each start, restart and load |
 | `CNC_Get_Palette` | After each round |
@@ -206,9 +206,10 @@ A few things are asked outside a round. They must leave the match as it was:
 | Objects | Once for each selected unit at the deploy key, if your DLL doesn't take that request |
 
 **A [double click](../playing/controls.md#double-click)** comes as other calls: `CNC_Clear_Object_Selection`, unless
-Shift is held, and `CNC_Select_Object` for each thing of that kind in view. For a building with `is_factory` it is that
-building alone, if it wasn't selected, and one left click on it. For a lone `MCV` or `FACT` that your DLL says is
-selected it is `INPUT_REQUEST_COMMAND_AT_POSITION` on it.
+Shift is held, and `CNC_Select_Object` for each thing of that kind in view. For a building with `is_factory` that is no
+yard it is that building alone, if it wasn't selected, and one left click on it. For a lone unit that deploys and that
+your DLL says is selected it is `INPUT_REQUEST_COMMAND_AT_POSITION` on it, and for a lone yard the same on a free cell
+beside it: [which units and yards](../for-mod-authors/keys-and-superweapons.md#the-double-click).
 
 ## Loading a save
 A save is loaded on a fresh copy of your DLL, **on which no match was ever started**. That copy plays on. It is told, in
@@ -292,5 +293,5 @@ The helper, its limits, loading and memory were read from OCC's code at 922f2634
 run a real helper with DLLs that crash, hang, end their program or leave a thread behind. What happens while a tick runs
 was read at 820eb45d, whose tests cover when ticks, orders and questions go off. The rest was read at 4fc83142, whose
 tests check the order of a start, a load and a round, and which late ticks are played and dropped. The advice for your
-code follows from that order. Where a click lands was read at 3fcb3a07, whose tests cover it, and what a restart does at
-05f7dcf7.
+code follows from that order. Where a click lands was read at 3fcb3a07, whose tests cover it, what a restart does at
+05f7dcf7, and the double click at 22167d0f.

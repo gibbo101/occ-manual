@@ -1,6 +1,6 @@
 ---
 title: "Keys and superweapon clicks"
-description: "Let your DLL decide what the deploy and camera keys do, which units select all leaves out, and which superweapons fire on one click, in place of patching EA's client."
+description: "Let your DLL decide what the deploy and camera keys do, which units select all leaves out, what a double click deploys, and which superweapons fire on one click, in place of patching EA's client."
 tags: [OCC, mod authors, OCC_Get_Requests, deploy key, camera key, select all, superweapon, one click]
 holds_for: OCC e3eba797
 status: working
@@ -60,6 +60,21 @@ OCC leaves out the objects your DLL marks `CanHarvest` or `IsDeployable` in the 
 the names HARV and MCV. EA's DLL never sets `IsDeployable`, so with an unchanged DLL select all takes MCVs along. Set it
 on yours.
 
+## The double click
+A double click on the player's only unit of its type in view [deploys it](../playing/controls.md#double-click), if your
+DLL's `ActionWithSelected` for it says `DAT_SELF`. **So your own deploying units need nothing extra.**
+
+Set `IsDeployable` in the object list on two things:
+- **Your MCVs.** They always get the order, and select all leaves them out.
+- **Your construction yards, while the match lets them pack up.** A double click on a lone yard then packs it up,
+  whatever its name, and two in view are both selected. A yard without the mark is an ordinary factory here, unless its
+  art is named `FACT`.
+
+EA's code packs up a yard only on an order to move. So OCC looks round the yard, up to four cells out, for a free one
+where your DLL answers `DAT_MOVE`, and sends the order there. On a large map it asks your
+[`OCC_Get_Cell_Action`](../contract/occ-exports.md#occ_get_cell_action); without that call the yard stays. When no cell
+will do, the log has `double click: the game moves the yard to no cell beside it, so it stays`.
+
 ## Superweapons on one click
 With `OCC_REQUEST_SPECIAL_CLICKS`, a left click on any superweapon's cameo comes to `CNC_Handle_Sidebar_Request` as
 request `OCC_SIDEBAR_CLICK_SPECIAL`, ready or not. OCC starts no aim.
@@ -89,4 +104,5 @@ In OCC. Exact numbers and rules: [The calls OCC adds](../contract/occ-exports.md
 Read from OCC's code at e3eba797, whose tests check the numbers. At d42c6b6a, before the calls had these names, the same
 code for the two keys was played in OCC: the deploy key deployed a construction vehicle, and the camera key went back to
 its yard. With the new names, the code for `OCC_Get_Requests` has been built with OCC's header, but none of it has been
-run. The superweapon's click has never been run.
+run. The superweapon's click has never been run. The double click was read at 22167d0f with its tests, and OCC's test
+notes have it seen with the game's own DLL and with Tiberian Factions'.
