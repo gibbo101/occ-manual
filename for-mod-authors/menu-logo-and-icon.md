@@ -1,20 +1,20 @@
 ---
-title: Your logo on the menu, and a window icon
-description: Put your mod's logo in the slot under Westwood's on OCC's main menu, show only its plate or nothing there, place the slot in a menu of your own, and give the window and the taskbar your mod's icon. None of it needs a DLL.
-tags: [OCC, mod authors, logo, crest, main menu, MenuSlot, OCC_MENU_CREST, OCC_MENU_PLATE, OCC_MENU_METAL, OCC_Icon.ico, icon, taskbar, RA_MAIN_MENU, RA_MAINMENUBG_02]
+title: Your logo and version on the menu, and a window icon
+description: Put your mod's logo in the slot under Westwood's on OCC's main menu, show only its plate or nothing there, place the slot in a menu of your own, put your mod's name and version there from its ccmod.json, and give the window and the taskbar your mod's icon. None of it needs a DLL.
+tags: [OCC, mod authors, logo, crest, main menu, MenuSlot, MenuText, version, ccmod.json, OCC_MENU_CREST, OCC_MENU_PLATE, OCC_MENU_METAL, OCC_Icon.ico, icon, taskbar, RA_MAIN_MENU, RA_MAINMENUBG_02]
 holds_for: OCC b37ce1ff
 status: working
-unproven: ["a mod's own plate or metal seen on the screen", "MenuSlot with Plate seen on the screen", "a mod's icon seen in the taskbar"]
+unproven: ["a mod's own plate or metal seen on the screen", "MenuSlot with Plate seen on the screen", "a mod's icon seen in the taskbar", "the page's own MenuText example on the screen"]
 ---
 
 > [!NOTE]
 > EA has not endorsed and does not support this product.
 
-# Your logo on the menu, and a window icon
+# Your logo and version on the menu, and a window icon
 
 ## When you need this
 Your mod should be known by its own logo on the main menu, or by its own icon in the taskbar. Or your mod has a menu of
-its own and you want to know what happens to OCC's logo there.
+its own and you want to know what happens to OCC's logo there, or how to show your mod's version on it.
 
 ## The slot
 On the game's main menu OCC has a plate of its own under Westwood's, in place of the first four vents. On it stand
@@ -84,7 +84,36 @@ mod's where it has them, and OCC's where it doesn't.
 
 **EA's client doesn't have these pictures.** If your menu shows there too, bring both files in your mod.
 
+## Your mod's name and version
+In a menu of your own you can show your mod's name and version, and never touch the menu again for a new release. OCC
+takes the numbers from your `ccmod.json`.
+
+1. **Put a text in your menu's scene,** `RA_MAIN_MENU.BUI`, under a name of your own. In [the list a scene is made
+   from](scene-files.md):
+
+   ```json
+   {"kind": "text", "name": "Toy_Version", "at": [0.05, 0.92, 0.3, 0.04], "text": "TOY SOLDIERS"}
+   ```
+
+2. **Write one line in `Data/XML/Pages_Mod.xml`,** straight under `ModPages`:
+
+   ```xml
+   <ModPages>
+       <MenuText Widget="Toy_Version" Text="TOY SOLDIERS {high}.{low}"/>
+   </ModPages>
+   ```
+
+With `version_high` 1 and `version_low` 2 the menu reads TOY SOLDIERS 1.2. For the next release you change `ccmod.json`
+alone.
+
+**For a version of three numbers,** keep the last two in `version_low`, as tens and ones, and write
+`{high}.{low/10}.{low%10}`. A `version_high` of 6 with a `version_low` of 54 then reads 6.5.4. The last number can't go
+over 9.
+
+[Every rule of `MenuText`](../contract/pages-xml.md#words-on-the-main-menu) is in the reference.
+
 ## The window's icon
+
 Put an icon at `Data/OCC_Icon.ico` in your mod. While the mod is loaded, OCC's window and its place in the taskbar have
 it.
 
@@ -106,8 +135,9 @@ it, or draw your own.
 To see your logo in the game's own menu, leave out the example's `RA_MAIN_MENU.BUI`.
 
 ## When it doesn't show
-[Check your mod](check-your-mod.md) says it without a start: a picture or an icon that can't be read, or a `Shows` that
-isn't one of the three. If nothing is wrong there, look whether a loaded mod has a menu of its own.
+[Check your mod](check-your-mod.md) says it without a start: a picture or an icon that can't be read, a `Shows` that
+isn't one of the three, or a `MenuText` whose text your menu doesn't have. If nothing is wrong there, look whether a
+loaded mod has a menu of its own.
 
 ## How it was verified
 Read from OCC's code at b37ce1ff, whose tests cover the slot's places, the three choices, a mod's own menu and
@@ -122,4 +152,8 @@ These were seen in runs of cb792d2f. In 3fcb3a07 only one pixel of the metal's e
 
 A mod's own plate, `Shows="Plate"` and an icon in the taskbar itself haven't been seen.
 
-OCC's own code read the line above from a file, and an icon with the five sizes. The two images are the example's own.
+`MenuText` was read at 1f535fd1, whose tests cover the names, the version and what is left out. `make_scene.py` made a
+scene with the text above in it. The two together haven't been seen on the screen.
+
+OCC's own code read the `MenuSlot` line above from a file, and an icon with the five sizes. The two images are the
+example's own.

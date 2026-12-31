@@ -1,7 +1,7 @@
 ---
 title: "Pages_Mod.xml"
-description: "Every element and attribute of Pages_Mod.xml, for a settings page, a list of add-ons, a mod's news, the main menu's slot, and the lobby's factions, colours and tabs of maps, every widget of the page's scene, and the rules of the file the choices are kept in."
-tags: [OCC, contract, Pages_Mod.xml, SettingsPage, OneByOne, MenuButton, widgets, ini, AddOns, AddOn, Lobby, Factions, Colours, MapTabs, MapTab, MapGroup, News, Release, Note, MenuSlot, ModsSettings, ModsChangelog, News_Changelog]
+description: "Every element and attribute of Pages_Mod.xml, for a settings page, a list of add-ons, a mod's news, the main menu's slot and words, and the lobby's factions, colours and tabs of maps, every widget of the page's scene, and the rules of the file the choices are kept in."
+tags: [OCC, contract, Pages_Mod.xml, SettingsPage, OneByOne, MenuButton, widgets, ini, AddOns, AddOn, Lobby, Factions, Colours, MapTabs, MapTab, MapGroup, News, Release, Note, MenuSlot, MenuText, ModsSettings, ModsChangelog, News_Changelog]
 holds_for: OCC b37ce1ff
 status: working
 unproven: []
@@ -19,9 +19,9 @@ there](../for-mod-authors/skirmish-maps.md#tabs-and-headings), or write your mod
 [news](../for-mod-authors/mod-news.md), and need every attribute or widget.
 
 ## The elements
-The outer element is `ModPages`. Texts are text IDs or plain words. [`AddOns`](#add-ons) and `Lobby`, with its
-[factions and colours](#factions-and-colours) and [tabs of maps](#tabs-of-maps), are below, and so are [`News`](#news)
-and [`MenuSlot`](#the-menus-slot).
+The outer element is `ModPages`. Texts are text IDs or plain words. [`AddOns`](#add-ons) and `Lobby`, with its [factions
+and colours](#factions-and-colours) and [tabs of maps](#tabs-of-maps), are below, and so are [`News`](#news),
+[`MenuSlot`](#the-menus-slot) and [`MenuText`](#words-on-the-main-menu).
 
 | Element | Attribute | Type | Left out |
 |---|---|---|---|
@@ -203,7 +203,23 @@ main menu:
 |---|---|---|---|
 | `MenuSlot` | `Shows` | `All`, `Plate` or `Nothing`, in any case | It stays as it is, and the log says so |
 
+## Words on the main menu
+As many `MenuText` in `ModPages` as you like, one for each text of [your own main
+menu](../for-mod-authors/menu-logo-and-icon.md#your-mods-name-and-version):
+
+| Element | Attribute | Type | Left out |
+|---|---|---|---|
+| `MenuText` | `Widget` | The name of a text in the main menu's scene, capitals and all. Not `Version` or `Build`, which are OCC's own | The `MenuText` is left out |
+| | `Text` | Text. `{high}` and `{low}` in it stand for the `version_high` and `version_low` of your `ccmod.json`, `{low/10}` and `{low%10}` for the tens and the ones of `version_low` | The `MenuText` is left out |
+
+- **The version works in a text ID's words too.** A number that `ccmod.json` doesn't give is 0.
+- **A `Widget` that the menu doesn't have** changes nothing, and the log says so. That happens too when another mod's
+  menu shows, one without such a text.
+- **A text ID without words** leaves the text as your scene has it. Only [a check](../for-mod-authors/check-your-mod.md)
+  tells you.
+
 ## The `.ini` file
+
 - OCC writes only the keys the page lists, and never one on its default. Other lines stay.
 - A value matches a choice in any case. If every choice is a whole number, a value counts as the number it starts with.
 - **Plain text only.** A file saved as UTF-16 or with a byte order mark is neither read nor written, so everything
@@ -224,13 +240,13 @@ isn't the usual.
 Factions and colours are one list too: [how they are joined](../for-mod-authors/lobby-lists.md#several-mods-with-lists).
 
 Each mod's news shows, in one message. Of two with one `Name` the winning mod's counts, and so does the winning mod's
-`MenuSlot`.
+`MenuSlot`. Where two name one text in a `MenuText`, the winning mod's words show, with that mod's version.
 
 ## In the log
 - `mod pages:` names what the file got wrong, with its line, and why a page is on OCC's own and not in its scene. The
   smallest part that is wrong is left out, down to one setting.
-- Of two `AddOns`, `Lobby`, `News` or `MenuSlot` elements, two pages with one name or two settings with one key, the
-  first is kept.
+- Of two `AddOns`, `Lobby`, `News` or `MenuSlot` elements, two pages with one name, two settings with one key or two
+  `MenuText` for one `Widget`, the first is kept.
 - `front end: a mod's map tab names` a map that the lobby doesn't have.
 - `lobby: the factions and colours of … aren't offered` names a mod whose own game DLL doesn't play.
 - `mod settings:` names what each match took.
@@ -238,5 +254,6 @@ Each mod's news shows, in one message. Of two with one `Name` the winning mod's 
 ## How it was verified
 Read from OCC's code at b37ce1ff, whose tests cover the elements, limits, needs, widgets, the file, the add-ons, the
 lobby's lists, the tabs of maps, the news and the menu's slot. OCC's test notes have each used or seen with small mods,
-`MenuSlot` with `Nothing` alone. The Help button opened a small mod's add-ons from the game's own main menu. `Opens`
-with `ModsChangelog` was seen with Tiberian Factions' menu, and with `ModsSettings` not yet.
+`MenuSlot` with `Nothing` alone. `MenuText` was read at 1f535fd1, whose tests cover it. The Help button opened a small
+mod's add-ons from the game's own main menu. `Opens` with `ModsChangelog` was seen with Tiberian Factions' menu, and
+with `ModsSettings` not yet.

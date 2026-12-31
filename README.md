@@ -85,7 +85,7 @@ What a mod may code against.
 - [Add a campaign](for-mod-authors/campaign-mod.md)
 - [A settings page](for-mod-authors/settings-page.md)
 - [A list of your mod's add-ons](for-mod-authors/add-ons.md)
-- [Your logo on the menu, and a window icon](for-mod-authors/menu-logo-and-icon.md)
+- [Your logo and version on the menu, and a window icon](for-mod-authors/menu-logo-and-icon.md)
 - [A changelog for your players](for-mod-authors/mod-changelog.md)
 - [Tell players what's new](for-mod-authors/mod-news.md)
 - [Your factions, text and art in data](for-mod-authors/faction-data.md)

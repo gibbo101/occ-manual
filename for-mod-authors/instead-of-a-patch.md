@@ -59,7 +59,7 @@ OCC's public release they [may still change](../contract/rules.md).
 | A list of add-ons to switch on and off, and a notice in the menu | [A list of your mod's add-ons](add-ons.md) | In OCC |
 | A faction encyclopedia | | Being built |
 | Your mod's name and version on the main menu | | Being built |
-| Your mod's logo on the main menu | [Your logo on the menu, and a window icon](menu-logo-and-icon.md) | In OCC |
+| Your mod's logo on the main menu | [Your logo and version on the menu, and a window icon](menu-logo-and-icon.md) | In OCC |
 | What's new after an update | [Tell players what's new](mod-news.md) | In OCC |
 | A changelog in the game | [A changelog for your players](mod-changelog.md) | In OCC |
 

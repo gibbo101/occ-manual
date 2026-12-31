@@ -26,7 +26,7 @@ them](../for-mod-authors/data-from-your-dll.md) in place of its mod's file.
 |---|---|
 | `Campaigns_Mod.xml` | [Campaigns](campaigns-xml.md) |
 | `Factions_Mod.xml` | [A faction's look and sound](factions-xml.md) |
-| `Pages_Mod.xml` | [A settings page, a list of add-ons, a mod's news, the main menu's slot, and the lobby's factions, colours and tabs of maps](pages-xml.md) |
+| `Pages_Mod.xml` | [A settings page, a list of add-ons, a mod's news, the main menu's slot and words, and the lobby's factions, colours and tabs of maps](pages-xml.md) |
 | `Tilesets_Mod.xml` | [More tileset files](#tilesets_modxml) |
 | `MapFades_Mod.xml` | [Fades of the map](#mapfades_modxml) |
 | `WeaponPointers_Mod.xml` | [The pointer each superweapon is aimed with](#weaponpointers_modxml) |
