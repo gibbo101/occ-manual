@@ -124,7 +124,7 @@ fresh.
 | `OCC_AI=0` | The opponent is a second human who never acts. There is then no classic graphics, saving, speed change or test cheats |
 | `OCC_AI_TEAM=n` | The opponent's team, 0 to 7. You are on 0. With `OCC_AI=0` and 0 here it is the human teammate that [beacons](../playing/controls.md#beacons) need |
 | `OCC_GAME_SPEED=n` | A step of the speed list, 0 the slowest: [Game speed](../playing/game-speed.md) |
-| `OCC_MAP=map` | In `occ_settings.txt` alone, where there is no command line: the map to play |
+| `OCC_MAP=map` | In `occ_settings.txt` alone, where there is no command line: the map to play. A plain file name, in your mod's `CCDATA` or the game's; with any other the usual map plays |
 | **Where it looks** | |
 | `OCC_STOCK_SAVES=folder` | EA's client's saves; empty for none |
 | `OCC_STOCK_PROFILE=file` | The EA profile that OCC takes its first settings from; empty for none |

@@ -97,13 +97,26 @@ OCC:
 |---|---|---|
 | A see-through white box | `art: no tileset has WALL shape 3` | No tileset names that tile |
 | A see-through white cell of ground | `ground: no tileset has the tile of 12 cells, …` | The same, for the ground |
-| Nothing | Nothing | A tileset names a picture that isn't there, or your DLL gives [a width or height of 256](drawing.md#how-big) without a `FullSize` |
-| Magenta ground | Nothing | A tileset names a picture for a ground cell that isn't there |
+| Nothing | `art: no file can be read for WALL's …` | A tileset names a picture that isn't there |
+| Magenta ground | `ground: no file can be read for the tile of 12 cells, the first …` | The same, for the ground |
+| Nothing | Nothing | Your DLL gives [a width or height of 256](drawing.md#how-big) without a `FullSize` |
 | Far too small or thin | Nothing | Your DLL gives [a width or height over 256](drawing.md#how-big) |
 | Nothing, or magenta ground | `art: trouble with …` | The picture is there but can't be read |
+
+**A picture that isn't there** has its path in the log, and the tileset that lists it:
+
+```
+art: no file can be read for MYTANK's RED_ALERT\UNITS\MYTANK\MYTANK-0000.TGA, which RA_Units lists
+```
+
+- For a file named in your `Tilesets_Mod.xml` the line ends "which a mod's own tileset lists".
+- Each name has one line, for the first of its pictures that a match wanted and didn't find. After 20 names the log says
+  only that there are more, and at the match's end how many.
+- The ground has one line a match. A frame that a tileset lists without a file name has none.
 
 ## How it was verified
 Read from OCC's code at e3eba797, whose tests cover the search order, the prefix, both kinds of archive and the
 theatres. OCC's test notes have Tiberian Dawn's units and a theatre of its terrain drawn. The repainted ground was read
 at da54e0bdc with its tests, and the map's name in EA's published code. The rules for a theatre's tileset names and
-their two log lines were read at 752602dc with their tests.
+their two log lines were read at 752602dc with their tests, and the lines for a picture that isn't there at e58659e0
+with theirs.

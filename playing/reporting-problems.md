@@ -82,6 +82,7 @@ goes on and says what happened:
 | "It may need a mod that is off" | Load the mod that the map or mission belongs to |
 | A save is dimmed in the Load screen | Pick it and point at the Load button for the reason. [When a save stops loading](saves.md#when-a-save-stops-loading) |
 | A white box where a unit should be | A mod is missing that art. Its log line starts `art: no tileset has` |
+| A unit or building you can't see at all | A mod is missing its picture, as when part of its download is. Its log line starts `art: no file can be read for`. Get the mod again |
 | A mod seems to do nothing | Look at its row on the Mods page. [Only one mod's game code can play](mods.md#only-one-mods-game-code-can-play) |
 
 ## How it was verified

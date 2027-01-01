@@ -64,12 +64,14 @@ by then. OCC then opens the Load screen, says so, and dims that save until it is
 
 ### When the order of your mods counts
 Only mods with a game DLL or a `CCDATA` folder, which holds rules and maps, have to keep their order among themselves.
-**A mod with neither, such as one of art or sounds, can move anywhere,** and your saves still load.
+**A mod with neither, such as one of art or sounds, can move anywhere,** and your saves still load, unless the move
+gives a mission another map.
 
 | The Load button says | What to do |
 |---|---|
 | "Made with these mods in another load order" | Put the mods back in the order they had |
-| "Missing Custom Map", on a campaign mission | The mission is gone, or a mod now gives it another map. Turn back what you changed in your mods since the save |
+| "This mission now has another map" | A mod gives the mission a different map than the one you saved on. Turn back what you changed in your mods since the save |
+| "Missing Custom Map" | The mission or map isn't in the game any more. Load the mod it came from, or put the map back |
 
 The units that a mission hands on to a later one go by the same rule. Saves that OCC 0.1.12 made still load.
 
@@ -111,11 +113,11 @@ Name a scene under `GUIFileNames` in **`Faction5`'s entry** of `Factions_Mod.xml
 is played: `RA/RA_UI_LoadGame` for Load and `RA/RA_UI_SaveGamePopup` for Save.
 
 ## How it was verified
-The rule for the order of the mods, and for a mission with another map, was read at 187f3014 with its tests. A mission's
-save from OCC 0.1.12 was seen to load in 0.1.13; a skirmish's hasn't been tried. The waiting units were read at
-05f7dcf7, whose tests cover both kinds of save. What a load puts back was read at 59966566, whose tests cover all of it
-but the classic sidebar. The rest was read at 4fc83142, whose tests cover the notes, the fresh copy, damaged and cut-off
-saves, a full drive, and which map, mods and DLL a save needs. From before saves were loaded on a fresh copy, OCC's test
-notes have skirmishes and missions saved and loaded from each place, one loaded from inside another, and a mission saved
-by EA's client loaded, with EA's files unchanged afterwards. A skirmish saved in EA's client has only been tried with
-one made up from a mission's save.
+The rule for the order of the mods, and for a mission with another map, was read at 187f3014 with its tests, and the
+words for the latter at f9668488. A mission's save from OCC 0.1.12 was seen to load in 0.1.13; a skirmish's hasn't been
+tried. The waiting units were read at 05f7dcf7, whose tests cover both kinds of save. What a load puts back was read at
+59966566, whose tests cover all of it but the classic sidebar. The rest was read at 4fc83142, whose tests cover the
+notes, the fresh copy, damaged and cut-off saves, a full drive, and which map, mods and DLL a save needs. From before
+saves were loaded on a fresh copy, OCC's test notes have skirmishes and missions saved and loaded from each place, one
+loaded from inside another, and a mission saved by EA's client loaded, with EA's files unchanged afterwards. A skirmish
+saved in EA's client has only been tried with one made up from a mission's save.

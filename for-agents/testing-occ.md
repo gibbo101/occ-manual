@@ -104,7 +104,7 @@ goes on.
 | `game over: …` | The match ended, and how |
 | `the match ends, as the game's own program has gone: …` | The DLL [crashed or hung](../for-mod-authors/integrating-a-mod.md#if-your-dll-crashes). OCC goes on, so a script has to look for this line and not for a program that ended |
 | `the game DLL can't be loaded, and no match starts without it: …` | Why it can't |
-| `sound: nothing for …`, `art: no tileset has …` | A sound or tile a mod is missing |
+| `sound: nothing for …`, `art: no tileset has …`, `art: no file can be read for …` | A sound, tile or picture a mod is missing |
 
 To reach a match's end at once, set `OCC_MENU=0`, `OCC_BASES=0` and `OCC_UNITS=0`: you own nothing and lose.
 
