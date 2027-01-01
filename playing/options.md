@@ -92,7 +92,7 @@ every list of players. It changes the colours alone and doesn't switch to [class
 | Music | Remastered, Classic or Bonus, the usual one |
 | Effects, voices | Remastered, the usual one, or Classic |
 | Jukebox | From the main menu: pick what plays in matches. [More](music.md#the-jukebox) |
-| Music Now Playing | The track you hear. With a jukebox list playing in a match, the buttons beside it change track |
+| Music Now Playing | The track that plays, named with the music at 0 too. With a jukebox list playing in a match, the buttons beside it change track |
 | Default | Puts this page back |
 
 ## Bindings
@@ -117,4 +117,4 @@ compared with EA's client. Gamma, exclusive full screen and a second monitor hav
 Player Colours was read at 937c3e60 with its tests. At 2dff3e2a Classic was picked and seen in the lobby with six
 players and in a skirmish, on the player's own units and buildings: before and after loading a save, and in classic
 graphics. The title said "(Next Match)" during the match. Other players' units, the radar and "(Set by a Mod)" haven't
-been looked at.
+been looked at. The track's name with the music at 0 was read at 1928af83 with its tests.
