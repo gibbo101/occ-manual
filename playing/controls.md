@@ -48,7 +48,7 @@ a right click gives the order instead of dropping the selection. It still gives 
 |---|---|
 | Something of yours | Selects everything of its kind in view, and nothing else. With Shift, adds it to the selection |
 | Your only unit of its type in view, if the game says that it can deploy | Does what a click on the selected unit does: an MCV deploys, a transport unloads, a minelayer lays its mine, a Chrono Tank asks where to go. A MAD Tank is only selected, as deploying destroys it |
-| Your only construction yard in view | Packs it up, if the match lets MCVs redeploy. The MCV drives to the nearest free cell beside it. With no such cell the yard stays |
+| Your only construction yard in view | Packs it up, if the match lets MCVs redeploy. The MCV drives to the nearest free cell beside it. With no such cell the yard stays. What you paid for a building it was still making comes back in full. A mod's own yard packs up only if [the mod allows for it](../for-mod-authors/keys-and-superweapons.md#the-double-click) |
 | A building that makes units, but no construction yard | Makes it the primary one. If it was already selected, it ends as it was |
 | Anything else | The same as any click |
 
@@ -161,4 +161,5 @@ speeds other than the default. Steam Input is untested.
 Beacons and the mod commands' point were read at 3fcb3a07. The box's drawing and what the pointer and names show during
 it, and the two sounds of the sidebar were read at e7befa54, whose tests cover them. The box was seen in a run through
 Steam, and the sounds were in its log, the refusal on the 1996 sidebar only. The double click was read at 22167d0f with
-its tests, and OCC's test notes have it seen with the game's own DLL and with Tiberian Factions'.
+its tests, and was seen in runs with the game's own DLL and with Tiberian Factions'. So were the yard packing up and the
+money coming back.

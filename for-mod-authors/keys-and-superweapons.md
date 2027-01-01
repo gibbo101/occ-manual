@@ -104,5 +104,5 @@ In OCC. Exact numbers and rules: [The calls OCC adds](../contract/occ-exports.md
 Read from OCC's code at e3eba797, whose tests check the numbers. At d42c6b6a, before the calls had these names, the same
 code for the two keys was played in OCC: the deploy key deployed a construction vehicle, and the camera key went back to
 its yard. With the new names, the code for `OCC_Get_Requests` has been built with OCC's header, but none of it has been
-run. The superweapon's click has never been run. The double click was read at 22167d0f with its tests, and OCC's test
-notes have it seen with the game's own DLL and with Tiberian Factions'.
+run. The superweapon's click has never been run. The double click was read at 22167d0f with its tests, and was seen in
+runs with the game's own DLL and with Tiberian Factions', whose published version doesn't mark its yards yet.
