@@ -153,8 +153,6 @@ The time a save keeps and the score shows is that of the ticks played. In [a scr
 run](../for-mod-authors/running-occ.md) every tick that is due comes before a frame. [What it costs](#what-it-costs)
 says how long a tick may take.
 
-In classic graphics `CNC_Handle_Input` tells your DLL where the pointer is as often as each frame.
-
 ### While a tick runs
 OCC goes on drawing while your DLL works on a tick, from the last round it has. The new round, with all its events,
 shows once the tick is over. For your DLL nothing runs at the same time.
@@ -210,6 +208,17 @@ Shift is held, and `CNC_Select_Object` for each thing of that kind in view. For 
 yard it is that building alone, if it wasn't selected, and one left click on it. For a lone unit that deploys and that
 your DLL says is selected it is `INPUT_REQUEST_COMMAND_AT_POSITION` on it, and for a lone yard the same on a free cell
 beside it: [which units and yards](../for-mod-authors/keys-and-superweapons.md#the-double-click).
+
+### Where the pointer is
+OCC tells your DLL with EA's own `INPUT_REQUEST_MOUSE_MOVE` through `CNC_Handle_Input`, in HD and classic graphics
+alike. So a DLL that marks the map where the pointer is, such as with a placement grid of its own, **needs nothing extra
+for OCC**. The point is counted as [a click's](#where-a-click-lands).
+- **When:** the point has changed, by the pointer or because the view moved under it, or the pointer has come back to
+  the map. At most once in 25 ms. Once more as the player takes a building in hand to place it, even if the pointer
+  rests.
+- **Not while** the pointer is over the sidebar, the top bar or the open list of players, or outside the window, nor
+  while the match takes no orders.
+- **Not with two or more human players,** as EA's code has one pointer for the whole match.
 
 ## Loading a save
 A save is loaded on a fresh copy of your DLL, **on which no match was ever started**. That copy plays on. It is told, in
@@ -294,4 +303,4 @@ run a real helper with DLLs that crash, hang, end their program or leave a threa
 was read at 820eb45d, whose tests cover when ticks, orders and questions go off. The rest was read at 4fc83142, whose
 tests check the order of a start, a load and a round, and which late ticks are played and dropped. The advice for your
 code follows from that order. Where a click lands was read at 3fcb3a07, whose tests cover it, what a restart does at
-05f7dcf7, and the double click at 22167d0f.
+05f7dcf7, the double click at 22167d0f, and when your DLL hears of the pointer at 3019fd28 with its tests.
