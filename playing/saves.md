@@ -48,18 +48,30 @@ its lobby.
 
 ## When a save stops loading
 
-A save is the game DLL's memory, so only the DLL that wrote it can read it. The Load screen dims a save, with the reason
-as its tooltip, when:
+A save is the game DLL's memory, so only the DLL that wrote it can read it. The Load screen dims a save when one of
+these is so. Pick it and point at the Load button for the reason:
 - it was made with another game DLL, or another build of the same one. OCC goes by the file's place, size and time, so
   copying the DLL again or moving the mod can dim a save too;
-- it was made with other mods, or the same ones in another order;
-- its mission or map isn't in the game any more;
+- it was made with other mods;
+- it was made with the same mods in another order, [where the order counts](#when-the-order-of-your-mods-counts);
+- its mission or map isn't in the game any more, or another mod now gives the mission a different map;
 - its file or its note is damaged.
 
 **So every new build of your DLL retires the saves made with the last one.** EA's client deletes those; OCC keeps them.
 
 A save can also be refused by the game as it loads. That ends the match, as the copy of the game that played it is gone
 by then. OCC then opens the Load screen, says so, and dims that save until it is next started.
+
+### When the order of your mods counts
+Only mods with a game DLL or a `CCDATA` folder, which holds rules and maps, have to keep their order among themselves.
+**A mod with neither, such as one of art or sounds, can move anywhere,** and your saves still load.
+
+| The Load button says | What to do |
+|---|---|
+| "Made with these mods in another load order" | Put the mods back in the order they had |
+| "Missing Custom Map", on a campaign mission | The mission is gone, or a mod now gives it another map. Turn back what you changed in your mods since the save |
+
+The units that a mission hands on to a later one go by the same rule. Saves that OCC 0.1.12 made still load.
 
 ## Where they are
 `Documents\CnCRemastered\occ_saves`. Each save is three files of one name: `.sav`, the DLL's own; `.txt`, a note of how
@@ -99,9 +111,11 @@ Name a scene under `GUIFileNames` in **`Faction5`'s entry** of `Factions_Mod.xml
 is played: `RA/RA_UI_LoadGame` for Load and `RA/RA_UI_SaveGamePopup` for Save.
 
 ## How it was verified
-The waiting units were read at 05f7dcf7, whose tests cover both kinds of save. What a load puts back was read at
-59966566, whose tests cover all of it but the classic sidebar. The rest was read at 4fc83142, whose tests cover the
-notes, the fresh copy, damaged and cut-off saves, a full drive, and which map, mods and DLL a save needs. From before
-saves were loaded on a fresh copy, OCC's test notes have skirmishes and missions saved and loaded from each place, one
-loaded from inside another, and a mission saved by EA's client loaded, with EA's files unchanged afterwards. A skirmish
-saved in EA's client has only been tried with one made up from a mission's save.
+The rule for the order of the mods, and for a mission with another map, was read at 187f3014 with its tests. A mission's
+save from OCC 0.1.12 was seen to load in 0.1.13; a skirmish's hasn't been tried. The waiting units were read at
+05f7dcf7, whose tests cover both kinds of save. What a load puts back was read at 59966566, whose tests cover all of it
+but the classic sidebar. The rest was read at 4fc83142, whose tests cover the notes, the fresh copy, damaged and cut-off
+saves, a full drive, and which map, mods and DLL a save needs. From before saves were loaded on a fresh copy, OCC's test
+notes have skirmishes and missions saved and loaded from each place, one loaded from inside another, and a mission saved
+by EA's client loaded, with EA's files unchanged afterwards. A skirmish saved in EA's client has only been tried with
+one made up from a mission's save.

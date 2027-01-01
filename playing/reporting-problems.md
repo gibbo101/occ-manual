@@ -80,7 +80,7 @@ goes on and says what happened:
 | What you see | Try |
 |---|---|
 | "It may need a mod that is off" | Load the mod that the map or mission belongs to |
-| A save is dimmed in the Load screen | Point at it for the reason. [When a save stops loading](saves.md#when-a-save-stops-loading) |
+| A save is dimmed in the Load screen | Pick it and point at the Load button for the reason. [When a save stops loading](saves.md#when-a-save-stops-loading) |
 | A white box where a unit should be | A mod is missing that art. Its log line starts `art: no tileset has` |
 | A mod seems to do nothing | Look at its row on the Mods page. [Only one mod's game code can play](mods.md#only-one-mods-game-code-can-play) |
 
