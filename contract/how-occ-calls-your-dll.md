@@ -120,7 +120,9 @@ development build.
    - **[A mission of the player's own](../playing/own-missions.md):** `CNC_Start_Custom_Instance` alone, with 10 for the
      build level and false for multiplayer. Its data folder is `…\RED_ALERT\CUSTOMMAPS`, in `CNC_Init` too. Your DLL
      reads the player's house from the map.
-7. `CNC_Set_Difficulty`, then `CNC_Get_Start_Game_Info` for each player.
+7. `CNC_Set_Difficulty`, then `CNC_Get_Start_Game_Info` for each player, the human one last, as EA's DLL goes on as the
+   player it was last asked about. Behind a loading screen each one's player info is asked for next, in the same order:
+   [a skirmish's](../playing/skirmish-lobby.md#where-everyone-starts) marks where they start.
 8. The static map, and one round of states, below.
 9. `CNC_Handle_Game_Request` with loading done (`INPUT_GAME_LOADING_DONE`).
 10. In the first frame, the held keys: `CNC_Handle_Input` with the special keys if Ctrl, Alt or Shift is down, then
@@ -303,4 +305,5 @@ run a real helper with DLLs that crash, hang, end their program or leave a threa
 was read at 820eb45d, whose tests cover when ticks, orders and questions go off. The rest was read at 4fc83142, whose
 tests check the order of a start, a load and a round, and which late ticks are played and dropped. The advice for your
 code follows from that order. Where a click lands was read at 3fcb3a07, whose tests cover it, what a restart does at
-05f7dcf7, the double click at 22167d0f, and when your DLL hears of the pointer at 3019fd28 with its tests.
+05f7dcf7, the double click at 22167d0f, when your DLL hears of the pointer at 3019fd28 with its tests, and the order in
+which it is asked for the starts at 2fe3b176 with its tests.

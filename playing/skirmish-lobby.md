@@ -32,9 +32,8 @@ The lobby opens with you and one Medium computer player.
 - **A player's colour** is the same in the lobby, on the loading screen, in the match's list of players and messages,
   and on the score screen: the one on the radar. [Player Colours](options.md#player-colours) in Options > Graphics
   changes all eight, for you alone.
-- **The loading screen** shows each player's name, team number and the ring round their flag in their colour. If you
-  left your start on Any, it marks on the map where you begin, as soon as the game has picked the place. It never shows
-  where a computer player on Any begins.
+- **The loading screen** shows each player's name, team number and the ring round their flag in their colour, and on
+  the map [where each of them starts](#where-everyone-starts).
 - **All of a map's starts** are there, also when it has more of them than players.
 - **A name too long for its place** shows whole when you point at it.
 - **The map sets how many can play.** Picking a smaller one drops the computer players that don't fit. Every new map
@@ -44,6 +43,22 @@ The lobby opens with you and one Medium computer player.
 - **A mod can change** [which factions and colours are there](../for-mod-authors/lobby-lists.md), and [add factions of
   its own](../for-mod-authors/own-factions.md). Yours is remembered by its name: without the mod you have the country
   you had before, and with it again the mod's faction.
+
+### Where everyone starts
+The loading screen's map marks every player's start with their flag, in a ring of their colour: the computer players'
+too, and those on Any as soon as the game has picked their places. So you can see who your neighbours are before the
+match begins. A restart picks the places on Any anew, and its loading screen shows the new ones. A computer player whose
+faction is Random stays Random there.
+
+This is a part of OCC and not a patch for EA's client, which shows the starts that were picked and your own.
+
+**For mod authors:** your mod has nothing to do for it. OCC goes by where your DLL has put the players: for each one on
+Any it marks the start nearest the home cell, `HomeCellX` and `HomeCellY` in the player info, up to 16 cells away. EA's
+code fills those two.
+
+No mark comes for a player whose home cell is 0,0 or near no start, for a ninth start, or where two players share one.
+Your own start shows even when computer players on Any share it. `occ_client.log` has a line that starts with `loading
+screen:` and says how many weren't shown.
 
 ## The maps
 Official has the game's maps and those that mods add to them, sorted by name, climate, size or players with a click on
@@ -72,5 +87,6 @@ OCC yet](what-doesnt-work.md).
 
 ## How it was verified
 Read from OCC's code at 4fc83142, whose tests cover the rows, the lists, the starts, the modes and what is kept. The
-swap of colours and the loading screen were read at 526b560f, whose tests cover both, and the Start lists, the numbers
-on the map and the long names at a801ee31, with their tests.
+swap of colours and the loading screen's colours were read at 526b560f, whose tests cover both, and the Start lists, the
+numbers on the map and the long names at a801ee31, with their tests. Where everyone starts was read at 2fe3b176, whose
+tests cover starts on Any, one picked, and those that get no mark.

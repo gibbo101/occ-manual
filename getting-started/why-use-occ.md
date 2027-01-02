@@ -30,6 +30,8 @@ again](../playing/turning-occ-off.md).
   them. After an update OCC tells you what's new.
 - **Missions of your own**, and the Workshop's, [on Mission Select](../playing/own-missions.md). One that can't be
   played says why.
+- **Who starts where,** [on the loading screen's map](../playing/skirmish-lobby.md#where-everyone-starts), the computer
+  players and random starts too.
 - **The 1996 sidebar** with [classic graphics](../playing/classic-graphics.md). You can keep the remastered one instead.
 - **A soft shroud,** whose edge [glides ahead of your units](../playing/options.md#smooth-shroud). You can have the old
   edge back.
@@ -84,4 +86,4 @@ of is in [What isn't in OCC yet](../playing/what-doesnt-work.md).
 
 ## How it was verified
 Gathered from the pages linked here, OCC's code at b37ce1ff and its own list of differences from EA's client. Each
-linked page says how it was checked.
+linked page says how it was checked. Who starts where came with 2fe3b176.
