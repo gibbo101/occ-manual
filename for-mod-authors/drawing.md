@@ -134,6 +134,14 @@ A beam, such as an Obelisk's, is a line on an object: `lines` and `num_lines` in
   [Repainted ground](more-art.md#repainted-ground).
 - When a bridge breaks, your DLL's `update_map_cell` events change the cells.
 
+## The shroud
+Your DLL says cell by cell what is hidden, and which of 48 edge tiles lies on an open cell beside a hidden one. With
+[Smooth Shroud](../playing/options.md#smooth-shroud) on, OCC shades the edge itself and draws none of those tiles.
+
+**Bring a picture for any of them and yours are drawn,** whatever the player chose: `SHADOW-00` to `SHADOW-47`, and
+`SHADOW-ALL` for a hidden cell, in the tileset `RA_Terrain_Shroud`. One picture is enough to bring all the tiles back.
+The line `shroud:` in `occ_client.log` says which shroud a match opened with.
+
 ## The radar
 It shows the played cells while the sidebar state says `radar_map_active`: a picture of the ground, walls and trees, ore
 as diamonds, and units and buildings in their team's `RadarMapColor`, one dot for each unit, with the shroud over them.
@@ -145,7 +153,7 @@ show static; when it says the whole radar is jammed, the map goes. The film and 
 
 ## How it was verified
 Read from OCC's code at d40584d7, whose tests cover the search, the sizes, the order, the colours, beams and the radar.
-A beam's width, colour and stars were read at da54e0bdc.
-OCC's test notes have them compared with pictures and films of EA's client, a mod's ring of pieces sent at 288 among
-them. The colours in a mission were read with their tests; the notes have them seen the same in EA's client
-for a Greek and a Soviet player.
+A beam's width, colour and stars were read at da54e0bdc, and the shroud at 3b69145a with its tests. A mod's own shroud
+pictures haven't been tried in a match. OCC's test notes have the rest compared with pictures and films of EA's client,
+a mod's ring of pieces sent at 288 among them. The colours in a mission were read with their tests; the notes have them
+seen the same in EA's client for a Greek and a Soviet player.

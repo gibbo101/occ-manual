@@ -1,7 +1,7 @@
 ---
 title: The options, page by page
 description: Every setting on OCC's Options screen - Game Settings, Graphics, Audio, Bindings and Mods - with what it does and its usual value, when it takes effect, and what Escape puts back.
-tags: [OCC, players, Options, settings, graphics, resolution, VSync, audio, music, bindings, health bars, scroll speed, classic sidebar, player colours]
+tags: [OCC, players, Options, settings, graphics, resolution, VSync, smooth shroud, audio, music, bindings, health bars, scroll speed, classic sidebar, player colours]
 holds_for: OCC e3eba797
 status: working
 unproven: [gamma seen on a screen, "Classic player colours on other players' units and on the radar", "Player Colours set by a mod", exclusive full screen, more than one monitor]
@@ -60,6 +60,7 @@ language. All three are hidden during a match.
 | Gamma | Brightness, in Full Screen only |
 | Hardware mouse | On, your system draws the pointer; off, OCC does. On at first. **Always off and grey on Linux and the Steam Deck** |
 | Smoothing | Units glide between the game's steps instead of jumping. On at first |
+| Smooth Shroud | The edge of unexplored ground is soft and glides ahead of your units. Off is the edge of EA's client, which jumps a cell at a time. On at first. [More](#smooth-shroud) |
 | Player Colours | **Remastered**, the usual ones, or **Classic**: [below](#player-colours) |
 | Keep Remastered Sidebar in Classic | Keeps the new sidebar when you switch to [classic graphics](classic-graphics.md). There only when the game or mod has them. Off at first |
 
@@ -70,6 +71,18 @@ it goes back**, so a setting your screen can't show puts itself right.
 gamma.
 
 There is no Default button. Monitor, resolution and window mode are grey during a match; change them from the main menu.
+
+### Smooth Shroud
+Ground you reach clears from the open side within half a second. Where the shroud comes back it is black at once, and
+its edge darkens over half a second.
+
+- **It changes the picture alone.** What you can see, click and hear goes by the same cells as with it off.
+- **An open strip one cell wide** between hidden cells looks black, though the game counts it as seen.
+- **There is no fade** at a match's start, after a restart or a load, or when a large part of the map opens at once.
+- **During a match** it changes once you leave the page.
+- **The radar and [classic graphics](classic-graphics.md)** keep their hard edges.
+- **With a mod that has shroud pictures of its own** those are shown, and the setting does nothing. [For mod
+  authors](../for-mod-authors/drawing.md#the-shroud).
 
 ### Player Colours
 **Classic** gives the eight players colours after those of the 1996 game: on the map, on the radar, in the lobby and in
@@ -117,4 +130,6 @@ compared with EA's client. Gamma, exclusive full screen and a second monitor hav
 Player Colours was read at 937c3e60 with its tests. At 2dff3e2a Classic was picked and seen in the lobby with six
 players and in a skirmish, on the player's own units and buildings: before and after loading a save, and in classic
 graphics. The title said "(Next Match)" during the match. Other players' units, the radar and "(Set by a Mod)" haven't
-been looked at. The track's name with the music at 0 was read at 1928af83 with its tests.
+been looked at. The track's name with the music at 0 was read at 1928af83 with its tests. Smooth Shroud
+was read at 3b69145a with its tests. It was seen in matches: ahead of a moving unit, at the map's border, and after a
+restart and a quick load.

@@ -31,6 +31,8 @@ again](../playing/turning-occ-off.md).
 - **Missions of your own**, and the Workshop's, [on Mission Select](../playing/own-missions.md). One that can't be
   played says why.
 - **The 1996 sidebar** with [classic graphics](../playing/classic-graphics.md). You can keep the remastered one instead.
+- **A soft shroud,** whose edge [glides ahead of your units](../playing/options.md#smooth-shroud). You can have the old
+  edge back.
 - **The whole of a wide screen.** On an ultrawide monitor the map [fills the width](../playing/screens.md), with no
   black bars.
 - **Your saves are safe.** OCC can load [campaign saves from EA's client](../playing/saves.md#saves-from-eas-client),
