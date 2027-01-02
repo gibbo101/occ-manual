@@ -85,7 +85,7 @@ newest release in [its changelog](mod-changelog.md), and the commit it was built
 - every five seconds of a match, the frame rate and the slowest frame. If that took over 50 ms, a line says what it went
   on: waiting for your DLL's ticks, sound, drawing, or art it had to wait for;
 - `the match didn't keep up`, when [ticks took too long](../contract/how-occ-calls-your-dll.md#what-it-costs) for the
-  game's speed;
+  game's speed, and then `where the game's own code spent its time`: [which of your functions](slow-matches.md);
 - `memory`, before a match, once a minute, at its end and back at the menu: OCC's own use, that of `the game's own
   program` with your DLL, and what the PC and the graphics card have left;
 - `the game's own program:`, once a minute, how many messages went to `occ_game.exe` and what they cost;
@@ -134,6 +134,7 @@ fresh.
 | `OCC_TICK_MS=n` | A game tick every n milliseconds, until the speed is changed in the pause menu. Ticks that come too late are dropped |
 | `OCC_SOUND_LOG=1` | Log every sound asked for, those at volume 0 included |
 | `OCC_MUSIC_VOLUME=n` | The music slider, 0 to 100, for this run |
+| `OCC_LOOK_AT_TICKS=1` | Look at every tick for [where its time goes](slow-matches.md#look-at-every-tick), not only while a match is too slow |
 | `OCC_MEMORY_LOG=1` | Log memory use every five seconds of a match |
 | `OCC_LOW_MEMORY=n` | Count n MB free in the PC, or less, as low, in place of 1024, to see a match [let go of art](../contract/how-occ-calls-your-dll.md#memory) |
 | `OCC_LOW_CARD=n` | The same for what is left of the graphics card's memory, in place of 256 |

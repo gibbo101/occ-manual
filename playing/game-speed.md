@@ -37,7 +37,8 @@ the list. A step without a name shows its number.
 - **A test:** `OCC_GAME_SPEED=n` picks a step by the same count.
 
 OCC runs every tick that is due, catching up after a slow frame, so the game keeps its speed when drawing falls behind.
-[When the ticks themselves take too long](../contract/how-occ-calls-your-dll.md#each-tick), the match slows down.
+[When the ticks themselves take too long](../contract/how-occ-calls-your-dll.md#each-tick), the match slows down. [OCC's
+log tells a mod's maker](../for-mod-authors/slow-matches.md) where the time went.
 
 ## How it was verified
 Read from OCC's code at e3eba797 (`src/host/game_speed.cpp`), whose tests read the steps, a mod's overrides and broken

@@ -52,6 +52,7 @@ that is different.
 | Lines at set times in a mission | [Campaigns](../playing/campaigns.md#lines-at-set-times) | Part, on the page |
 | Your own list for the bonus gallery | [The bonus gallery](../playing/bonus-gallery.md#a-list-of-your-mods-own) | None yet |
 | Music on the loading screen | [Music](../playing/music.md#your-own-music) | None yet |
+| To know which part of your DLL makes a match slow | [Where a slow match spends its time](slow-matches.md) | Nothing to do: OCC's log says it |
 | A screen made without a scene editor | [Make a scene file](scene-files.md) | In the settings page's mod |
 
 The whole mods are in [OCC's source](building-occ.md#get-the-source), which OCC's Workshop copy holds as a zip.

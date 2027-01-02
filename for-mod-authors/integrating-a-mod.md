@@ -208,6 +208,9 @@ itself.
 A crash just after a load is often [something that the save doesn't
 hold](../contract/how-occ-calls-your-dll.md#loading-a-save).
 
+**If a match only gets slow,** the log says [where your code spent its time](slow-matches.md). That page also has how to
+find a place with a `.map` from Visual Studio.
+
 **If OCC itself closes,** the fault is most likely OCC's: please [report it](../playing/reporting-problems.md).
 
 ## How it was verified

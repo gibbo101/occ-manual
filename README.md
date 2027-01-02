@@ -64,6 +64,7 @@ Found a mistake, or tried something unproven? [How to tell us](CONTRIBUTING.md).
 - [Integrating a mod](for-mod-authors/integrating-a-mod.md)
 - [An example mod with a DLL](for-mod-authors/example-dll-mod.md)
 - [Check your mod](for-mod-authors/check-your-mod.md)
+- [Where a slow match spends its time](for-mod-authors/slow-matches.md)
 - [Instead of a patch](for-mod-authors/instead-of-a-patch.md)
 - [What your mod can expect in OCC](for-mod-authors/what-to-expect.md)
 - [How mods load and merge](for-mod-authors/how-mods-load.md)

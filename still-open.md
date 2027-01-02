@@ -23,6 +23,7 @@ most. If you try one of these, [tell us what you saw](CONTRIBUTING.md), also whe
 |---|---|---|
 | Steam's overlay, Steam Input, a Deck's own controls | A run through Steam | [What OCC is](getting-started/what-occ-is.md) |
 | A match in which a mod's DLL crashes by itself, seen on the screen; a debugger attached to the helper; a key read by a DLL in it | A match with a DLL that does each | [When something goes wrong](playing/reporting-problems.md), [integrating a mod](for-mod-authors/integrating-a-mod.md) |
+| What the log says of a match that its own code makes too slow, and looking its places up with a `.pdb` or Visual Studio's `.map` | A late match with a mod that gets slow, and its DLL's names | [Where a slow match spends its time](for-mod-authors/slow-matches.md) |
 | Memory with OCC as the 64-bit program it is now | The same matches measured again | [OCC and EA's client in figures](getting-started/beside-eas-client.md) |
 | Every step of building OCC | Someone new following it | [Building OCC](for-mod-authors/building-occ.md) |
 | Unsubscribing while OCC is ticked | Doing it once | [Turning OCC off](playing/turning-occ-off.md) |

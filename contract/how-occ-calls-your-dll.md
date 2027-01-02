@@ -273,6 +273,8 @@ Try your heaviest battle at the fastest speed and read OCC's log:
 - `the match didn't keep up` comes with how many ticks were asked for in the last five seconds, how many were played,
   and the most objects there were, their parts counted too. It is there when over a tenth of the ticks were missed, and
   more than five.
+- **Which of your functions took the time** comes once a minute: [Where a slow match spends its
+  time](../for-mod-authors/slow-matches.md).
 - When a frame takes over 50 ms, a line says how much of it went by in waiting for your ticks.
 
 ## Memory
