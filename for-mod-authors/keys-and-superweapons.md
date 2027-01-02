@@ -53,7 +53,11 @@ They come through EA's `CNC_Handle_Unit_Request`. Answer them after EA's line th
 | Key | Without your answer |
 |---|---|
 | Deploy, backslash at first | OCC clicks each selected unit that says it can deploy. A building that packs up can't do it that way |
-| Camera, H at first | Nothing |
+| Camera, H at first | OCC goes to the player's [yard, else a fake one, else an MCV](../playing/controls.md#the-h-key) |
+
+**Which buildings count as a yard for that:** those of the type or with the art `FACT`, and those you mark
+`IsDeployable`. One of the type `FACF`, or marked `IsFake`, is a fake. So a yard of your own with another name isn't
+found while you leave it unmarked, as when the match doesn't let it pack up. Answer the request yourself then.
 
 ## Select all
 OCC leaves out the objects your DLL marks `CanHarvest` or `IsDeployable` in the object list, where EA's client goes by
@@ -104,5 +108,6 @@ In OCC. Exact numbers and rules: [The calls OCC adds](../contract/occ-exports.md
 Read from OCC's code at e3eba797, whose tests check the numbers. At d42c6b6a, before the calls had these names, the same
 code for the two keys was played in OCC: the deploy key deployed a construction vehicle, and the camera key went back to
 its yard. With the new names, the code for `OCC_Get_Requests` has been built with OCC's header, but none of it has been
-run. The superweapon's click has never been run. The double click was read at 22167d0f with its tests, and was seen in
-runs with the game's own DLL and with Tiberian Factions', whose published version doesn't mark its yards yet.
+run. The superweapon's click has never been run. What the camera key does without your answer was read at 3b69145a with
+its tests. The double click was read at 22167d0f with its tests, and was seen in runs with the game's own DLL and with
+Tiberian Factions', whose published version doesn't mark its yards yet.

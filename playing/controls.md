@@ -75,7 +75,7 @@ These are the game's defaults. Options > Bindings changes them.
 | Ctrl, Alt, Shift, held | Force fire, force move, add to the selection |
 | Backslash | Deploy |
 | Home | Look at the selection |
-| H | Look at the construction yard, only with a DLL that [offers it](../for-mod-authors/keys-and-superweapons.md). The stock one doesn't |
+| H | [Look at your construction yard](#the-h-key) |
 | Ctrl+F1 to F4, F1 to F4 | Keep a place on the map; go to it |
 | Tab | Go to the last alerts in turn: the newest four, each for ten seconds |
 | Arrows, Page Up, Page Down | Scroll, zoom |
@@ -89,6 +89,14 @@ These are the game's defaults. Options > Bindings changes them.
 | Space | [Classic graphics](classic-graphics.md) |
 | Ctrl+N, Ctrl+L | [Quick save, quick load](saves.md) |
 | Escape | [The pause menu](pause-menu.md) |
+
+### The H key
+It moves the view to your construction yard, and leaves your selection as it is. With several yards it always goes to
+the one highest up on the map, and of those in one row to the one furthest left. Without a yard it goes to a fake one,
+and without that to your MCV. With none of the three it does nothing.
+
+A mod [can answer the key itself](../for-mod-authors/keys-and-superweapons.md#the-deploy-and-camera-keys), and then
+decides where the view goes.
 
 ## Queued moves
 Hold Q and click: each move waits for the one before it. You can let go of Q right after the last click.
@@ -104,9 +112,13 @@ How much map a step shows is in [Screens and windows](screens.md#how-much-map-yo
 
 ## Repair, sell and the buttons under the radar
 Repair and Sell stay on until a right click, a second press of their button, or something else taken up. A left click
-then acts on the building under the pointer; Sell also sells a wall. **Map** steps the radar through the whole map, a
-close-up round the view, and that close-up with objects alone. A DLL can add buttons of its own:
-[Sidebar buttons](../for-mod-authors/sidebar-buttons.md).
+then acts on the building under the pointer; Sell also sells a wall.
+
+**They start at once, whatever waits for your click.** A finished building in hand goes back to the sidebar, and a
+superweapon's aim ends, a Chrono Tank's too. Nothing is lost: both stay ready. A mod's button there does the same.
+
+**Map** steps the radar through the whole map, a close-up round the view, and that close-up with objects alone. A DLL
+can add buttons of its own: [Sidebar buttons](../for-mod-authors/sidebar-buttons.md).
 
 ## Superweapons
 A click on a ready one starts its aim, with its own pointer. A left click on the map fires it and a right click gives it
@@ -143,6 +155,8 @@ A beacon's mark on the radar is in its owner's colour.
 - **The [double click](#double-click)** deploys every unit that can, and packs up a construction yard. EA's client goes
   by two names, `MCV` and `FACT`, so of the units it deploys only the game's own MCV. An enemy's MCV in view doesn't
   stop yours from deploying.
+- **The H key** goes to a real yard before a fake one. EA's client goes to whichever is highest up.
+- **The Repair and Sell buttons** turn their mode off too. In EA's client only the key or a right click does.
 - **The mouse's side buttons:** forward places a [beacon](#beacons), where Shift+X would; back goes to the newest
   beacon, then older ones.
 - **The sidebar's slide** turns round smoothly when its key is pressed again midway.
@@ -162,4 +176,4 @@ Beacons and the mod commands' point were read at 3fcb3a07. The box's drawing and
 it, and the two sounds of the sidebar were read at e7befa54, whose tests cover them. The box was seen in a run through
 Steam, and the sounds were in its log, the refusal on the 1996 sidebar only. The double click was read at 22167d0f with
 its tests, and was seen in runs with the game's own DLL and with Tiberian Factions'. So were the yard packing up and the
-money coming back.
+money coming back. The H key, and Repair and Sell with something waiting, were read at 3b69145a with their tests.
