@@ -31,6 +31,14 @@ SECTIONS
 cp "$ROOT/site/quartz.config.ts" "$QUARTZ"/
 cp "$ROOT/site/og-image.png" "$ROOT/site/icon.png" "$QUARTZ/quartz/static/"
 cp "$ROOT/site/prepare.mjs" "$QUARTZ/prepare.mjs"
+
+# The page list moves itself to the current page, and nothing else: a smooth scroll there would end the page's own one
+# to the section a link names.
+EXPLORER="$QUARTZ/quartz/components/scripts/explorer.inline.ts"
+MOVE='explorerUl.scrollTop += activeElement.getBoundingClientRect().top - explorerUl.getBoundingClientRect().top'
+sed -i "s/activeElement\.scrollIntoView({ behavior: \"smooth\" })/$MOVE/" "$EXPLORER"
+grep -qF "$MOVE" "$EXPLORER"
+
 cd "$QUARTZ"
 node prepare.mjs content "$ROOT/site/quartz.layout.ts" quartz.layout.ts
 npx quartz build --directory content --output "$ROOT/public" "$@"
